@@ -1,9 +1,0 @@
-@import url("../components/_runtime/packages/tokens/src/index.css");
-@import url("./base.css");
-@import url("../components/_runtime/packages/components-html/src/styles.css");
-@import url("../components/_runtime/packages/components-html/src/pattern-shell.css");
-@import url("../components/_runtime/packages/pattern-runtime/src/styles.css");
-@import url("../src/pages/coremail-inbox/folders.css");
-@import url("../src/pages/coremail-inbox/inbox.css");
-@import url("../src/pages/coremail-inbox/reader.css");
-@import url("./page-composition.css");

@@ -10,19 +10,10 @@
 
 ## 目录说明
 
-- `index.coremail.html`：正式离线预览入口
-- `src/`：业务源码（邮件三栏、新建邮件弹窗、日历双栏、三栏设置中心、字体数据与日程服务）
-- `components/`：标准组件运行时
-- `public/library/`：离线运行资源（脚本、样式、字体图标等）
+- `index.coremail.html`：正式离线预览入口（双击直接打开）
+- `public/library/`：离线运行资源（脚本、样式、图标等）
+- `src/`：研发直接复用的业务源码（`pages/` 界面交互、`api/` 与 `api/mock/` 数据服务、`assets/` 资源）
 - `page-input.json`：页面结构配置
-- `scripts/verify.mjs`：产物完整性预检脚本
+- `AGENTS.md`：本地与 Codex 网页版协作规范
 
-## 校验命令
-
-```bash
-node scripts/verify.mjs
-```
-
-## 前端接手
-
-业务接口位于 `src/api/`，示例数据和查询逻辑位于 `src/api/mock/`。离线组件入口未导出邮件和导航所需的五个 Block，项目仅在 `src/skill/blocks/` 保留这些实现。详见[源码与运行时边界](./src/README.md)。
+> 注：构建中间产物（`generated-*`、`.text-to-ui/`、`components/`、`styles/`、`*-scene.json` 等）已加入 `.gitignore`，修改源码后运行 `page.mjs build --project .` 会自动重新生成并刷新 `index.coremail.html` 与 `public/library/`。

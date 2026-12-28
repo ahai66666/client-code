@@ -5,7 +5,7 @@
 ## 1. 硬性约束（本地与 Codex 网页版均须遵守）
 
 - **严禁生成单文件手写 HTML**：不要把 CSS/JS 塞进单个 `index.html`，也不要另起第二套 HTML 入口。唯一正式入口为根目录的 `index.coremail.html`（由 `page.mjs build` 自动生成）。
-- **只修改业务源码与配置**：修改范围限定在 `page-input.json`、`src/pages/`、`src/api/`、`src/api/mock/`；**不要手工修改** `generated-*`、`public/library/`、`.text-to-ui/compiled/`、`styles/index.css` 或 `styles/base.css`。
+- **只修改业务源码与配置**：修改范围限定在 `page-input.json`、`src/pages/`、`src/api/`、`src/api/mock/`；**不要手工修改** `public/library/` 或自动生成的构建中间文件。
 - **公共组件单一来源**：优先复用 `@text-to-ui/components-html` 标准组件与官方 Block；不要随意修改公共组件内部样式，也不要在业务目录下新建重复的公共组件副本。
 - **纯 CSS Token 规范**：页面 CSS 仅使用设计系统 CSS 变量 Token，禁止写带字面量回退的写法（如 `var(--space-2, 4px)`）或手写硬编码颜色/间距覆盖标准组件。
 
@@ -18,12 +18,11 @@
 
 ## 3. 构建与校验（每次修改后必跑）
 
-先定位当前环境中的 `text-to-ui-html-new` Skill 目录（如 `~/.codex/skills/text-to-ui-html-new` 或仓库内自带路径），然后执行：
+先定位当前环境中的 `text-to-ui-html-new` Skill 目录（如 `~/.codex/skills/text-to-ui-html-new` 或 `/tmp/text-to-ui-html-new`），然后执行：
 
 ```bash
 node "$SKILL_DIR/scripts/page.mjs" build --project .
 node "$SKILL_DIR/scripts/check-project.mjs" --project .
-node scripts/verify.mjs
 ```
 
-要求：`entryStatus` 为 `ready`，零错误、零警告，`verify.mjs` 输出 `preflight-ready`。
+要求：`entryStatus` 为 `ready`，零错误、零警告。
