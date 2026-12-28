@@ -1,0 +1,51 @@
+[data-composition-id="mail-list"] .mail-line,[data-composition-id="mail-list"] .mail-tools {display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1)}
+[data-composition-id="mail-list"] .mail-line {justify-content:space-between}
+[data-composition-id="mail-list"] .criteria {display:grid;gap:var(--space-3);padding-block:var(--space-3);border-bottom:var(--layout-navigation-divider-width) solid var(--color-divider)}
+[data-composition-id="mail-list"] .mail-line {position:relative}
+[data-composition-id="mail-list"] .filter-panel {position:absolute;right:0;top:100%;z-index:30}
+[data-composition-id="mail-list"]:has(> .mail-status) {
+  --mail-inset:var(--layout-secondary-list-card-inset-x);
+  height:100%;
+  min-height:0;
+  gap:0;
+}
+[data-composition-id="mail-list"] .mail-scroll {
+  flex:1 1 auto;
+  min-height:0;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-5);
+  margin-inline:calc(-1 * var(--mail-inset));
+  padding-inline:var(--mail-inset);
+  padding-top:var(--space-0);
+  padding-bottom:var(--space-3);
+}
+[data-composition-id="mail-list"] .mail-scroll > * {flex:none}
+[data-composition-id="mail-list"] .mail-status {
+  box-sizing:border-box;
+  flex:0 0 var(--size-9);
+  height:var(--size-9);
+  margin-inline:calc(-1 * var(--mail-inset));
+  padding-inline:var(--mail-inset);
+  border-top:var(--layout-navigation-divider-width) solid var(--color-border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:var(--space-3);
+  color:var(--color-text-muted);
+  white-space:nowrap;
+}
+[data-composition-id="mail-list"] .receive-progress {width:40%}
+[data-composition-id="mail-list"] .mail-heading {display:flex;align-items:center;gap:var(--space-3)}
+[data-composition-id="mail-list"] .mail-heading:has(label) {padding-inline-start:var(--space-3)}
+[data-composition-id="mail-list"] .mail-heading label {display:inline-flex;min-height:0;padding:0;gap:0}
+[data-composition-id="mail-list"] .mail-heading input:indeterminate + span {
+  border-color:var(--color-primary);
+  background:linear-gradient(var(--color-primary-text),var(--color-primary-text)) center / 60% calc(var(--size-1) / 2) no-repeat var(--color-primary);
+}
+[data-composition-id="mail-list"] [data-action="multi"][aria-pressed="true"] {
+  background:var(--color-brand-10);
+  color:var(--color-brand-100);
+}

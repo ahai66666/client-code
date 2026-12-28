@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 2,
+  "workflowPolicy": {
+    "id": "new-page",
+    "description": "Create or materially redesign a page or flow.",
+    "exactReferencesToRead": [
+      "references/routes/new-page.md"
+    ],
+    "stages": [
+      "intake",
+      "design",
+      "discovery",
+      "bindings",
+      "styling",
+      "validation"
+    ],
+    "entryStage": "intake",
+    "requiresTaskPattern": true,
+    "requiredInputs": [
+      "task",
+      "page-blueprint.json",
+      "page-content-recipes.json",
+      "page-bindings.json"
+    ],
+    "entryScript": "generate-compliant-page.mjs",
+    "completion": [
+      "Source, build and browser evidence are recorded separately",
+      "html-handoff.json generated only after required evidence passes"
+    ]
+  },
+  "inheritedDecisions": null,
+  "kind": "text-to-ui-page-brief",
+  "task": "邮箱工作台",
+  "contextPacket": "/Users/zhaobohai/Desktop/文件总会/coremail/.text-to-ui/context-packet.json",
+  "defaultStage": "design",
+  "routes": {
+    "workflow": "new-page",
+    "task": "communication-workbench",
+    "pattern": "pattern-b-three-pane"
+  },
+  "layout": {
+    "paneOrder": [
+      "primary-navigation",
+      "secondary-list",
+      "main-detail"
+    ],
+    "requiredSlots": [
+      "primary-navigation-shell",
+      "global-title-layer",
+      "global-primary-action",
+      "main-detail-actions"
+    ]
+  },
+  "componentCandidates": [
+    {
+      "id": "titlebar",
+      "logicalName": "Titlebar/Default",
+      "capabilities": [
+        "titlebar"
+      ]
+    },
+    {
+      "id": "primary-navigation-item",
+      "logicalName": "Primary Navigation Item/Level 1",
+      "capabilities": [
+        "primary-navigation-item"
+      ]
+    },
+    {
+      "id": "sidebar",
+      "logicalName": "Sidebar Item/Default",
+      "capabilities": [
+        "sidebar"
+      ]
+    },
+    {
+      "id": "search",
+      "logicalName": "Search/White Surface/Default",
+      "capabilities": [
+        "search"
+      ]
+    },
+    {
+      "id": "list-card",
+      "logicalName": "List Item/White Surface/Default",
+      "capabilities": [
+        "list-item"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "logicalName": "Checkbox/Default",
+      "capabilities": [
+        "checkbox"
+      ]
+    },
+    {
+      "id": "button",
+      "logicalName": "Button/Primary/Default",
+      "capabilities": [
+        "button",
+        "icon-button"
+      ]
+    },
+    {
+      "id": "tooltip",
+      "logicalName": "Tooltip/Default",
+      "capabilities": [
+        "tooltip"
+      ]
+    },
+    {
+      "id": "context-menu",
+      "logicalName": "Context Menu/Default",
+      "capabilities": [
+        "context-menu"
+      ]
+    },
+    {
+      "id": "accordion",
+      "logicalName": "Accordion/Default",
+      "capabilities": [
+        "accordion"
+      ]
+    },
+    {
+      "id": "input",
+      "logicalName": "Input/White Surface/Default",
+      "capabilities": [
+        "input"
+      ]
+    },
+    {
+      "id": "chips",
+      "logicalName": "Chips/Default",
+      "capabilities": [
+        "chips"
+      ]
+    },
+    {
+      "id": "select",
+      "logicalName": "Select/Default",
+      "capabilities": [
+        "select"
+      ]
+    },
+    {
+      "id": "status-tag",
+      "logicalName": "Status Tag/Default",
+      "capabilities": [
+        "status-tag"
+      ]
+    },
+    {
+      "id": "calendar",
+      "logicalName": "Calendar/Default",
+      "capabilities": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "tabs",
+      "logicalName": "Tabs/Default",
+      "capabilities": [
+        "tabs"
+      ]
+    },
+    {
+      "id": "progress",
+      "logicalName": "Progress/Default",
+      "capabilities": [
+        "progress"
+      ]
+    },
+    {
+      "id": "combobox",
+      "logicalName": "Combobox/Default",
+      "capabilities": [
+        "combobox"
+      ]
+    },
+    {
+      "id": "textarea",
+      "logicalName": "Textarea/Default",
+      "capabilities": [
+        "textarea"
+      ]
+    },
+    {
+      "id": "dropdown-menu",
+      "logicalName": "Dropdown Menu/Default",
+      "capabilities": [
+        "dropdown-menu"
+      ]
+    },
+    {
+      "id": "attachment",
+      "logicalName": "Attachment/Default",
+      "capabilities": [
+        "attachment"
+      ]
+    },
+    {
+      "id": "semi-modal",
+      "logicalName": "Semi-modal/Default",
+      "capabilities": [
+        "semi-modal"
+      ]
+    },
+    {
+      "id": "form-field",
+      "logicalName": "Form Field/Default",
+      "capabilities": [
+        "form-field"
+      ]
+    }
+  ],
+  "optionalCapabilities": [
+    "avatar",
+    "badge",
+    "snackbar",
+    "collapsible",
+    "native-select",
+    "dialog"
+  ],
+  "readPolicy": "只读取当前阶段任务包；完整 Context Packet、总表与实现源码由脚本使用。API 通过精确组件 ID + 当前语义查询。",
+  "query": "node \"<RULES_ROOT>/scripts/query-resources.mjs\" --workflow new-page --stage \"<stage>\" --context \"<context.json>\" --view api --out-dir \"<task-pack-dir>\"",
+  "stages": [
+    "intake",
+    "design",
+    "discovery",
+    "bindings",
+    "styling",
+    "validation"
+  ],
+  "modelInputs": [
+    "page-blueprint.json",
+    "page-content-recipes.json",
+    "page-bindings.json",
+    "styles/page-composition.css"
+  ],
+  "scriptOutputs": [
+    "components/",
+    "styles/index.css",
+    "styles/base.css",
+    "styles/style-manifest.json",
+    "index.hotal.html",
+    "main.js",
+    "generated-page.js",
+    "generated-entry.js"
+  ],
+  "delivery": "动态页面引用独立组件；main.js 统一加载 styles/index.css；Pattern 与组件内部由共享运行时负责。",
+  "handoff": "验收页面后生成 html-handoff.json；需要画板时交给独立 text-to-ui-pixso。"
+}

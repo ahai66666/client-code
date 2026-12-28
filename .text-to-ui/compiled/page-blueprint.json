@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "coremail-inbox",
+  "task": "邮箱工作台",
+  "user": "桌面邮箱用户",
+  "workObject": "示例邮件",
+  "primaryJob": "搜索邮件并阅读正文",
+  "designRationale": "Task default layout",
+  "pattern": {
+    "id": "pattern-b-three-pane"
+  },
+  "regions": [
+    {
+      "id": "primary-navigation",
+      "purpose": "新建邮件 / 切换邮件文件夹与刷新计数 / 邮件、日历、联系人和设置"
+    },
+    {
+      "id": "secondary-list",
+      "purpose": "按范围或高级条件搜索 / 搜索邮件并联动选中项和分组"
+    },
+    {
+      "id": "main-detail",
+      "purpose": "更新当前邮件、会话和草稿"
+    }
+  ],
+  "contentGroups": [
+    {
+      "id": "write",
+      "region": "primary-navigation",
+      "purpose": "新建邮件",
+      "dataEntities": [
+        "mail"
+      ]
+    },
+    {
+      "id": "folders",
+      "region": "primary-navigation",
+      "purpose": "切换邮件文件夹与刷新计数",
+      "dataEntities": [
+        "mail"
+      ]
+    },
+    {
+      "id": "bottom",
+      "region": "primary-navigation",
+      "purpose": "邮件、日历、联系人和设置",
+      "dataEntities": [
+        "mail"
+      ]
+    },
+    {
+      "id": "lookup",
+      "region": "secondary-list",
+      "purpose": "按范围或高级条件搜索",
+      "dataEntities": [
+        "mail"
+      ]
+    },
+    {
+      "id": "mail-list",
+      "region": "secondary-list",
+      "purpose": "搜索邮件并联动选中项和分组",
+      "dataEntities": [
+        "mail"
+      ]
+    },
+    {
+      "id": "mail-reader",
+      "region": "main-detail",
+      "purpose": "更新当前邮件、会话和草稿",
+      "dataEntities": [
+        "mail"
+      ]
+    },
+    {
+      "id": "system-detail-header",
+      "region": "main-detail",
+      "purpose": "Pattern titlebar",
+      "dataEntities": []
+    }
+  ],
+  "dataEntities": [
+    {
+      "id": "mail",
+      "fields": [
+        "id",
+        "subject",
+        "sender",
+        "body",
+        "receivedAt"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "do-compose",
+      "trigger": "open-secondary-page",
+      "taskOutcome": "写邮件"
+    },
+    {
+      "id": "do-folder",
+      "trigger": "component-native",
+      "taskOutcome": "选择邮件文件夹"
+    },
+    {
+      "id": "do-app-0",
+      "trigger": "component-native",
+      "taskOutcome": "邮件"
+    },
+    {
+      "id": "do-app-1",
+      "trigger": "component-native",
+      "taskOutcome": "日历"
+    },
+    {
+      "id": "do-search",
+      "trigger": "component-native",
+      "taskOutcome": "搜索邮件，或直接描述你要找的内容"
+    },
+    {
+      "id": "reply",
+      "trigger": "component-native",
+      "taskOutcome": "回复"
+    },
+    {
+      "id": "reply-all",
+      "trigger": "component-native",
+      "taskOutcome": "回复全部"
+    },
+    {
+      "id": "forward",
+      "trigger": "component-native",
+      "taskOutcome": "转发"
+    },
+    {
+      "id": "mark-unread",
+      "trigger": "component-native",
+      "taskOutcome": "标为未读"
+    },
+    {
+      "id": "mark-important",
+      "trigger": "component-native",
+      "taskOutcome": "标记旗标"
+    },
+    {
+      "id": "delete",
+      "trigger": "component-native",
+      "taskOutcome": "删除"
+    },
+    {
+      "id": "mail-list-accordion",
+      "trigger": "component-native",
+      "taskOutcome": "今天"
+    },
+    {
+      "id": "schedule-tabs",
+      "trigger": "component-native",
+      "taskOutcome": "切换日历视图"
+    },
+    {
+      "id": "mail-list-checkbox",
+      "trigger": "component-native",
+      "taskOutcome": "选择邮件"
+    },
+    {
+      "id": "mail-list-toolbar-icon-text-action",
+      "trigger": "component-native",
+      "taskOutcome": "多选"
+    },
+    {
+      "id": "mail-list-input",
+      "trigger": "component-native",
+      "taskOutcome": "发件人"
+    },
+    {
+      "id": "mail-list-chips",
+      "trigger": "component-native",
+      "taskOutcome": "有附件"
+    },
+    {
+      "id": "mail-list-select",
+      "trigger": "component-native",
+      "taskOutcome": "时间"
+    },
+    {
+      "id": "mail-list-status-tag",
+      "trigger": "component-native",
+      "taskOutcome": "智慧搜索"
+    },
+    {
+      "id": "mail-reader-input",
+      "trigger": "component-native",
+      "taskOutcome": "收件人"
+    },
+    {
+      "id": "mail-reader-combobox",
+      "trigger": "component-native",
+      "taskOutcome": "字体和字号"
+    },
+    {
+      "id": "mail-reader-textarea",
+      "trigger": "component-native",
+      "taskOutcome": "正文"
+    },
+    {
+      "id": "mail-reader-toolbar-icon-text-action",
+      "trigger": "component-native",
+      "taskOutcome": "发送"
+    },
+    {
+      "id": "mail-reader-status-tag",
+      "trigger": "component-native",
+      "taskOutcome": "离线演示"
+    },
+    {
+      "id": "mail-reader-dropdown-menu",
+      "trigger": "component-native",
+      "taskOutcome": "联系人"
+    },
+    {
+      "id": "do-app-2",
+      "trigger": "component-native",
+      "taskOutcome": "联系人"
+    },
+    {
+      "id": "do-app-3",
+      "trigger": "component-native",
+      "taskOutcome": "设置"
+    },
+    {
+      "id": "move",
+      "trigger": "component-native",
+      "taskOutcome": "移动"
+    },
+    {
+      "id": "translate",
+      "trigger": "component-native",
+      "taskOutcome": "翻译"
+    },
+    {
+      "id": "export",
+      "trigger": "component-native",
+      "taskOutcome": "导出"
+    },
+    {
+      "id": "print",
+      "trigger": "component-native",
+      "taskOutcome": "打印"
+    },
+    {
+      "id": "zoom",
+      "trigger": "component-native",
+      "taskOutcome": "缩放"
+    },
+    {
+      "id": "reedit",
+      "trigger": "component-native",
+      "taskOutcome": "再次编辑"
+    },
+    {
+      "id": "recall",
+      "trigger": "component-native",
+      "taskOutcome": "撤回邮件"
+    },
+    {
+      "id": "find",
+      "trigger": "component-native",
+      "taskOutcome": "查找"
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "kind": "default",
+      "appliesTo": [
+        "write",
+        "folders",
+        "bottom",
+        "lookup",
+        "mail-list",
+        "mail-reader"
+      ]
+    }
+  ],
+  "successCriteria": [
+    "搜索、筛选、阅读并处理邮件",
+    "在本地写信、保存草稿或模拟发送"
+  ],
+  "recoveryPaths": [
+    "清空搜索恢复示例邮件列表"
+  ]
+}

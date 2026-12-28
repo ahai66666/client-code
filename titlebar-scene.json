@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "kind": "text-to-ui-titlebar-scene",
+  "preset": "pattern-b-three-pane-default-titlebar",
+  "source": {
+    "path": "assets/design-system/titlebar-scene-contracts.json",
+    "digest": "c7abd250d8ed40424f0af5484faa7824c0b2ce66970ab85b221fa1bb7b25ba80"
+  },
+  "pagePolicy": {
+    "required": true,
+    "defaultSize": "large",
+    "allowedSizes": [
+      "medium",
+      "large",
+      "xlarge"
+    ]
+  },
+  "pattern": {
+    "id": "pattern-b-three-pane",
+    "titleLayer": {
+      "heightToken": "layout/titlebar-height",
+      "crossAxisAlignment": "center",
+      "segmentOrder": [
+        "primary-navigation",
+        "secondary-list",
+        "main-detail"
+      ],
+      "sizePolicy": {
+        "defaultSize": "large",
+        "allowedSizes": [
+          "medium",
+          "large",
+          "xlarge"
+        ]
+      }
+    }
+  },
+  "segments": [
+    {
+      "id": "primary-navigation",
+      "kind": "titlebar",
+      "bindingId": "system-title",
+      "logicalName": "Titlebar/Default",
+      "patternSlot": "global-title-layer",
+      "layout": "three-column",
+      "segmentRole": "primary-navigation",
+      "size": "large",
+      "verticalAlignment": "center",
+      "windowControls": false,
+      "surfaceOwner": "pattern-runtime"
+    },
+    {
+      "id": "secondary-list",
+      "kind": "search",
+      "bindingId": "search",
+      "logicalName": "Search/White Surface/Default",
+      "patternSlot": "secondary-list-title",
+      "verticalAlignment": "center",
+      "inlineInsetToken": "space/5",
+      "surfaceOwner": "pattern-runtime"
+    },
+    {
+      "id": "main-detail",
+      "kind": "titlebar",
+      "bindingId": "system-detail-title",
+      "logicalName": "Titlebar/Default",
+      "patternSlot": "main-detail-title",
+      "layout": "three-column",
+      "segmentRole": "main-detail",
+      "size": "large",
+      "verticalAlignment": "center",
+      "businessActions": {
+        "slot": "main-detail-actions",
+        "mode": "icon-text-ghost",
+        "actions": [
+          {
+            "id": "reply",
+            "label": "回复",
+            "icon": "action/reply",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "reply-all",
+            "label": "回复全部",
+            "icon": "action/reply-all",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "forward",
+            "label": "转发",
+            "icon": "action/forward",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "mark-unread",
+            "label": "标为未读",
+            "icon": "action/mark-unread",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "mark-important",
+            "label": "标记旗标",
+            "icon": "action/mark-important",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "delete",
+            "label": "删除",
+            "icon": "action/delete",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "move",
+            "label": "移动",
+            "icon": "navigation/forward",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "translate",
+            "label": "翻译",
+            "icon": "navigation/list",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "export",
+            "label": "导出",
+            "icon": "action/download",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "print",
+            "label": "打印",
+            "icon": "object/file",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "zoom",
+            "label": "缩放",
+            "icon": "field/search",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "reedit",
+            "label": "再次编辑",
+            "icon": "action/rename",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "recall",
+            "label": "撤回邮件",
+            "icon": "navigation/back",
+            "buttonType": "icon-text-ghost"
+          },
+          {
+            "id": "find",
+            "label": "查找",
+            "icon": "field/search",
+            "buttonType": "icon-text-ghost"
+          }
+        ],
+        "overflow": "collapse-to-more"
+      },
+      "windowControls": {
+        "owner": "titlebar-component",
+        "component": "Icon Button/Ghost/Default",
+        "actions": [
+          "minimize",
+          "maximize",
+          "close"
+        ],
+        "buttonSizeToken": "size/11",
+        "iconSizeToken": "size/7"
+      },
+      "surfaceOwner": "pattern-runtime"
+    }
+  ]
+}

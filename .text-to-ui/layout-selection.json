@@ -1,0 +1,13 @@
+{
+  "pageId": "coremail-inbox",
+  "taskRoute": "communication-workbench",
+  "pattern": "pattern-b-three-pane",
+  "patternBase": null,
+  "patternReason": "Task default layout",
+  "navigationMode": "two-level",
+  "titlebarSize": "large",
+  "globalTitlebarLayout": "three-column",
+  "detailTitlebarSize": "large",
+  "detailTitlebar": "system-detail-title",
+  "titlebarScene": "pattern-b-three-pane-default-titlebar"
+}

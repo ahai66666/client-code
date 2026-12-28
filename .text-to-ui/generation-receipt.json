@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "kind": "text-to-ui-compliant-generation-receipt",
+  "generatedAt": "2026-12-28T01:16:13.108Z",
+  "task": "邮箱工作台",
+  "framework": "html",
+  "mode": "fast-preview",
+  "route": {
+    "workflowRouteId": "new-page",
+    "routeDigest": "a77f69a698b555e0b1173a776d1de322e3bcf3cdeff8fc8022d0e53f8c210052",
+    "materialsDigest": "68091e4ead4a9bf66c17745a3f85bb605ff7e02643e5e714036b9d241265c786",
+    "readReceipt": ".text-to-ui/route-read-receipt.json"
+  },
+  "context": {
+    "materialsDigest": "e2d0c7d250cece911157ee5788dfe5094b3418265824e6d6086574a92555b41e",
+    "packet": ".text-to-ui/context-packet.json",
+    "readReceipt": ".text-to-ui/context-material-receipt.json"
+  },
+  "pattern": {
+    "id": "pattern-b-three-pane",
+    "source": "assets/design-system/pattern-contracts.json",
+    "schemaVersion": 1,
+    "patternDigest": "d6214cd479aa006ea260d7cd8fd68c1b85fac4f1f13b0bd2f2f9ea764810b2eb",
+    "structureDigest": "5dbb1e1ac84384131cec98e912071840f8810769ab43aba1d809f20d520ed935"
+  },
+  "componentBundle": {
+    "path": "components/component-manifest.json",
+    "sha256": "11190c4b3e08b0562df6bcb0b4f054437f18e7bd4a522d4d76161f51b93cf3e7",
+    "componentCount": 20
+  },
+  "gates": [
+    {
+      "id": "style-bundle",
+      "status": "passed"
+    },
+    {
+      "id": "unified-style-entry",
+      "status": "passed"
+    },
+    {
+      "id": "dynamic-host",
+      "status": "passed"
+    },
+    {
+      "id": "route-materials",
+      "status": "passed"
+    },
+    {
+      "id": "context-materials",
+      "status": "passed"
+    },
+    {
+      "id": "layout-contract",
+      "status": "passed"
+    },
+    {
+      "id": "blueprint",
+      "status": "passed"
+    },
+    {
+      "id": "content-recipes",
+      "status": "passed"
+    },
+    {
+      "id": "component-selection",
+      "status": "passed"
+    },
+    {
+      "id": "component-adapter",
+      "status": "passed"
+    },
+    {
+      "id": "pattern-slots",
+      "status": "passed"
+    },
+    {
+      "id": "titlebar-scene",
+      "status": "passed"
+    },
+    {
+      "id": "token-css",
+      "status": "passed"
+    },
+    {
+      "id": "page-composite-boundaries",
+      "status": "passed"
+    },
+    {
+      "id": "atomic-output",
+      "status": "passed"
+    }
+  ],
+  "styleBundle": {
+    "path": "styles/style-manifest.json",
+    "sha256": "0a813bdcb96c1764aa43905c976e576069650f8a57c33e9df7c23f3eaa4a5c0a"
+  },
+  "componentSelection": {
+    "path": ".text-to-ui/component-selection.json",
+    "sha256": "ae885fef5004df21c3124a69311e3f93ab392938b8b57d7846262a4f210841f9"
+  },
+  "outputs": {
+    "source": {
+      "path": "generated-page.js",
+      "sha256": "55b545f812dfeeb7867316858e9f163dc99d82a1f166cf7d7e1db2db2fe5ba75"
+    },
+    "entry": {
+      "path": "generated-entry.js",
+      "sha256": "e2b495105b63ab59411c7984af068e529c2b32bc2d0a165276adf7d4d940db85"
+    },
+    "manifest": {
+      "path": "html-page-manifest.json",
+      "sha256": "87fffa4b116b15a327837c854086ca7146dbe4de6a9f7d53dccafe41e2d7c6d1"
+    },
+    "usage": {
+      "path": "component-usage.json",
+      "sha256": "225af6d205dcc3d4d9efa2ed256d79fb5841ddef46d98cad393e9b872b9b3ffc"
+    },
+    "uiScene": {
+      "path": "ui-scene.json",
+      "sha256": "d2ff719e4f0e6160d8c3bcf86f8b5d82db2d041f863db34ec4fe85fd6f3cb709"
+    },
+    "titlebarScene": {
+      "path": "titlebar-scene.json",
+      "sha256": "c4d420f1c99914a30ebb66d0b6d11af0a2cc29655347a48ab0bc616ba2c77db4"
+    }
+  },
+  "manifest": {
+    "path": "html-page-manifest.json",
+    "sha256": "87fffa4b116b15a327837c854086ca7146dbe4de6a9f7d53dccafe41e2d7c6d1"
+  },
+  "build": "not-requested"
+}

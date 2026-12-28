@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "kind": "text-to-ui-page-components",
+  "inputs": {
+    "context": {
+      "path": ".text-to-ui/context-packet.json",
+      "sha256": "dd832dc5140f3f0085c6e28c318d7c2a4c75b6b4a3ecfab40a1d1ff806ee8cd1"
+    },
+    "bindings": {
+      "path": ".text-to-ui/compiled/page-bindings.json",
+      "sha256": "069334fe8eeaaa8dea63543cba21c87e8957a47019a375d2f7bf86e88b28f93e"
+    }
+  },
+  "route": {
+    "workflow": "new-page",
+    "task": "communication-workbench",
+    "pattern": "pattern-b-three-pane"
+  },
+  "sharedRuntime": "Selected component implementation modules and their transitive dependencies are copied once without forwarding wrappers or duplicated contract files; the full registry and gallery are excluded.",
+  "components": [
+    {
+      "id": "accordion",
+      "logicalName": "Accordion/Default",
+      "contractPath": "packages/component-contracts/src/components/accordion.json",
+      "rendererKey": "accordion",
+      "implementation": "packages/components-html/src/accordion/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/accordion/index.js",
+      "contractSha256": "367c94dea23757a3dac04640345a10a7384261a6dc61d85247f2353eb55296a5"
+    },
+    {
+      "id": "attachment",
+      "logicalName": "Attachment/Default",
+      "contractPath": "packages/component-contracts/src/components/attachment.json",
+      "rendererKey": "attachment",
+      "implementation": "packages/components-html/src/attachment/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/attachment/index.js",
+      "contractSha256": "262f9b23c6b4f4a8d7a55a47ac52e5f16e2e9ac4e58888b68e538e6abe53f9ee"
+    },
+    {
+      "id": "button",
+      "logicalName": "Button/Primary/Default",
+      "contractPath": "packages/component-contracts/src/components/button.json",
+      "rendererKey": "button",
+      "implementation": "packages/components-html/src/button/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/button/index.js",
+      "contractSha256": "5fe21e0684a1bc77723cec127fbce8b8cc866f9c9295b0dc267d67741f9b2dbf"
+    },
+    {
+      "id": "calendar",
+      "logicalName": "Calendar/Default",
+      "contractPath": "packages/component-contracts/src/components/calendar.json",
+      "rendererKey": "calendar",
+      "implementation": "packages/components-html/src/calendar/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/calendar/index.js",
+      "contractSha256": "633310e492fc029e73eb19b922f9f12883217f652521ca06b2aeacf11b078257"
+    },
+    {
+      "id": "checkbox",
+      "logicalName": "Checkbox/Default",
+      "contractPath": "packages/component-contracts/src/components/checkbox.json",
+      "rendererKey": "checkbox",
+      "implementation": "packages/components-html/src/checkbox/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/checkbox/index.js",
+      "contractSha256": "e9d8fb5e7cf91f815053692811a495efbbbc7ca009ccb6e8d045d62fc310494d"
+    },
+    {
+      "id": "chips",
+      "logicalName": "Chips/Default",
+      "contractPath": "packages/component-contracts/src/components/chips.json",
+      "rendererKey": "chips",
+      "implementation": "packages/components-html/src/chips/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/chips/index.js",
+      "contractSha256": "cb696e10d3ed29963b22e10bd3cd2d6a8ccc59fe012e64bff444981e87a1ff64"
+    },
+    {
+      "id": "combobox",
+      "logicalName": "Combobox/Default",
+      "contractPath": "packages/component-contracts/src/components/combobox.json",
+      "rendererKey": "combobox",
+      "implementation": "packages/components-html/src/combobox/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/combobox/index.js",
+      "contractSha256": "db07bf58e810ff12f89617f4445582ce8d609788ee83043f430470468f2938e5"
+    },
+    {
+      "id": "dropdown-menu",
+      "logicalName": "Dropdown Menu/Default",
+      "contractPath": "packages/component-contracts/src/components/dropdown-menu.json",
+      "rendererKey": "dropdown-menu",
+      "implementation": "packages/components-html/src/dropdown-menu/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/dropdown-menu/index.js",
+      "contractSha256": "ecb2612a139d4aa2ee5b84b5122f734d14a0d84922235c023ba89f2adaab5c85"
+    },
+    {
+      "id": "form-field",
+      "logicalName": "Form Field/Default",
+      "contractPath": "packages/component-contracts/src/components/form-field.json",
+      "rendererKey": "form-field",
+      "implementation": "packages/components-html/src/form-field/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/form-field/index.js",
+      "contractSha256": "2419fad30955b260674a33182298387bb05104390b3cb9dba3d56ba523cb03a5"
+    },
+    {
+      "id": "input",
+      "logicalName": "Input/White Surface/Default",
+      "contractPath": "packages/component-contracts/src/components/input.json",
+      "rendererKey": "input",
+      "implementation": "packages/components-html/src/input/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/input/index.js",
+      "contractSha256": "b3a68f6d2b762252d37adeefd8ddb01499b75345de98d6748451a7feb02d698e"
+    },
+    {
+      "id": "primary-navigation-item",
+      "logicalName": "Primary Navigation Item/Level 1",
+      "contractPath": "packages/component-contracts/src/components/primary-navigation-item.json",
+      "rendererKey": "primary-navigation-item",
+      "implementation": "packages/components-html/src/primary-navigation-item/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/primary-navigation-item/index.js",
+      "contractSha256": "70ca9089bc4fc9e6c6dc2a4650524ac8bbcd9140e76a610920145a28c3440f53"
+    },
+    {
+      "id": "progress",
+      "logicalName": "Progress/Default",
+      "contractPath": "packages/component-contracts/src/components/progress.json",
+      "rendererKey": "progress",
+      "implementation": "packages/components-html/src/progress/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/progress/index.js",
+      "contractSha256": "63b968a4677cb4e30ef80d76408cfee7d4bfefd8b1001216ec910f4437489f97"
+    },
+    {
+      "id": "search",
+      "logicalName": "Search/White Surface/Default",
+      "contractPath": "packages/component-contracts/src/components/search.json",
+      "rendererKey": "search",
+      "implementation": "packages/components-html/src/search/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/search/index.js",
+      "contractSha256": "ad7cb7f2acfebb5229aa0f14d78e0f2f836f733590795f3fde0c37a58ab2b798"
+    },
+    {
+      "id": "select",
+      "logicalName": "Select/Default",
+      "contractPath": "packages/component-contracts/src/components/select.json",
+      "rendererKey": "select",
+      "implementation": "packages/components-html/src/select/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/select/index.js",
+      "contractSha256": "4ffdb40b3457483512cc296bbe1d365646952822f4f1019966920f1f4e2fe43c"
+    },
+    {
+      "id": "semi-modal",
+      "logicalName": "Semi-modal/Default",
+      "contractPath": "packages/component-contracts/src/components/semi-modal.json",
+      "rendererKey": "semi-modal",
+      "implementation": "packages/components-html/src/semi-modal/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/semi-modal/index.js",
+      "contractSha256": "f89ff2321e62cf260a587eee531dd342d3892152d3db9efae090f24a4ecc240c"
+    },
+    {
+      "id": "sidebar",
+      "logicalName": "Sidebar Item/Default",
+      "contractPath": "packages/component-contracts/src/components/sidebar.json",
+      "rendererKey": "sidebar",
+      "implementation": "packages/components-html/src/sidebar/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/sidebar/index.js",
+      "contractSha256": "ea1dfbbd9048bac8200b179b20ab3fabe82780f8b43b1ce477c5a9ee1ab5cd66"
+    },
+    {
+      "id": "status-tag",
+      "logicalName": "Status Tag/Default",
+      "contractPath": "packages/component-contracts/src/components/status-tag.json",
+      "rendererKey": "status-tag",
+      "implementation": "packages/components-html/src/status-tag/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/status-tag/index.js",
+      "contractSha256": "1ff658d9aa6022b40ce4da6b106e621484d2de2fc5ec1507fb4d621abb0ee24d"
+    },
+    {
+      "id": "tabs",
+      "logicalName": "Tabs/Default",
+      "contractPath": "packages/component-contracts/src/components/tabs.json",
+      "rendererKey": "tabs",
+      "implementation": "packages/components-html/src/tabs/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/tabs/index.js",
+      "contractSha256": "fcdd70e3c0a785aac7acadcc06de19cadb113a4a509c7378cb0f72b2ecf02bbb"
+    },
+    {
+      "id": "textarea",
+      "logicalName": "Textarea/Default",
+      "contractPath": "packages/component-contracts/src/components/textarea.json",
+      "rendererKey": "textarea",
+      "implementation": "packages/components-html/src/textarea/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/textarea/index.js",
+      "contractSha256": "06f9048b5b18abec44ed845f0ae3986066ac3229f887495aaa77e7f1ec761431"
+    },
+    {
+      "id": "titlebar",
+      "logicalName": "Titlebar/Default",
+      "contractPath": "packages/component-contracts/src/components/titlebar.json",
+      "rendererKey": "titlebar",
+      "implementation": "packages/components-html/src/titlebar/index.js",
+      "readiness": {
+        "level": "provisional",
+        "reason": "Usable for preview; unresolved parity: visualParity, behaviorParity, accessibilityParity.",
+        "unresolvedDimensions": [
+          "visualParity",
+          "behaviorParity",
+          "accessibilityParity"
+        ],
+        "allowedStages": [
+          "fast-preview"
+        ],
+        "allowedInFastPreview": true,
+        "allowedInRelease": false,
+        "override": null
+      },
+      "module": "components/_runtime/packages/components-html/src/titlebar/index.js",
+      "contractSha256": "db123d170477fcdfb0bb98d28d976285caaac6e9e5cd324fb8ee868fd4b95a83"
+    }
+  ],
+  "files": {
+    "components/_runtime/packages/component-contracts/src/titlebar-segments.js": {
+      "source": "packages/component-contracts/src/titlebar-segments.js",
+      "sourceSha256": "42bd064530b8c1cb27a4b5401cddc2574ed6563fef4ab16143f1e83a3d226c87",
+      "sha256": "42bd064530b8c1cb27a4b5401cddc2574ed6563fef4ab16143f1e83a3d226c87"
+    },
+    "components/_runtime/packages/component-styles/src/index.css": {
+      "source": "packages/component-styles/src/index.css",
+      "sourceSha256": "60aae51ce605892212ea8f07878de9fea91f48d410f5245dd14c110d5fc1884d",
+      "sha256": "60aae51ce605892212ea8f07878de9fea91f48d410f5245dd14c110d5fc1884d"
+    },
+    "components/_runtime/packages/components-html/src/accordion/index.js": {
+      "source": "packages/components-html/src/accordion/index.js",
+      "sourceSha256": "ef46c4061a42bf61461ae84c29e6aee05bcd3f65f9fe94e4d72a111c9bccbb22",
+      "sha256": "ef46c4061a42bf61461ae84c29e6aee05bcd3f65f9fe94e4d72a111c9bccbb22"
+    },
+    "components/_runtime/packages/components-html/src/attachment/index.js": {
+      "source": "packages/components-html/src/attachment/index.js",
+      "sourceSha256": "550f8ab0ac4678005f0869367f557091d78d22e49aa7081ffac6c4a275f73ba8",
+      "sha256": "550f8ab0ac4678005f0869367f557091d78d22e49aa7081ffac6c4a275f73ba8"
+    },
+    "components/_runtime/packages/components-html/src/avatar/index.js": {
+      "source": "packages/components-html/src/avatar/index.js",
+      "sourceSha256": "e84afddb9c32f4e96cb22dbb996005445bd2b44943cea5bf2a8f0db668385184",
+      "sha256": "e84afddb9c32f4e96cb22dbb996005445bd2b44943cea5bf2a8f0db668385184"
+    },
+    "components/_runtime/packages/components-html/src/blocks/titlebar-action-overflow.js": {
+      "source": "packages/components-html/src/blocks/titlebar-action-overflow.js",
+      "sourceSha256": "72c5ce2339d4834ece3246a6893e94bf1ce60f30a44b644f16c06f125cb49cc0",
+      "sha256": "72c5ce2339d4834ece3246a6893e94bf1ce60f30a44b644f16c06f125cb49cc0"
+    },
+    "components/_runtime/packages/components-html/src/button/index.js": {
+      "source": "packages/components-html/src/button/index.js",
+      "sourceSha256": "59700ca6f124f9a570af01316f694b7d17fb92e1109e7a4f0e8ca522c7c4f205",
+      "sha256": "59700ca6f124f9a570af01316f694b7d17fb92e1109e7a4f0e8ca522c7c4f205"
+    },
+    "components/_runtime/packages/components-html/src/calendar/index.js": {
+      "source": "packages/components-html/src/calendar/index.js",
+      "sourceSha256": "caf260762c68b1e87cab011560213ee3a84c245bc28682fc6f9cf1352b912488",
+      "sha256": "caf260762c68b1e87cab011560213ee3a84c245bc28682fc6f9cf1352b912488"
+    },
+    "components/_runtime/packages/components-html/src/checkbox/index.js": {
+      "source": "packages/components-html/src/checkbox/index.js",
+      "sourceSha256": "c27ab05401085cd7be1321ed60374f76ce6f695cd304aec95bd71c55b19763ff",
+      "sha256": "c27ab05401085cd7be1321ed60374f76ce6f695cd304aec95bd71c55b19763ff"
+    },
+    "components/_runtime/packages/components-html/src/chips/index.js": {
+      "source": "packages/components-html/src/chips/index.js",
+      "sourceSha256": "07447b5796d841367de3e6282d03c4a97b30d0e6df4817605a6ec7d3c2fb274b",
+      "sha256": "07447b5796d841367de3e6282d03c4a97b30d0e6df4817605a6ec7d3c2fb274b"
+    },
+    "components/_runtime/packages/components-html/src/color-references/css-syntax.js": {
+      "source": "packages/components-html/src/color-references/css-syntax.js",
+      "sourceSha256": "dd29977b32fdc8a2c43b0a4977ea9dd9537f0348fc66156567acd795f5693df3",
+      "sha256": "dd29977b32fdc8a2c43b0a4977ea9dd9537f0348fc66156567acd795f5693df3"
+    },
+    "components/_runtime/packages/components-html/src/color-references/index.js": {
+      "source": "packages/components-html/src/color-references/index.js",
+      "sourceSha256": "690c27ecfb0928847f9845e792c1382930a365d54fc83c33585ba4247af65694",
+      "sha256": "690c27ecfb0928847f9845e792c1382930a365d54fc83c33585ba4247af65694"
+    },
+    "components/_runtime/packages/components-html/src/color-references/token-colors.js": {
+      "source": "packages/components-html/src/color-references/token-colors.js",
+      "sourceSha256": "a058767a102ee0675404d1aa30e936651b9b70ac986b66aa1b02d028e57e86ca",
+      "sha256": "a058767a102ee0675404d1aa30e936651b9b70ac986b66aa1b02d028e57e86ca"
+    },
+    "components/_runtime/packages/components-html/src/combobox/index.js": {
+      "source": "packages/components-html/src/combobox/index.js",
+      "sourceSha256": "d4bcfd1e8452aac3bf524dc955a781c71d5a47191c687f605091083ce12e47a6",
+      "sha256": "d4bcfd1e8452aac3bf524dc955a781c71d5a47191c687f605091083ce12e47a6"
+    },
+    "components/_runtime/packages/components-html/src/component-identity.js": {
+      "source": "packages/components-html/src/component-identity.js",
+      "sourceSha256": "b2ad385e2c8e3efda2723f7d33f6e19e0e6ba0276e75bc4d057c0fdec72e2afc",
+      "sha256": "b2ad385e2c8e3efda2723f7d33f6e19e0e6ba0276e75bc4d057c0fdec72e2afc"
+    },
+    "components/_runtime/packages/components-html/src/dropdown-menu/index.js": {
+      "source": "packages/components-html/src/dropdown-menu/index.js",
+      "sourceSha256": "841e32a6945edbec3592bd04171e2c9d7e321e2de41073c10aa3043b49ed6d23",
+      "sha256": "841e32a6945edbec3592bd04171e2c9d7e321e2de41073c10aa3043b49ed6d23"
+    },
+    "components/_runtime/packages/components-html/src/form-field/index.js": {
+      "source": "packages/components-html/src/form-field/index.js",
+      "sourceSha256": "da016d40503a6aba6e978b0ee57cb530b0346e33349c0053b0de34b1449ed28b",
+      "sha256": "da016d40503a6aba6e978b0ee57cb530b0346e33349c0053b0de34b1449ed28b"
+    },
+    "components/_runtime/packages/components-html/src/icon-map.js": {
+      "source": "packages/components-html/src/icon-map.js",
+      "sourceSha256": "7ef7b66e821ac0c2d39f759382479adfa57290c24c1f82175fdfbae6aade30d9",
+      "sha256": "7ef7b66e821ac0c2d39f759382479adfa57290c24c1f82175fdfbae6aade30d9"
+    },
+    "components/_runtime/packages/components-html/src/identity-contracts.js": {
+      "source": "packages/components-html/src/identity-contracts.js",
+      "sourceSha256": "570faf62b7c3c0b11b63fb404842970b78c842a2aa39427b96e594b636e34452",
+      "sha256": "570faf62b7c3c0b11b63fb404842970b78c842a2aa39427b96e594b636e34452"
+    },
+    "components/_runtime/packages/components-html/src/input/behavior.js": {
+      "source": "packages/components-html/src/input/behavior.js",
+      "sourceSha256": "401b9ddfaca194178e14cb6a5aeea705116b0a31255ac727ce92cb3f9e851a39",
+      "sha256": "401b9ddfaca194178e14cb6a5aeea705116b0a31255ac727ce92cb3f9e851a39"
+    },
+    "components/_runtime/packages/components-html/src/input/index.js": {
+      "source": "packages/components-html/src/input/index.js",
+      "sourceSha256": "992287a88872123da9851746934a494f373dde24d455951139a7566a82651c69",
+      "sha256": "992287a88872123da9851746934a494f373dde24d455951139a7566a82651c69"
+    },
+    "components/_runtime/packages/components-html/src/pattern-shell.css": {
+      "source": "packages/components-html/src/pattern-shell.css",
+      "sourceSha256": "80b2bc4d86f991be0031cb4284a9c5d7e0060a0ef278631806753c7b5232a08f",
+      "sha256": "80b2bc4d86f991be0031cb4284a9c5d7e0060a0ef278631806753c7b5232a08f"
+    },
+    "components/_runtime/packages/components-html/src/primary-navigation-item/index.js": {
+      "source": "packages/components-html/src/primary-navigation-item/index.js",
+      "sourceSha256": "74b3b14da1e0a6ac88421fa4941f6453e3ef363df063d00fc8514e975d91f977",
+      "sha256": "74b3b14da1e0a6ac88421fa4941f6453e3ef363df063d00fc8514e975d91f977"
+    },
+    "components/_runtime/packages/components-html/src/progress/index.js": {
+      "source": "packages/components-html/src/progress/index.js",
+      "sourceSha256": "4f72afc5519131a674e9f5f923d443380a8c2685389d85cccafa0370b215ed30",
+      "sha256": "4f72afc5519131a674e9f5f923d443380a8c2685389d85cccafa0370b215ed30"
+    },
+    "components/_runtime/packages/components-html/src/runtime.js": {
+      "source": "packages/components-html/src/runtime.js",
+      "sourceSha256": "6e724b5ef5807842973a59b01390d950692b704fa3781311eb7f37408c5a7a14",
+      "sha256": "6e724b5ef5807842973a59b01390d950692b704fa3781311eb7f37408c5a7a14"
+    },
+    "components/_runtime/packages/components-html/src/search/index.js": {
+      "source": "packages/components-html/src/search/index.js",
+      "sourceSha256": "78399fa3b8d49c25e9001b3305eb03803188b483f80c399cf29cc3fbe6e4be41",
+      "sha256": "78399fa3b8d49c25e9001b3305eb03803188b483f80c399cf29cc3fbe6e4be41"
+    },
+    "components/_runtime/packages/components-html/src/select/index.js": {
+      "source": "packages/components-html/src/select/index.js",
+      "sourceSha256": "1761615eafc76f276d3612ac74be4cdbcda1d34234ec0956bdca7ab058b98f11",
+      "sha256": "1761615eafc76f276d3612ac74be4cdbcda1d34234ec0956bdca7ab058b98f11"
+    },
+    "components/_runtime/packages/components-html/src/semi-modal/index.js": {
+      "source": "packages/components-html/src/semi-modal/index.js",
+      "sourceSha256": "86738e4dbc5aa4774679e3216b43037313e261da1b324a49a2c8faad2e316725",
+      "sha256": "86738e4dbc5aa4774679e3216b43037313e261da1b324a49a2c8faad2e316725"
+    },
+    "components/_runtime/packages/components-html/src/shared/advanced-icon.js": {
+      "source": "packages/components-html/src/shared/advanced-icon.js",
+      "sourceSha256": "87a312df79255528f227703ed7299e8917beeae244dbf924e07a7bd521a6513e",
+      "sha256": "87a312df79255528f227703ed7299e8917beeae244dbf924e07a7bd521a6513e"
+    },
+    "components/_runtime/packages/components-html/src/shared/advanced-menu.js": {
+      "source": "packages/components-html/src/shared/advanced-menu.js",
+      "sourceSha256": "4b900323cfed2baf95a0d37be6a22fbc929e7cb457505fbd623902945ccb70f5",
+      "sha256": "4b900323cfed2baf95a0d37be6a22fbc929e7cb457505fbd623902945ccb70f5"
+    },
+    "components/_runtime/packages/components-html/src/shared/advanced-menuComponent.js": {
+      "source": "packages/components-html/src/shared/advanced-menuComponent.js",
+      "sourceSha256": "acb063b794dc23649e06e5402c72ef0508510698d35567997a10dc7a18fad7ea",
+      "sha256": "acb063b794dc23649e06e5402c72ef0508510698d35567997a10dc7a18fad7ea"
+    },
+    "components/_runtime/packages/components-html/src/shared/business-module.js": {
+      "source": "packages/components-html/src/shared/business-module.js",
+      "sourceSha256": "a75a98479e4bfa97d82c38daeb657998d189506ca9f202f722961bb4e88e3034",
+      "sha256": "a75a98479e4bfa97d82c38daeb657998d189506ca9f202f722961bb4e88e3034"
+    },
+    "components/_runtime/packages/components-html/src/shared/calendar-helpers.js": {
+      "source": "packages/components-html/src/shared/calendar-helpers.js",
+      "sourceSha256": "7905f1fb5ecd16f7d72b0f8a78270808736f4fd7f550710108864274d44a0ec5",
+      "sha256": "7905f1fb5ecd16f7d72b0f8a78270808736f4fd7f550710108864274d44a0ec5"
+    },
+    "components/_runtime/packages/components-html/src/shared/component-interactions.js": {
+      "source": "packages/components-html/src/shared/component-interactions.js",
+      "sourceSha256": "adbf2e440385d267ce6107f0636879d47fd9c0d0019c51e39d5ee346083e635e",
+      "sha256": "adbf2e440385d267ce6107f0636879d47fd9c0d0019c51e39d5ee346083e635e"
+    },
+    "components/_runtime/packages/components-html/src/shared/consumer-options.js": {
+      "source": "packages/components-html/src/shared/consumer-options.js",
+      "sourceSha256": "83a036c5b4701c058781238fb11f2032a664f114b041ea955aa30830b8d2d42e",
+      "sha256": "83a036c5b4701c058781238fb11f2032a664f114b041ea955aa30830b8d2d42e"
+    },
+    "components/_runtime/packages/components-html/src/shared/core-attrs.js": {
+      "source": "packages/components-html/src/shared/core-attrs.js",
+      "sourceSha256": "192385a7b82dbf565eda9d9bd9915f7a29b5f53b6324cb454a64b3c0c9c2bf39",
+      "sha256": "192385a7b82dbf565eda9d9bd9915f7a29b5f53b6324cb454a64b3c0c9c2bf39"
+    },
+    "components/_runtime/packages/components-html/src/shared/core-disclosureState.js": {
+      "source": "packages/components-html/src/shared/core-disclosureState.js",
+      "sourceSha256": "cfab6aada1b273ed016df320876bfef63e75cd60286d5178e83eef6c05cd6c72",
+      "sha256": "cfab6aada1b273ed016df320876bfef63e75cd60286d5178e83eef6c05cd6c72"
+    },
+    "components/_runtime/packages/components-html/src/shared/core-escapeHtml.js": {
+      "source": "packages/components-html/src/shared/core-escapeHtml.js",
+      "sourceSha256": "4e027031c361b1f384d146e98bcff519e078f6010e6190042dbd3d00b193d7f6",
+      "sha256": "4e027031c361b1f384d146e98bcff519e078f6010e6190042dbd3d00b193d7f6"
+    },
+    "components/_runtime/packages/components-html/src/shared/core-icon.js": {
+      "source": "packages/components-html/src/shared/core-icon.js",
+      "sourceSha256": "965e7c7070bf6e1d8240fb6951464fe6614607176a10a2486f36607bb0bef176",
+      "sha256": "965e7c7070bf6e1d8240fb6951464fe6614607176a10a2486f36607bb0bef176"
+    },
+    "components/_runtime/packages/components-html/src/shared/core-renderInputTagChip.js": {
+      "source": "packages/components-html/src/shared/core-renderInputTagChip.js",
+      "sourceSha256": "35aa1a04ae0c641c8b2c7070201892cd060ca3d3c5d3771a3db39747319e0494",
+      "sha256": "35aa1a04ae0c641c8b2c7070201892cd060ca3d3c5d3771a3db39747319e0494"
+    },
+    "components/_runtime/packages/components-html/src/shared/core-slot.js": {
+      "source": "packages/components-html/src/shared/core-slot.js",
+      "sourceSha256": "b09e91fde7bcc53b81c3b99c833c33144d29608fde8bc58bd7c2a3a5961af154",
+      "sha256": "b09e91fde7bcc53b81c3b99c833c33144d29608fde8bc58bd7c2a3a5961af154"
+    },
+    "components/_runtime/packages/components-html/src/shared/disclosure-behavior.js": {
+      "source": "packages/components-html/src/shared/disclosure-behavior.js",
+      "sourceSha256": "bd7bac18d9ea19957e99db67b946c688d3118902e94f8de248ac4b55485bf2e6",
+      "sha256": "bd7bac18d9ea19957e99db67b946c688d3118902e94f8de248ac4b55485bf2e6"
+    },
+    "components/_runtime/packages/components-html/src/shared/overlay-handlers.js": {
+      "source": "packages/components-html/src/shared/overlay-handlers.js",
+      "sourceSha256": "c2171ceccbd23f1750c7f3f0c3f11c5db97b86fc912a8c320d22784d574e0653",
+      "sha256": "c2171ceccbd23f1750c7f3f0c3f11c5db97b86fc912a8c320d22784d574e0653"
+    },
+    "components/_runtime/packages/components-html/src/shared/render-markup.js": {
+      "source": "packages/components-html/src/shared/render-markup.js",
+      "sourceSha256": "b80948ac09d3cf5869fd993150c20eec2ef2cc99d51243043ae9c3338637d276",
+      "sha256": "b80948ac09d3cf5869fd993150c20eec2ef2cc99d51243043ae9c3338637d276"
+    },
+    "components/_runtime/packages/components-html/src/shared/sidebar-behavior.js": {
+      "source": "packages/components-html/src/shared/sidebar-behavior.js",
+      "sourceSha256": "5721d963d68df854f89248b23033515246e368b7a9b0e7777752290857ea329f",
+      "sha256": "5721d963d68df854f89248b23033515246e368b7a9b0e7777752290857ea329f"
+    },
+    "components/_runtime/packages/components-html/src/sidebar/index.js": {
+      "source": "packages/components-html/src/sidebar/index.js",
+      "sourceSha256": "6ade17d03d6e08ee819a0154648d809de71e8a01e4ab15e6faff4f05d08cfd6e",
+      "sha256": "6ade17d03d6e08ee819a0154648d809de71e8a01e4ab15e6faff4f05d08cfd6e"
+    },
+    "components/_runtime/packages/components-html/src/status-tag/index.js": {
+      "source": "packages/components-html/src/status-tag/index.js",
+      "sourceSha256": "d385cacc1c02dfea40b2dbc9dd05c603ba2e6397bb3638f54f11f4fedef2faf5",
+      "sha256": "d385cacc1c02dfea40b2dbc9dd05c603ba2e6397bb3638f54f11f4fedef2faf5"
+    },
+    "components/_runtime/packages/components-html/src/styles.css": {
+      "source": "packages/components-html/src/styles.css",
+      "sourceSha256": "1d28986d87641e5f1ab3f9ad09dc544f2da22ea714ca01bf468e41ea206b2914",
+      "sha256": "1d28986d87641e5f1ab3f9ad09dc544f2da22ea714ca01bf468e41ea206b2914"
+    },
+    "components/_runtime/packages/components-html/src/tabs/index.js": {
+      "source": "packages/components-html/src/tabs/index.js",
+      "sourceSha256": "58f6176156df01fc33e1ba597b6732b59f97d945446a86657cc93fe5a249e500",
+      "sha256": "58f6176156df01fc33e1ba597b6732b59f97d945446a86657cc93fe5a249e500"
+    },
+    "components/_runtime/packages/components-html/src/textarea/index.js": {
+      "source": "packages/components-html/src/textarea/index.js",
+      "sourceSha256": "bc8044c97d3f9db38af40ba8b72dd84fb19f07a4a8dc9b5ca747bf35a37f2261",
+      "sha256": "bc8044c97d3f9db38af40ba8b72dd84fb19f07a4a8dc9b5ca747bf35a37f2261"
+    },
+    "components/_runtime/packages/components-html/src/titlebar-overflow.js": {
+      "source": "packages/components-html/src/titlebar-overflow.js",
+      "sourceSha256": "f96d95a08c6285650d74d5f34da58dcbc00e22c2ff0a8b5106952df31fc8dcc0",
+      "sha256": "f96d95a08c6285650d74d5f34da58dcbc00e22c2ff0a8b5106952df31fc8dcc0"
+    },
+    "components/_runtime/packages/components-html/src/titlebar/index.js": {
+      "source": "packages/components-html/src/titlebar/index.js",
+      "sourceSha256": "092bfa12e633d6354f14d9870c03bbdb3813e0ddcb8dda8a8a97cfa606e3965f",
+      "sha256": "092bfa12e633d6354f14d9870c03bbdb3813e0ddcb8dda8a8a97cfa606e3965f"
+    },
+    "components/_runtime/packages/pattern-runtime/src/index.js": {
+      "source": "packages/pattern-runtime/src/index.js",
+      "sourceSha256": "371c04441f3955f5dcc0ff230bb1103bb7e9b39afaf4efee0efa8f291bdb0990",
+      "sha256": "371c04441f3955f5dcc0ff230bb1103bb7e9b39afaf4efee0efa8f291bdb0990"
+    },
+    "components/_runtime/packages/pattern-runtime/src/styles.css": {
+      "source": "packages/pattern-runtime/src/styles.css",
+      "sourceSha256": "5894deb8322449be63dae0c7e9fb1af634ccc0167b3256af62fcc9902d62ad63",
+      "sha256": "5894deb8322449be63dae0c7e9fb1af634ccc0167b3256af62fcc9902d62ad63"
+    },
+    "components/_runtime/packages/tokens/src/index.css": {
+      "source": "packages/tokens/src/index.css",
+      "sourceSha256": "9da5b4d2936e60a47746d82e7fc3ff92870e6d8c29793d00a994c5522ab397fc",
+      "sha256": "9da5b4d2936e60a47746d82e7fc3ff92870e6d8c29793d00a994c5522ab397fc"
+    },
+    "components/_runtime/packages/tokens/src/tokens.colors.css": {
+      "source": "packages/tokens/src/tokens.colors.css",
+      "sourceSha256": "00c25b283287b5c42ba5676efa11a497541710a3269c6e06c80fd19f28b4a94c",
+      "sha256": "00c25b283287b5c42ba5676efa11a497541710a3269c6e06c80fd19f28b4a94c"
+    },
+    "components/_runtime/packages/tokens/src/tokens.icon.css": {
+      "source": "packages/tokens/src/tokens.icon.css",
+      "sourceSha256": "e4f2e7f649a7d9842b53bba06de12812590b161495f68246c963f526442e5883",
+      "sha256": "e4f2e7f649a7d9842b53bba06de12812590b161495f68246c963f526442e5883"
+    },
+    "components/_runtime/packages/tokens/src/tokens.layout.css": {
+      "source": "packages/tokens/src/tokens.layout.css",
+      "sourceSha256": "6a6bd5f3be075de0797091a4c742f6f0af62c3cc3385a62119c6572a382e73ed",
+      "sha256": "6a6bd5f3be075de0797091a4c742f6f0af62c3cc3385a62119c6572a382e73ed"
+    },
+    "components/_runtime/packages/tokens/src/tokens.radius.css": {
+      "source": "packages/tokens/src/tokens.radius.css",
+      "sourceSha256": "5afad92e8bc2f557975c1b73cc5eb9915270b60a4d3e4101d52becebed4cb97d",
+      "sha256": "5afad92e8bc2f557975c1b73cc5eb9915270b60a4d3e4101d52becebed4cb97d"
+    },
+    "components/_runtime/packages/tokens/src/tokens.shadow.css": {
+      "source": "packages/tokens/src/tokens.shadow.css",
+      "sourceSha256": "77db0d1eb9843c25650a32a9d14d0aeee41f1f6939168569dfab87b4e09337a5",
+      "sha256": "77db0d1eb9843c25650a32a9d14d0aeee41f1f6939168569dfab87b4e09337a5"
+    },
+    "components/_runtime/packages/tokens/src/tokens.size.css": {
+      "source": "packages/tokens/src/tokens.size.css",
+      "sourceSha256": "28ab6f7e85e29bfdca31b70b03f640539690f88af3a4240e9129947e4dc8f653",
+      "sha256": "28ab6f7e85e29bfdca31b70b03f640539690f88af3a4240e9129947e4dc8f653"
+    },
+    "components/_runtime/packages/tokens/src/tokens.spacing.css": {
+      "source": "packages/tokens/src/tokens.spacing.css",
+      "sourceSha256": "75cc5f9781105b5037f32d6dab05e561ce03dbebdb419dcb3cb11c9f5063b506",
+      "sha256": "75cc5f9781105b5037f32d6dab05e561ce03dbebdb419dcb3cb11c9f5063b506"
+    },
+    "components/_runtime/packages/tokens/src/tokens.typography.css": {
+      "source": "packages/tokens/src/tokens.typography.css",
+      "sourceSha256": "a41abd576aec72d5697aa9d4be5c7d7ed7df7373fd2121f9517741dd4ba66d06",
+      "sha256": "a41abd576aec72d5697aa9d4be5c7d7ed7df7373fd2121f9517741dd4ba66d06"
+    },
+    "components/_runtime/packages/tokens/src/tokens.utility.css": {
+      "source": "packages/tokens/src/tokens.utility.css",
+      "sourceSha256": "8952af44a1067c6cedce86719f978c34349358f5afcc2d276cfdf909ffc04576",
+      "sha256": "8952af44a1067c6cedce86719f978c34349358f5afcc2d276cfdf909ffc04576"
+    },
+    "components/index.js": {
+      "source": null,
+      "sourceSha256": null,
+      "sha256": "171f4c9f3a05519a51d5b5477349928d49f4280fa5601d418b5bb2a83304056b"
+    },
+    "components/package.json": {
+      "source": null,
+      "sourceSha256": null,
+      "sha256": "609158e6c5fbc237939fa3ddf7faab80ab690bdc0c8d584414a885130103c4e8"
+    }
+  }
+}

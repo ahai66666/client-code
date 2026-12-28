@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "text-to-ui-page-styles",
+  "entryModule": "generated-entry.js",
+  "entryPoint": "main.js",
+  "stylesheet": "styles/index.css",
+  "pageCss": {
+    "path": "styles/page-composition.css",
+    "sha256": "933dba39314b01cb005fcd5e40f39c0e40d43629bc530b5df94dc8cdee5571cd",
+    "ownership": "model-page-composition"
+  },
+  "componentBundle": {
+    "path": "components/component-manifest.json",
+    "sha256": "11190c4b3e08b0562df6bcb0b4f054437f18e7bd4a522d4d76161f51b93cf3e7"
+  },
+  "loadOrder": [
+    "components/_runtime/packages/tokens/src/index.css",
+    "styles/base.css",
+    "components/_runtime/packages/components-html/src/styles.css",
+    "components/_runtime/packages/components-html/src/pattern-shell.css",
+    "components/_runtime/packages/pattern-runtime/src/styles.css",
+    "src/pages/coremail-inbox/folders.css",
+    "src/pages/coremail-inbox/inbox.css",
+    "src/pages/coremail-inbox/reader.css",
+    "styles/page-composition.css"
+  ],
+  "dependencies": {
+    "components/_runtime/packages/tokens/src/index.css": "9da5b4d2936e60a47746d82e7fc3ff92870e6d8c29793d00a994c5522ab397fc",
+    "components/_runtime/packages/components-html/src/styles.css": "1d28986d87641e5f1ab3f9ad09dc544f2da22ea714ca01bf468e41ea206b2914",
+    "components/_runtime/packages/components-html/src/pattern-shell.css": "80b2bc4d86f991be0031cb4284a9c5d7e0060a0ef278631806753c7b5232a08f",
+    "components/_runtime/packages/pattern-runtime/src/styles.css": "5894deb8322449be63dae0c7e9fb1af634ccc0167b3256af62fcc9902d62ad63"
+  },
+  "businessComponentStyles": [
+    {
+      "compositionId": "folders",
+      "path": "src/pages/coremail-inbox/folders.css",
+      "sha256": "e01e8cbf6591f35b655623e9fd9acaf2210dad2571c116877f3bd4687cd8eb6a",
+      "ownership": "model-business-component"
+    },
+    {
+      "compositionId": "mail-list",
+      "path": "src/pages/coremail-inbox/inbox.css",
+      "sha256": "0af4f10da8dae6a0705081fba4333822009c57438ec1871468e6e4c173700bdc",
+      "ownership": "model-business-component"
+    },
+    {
+      "compositionId": "mail-reader",
+      "path": "src/pages/coremail-inbox/reader.css",
+      "sha256": "20a5ec179fb2eee740f49529b874a88fc780f213f252abb9ae7a2f3a4537d533",
+      "ownership": "model-business-component"
+    }
+  ],
+  "files": {
+    "styles/index.css": {
+      "sha256": "54004b56c79db9d5b99cacafef587a1cdd321f217e861e7d574417f09134bf30",
+      "ownership": "script-managed"
+    },
+    "styles/base.css": {
+      "sha256": "825b030d295fe93a319a828005195b7d2cecece705704f646251ef2174d6c066",
+      "ownership": "script-managed"
+    },
+    "main.js": {
+      "sha256": "7ce4952ad3d6284d6932e428441bcafa07f284a309eedd8001c71f62c7bdf037",
+      "ownership": "script-managed"
+    },
+    "src/main.js": {
+      "sha256": "0b29f66f83b39e0ce6a03abc7b80b2b77e1314ca90337602fc0ac674195c74eb",
+      "ownership": "script-managed"
+    },
+    "index.coremail.html": {
+      "sha256": "0c34fba5b7cf042956716e42ff313f81e811c07650da3b315874f2da221e9616",
+      "ownership": "script-managed"
+    }
+  }
+}

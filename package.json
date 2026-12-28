@@ -1,0 +1,10 @@
+{
+  "name": "text-to-ui-page",
+  "private": true,
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {},
+  "scripts": {
+    "verify": "node scripts/verify.mjs"
+  }
+}

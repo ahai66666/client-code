@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "goal": "Coremail 离线智慧搜索与邮件处理",
+  "decisions": {
+    "taskRoute": "communication-workbench",
+    "pattern": "pattern-b-three-pane",
+    "sharedData": [
+      "mail.id 同步列表与正文，folder、query、checked 和 draft 由 state 维护"
+    ],
+    "behaviorBoundaries": [
+      "本地规则搜索与会话内模拟收发"
+    ]
+  },
+  "unresolved": [],
+  "steps": [
+    {
+      "id": "requirements",
+      "goal": "明确任务、用户内容、主要操作与必要缺口",
+      "status": "done",
+      "read": [
+        {
+          "path": "page-input.json",
+          "section": "明确任务、用户内容、主要操作与必要缺口"
+        }
+      ],
+      "write": [
+        "page-input.json",
+        "src/pages/coremail-inbox"
+      ],
+      "interfaces": [],
+      "doneWhen": [
+        "明确任务、用户内容、主要操作与必要缺口，核对离线入口与对应交互"
+      ],
+      "note": "参考站已核对，Pattern B，按邮件 ID 同步"
+    },
+    {
+      "id": "structure",
+      "goal": "确定 Task/Pattern、模块边界及跨模块数据与事件约定",
+      "status": "done",
+      "read": [
+        {
+          "path": "page-input.json",
+          "section": "确定 Task/Pattern、模块边界及跨模块数据与事件约定"
+        }
+      ],
+      "write": [
+        "page-input.json",
+        "src/pages/coremail-inbox"
+      ],
+      "interfaces": [],
+      "doneWhen": [
+        "确定 Task/Pattern、模块边界及跨模块数据与事件约定，核对离线入口与对应交互"
+      ],
+      "note": "参考站已核对，Pattern B，按邮件 ID 同步",
+      "decisionsHash": "c696e1658bc7d34a6ddf0ceb657d32bd50034e6bd86cbb3723853d2f538d3f37"
+    },
+    {
+      "id": "minimal-page",
+      "goal": "生成真实骨架并打开离线入口，跑通一条主要交互",
+      "status": "done",
+      "read": [
+        {
+          "path": "page-input.json",
+          "section": "生成真实骨架并打开离线入口，跑通一条主要交互"
+        }
+      ],
+      "write": [
+        "page-input.json",
+        "src/pages/coremail-inbox"
+      ],
+      "interfaces": [],
+      "doneWhen": [
+        "生成真实骨架并打开离线入口，跑通一条主要交互，核对离线入口与对应交互"
+      ],
+      "note": "Chrome 离线选择会议卡片同步标题",
+      "artifact": {
+        "path": ".text-to-ui/offline-preview.json",
+        "sha256": "88c749565eaadd2d40107f63cbcbd263d3d6ff7d7b57ceef8f7761529af3309f"
+      }
+    },
+    {
+      "id": "module-mail",
+      "goal": "完成业务模块 mail 的输入、生成和必要修正",
+      "status": "done",
+      "read": [
+        {
+          "path": "page-input.json",
+          "section": "完成业务模块 mail 的输入、生成和必要修正"
+        }
+      ],
+      "write": [
+        "page-input.json",
+        "src/pages/coremail-inbox"
+      ],
+      "interfaces": [],
+      "doneWhen": [
+        "完成业务模块 mail 的输入、生成和必要修正，核对离线入口与对应交互"
+      ],
+      "note": "已验证默认周报、切换会议、未读和多选",
+      "artifact": {
+        "path": ".text-to-ui/offline-preview.json",
+        "sha256": "6fad116b69d18d6c802df4a59c7481f536ea79a4d1b8d7f9dfe87f1d65bd3653"
+      }
+    },
+    {
+      "id": "module-search",
+      "goal": "完成业务模块 search 的输入、生成和必要修正",
+      "status": "done",
+      "read": [
+        {
+          "path": "page-input.json",
+          "section": "完成业务模块 search 的输入、生成和必要修正"
+        }
+      ],
+      "write": [
+        "page-input.json",
+        "src/pages/coremail-inbox"
+      ],
+      "interfaces": [],
+      "doneWhen": [
+        "完成业务模块 search 的输入、生成和必要修正，核对离线入口与对应交互"
+      ],
+      "note": "Chrome 搜索李东命中7项，展开4封报价会话，按张敏筛选命中1封",
+      "artifact": {
+        "path": ".text-to-ui/offline-preview.json",
+        "sha256": "4834776df93d86d3679cacd0a78195753003f7bc8dd9b5452d62089793c3adf0"
+      }
+    },
+    {
+      "id": "module-compose",
+      "goal": "完成业务模块 compose 的输入、生成和必要修正",
+      "status": "done",
+      "read": [
+        {
+          "path": "page-input.json",
+          "section": "完成业务模块 compose 的输入、生成和必要修正"
+        }
+      ],
+      "write": [
+        "page-input.json",
+        "src/pages/coremail-inbox"
+      ],
+      "interfaces": [],
+      "doneWhen": [
+        "完成业务模块 compose 的输入、生成和必要修正，核对离线入口与对应交互"
+      ],
+      "note": "Chrome 已验证写信选人、320px 菜单和40px头像、草稿回填、回复全部及模拟发送",
+      "artifact": {
+        "path": ".text-to-ui/offline-preview.json",
+        "sha256": "420cec275d9daebf4f867b6e62ce011b3468da2429363a1cdfaf62b114a121ba"
+      }
+    },
+    {
+      "id": "integration",
+      "goal": "串联跨模块数据、导航和主要操作，记录剩余问题",
+      "status": "done",
+      "read": [
+        {
+          "path": "page-input.json",
+          "section": "串联跨模块数据、导航和主要操作，记录剩余问题"
+        }
+      ],
+      "write": [
+        "page-input.json",
+        "src/pages/coremail-inbox"
+      ],
+      "interfaces": [],
+      "doneWhen": [
+        "串联跨模块数据、导航和主要操作，记录剩余问题，核对离线入口与对应交互"
+      ],
+      "note": "Chrome 断网重载通过，列表13封、智慧搜索7项、会话展开、多选、存草稿、模拟发送。两栏分割线拖动均为整高品牌蓝。主操作槽固定 primary。",
+      "artifact": {
+        "path": ".text-to-ui/offline-preview.json",
+        "sha256": "8bebc51ffdcc77befcc2f3fc7f9ab4a82c76af402d5bfaa7a53bef75b3c20bd5"
+      }
+    }
+  ]
+}

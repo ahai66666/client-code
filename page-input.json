@@ -1,0 +1,715 @@
+{
+  "schemaVersion": 1,
+  "id": "coremail-inbox",
+  "title": "Coremail",
+  "task": "邮箱工作台",
+  "user": "桌面邮箱用户",
+  "workObject": "示例邮件",
+  "primaryJob": "搜索邮件并阅读正文",
+  "entities": [
+    {
+      "id": "mail",
+      "fields": [
+        "id",
+        "subject",
+        "sender",
+        "body",
+        "receivedAt"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "write",
+      "region": "primary-navigation",
+      "purpose": "新建邮件",
+      "children": [
+        {
+          "id": "compose",
+          "use": "button",
+          "context": "page-primary-action",
+          "options": {
+            "label": "写邮件",
+            "icon": "action/add"
+          },
+          "behavior": "do-compose"
+        }
+      ]
+    },
+    {
+      "id": "folders",
+      "region": "primary-navigation",
+      "purpose": "切换邮件文件夹与刷新计数",
+      "children": [
+        {
+          "id": "folder",
+          "use": "sidebar",
+          "context": "secondary-navigation",
+          "options": {
+            "groups": [
+              {
+                "label": "zhaobohai@huawei.com",
+                "items": [
+                  {
+                    "label": "收件箱",
+                    "icon": "navigation/inbox",
+                    "selected": true
+                  },
+                  {
+                    "label": "未读邮件",
+                    "icon": "navigation/mail-unread",
+                    "selected": false
+                  },
+                  {
+                    "label": "旗标邮件",
+                    "icon": "navigation/starred",
+                    "selected": false
+                  },
+                  {
+                    "label": "草稿箱",
+                    "icon": "navigation/drafts",
+                    "selected": false
+                  },
+                  {
+                    "label": "发件箱",
+                    "icon": "navigation/outbox",
+                    "selected": false
+                  },
+                  {
+                    "label": "已发送",
+                    "icon": "navigation/sent",
+                    "selected": false
+                  },
+                  {
+                    "label": "已删除",
+                    "icon": "navigation/deleted",
+                    "selected": false
+                  },
+                  {
+                    "label": "垃圾邮件",
+                    "icon": "navigation/spam",
+                    "selected": false
+                  },
+                  {
+                    "label": "存档",
+                    "icon": "navigation/archive",
+                    "selected": false
+                  }
+                ]
+              }
+            ]
+          },
+          "behavior": "do-folder"
+        }
+      ],
+      "module": {
+        "source": "src/pages/coremail-inbox/folders.js",
+        "stylesheet": "src/pages/coremail-inbox/folders.css",
+        "missingCapability": "切换邮件文件夹与刷新计数",
+        "registryQueries": [
+          "切换邮件文件夹与刷新计数"
+        ],
+        "reviewedCandidates": []
+      }
+    },
+    {
+      "id": "bottom",
+      "region": "primary-navigation",
+      "purpose": "邮件、日历、联系人和设置",
+      "children": [
+        {
+          "id": "app-0",
+          "use": "primary-navigation-item",
+          "context": "primary-navigation-shell",
+          "options": {
+            "label": "邮件",
+            "icon": "primary-level/mail",
+            "selected": true
+          },
+          "behavior": "do-app-0"
+        },
+        {
+          "id": "app-1",
+          "use": "primary-navigation-item",
+          "context": "primary-navigation-shell",
+          "options": {
+            "label": "日历",
+            "icon": "primary-level/calendar",
+            "selected": false
+          },
+          "behavior": "do-app-1"
+        },
+        {
+          "id": "app-2",
+          "use": "primary-navigation-item",
+          "context": "primary-navigation-shell",
+          "options": {
+            "label": "联系人",
+            "icon": "primary-level/contacts",
+            "selected": false
+          },
+          "behavior": "do-app-2"
+        },
+        {
+          "id": "app-3",
+          "use": "primary-navigation-item",
+          "context": "primary-navigation-shell",
+          "options": {
+            "label": "设置",
+            "icon": "primary-level/settings",
+            "selected": false
+          },
+          "behavior": "do-app-3"
+        }
+      ]
+    },
+    {
+      "id": "lookup",
+      "region": "secondary-list",
+      "purpose": "按范围或高级条件搜索",
+      "children": [
+        {
+          "id": "search",
+          "use": "search",
+          "context": "secondary-list-search",
+          "options": {
+            "placeholder": "搜索邮件，或直接描述你要找的内容",
+            "scopeOptions": [
+              "所有文件夹",
+              "当前文件夹"
+            ],
+            "advancedSearch": true
+          },
+          "behavior": "do-search"
+        }
+      ]
+    },
+    {
+      "id": "mail-list",
+      "region": "secondary-list",
+      "purpose": "搜索邮件并联动选中项和分组",
+      "children": [
+        {
+          "use": "accordion",
+          "options": {
+            "title": "今天"
+          },
+          "id": "mail-list-accordion",
+          "behavior": "mail-list-accordion"
+        },
+        {
+          "use": "checkbox",
+          "options": {
+            "label": "选择邮件"
+          },
+          "id": "mail-list-checkbox",
+          "behavior": "mail-list-checkbox"
+        },
+        {
+          "use": "toolbar-icon-text-action",
+          "options": {
+            "label": "多选",
+            "icon": "action/multi-select"
+          },
+          "id": "mail-list-toolbar-icon-text-action",
+          "behavior": "mail-list-toolbar-icon-text-action"
+        },
+        {
+          "use": "input",
+          "options": {
+            "label": "发件人"
+          },
+          "id": "mail-list-input",
+          "behavior": "mail-list-input"
+        },
+        {
+          "use": "chips",
+          "options": {
+            "label": "有附件"
+          },
+          "id": "mail-list-chips",
+          "behavior": "mail-list-chips"
+        },
+        {
+          "use": "select",
+          "options": {
+            "label": "时间"
+          },
+          "id": "mail-list-select",
+          "behavior": "mail-list-select"
+        },
+        {
+          "use": "status-tag",
+          "options": {
+            "label": "智慧搜索"
+          },
+          "id": "mail-list-status-tag",
+          "behavior": "mail-list-status-tag"
+        },
+        {
+          "id": "schedule-calendar",
+          "use": "calendar",
+          "options": {}
+        },
+        {
+          "id": "schedule-tabs",
+          "use": "tabs",
+          "behavior": "schedule-tabs",
+          "options": {}
+        },
+        {
+          "id": "mail-receive-progress",
+          "use": "progress",
+          "options": { "value": 0 }
+        }
+      ],
+      "module": {
+        "source": "src/pages/coremail-inbox/inbox.js",
+        "stylesheet": "src/pages/coremail-inbox/inbox.css",
+        "missingCapability": "搜索邮件并联动选中项和分组",
+        "registryQueries": [
+          "搜索邮件并联动选中项和分组"
+        ],
+        "reviewedCandidates": []
+      }
+    },
+    {
+      "id": "mail-reader",
+      "region": "main-detail",
+      "purpose": "更新当前邮件、会话和草稿",
+      "children": [
+        {
+          "use": "input",
+          "options": {
+            "label": "收件人"
+          },
+          "id": "mail-reader-input",
+          "behavior": "mail-reader-input"
+        },
+        {
+          "use": "combobox",
+          "options": {
+            "label": "字体和字号"
+          },
+          "id": "mail-reader-combobox",
+          "behavior": "mail-reader-combobox"
+        },
+        {
+          "use": "textarea",
+          "options": {
+            "label": "正文"
+          },
+          "id": "mail-reader-textarea",
+          "behavior": "mail-reader-textarea"
+        },
+        {
+          "use": "toolbar-icon-text-action",
+          "options": {
+            "label": "发送",
+            "icon": "navigation/sent"
+          },
+          "id": "mail-reader-toolbar-icon-text-action",
+          "behavior": "mail-reader-toolbar-icon-text-action"
+        },
+        {
+          "use": "status-tag",
+          "options": {
+            "label": "离线演示"
+          },
+          "id": "mail-reader-status-tag",
+          "behavior": "mail-reader-status-tag"
+        },
+        {
+          "use": "dropdown-menu",
+          "options": {
+            "label": "联系人"
+          },
+          "id": "mail-reader-dropdown-menu",
+          "behavior": "mail-reader-dropdown-menu"
+        },
+        {
+          "id": "enclosure",
+          "use": "attachment",
+          "context": "message-attachment",
+          "options": {
+            "name": "邮件附件",
+            "meta": "附件大小"
+          }
+        },
+        {
+          "id": "compose-window",
+          "use": "semi-modal",
+          "options": {
+            "title": "写邮件",
+            "size": "xl"
+          }
+        },
+        {
+          "id": "compose-field",
+          "use": "form-field",
+          "context": "form-field",
+          "options": {
+            "label": "收件人"
+          }
+        }
+      ],
+      "module": {
+        "source": "src/pages/coremail-inbox/reader.js",
+        "stylesheet": "src/pages/coremail-inbox/reader.css",
+        "missingCapability": "更新当前邮件、会话和草稿",
+        "registryQueries": [
+          "更新当前邮件、会话和草稿"
+        ],
+        "reviewedCandidates": []
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "do-compose",
+      "kind": "open-secondary-page",
+      "triggers": [
+        "compose"
+      ],
+      "outcome": "写邮件",
+      "secondaryPage": {
+        "layout": "new-page"
+      }
+    },
+    {
+      "id": "do-folder",
+      "kind": "component-native",
+      "triggers": [
+        "folder"
+      ],
+      "outcome": "选择邮件文件夹"
+    },
+    {
+      "id": "do-app-0",
+      "kind": "component-native",
+      "triggers": [
+        "app-0"
+      ],
+      "outcome": "邮件"
+    },
+    {
+      "id": "do-app-1",
+      "kind": "component-native",
+      "triggers": [
+        "app-1"
+      ],
+      "outcome": "日历"
+    },
+    {
+      "id": "do-search",
+      "kind": "component-native",
+      "triggers": [
+        "search"
+      ],
+      "outcome": "搜索邮件，或直接描述你要找的内容"
+    },
+    {
+      "id": "reply",
+      "kind": "component-native",
+      "outcome": "回复"
+    },
+    {
+      "id": "reply-all",
+      "kind": "component-native",
+      "outcome": "回复全部"
+    },
+    {
+      "id": "forward",
+      "kind": "component-native",
+      "outcome": "转发"
+    },
+    {
+      "id": "mark-unread",
+      "kind": "component-native",
+      "outcome": "标为未读"
+    },
+    {
+      "id": "mark-important",
+      "kind": "component-native",
+      "outcome": "标记旗标"
+    },
+    {
+      "id": "delete",
+      "kind": "component-native",
+      "outcome": "删除"
+    },
+    {
+      "id": "mail-list-accordion",
+      "kind": "component-native",
+      "triggers": [
+        "mail-list-accordion"
+      ],
+      "outcome": "今天"
+    },
+    {
+      "id": "schedule-tabs", "kind": "component-native", "triggers": ["schedule-tabs"], "outcome": "切换日历视图"
+    },
+    {
+      "id": "mail-list-checkbox",
+      "kind": "component-native",
+      "triggers": [
+        "mail-list-checkbox"
+      ],
+      "outcome": "选择邮件"
+    },
+    {
+      "id": "mail-list-toolbar-icon-text-action",
+      "kind": "component-native",
+      "triggers": [
+        "mail-list-toolbar-icon-text-action"
+      ],
+      "outcome": "多选"
+    },
+    {
+      "id": "mail-list-input",
+      "kind": "component-native",
+      "triggers": [
+        "mail-list-input"
+      ],
+      "outcome": "发件人"
+    },
+    {
+      "id": "mail-list-chips",
+      "kind": "component-native",
+      "triggers": [
+        "mail-list-chips"
+      ],
+      "outcome": "有附件"
+    },
+    {
+      "id": "mail-list-select",
+      "kind": "component-native",
+      "triggers": [
+        "mail-list-select"
+      ],
+      "outcome": "时间"
+    },
+    {
+      "id": "mail-list-status-tag",
+      "kind": "component-native",
+      "triggers": [
+        "mail-list-status-tag"
+      ],
+      "outcome": "智慧搜索"
+    },
+    {
+      "id": "mail-reader-input",
+      "kind": "component-native",
+      "triggers": [
+        "mail-reader-input"
+      ],
+      "outcome": "收件人"
+    },
+    {
+      "id": "mail-reader-combobox",
+      "kind": "component-native",
+      "triggers": [
+        "mail-reader-combobox"
+      ],
+      "outcome": "字体和字号"
+    },
+    {
+      "id": "mail-reader-textarea",
+      "kind": "component-native",
+      "triggers": [
+        "mail-reader-textarea"
+      ],
+      "outcome": "正文"
+    },
+    {
+      "id": "mail-reader-toolbar-icon-text-action",
+      "kind": "component-native",
+      "triggers": [
+        "mail-reader-toolbar-icon-text-action"
+      ],
+      "outcome": "发送"
+    },
+    {
+      "id": "mail-reader-status-tag",
+      "kind": "component-native",
+      "triggers": [
+        "mail-reader-status-tag"
+      ],
+      "outcome": "离线演示"
+    },
+    {
+      "id": "mail-reader-dropdown-menu",
+      "kind": "component-native",
+      "triggers": [
+        "mail-reader-dropdown-menu"
+      ],
+      "outcome": "联系人"
+    },
+    {
+      "id": "do-app-2",
+      "kind": "component-native",
+      "triggers": [
+        "app-2"
+      ],
+      "outcome": "联系人"
+    },
+    {
+      "id": "do-app-3",
+      "kind": "component-native",
+      "triggers": [
+        "app-3"
+      ],
+      "outcome": "设置"
+    },
+    {
+      "id": "move",
+      "kind": "component-native",
+      "outcome": "移动"
+    },
+    {
+      "id": "translate",
+      "kind": "component-native",
+      "outcome": "翻译"
+    },
+    {
+      "id": "export",
+      "kind": "component-native",
+      "outcome": "导出"
+    },
+    {
+      "id": "print",
+      "kind": "component-native",
+      "outcome": "打印"
+    },
+    {
+      "id": "zoom",
+      "kind": "component-native",
+      "outcome": "缩放"
+    },
+    {
+      "id": "reedit",
+      "kind": "component-native",
+      "outcome": "再次编辑"
+    },
+    {
+      "id": "recall",
+      "kind": "component-native",
+      "outcome": "撤回邮件"
+    },
+    {
+      "id": "find",
+      "kind": "component-native",
+      "outcome": "查找"
+    }
+  ],
+  "successCriteria": [
+    "搜索、筛选、阅读并处理邮件",
+    "在本地写信、保存草稿或模拟发送"
+  ],
+  "recoveryPaths": [
+    "清空搜索恢复示例邮件列表"
+  ],
+  "taskRoute": "communication-workbench",
+  "pattern": "pattern-b-three-pane",
+  "navigationMode": "two-level",
+  "detailActions": [
+    {
+      "id": "reply",
+      "label": "回复",
+      "icon": "action/reply",
+      "behavior": "reply",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "reply-all",
+      "label": "回复全部",
+      "icon": "action/reply-all",
+      "behavior": "reply-all",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "forward",
+      "label": "转发",
+      "icon": "action/forward",
+      "behavior": "forward",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "mark-unread",
+      "label": "标为未读",
+      "icon": "action/mark-unread",
+      "behavior": "mark-unread",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "mark-important",
+      "label": "标记旗标",
+      "icon": "action/mark-important",
+      "behavior": "mark-important",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "delete",
+      "label": "删除",
+      "icon": "action/delete",
+      "behavior": "delete",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "move",
+      "label": "移动",
+      "icon": "navigation/forward",
+      "behavior": "move",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "translate",
+      "label": "翻译",
+      "icon": "navigation/list",
+      "behavior": "translate",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "export",
+      "label": "导出",
+      "icon": "action/download",
+      "behavior": "export",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "print",
+      "label": "打印",
+      "icon": "object/file",
+      "behavior": "print",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "zoom",
+      "label": "缩放",
+      "icon": "field/search",
+      "behavior": "zoom",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "reedit",
+      "label": "再次编辑",
+      "icon": "action/rename",
+      "behavior": "reedit",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "recall",
+      "label": "撤回邮件",
+      "icon": "navigation/back",
+      "behavior": "recall",
+      "buttonType": "icon-text-ghost"
+    },
+    {
+      "id": "find",
+      "label": "查找",
+      "icon": "field/search",
+      "behavior": "find",
+      "buttonType": "icon-text-ghost"
+    }
+  ]
+}
