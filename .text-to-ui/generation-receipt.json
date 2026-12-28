@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "kind": "text-to-ui-compliant-generation-receipt",
-  "generatedAt": "2026-12-28T01:16:13.108Z",
+  "generatedAt": "2026-12-28T02:00:13.793Z",
   "task": "邮箱工作台",
   "framework": "html",
   "mode": "fast-preview",
   "route": {
     "workflowRouteId": "new-page",
-    "routeDigest": "a77f69a698b555e0b1173a776d1de322e3bcf3cdeff8fc8022d0e53f8c210052",
-    "materialsDigest": "68091e4ead4a9bf66c17745a3f85bb605ff7e02643e5e714036b9d241265c786",
+    "routeDigest": "415168b4d5d444a3a80e3f368af02d367271eb3569373749e50c85ebb0c0cea2",
+    "materialsDigest": "5c5c4b9d3e4b62c2868f753f0df909fb4b1dddd7aaae60d2872d502e36187832",
     "readReceipt": ".text-to-ui/route-read-receipt.json"
   },
   "context": {
-    "materialsDigest": "e2d0c7d250cece911157ee5788dfe5094b3418265824e6d6086574a92555b41e",
+    "materialsDigest": "8593a00d863c7c3e8352161d312f5c50d2a47fe5c58a5f0e6f4610bcf7724e72",
     "packet": ".text-to-ui/context-packet.json",
     "readReceipt": ".text-to-ui/context-material-receipt.json"
   },
@@ -25,7 +25,7 @@
   },
   "componentBundle": {
     "path": "components/component-manifest.json",
-    "sha256": "11190c4b3e08b0562df6bcb0b4f054437f18e7bd4a522d4d76161f51b93cf3e7",
+    "sha256": "4b91d29c3a6440dd28b7f66d87db75d16500b6e931d928954bc3c94cfd6347b0",
     "componentCount": 20
   },
   "gates": [
@@ -92,16 +92,16 @@
   ],
   "styleBundle": {
     "path": "styles/style-manifest.json",
-    "sha256": "0a813bdcb96c1764aa43905c976e576069650f8a57c33e9df7c23f3eaa4a5c0a"
+    "sha256": "2fa8597d484dc78fa715d8f3db36f45164295355412fbf73a53366e6d7d9b3e7"
   },
   "componentSelection": {
     "path": ".text-to-ui/component-selection.json",
-    "sha256": "ae885fef5004df21c3124a69311e3f93ab392938b8b57d7846262a4f210841f9"
+    "sha256": "38676f009538fa045cc28eb131656361ffdfe50a737ac5d34afe6dfa0d8b087e"
   },
   "outputs": {
     "source": {
       "path": "generated-page.js",
-      "sha256": "55b545f812dfeeb7867316858e9f163dc99d82a1f166cf7d7e1db2db2fe5ba75"
+      "sha256": "2b48d796e6dac160e15fabf98cf6a5b294f396e13a31487dc1ce886ddd70e866"
     },
     "entry": {
       "path": "generated-entry.js",
@@ -109,11 +109,11 @@
     },
     "manifest": {
       "path": "html-page-manifest.json",
-      "sha256": "87fffa4b116b15a327837c854086ca7146dbe4de6a9f7d53dccafe41e2d7c6d1"
+      "sha256": "d3124c31e381d13429a842561fb9cb24f4e2437ff6d215a6b85818030d930fe2"
     },
     "usage": {
       "path": "component-usage.json",
-      "sha256": "225af6d205dcc3d4d9efa2ed256d79fb5841ddef46d98cad393e9b872b9b3ffc"
+      "sha256": "1f75afcbf9735b58e1a093fce98b2278cc90daf969106daf1ce9cc68c07c7d19"
     },
     "uiScene": {
       "path": "ui-scene.json",
@@ -126,7 +126,7 @@
   },
   "manifest": {
     "path": "html-page-manifest.json",
-    "sha256": "87fffa4b116b15a327837c854086ca7146dbe4de6a9f7d53dccafe41e2d7c6d1"
+    "sha256": "d3124c31e381d13429a842561fb9cb24f4e2437ff6d215a6b85818030d930fe2"
   },
   "build": "not-requested"
 }

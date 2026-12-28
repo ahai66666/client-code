@@ -1,5 +1,5 @@
-import { renderHtmlComponent } from "../registry.js";
-import { PRIMARY_NAVIGATION_DEFAULT_ITEMS, renderPrimaryNavigationBar } from "../primary-navigation-item/index.js";
+import { renderHtmlComponent } from "@text-to-ui/components-html";
+import { PRIMARY_NAVIGATION_DEFAULT_ITEMS, renderPrimaryNavigationBar } from "../../../components/_runtime/packages/components-html/src/primary-navigation-item/index.js";
 import { DEFAULT_COLLAPSIBLE_NAV_GROUPS, renderCollapsibleNavigationGroup } from "./collapsible-navigation-group.js";
 
 const DEFAULT_BRAND_LABEL = "项目空间";

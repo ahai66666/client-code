@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "kind": "text-to-ui-route-read-receipt",
   "routeId": "new-page",
-  "routeDigest": "a77f69a698b555e0b1173a776d1de322e3bcf3cdeff8fc8022d0e53f8c210052",
-  "generatedAt": "2026-12-28T01:16:12.022Z",
+  "routeDigest": "415168b4d5d444a3a80e3f368af02d367271eb3569373749e50c85ebb0c0cea2",
+  "generatedAt": "2026-12-28T02:00:12.666Z",
   "reader": "text-to-ui-route-resolver",
-  "materialsDigest": "68091e4ead4a9bf66c17745a3f85bb605ff7e02643e5e714036b9d241265c786",
+  "materialsDigest": "5c5c4b9d3e4b62c2868f753f0df909fb4b1dddd7aaae60d2872d502e36187832",
   "materials": [
     {
       "path": "packages/pattern-runtime/README.md",
@@ -77,13 +77,13 @@
       "path": "skill-support/references/html-output-rules.md",
       "role": "dynamic-output-contract",
       "required": true,
-      "sha256": "4a2e2c1bfbd4172a8e2e02a5711a5177d25b0650ec3e1c5b859729ef93a5d053"
+      "sha256": "8fd483dce86a0f570373daa4375f36c45fa30840e49377b723782f1d40f56025"
     },
     {
       "path": "skill-support/references/index/generated/resource-index.json",
       "role": "focused-resource-index",
       "required": true,
-      "sha256": "5cb1a641c44a4ae2fe37e0b6eabbbdf5ff9c670b41fe072d814abf6d6d09e732"
+      "sha256": "27d37062b43af8c5da2dc184cefc95998e9548ae1b19f97d84959b24dd0b64df"
     },
     {
       "path": "skill-support/references/index/task-routes.source.json",
@@ -137,7 +137,7 @@
       "path": "skill-support/references/workflows/fast-preview.md",
       "role": "validation",
       "required": true,
-      "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011"
+      "sha256": "aeb49f5b3d131315b9f3b19823d3fcc6ddf4d02efc91b61665c5439c893647d7"
     }
   ]
 }

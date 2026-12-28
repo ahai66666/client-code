@@ -31,8 +31,8 @@ const selectSidebarItem=__require(4)["selectSidebarItem"];
 const bindColorReferences=__require(4)["bindColorReferences"];
 const createModuleRenderer=__require(4)["createModuleRenderer"];
 const mountComposite0=__require(54)["mount"];
-const mountComposite1=__require(79)["mount"];
-const mountComposite2=__require(85)["mount"];
+const mountComposite1=__require(71)["mount"];
+const mountComposite2=__require(76)["mount"];
 
 
 
@@ -592,7 +592,7 @@ const pageBlueprint = {
   "user": "桌面邮箱用户",
   "workObject": "示例邮件",
   "primaryJob": "搜索邮件并阅读正文",
-  "designRationale": "Task default layout",
+  "designRationale": "Use the canonical task Pattern and declared consumer combinations",
   "pattern": {
     "id": "pattern-b-three-pane"
   },
@@ -6121,46 +6121,98 @@ Object.defineProperty(__exports,"tokenCssVariable",{enumerable:true,get:()=>toke
 const bindMailActions=__require(55)["bindMailActions"];
 const bindNavigation=__require(61)["bindNavigation"];
 const createPrimaryNavigationBlockSlots=__require(62)["createPrimaryNavigationBlockSlots"];
+const folderBadge=__require(57)["folderBadge"];
 const watch=__require(56)["watch"];
 const choose=__require(56)["choose"];
 const reset=__require(56)["reset"];
-const folderRows=__require(56)["folderRows"];
+const inboxId=__require(56)["inboxId"];
 const act=__require(56)["act"];
 const state=__require(56)["state"];
 
 
 
 
-const labels='收件箱 未读邮件 旗标邮件 草稿箱 发件箱 已发送 已删除 垃圾邮件 存档'.split(' ')
-const icons='inbox mail-unread starred drafts outbox sent deleted spam archive'.split(' ')
-function mount(host){
-const doc=host.ownerDocument
-function open(folder){doc.querySelector('[data-scope-option]')?.click();const input=doc.querySelector('[type=search]');if(input){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}))}choose({...reset,folder,id:folder==='收件箱'?'forecast':null})}
-host.addEventListener('openfolder',e=>open(e.detail))
-const stop=watch(s=>{
-const expanded=host.querySelector('[aria-expanded]')?.getAttribute('aria-expanded')!=='false'
-const items=labels.map((label,i)=>({label,icon:'navigation/'+icons[i],selected:label===s.folder,count:([0,3,6].includes(i)?folderRows(label).filter(m=>i||m.unread).length:0)||undefined}))
-host.innerHTML=createPrimaryNavigationBlockSlots({mode:'two-level',showPrimaryAction:false,primaryItems:null,groups:[{label:s.account,expanded,items}]})['secondary-navigation-content']
-})
-host.onclick=e=>{
- const item=e.target.closest('[data-component="sidebar"]')
- if(item)open(labels[[...host.querySelectorAll('[data-component="sidebar"]')].indexOf(item)%labels.length])
-}
-const dispose=bindNavigation(host),unbindActions=bindMailActions(doc)
-function execute(id){
- if(['move','translate','export','print','zoom','reedit','recall','find'].includes(id))doc.dispatchEvent(new CustomEvent('mail-command',{detail:id}))
- else act(id)
-}
-function onAction(e){const id=e.detail.behaviorId
-if(!state.editor&&['mark-unread','delete','mark-important','move','translate','export','print','zoom','reedit','recall','find'].includes(id))execute(id)}
-// The stock overflow handler consumes the menu click before the page behavior delegate.
-function onOverflow(e){
-const action=e.target.closest('[data-overflow-menu-item]')?.dataset.action
-if(action&&!state.editor)execute(action)
-}
-doc.addEventListener('click',onOverflow,true)
-doc.addEventListener('text-to-ui:behavior',onAction)
-return ()=>{unbindActions();dispose();stop();doc.removeEventListener('click',onOverflow,true);doc.removeEventListener('text-to-ui:behavior',onAction)}
+
+const labels = '收件箱 未读邮件 旗标邮件 草稿箱 发件箱 已发送 已删除 垃圾邮件 存档'.split(' ')
+const icons = 'inbox mail-unread starred drafts outbox sent deleted spam archive'.split(' ')
+function mount(host) {
+  const doc = host.ownerDocument
+  function open(folder) {
+    doc.querySelector('[data-scope-option]')?.click()
+    const input = doc.querySelector('[type=search]')
+    if (input) {
+      input.value = ''
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    }
+    choose({ ...reset, folder, id: folder === '收件箱' ? inboxId : null })
+  }
+  host.addEventListener('openfolder', (e) => open(e.detail))
+  const stop = watch((s) => {
+    const expanded =
+      host.querySelector('[aria-expanded]')?.getAttribute('aria-expanded') !== 'false'
+    const items = labels.map((label, i) => ({
+      label,
+      icon: 'navigation/' + icons[i],
+      selected: label === s.folder,
+      count: folderBadge(s.rows, label)
+    }))
+    host.innerHTML = createPrimaryNavigationBlockSlots({
+      mode: 'two-level',
+      showPrimaryAction: false,
+      primaryItems: null,
+      groups: [{ label: s.account, expanded, items }]
+    })['secondary-navigation-content']
+  })
+  host.onclick = (e) => {
+    const item = e.target.closest('[data-component="sidebar"]')
+    if (item)
+      open(
+        labels[
+          [...host.querySelectorAll('[data-component="sidebar"]')].indexOf(item) % labels.length
+        ]
+      )
+  }
+  const dispose = bindNavigation(host),
+    unbindActions = bindMailActions(doc)
+  function execute(id) {
+    if (['move', 'translate', 'export', 'print', 'zoom', 'reedit', 'recall', 'find'].includes(id))
+      doc.dispatchEvent(new CustomEvent('mail-command', { detail: id }))
+    else act(id)
+  }
+  function onAction(e) {
+    const id = e.detail.behaviorId
+    if (
+      !state.editor &&
+      [
+        'mark-unread',
+        'delete',
+        'mark-important',
+        'move',
+        'translate',
+        'export',
+        'print',
+        'zoom',
+        'reedit',
+        'recall',
+        'find'
+      ].includes(id)
+    )
+      execute(id)
+  }
+  // The stock overflow handler consumes the menu click before the page behavior delegate.
+  function onOverflow(e) {
+    const action = e.target.closest('[data-overflow-menu-item]')?.dataset.action
+    if (action && !state.editor) execute(action)
+  }
+  doc.addEventListener('click', onOverflow, true)
+  doc.addEventListener('text-to-ui:behavior', onAction)
+  return () => {
+    unbindActions()
+    dispose()
+    stop()
+    doc.removeEventListener('click', onOverflow, true)
+    doc.removeEventListener('text-to-ui:behavior', onAction)
+  }
 }
 
 Object.defineProperty(__exports,"mount",{enumerable:true,get:()=>mount});
@@ -6205,82 +6257,147 @@ function bindMailActions(doc){
 Object.defineProperty(__exports,"bindMailActions",{enumerable:true,get:()=>bindMailActions});
 },
 56:(__exports,__require)=>{
-const sentAt=__require(57)["sentAt"];
+const loadMail=__require(57)["loadMail"];
 const filesFor=__require(57)["filesFor"];
-const loadMail=__require(58)["loadMail"];
+const names=__require(57)["names"];
+const visibleMessages=__require(57)["visibleMessages"];
+const getMailboxDefaults=__require(57)["getMailboxDefaults"];
 
-const filters=['全部','未读','已标记','带附件','高重要性','提及我']
 
-const accounts=['zhaobohai@huawei.com']
-const state={account:accounts[0],rows:[],thread:[],id:'forecast',folder:'收件箱',query:'',scope:'所有文件夹',checked:new Set(),multi:false,filter:'全部',sender:'',subject:'',period:'不限时间',advanced:false,history:[],editor:null}
-const listeners=new Set()
-function update(patch){Object.assign(state,patch);for(const fn of listeners)fn(state)}
-function watch(fn){listeners.add(fn);fn(state);return ()=>listeners.delete(fn)}
-function escape(value){return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
-function names(v){return Array.isArray(v)?v.map(x=>x.name).join('　'):v||'我'}
-const reset={query:'',scope:'所有文件夹',advanced:false,filter:'全部',period:'不限时间',sender:'',subject:'',multi:false,checked:new Set(),suggest:false}
-function folderRows(folder){
-return state.rows.filter(m=>folder==='未读邮件'?m.unread&&!m.extra&&m.folder==='收件箱':folder==='旗标邮件'?m.starred&&m.folder!=='已删除':m.folder===folder&&!m.extra)
+const filters = ['全部', '未读', '已标记', '带附件', '高重要性', '提及我']
+const defaults = getMailboxDefaults()
+const accounts = defaults.accounts
+const inboxId = defaults.inboxId
+const state = {
+  account: accounts[0],
+  rows: [],
+  thread: [],
+  id: inboxId,
+  folder: '收件箱',
+  query: '',
+  scope: '所有文件夹',
+  checked: new Set(),
+  multi: false,
+  filter: '全部',
+  sender: '',
+  subject: '',
+  period: '不限时间',
+  advanced: false,
+  history: [],
+  editor: null
 }
-function visible(){
-const s=state,q=s.query.trim().toLowerCase(),searching=q||s.sender||s.subject||s.scope!=='所有文件夹'
-let rows=searching?s.rows.filter(m=>s.scope==='所有文件夹'?m.folder!=='已删除':s.scope==='当前文件夹'?m.folder===s.folder:m.folder===s.scope):folderRows(s.folder)
-const terms=q.replace(/(发给我的|发给我|发来的|发的|的邮件|邮件|需要|帮我找|一下|有关|关于|请找|带有|包含|有附件|附件|未读|上周|本周|今天|待跟进|跟进|待确认|确认或|或|需要我|我|[，。？、 ])/g,' ').split(/\s+/).filter(x=>x&&x!=='的')
-return rows.filter(m=>{
-const text=[m.subject,m.sender,m.preview,m.body,m.attachment,names(m.recipients),m.status].join(' ').toLowerCase()
-return terms.every(t=>text.includes(t))&&[m.sender,m.author].some(v=>v.toLowerCase().includes(s.sender.toLowerCase().split('@')[0]))&&m.subject.toLowerCase().includes(s.subject.toLowerCase())&&
-(!(q.includes('附件')||s.filter==='带附件')||m.hasAttachment)&&(!(q.includes('未读')||s.filter==='未读')||m.unread)&&
-(s.filter!=='已标记'||m.starred)&&(s.filter!=='高重要性'||m.important)&&(s.filter!=='提及我'||m.mentioned)&&(!/跟进|待确认/.test(q)||m.status)&&
-(s.period==='不限时间'||s.period===m.group||s.period==='本周'&&m.group==='今天')&&['今天','本周','上周'].every(t=>!q.includes(t)||m.group===t||t==='本周'&&m.group==='今天')
-}).sort((a,b)=>(s.reverse?1:-1)*sentAt(a).localeCompare(sentAt(b)))
+const listeners = new Set()
+function update(patch) {
+  Object.assign(state, patch)
+  for (const fn of listeners) fn(state)
 }
-function choose(patch={}){
-Object.assign(state,patch)
-const rows=visible()
-if(state.multi)state.checked=new Set(rows.filter(m=>state.checked.has(m.id)).map(m=>m.id))
-if(!rows.some(m=>m.id===state.id))state.id=rows[0]?.id||null
-update({})
+function watch(fn) {
+  listeners.add(fn)
+  fn(state)
+  return () => listeners.delete(fn)
 }
-function current(){return state.rows.find(m=>m.id===state.id)}
-function act(id,variant=''){
-const s=state,rows=s.multi?s.rows.filter(m=>s.checked.has(m.id)):[current()].filter(Boolean)
-if(['reply','reply-all','forward','do-compose'].includes(id)){
-const m=id==='do-compose'?null:current()
-if(id!=='do-compose'&&!m)return
-const forward=id==='forward'
-const asFile=variant==='作为附件转发'
-const files=asFile?[{name:m.subject+'.eml',size:Number((new Blob([m.body]).size/1048576).toFixed(4)),source:m.id}]:
- (forward?variant!=='不带附件转发':variant.endsWith('带附件')||variant.endsWith('（带附件）'))?filesFor(m):[]
-update({editor:{mode:id,files,to:m&&!forward?[m.author]:[],cc:id==='reply-all'?[...new Set([names(m.recipients),names(m.cc)].join('　').split('　'))].filter(x=>x!=='我'&&x!==m.author):[],subject:m?(forward?'转发：':'回复：')+m.subject:'',body:m&&!asFile?'\n\n—— 原始邮件 ——\n'+m.author+'　'+m.stamp+'\n'+(m.body||m.preview):'',source:m?.id}})
-return
+function escape(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
 }
-if(!rows.length)return
-for(const m of rows){
-if(id==='mark-unread')m.unread=true
-if(id==='read')m.unread=false
-if(id==='mark-important')m.starred=!m.starred
-if(id==='archive'||id==='delete'||id==='restore'){m.folder=id==='delete'?'已删除':id==='archive'?'存档':'收件箱';m.extra=false}
+
+const reset = {
+  query: '',
+  scope: '所有文件夹',
+  advanced: false,
+  filter: '全部',
+  period: '不限时间',
+  sender: '',
+  subject: '',
+  multi: false,
+  checked: new Set(),
+  suggest: false
 }
-choose({multi:false,checked:new Set()})
+function visible() {
+  return visibleMessages(state)
 }
-loadMail().then(d=>{
-const results=[...d.top,...d.related],all=[...d.inbox,...results.filter(r=>!d.inbox.some(m=>m.id===r.id))]
-const rows=all.map(m=>{
-const r=results.find(x=>x.id===m.id),detail=d.details[m.id]||{}
-return {...r,...m,...detail,sender:m.sender,author:detail.sender||m.sender,stamp:detail.date||[m.date,m.time].join(' '),folder:r?.folder||'收件箱',rank:r?results.indexOf(r)+1:0,extra:!d.inbox.includes(m),group:m.date==='今天'?'今天':m.date==='本周'||m.date==='昨天'?'本周':'上周',hasAttachment:!!(m.attachmentCount||detail.attachment),starred:m.starred??!!m.important,body:detail.body||m.preview}
-})
-update({rows,thread:d.conversation.map(m=>d.details[m.id])})
-})
+
+function choose(patch = {}) {
+  Object.assign(state, patch)
+  const rows = visible()
+  if (state.multi)
+    state.checked = new Set(rows.filter((m) => state.checked.has(m.id)).map((m) => m.id))
+  if (!rows.some((m) => m.id === state.id)) state.id = rows[0]?.id || null
+  update({})
+}
+function current() {
+  return state.rows.find((m) => m.id === state.id)
+}
+function composeAttachments(message, variant, forward, asFile) {
+  if (asFile)
+    return [
+      {
+        name: message.subject + '.eml',
+        size: Number((new Blob([message.body]).size / 1048576).toFixed(4)),
+        source: message.id
+      }
+    ]
+  const include = forward
+    ? variant !== '不带附件转发'
+    : variant.endsWith('带附件') || variant.endsWith('（带附件）')
+  return include ? filesFor(message) : []
+}
+
+function act(id, variant = '') {
+  const s = state,
+    rows = s.multi ? s.rows.filter((m) => s.checked.has(m.id)) : [current()].filter(Boolean)
+  if (['reply', 'reply-all', 'forward', 'do-compose'].includes(id)) {
+    const m = id === 'do-compose' ? null : current()
+    if (id !== 'do-compose' && !m) return
+    const forward = id === 'forward'
+    const asFile = variant === '作为附件转发'
+    const files = composeAttachments(m, variant, forward, asFile)
+    update({
+      editor: {
+        mode: id,
+        files,
+        to: m && !forward ? [m.author] : [],
+        cc:
+          id === 'reply-all'
+            ? [...new Set([names(m.recipients), names(m.cc)].join('　').split('　'))].filter(
+                (x) => x !== '我' && x !== m.author
+              )
+            : [],
+        subject: m ? (forward ? '转发：' : '回复：') + m.subject : '',
+        body:
+          m && !asFile
+            ? '\n\n—— 原始邮件 ——\n' + m.author + '　' + m.stamp + '\n' + (m.body || m.preview)
+            : '',
+        source: m?.id
+      }
+    })
+    return
+  }
+  if (!rows.length) return
+  for (const m of rows) {
+    if (id === 'mark-unread') m.unread = true
+    if (id === 'read') m.unread = false
+    if (id === 'mark-important') m.starred = !m.starred
+    if (id === 'archive' || id === 'delete' || id === 'restore') {
+      m.folder = id === 'delete' ? '已删除' : id === 'archive' ? '存档' : '收件箱'
+      m.extra = false
+    }
+  }
+  choose({ multi: false, checked: new Set() })
+}
+loadMail().then(update)
 
 Object.defineProperty(__exports,"filters",{enumerable:true,get:()=>filters});
 Object.defineProperty(__exports,"accounts",{enumerable:true,get:()=>accounts});
+Object.defineProperty(__exports,"inboxId",{enumerable:true,get:()=>inboxId});
 Object.defineProperty(__exports,"state",{enumerable:true,get:()=>state});
 Object.defineProperty(__exports,"update",{enumerable:true,get:()=>update});
 Object.defineProperty(__exports,"watch",{enumerable:true,get:()=>watch});
 Object.defineProperty(__exports,"escape",{enumerable:true,get:()=>escape});
-Object.defineProperty(__exports,"names",{enumerable:true,get:()=>names});
 Object.defineProperty(__exports,"reset",{enumerable:true,get:()=>reset});
-Object.defineProperty(__exports,"folderRows",{enumerable:true,get:()=>folderRows});
 Object.defineProperty(__exports,"visible",{enumerable:true,get:()=>visible});
 Object.defineProperty(__exports,"choose",{enumerable:true,get:()=>choose});
 Object.defineProperty(__exports,"current",{enumerable:true,get:()=>current});
@@ -6288,38 +6405,181 @@ Object.defineProperty(__exports,"act",{enumerable:true,get:()=>act});
 },
 57:(__exports,__require)=>{
 
-function sentAt(m){
- const stamp=m.stamp||''
- const day=stamp.match(/\d{4}[-/]\d{2}[-/]\d{2}/)?.[0].replaceAll('/','-')
- const weekday='一二三四五六日'.indexOf(stamp.match(/周([一二三四五六日])/)?.[1])
- const date=stamp.includes('昨天')?16:m.group==='今天'?17:(m.group==='上周'?6:13)+Math.max(0,weekday)
- return (day||'2026-04-'+String(date).padStart(2,'0'))+' '+(stamp.match(/\d{1,2}:\d{2}/)?.[0]||m.time?.match(/\d{1,2}:\d{2}/)?.[0]||'09:00').padStart(5,'0')
-}
-function filesFor(m){
- if(m.files)return m.kind==='report'?m.files.map(f=>({...f,report:true})):m.files
- return m.hasAttachment?Array.from({length:m.attachmentCount||1},(_,i)=>({name:(!i&&m.attachment)||m.subject+'-'+(i+1)+'.pdf',size:2.4})):[]
-}
 
-Object.defineProperty(__exports,"sentAt",{enumerable:true,get:()=>sentAt});
-Object.defineProperty(__exports,"filesFor",{enumerable:true,get:()=>filesFor});
+
+
+Object.defineProperty(__exports,"loadMail",{enumerable:true,get:()=>__require(58)["loadMail"]});
+Object.defineProperty(__exports,"groupMessages",{enumerable:true,get:()=>__require(58)["groupMessages"]});
+Object.defineProperty(__exports,"messageCounts",{enumerable:true,get:()=>__require(58)["messageCounts"]});
+Object.defineProperty(__exports,"visibleMessages",{enumerable:true,get:()=>__require(58)["visibleMessages"]});
+Object.defineProperty(__exports,"getMailboxDefaults",{enumerable:true,get:()=>__require(58)["getMailboxDefaults"]});
+Object.defineProperty(__exports,"folderBadge",{enumerable:true,get:()=>__require(58)["folderBadge"]});
+Object.defineProperty(__exports,"names",{enumerable:true,get:()=>__require(58)["names"]});
+Object.defineProperty(__exports,"filesFor",{enumerable:true,get:()=>__require(58)["filesFor"]});
+Object.defineProperty(__exports,"sentAt",{enumerable:true,get:()=>__require(58)["sentAt"]});
+Object.defineProperty(__exports,"reportArchive",{enumerable:true,get:()=>__require(60)["reportArchive"]});
 },
 58:(__exports,__require)=>{
 const data=__require(59)["data"];
 
-async function loadMail(){
- const mail=structuredClone(data)
- // Search, replies and forwarded messages share the plain-text equivalent.
- for(const detail of Object.values(mail.details)){
-  if(!detail.content)continue
-  const {lead,metrics=[],heading,items,note,signature}=detail.content
-  detail.body=[lead,...metrics.map(pair=>pair.join('　')),heading,...items,note,signature].join('\n')
- }
- return mail
+async function loadMail() {
+  const mail = structuredClone(data)
+  // Search, replies and forwarded messages share the plain-text equivalent.
+  for (const detail of Object.values(mail.details)) {
+    if (!detail.content) continue
+    const { lead, metrics = [], heading, items, note, signature } = detail.content
+    detail.body = [
+      lead,
+      ...metrics.map((pair) => pair.join('　')),
+      heading,
+      ...items,
+      note,
+      signature
+    ].join('\n')
+  }
+
+  const results = [...mail.top, ...mail.related],
+    all = [...mail.inbox, ...results.filter((r) => !mail.inbox.some((m) => m.id === r.id))]
+  const rows = all.map((m) => {
+    const r = results.find((x) => x.id === m.id),
+      detail = mail.details[m.id] || {}
+    return {
+      ...r,
+      ...m,
+      ...detail,
+      sender: m.sender,
+      author: detail.sender || m.sender,
+      stamp: detail.date || [m.date, m.time].join(' '),
+      folder: r?.folder || '收件箱',
+      rank: r ? results.indexOf(r) + 1 : 0,
+      extra: !mail.inbox.includes(m),
+      group: m.date === '今天' ? '今天' : m.date === '本周' || m.date === '昨天' ? '本周' : '上周',
+      hasAttachment: !!(m.attachmentCount || detail.attachment),
+      starred: m.starred ?? !!m.important,
+      body: detail.body || m.preview
+    }
+  })
+  return { rows, thread: mail.conversation.map((m) => mail.details[m.id]) }
 }
 
+function sentAt(m) {
+  const stamp = m.stamp || ''
+  const day = stamp.match(/\d{4}[-/]\d{2}[-/]\d{2}/)?.[0].replaceAll('/', '-')
+  const weekday = '一二三四五六日'.indexOf(stamp.match(/周([一二三四五六日])/)?.[1])
+  const date = stamp.includes('昨天')
+    ? 16
+    : m.group === '今天'
+      ? 17
+      : (m.group === '上周' ? 6 : 13) + Math.max(0, weekday)
+  return (
+    (day || '2026-04-' + String(date).padStart(2, '0')) +
+    ' ' +
+    (stamp.match(/\d{1,2}:\d{2}/)?.[0] || m.time?.match(/\d{1,2}:\d{2}/)?.[0] || '09:00').padStart(
+      5,
+      '0'
+    )
+  )
+}
+function filesFor(m) {
+  if (m.files) return m.kind === 'report' ? m.files.map((f) => ({ ...f, report: true })) : m.files
+  return m.hasAttachment
+    ? Array.from({ length: m.attachmentCount || 1 }, (_, i) => ({
+        name: (!i && m.attachment) || m.subject + '-' + (i + 1) + '.pdf',
+        size: 2.4
+      }))
+    : []
+}
+
+function names(v) {
+  return Array.isArray(v) ? v.map((x) => x.name).join('　') : v || '我'
+}
+function getMailboxDefaults() {
+  return { accounts: ['zhaobohai@huawei.com'], inboxId: 'forecast' }
+}
+
+function folderBadge(rows, folder) {
+  if (folder === '收件箱') return messageCounts(folderRows(rows, folder)).unread || undefined
+  if (folder === '草稿箱' || folder === '已删除') return folderRows(rows, folder).length || undefined
+}
+
+function folderRows(rows, folder) {
+  return rows.filter((m) => {
+    if (folder === '未读邮件') return m.unread && !m.extra && m.folder === '收件箱'
+    if (folder === '旗标邮件') return m.starred && m.folder !== '已删除'
+    return m.folder === folder && !m.extra
+  })
+}
+function visibleMessages(s) {
+  const q = s.query.trim().toLowerCase(),
+    searching = q || s.sender || s.subject || s.scope !== '所有文件夹'
+  const rows = searching
+    ? s.rows.filter((m) => {
+        if (s.scope === '所有文件夹') return m.folder !== '已删除'
+        return m.folder === (s.scope === '当前文件夹' ? s.folder : s.scope)
+      })
+    : folderRows(s.rows, s.folder)
+  const terms = q
+    .replace(
+      /(发给我的|发给我|发来的|发的|的邮件|邮件|需要|帮我找|一下|有关|关于|请找|带有|包含|有附件|附件|未读|上周|本周|今天|待跟进|跟进|待确认|确认或|或|需要我|我|[，。？、 ])/g,
+      ' '
+    )
+    .split(/\s+/)
+    .filter((x) => x && x !== '的')
+  return rows
+    .filter((m) => {
+      const text = [m.subject, m.sender, m.preview, m.body, m.attachment, names(m.recipients), m.status]
+        .join(' ')
+        .toLowerCase()
+      return (
+        terms.every((t) => text.includes(t)) &&
+        [m.sender, m.author].some((v) =>
+          v.toLowerCase().includes(s.sender.toLowerCase().split('@')[0])
+        ) &&
+        m.subject.toLowerCase().includes(s.subject.toLowerCase()) &&
+        (!(q.includes('附件') || s.filter === '带附件') || m.hasAttachment) &&
+        (!(q.includes('未读') || s.filter === '未读') || m.unread) &&
+        (s.filter !== '已标记' || m.starred) &&
+        (s.filter !== '高重要性' || m.important) &&
+        (s.filter !== '提及我' || m.mentioned) &&
+        (!/跟进|待确认/.test(q) || m.status) &&
+        (s.period === '不限时间' ||
+          s.period === m.group ||
+          (s.period === '本周' && m.group === '今天')) &&
+        ['今天', '本周', '上周'].every(
+          (t) => !q.includes(t) || m.group === t || (t === '本周' && m.group === '今天')
+        )
+      )
+    })
+    .sort((a, b) => (s.reverse ? 1 : -1) * sentAt(a).localeCompare(sentAt(b)))
+}
+
+function groupMessages(rows, query) {
+  const byStatus = query.includes('李东') && query.includes('上周')
+  const titles = byStatus ? ['需要确认或跟进', '其他相关邮件'] : ['今天', '本周', '上周']
+  return titles
+    .map((title, index) => ({
+      id: (byStatus ? 'r' : 'g') + index,
+      title,
+      items: rows.filter((message) =>
+        byStatus ? Boolean(message.status) === (index === 0) : message.group === title
+      )
+    }))
+    .filter((group) => group.items.length)
+}
+
+function messageCounts(rows) {
+  return { total: rows.length, unread: rows.filter((message) => message.unread).length }
+}
 
 Object.defineProperty(__exports,"loadMail",{enumerable:true,get:()=>loadMail});
-Object.defineProperty(__exports,"reportArchive",{enumerable:true,get:()=>__require(60)["reportArchive"]});
+Object.defineProperty(__exports,"sentAt",{enumerable:true,get:()=>sentAt});
+Object.defineProperty(__exports,"filesFor",{enumerable:true,get:()=>filesFor});
+Object.defineProperty(__exports,"names",{enumerable:true,get:()=>names});
+Object.defineProperty(__exports,"getMailboxDefaults",{enumerable:true,get:()=>getMailboxDefaults});
+Object.defineProperty(__exports,"folderBadge",{enumerable:true,get:()=>folderBadge});
+Object.defineProperty(__exports,"visibleMessages",{enumerable:true,get:()=>visibleMessages});
+Object.defineProperty(__exports,"groupMessages",{enumerable:true,get:()=>groupMessages});
+Object.defineProperty(__exports,"messageCounts",{enumerable:true,get:()=>messageCounts});
 },
 59:(__exports,__require)=>{
 
@@ -6958,8 +7218,8 @@ Object.defineProperty(__exports,"reportArchive",{enumerable:true,get:()=>reportA
 61:(__exports,__require)=>{
 const component=__require(4)["renderHtmlComponent"];
 const renderPrimaryNavigationSidebar=__require(62)["renderPrimaryNavigationSidebar"];
-const createCalendar=__require(75)["createCalendar"];
-const openSettingsModal=__require(78)["openSettingsModal"];
+const createCalendar=__require(65)["createCalendar"];
+const openSettingsModal=__require(68)["openSettingsModal"];
 const watch=__require(56)["watch"];
 const act=__require(56)["act"];
 const state=__require(56)["state"];
@@ -6968,61 +7228,101 @@ const state=__require(56)["state"];
 
 
 
-function bindNavigation(host){
-const pane=host.closest('[data-pattern-region="primary-navigation"]'),root=pane.closest('[data-pattern]')
-root.classList.add('tui-pattern-runtime--nav-block')
-root.querySelector('[data-pattern-title-segment="primary-navigation"]')?.remove()
-pane.classList.add('tui-pattern-runtime__pane--block')
-const brand={logoSrc:"./public/library/assets/72a19c128e688937737ccacb0df1f49c893b6506d45c2573199cad9fe367f9fd.png"}
-const apps=['邮件','日历','联系人']
-let collapsed=false,lastApp=-1,previousWidth=''
-pane.addEventListener('primarynavcollapsechange',e=>{
- collapsed=e.detail.collapsed
- if(collapsed)previousWidth=root.style.getPropertyValue('--layout-sidebar-width')
- root.style.setProperty('--layout-sidebar-width',collapsed?'64px':previousWidth)
- if(!collapsed&&pane.querySelector('[data-block="collapsible-navigation-group"][data-collapsed="true"]'))renderNavigation(state,true)
-})
-const calendar=createCalendar(root,pane,()=>renderNavigation(state,true))
-const renderNavigation=(s,force=false)=>{
-
-const active=calendar.active?1:Math.max(0,apps.indexOf(s.folder))
-if(!force&&active===lastApp)return
-lastApp=active
-const primaryItems=apps.map((label,i)=>({label,iconName:'primary-level/'+['mail','calendar','contacts'][i],selected:i===active}))
-pane.innerHTML=renderPrimaryNavigationSidebar({variant:'two-level',brandLabel:'Coremail',collapsed,primaryItems,...(calendar.active?calendar.options(s.account):{primaryAction:{label:'写邮件'},groups:[{label:s.account,items:[]}]})})
-const bar=pane.querySelector('.tui-block-primary-nav__bottom > nav')
-bar.insertAdjacentHTML('beforeend',component('button',{mode:'icon',variant:'ghost',size:'standard',iconName:'primary-level/settings',label:'设置',extraAttrs:' data-open-settings title="设置"'}))
-if(calendar.active)calendar.bindSidebar()
-else pane.querySelector('[data-menu-block]').replaceChildren(host)
-const compose=pane.querySelector('button[data-variant^="secondary"]')
-compose.setAttribute('aria-label',calendar.active?'新建日程':'写邮件')
-pane.querySelector('[data-slot="logo"] img').src=brand.logoSrc
-}
-const stop=watch(renderNavigation)
-pane.onclick=e=>{
- if(e.target.closest('[data-open-settings]')){openSettingsModal(pane.ownerDocument,state.account);return}
- const app=e.target.closest('[data-component="primary-navigation-item"]')
- if(app){const i=[...pane.querySelectorAll('[data-component="primary-navigation-item"]')].indexOf(app)
- if(i===1){calendar.open();return}
- if(calendar.active){
-  calendar.close()
-  if(!i&&!apps.includes(state.folder))return
- }
- host.dispatchEvent(new CustomEvent('openfolder',{detail:i?apps[i]:'收件箱'}));return}
- if(calendar.active)return calendar.sidebarClick(e)
- if(e.target.closest('button[aria-label="写邮件"]'))act('do-compose')
-}
-return ()=>{stop();calendar.close()}
+function bindNavigation(host) {
+  const pane = host.closest('[data-pattern-region="primary-navigation"]'),
+    root = pane.closest('[data-pattern]')
+  root.classList.add('tui-pattern-runtime--nav-block')
+  root.querySelector('[data-pattern-title-segment="primary-navigation"]')?.remove()
+  pane.classList.add('tui-pattern-runtime__pane--block')
+  const brand = { logoSrc: "./public/library/assets/72a19c128e688937737ccacb0df1f49c893b6506d45c2573199cad9fe367f9fd.png" }
+  const apps = ['邮件', '日历', '联系人']
+  let collapsed = false,
+    lastApp = -1,
+    previousWidth = ''
+  pane.addEventListener('primarynavcollapsechange', (e) => {
+    collapsed = e.detail.collapsed
+    if (collapsed) previousWidth = root.style.getPropertyValue('--layout-sidebar-width')
+    root.style.setProperty('--layout-sidebar-width', collapsed ? '64px' : previousWidth)
+    if (
+      !collapsed &&
+      pane.querySelector('[data-block="collapsible-navigation-group"][data-collapsed="true"]')
+    )
+      renderNavigation(state, true)
+  })
+  const calendar = createCalendar(root, pane, () => renderNavigation(state, true))
+  const renderNavigation = (s, force = false) => {
+    const active = calendar.active ? 1 : Math.max(0, apps.indexOf(s.folder))
+    if (!force && active === lastApp) return
+    lastApp = active
+    const primaryItems = apps.map((label, i) => ({
+      label,
+      iconName: 'primary-level/' + ['mail', 'calendar', 'contacts'][i],
+      selected: i === active
+    }))
+    pane.innerHTML = renderPrimaryNavigationSidebar({
+      variant: 'two-level',
+      brandLabel: 'Coremail',
+      collapsed,
+      primaryItems,
+      ...(calendar.active
+        ? calendar.options(s.account)
+        : { primaryAction: { label: '写邮件' }, groups: [{ label: s.account, items: [] }] })
+    })
+    const bar = pane.querySelector('.tui-block-primary-nav__bottom > nav')
+    bar.insertAdjacentHTML(
+      'beforeend',
+      component('button', {
+        mode: 'icon',
+        variant: 'ghost',
+        size: 'standard',
+        iconName: 'primary-level/settings',
+        label: '设置',
+        extraAttrs: ' data-open-settings title="设置"'
+      })
+    )
+    if (calendar.active) calendar.bindSidebar()
+    else pane.querySelector('[data-menu-block]').replaceChildren(host)
+    const compose = pane.querySelector('button[data-variant^="secondary"]')
+    compose.setAttribute('aria-label', calendar.active ? '新建日程' : '写邮件')
+    pane.querySelector('[data-slot="logo"] img').src = brand.logoSrc
+  }
+  const stop = watch(renderNavigation)
+  pane.onclick = (e) => {
+    if (e.target.closest('[data-open-settings]')) {
+      openSettingsModal(pane.ownerDocument, state.account)
+      return
+    }
+    const app = e.target.closest('[data-component="primary-navigation-item"]')
+    if (app) {
+      const i = [...pane.querySelectorAll('[data-component="primary-navigation-item"]')].indexOf(app)
+      if (i === 1) {
+        calendar.open()
+        return
+      }
+      if (calendar.active) {
+        calendar.close()
+        if (!i && !apps.includes(state.folder)) return
+      }
+      host.dispatchEvent(new CustomEvent('openfolder', { detail: i ? apps[i] : '收件箱' }))
+      return
+    }
+    if (calendar.active) return calendar.sidebarClick(e)
+    if (e.target.closest('button[aria-label="写邮件"]')) act('do-compose')
+  }
+  return () => {
+    stop()
+    calendar.close()
+  }
 }
 
 Object.defineProperty(__exports,"bindNavigation",{enumerable:true,get:()=>bindNavigation});
 },
 62:(__exports,__require)=>{
-const renderHtmlComponent=__require(63)["renderHtmlComponent"];
-const PRIMARY_NAVIGATION_DEFAULT_ITEMS=__require(64)["PRIMARY_NAVIGATION_DEFAULT_ITEMS"];
-const renderPrimaryNavigationBar=__require(64)["renderPrimaryNavigationBar"];
-const DEFAULT_COLLAPSIBLE_NAV_GROUPS=__require(65)["DEFAULT_COLLAPSIBLE_NAV_GROUPS"];
-const renderCollapsibleNavigationGroup=__require(65)["renderCollapsibleNavigationGroup"];
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+const PRIMARY_NAVIGATION_DEFAULT_ITEMS=__require(29)["PRIMARY_NAVIGATION_DEFAULT_ITEMS"];
+const renderPrimaryNavigationBar=__require(29)["renderPrimaryNavigationBar"];
+const DEFAULT_COLLAPSIBLE_NAV_GROUPS=__require(63)["DEFAULT_COLLAPSIBLE_NAV_GROUPS"];
+const renderCollapsibleNavigationGroup=__require(63)["renderCollapsibleNavigationGroup"];
 
 
 
@@ -7251,25 +7551,12 @@ Object.defineProperty(__exports,"renderPrimaryNavigationSidebar",{enumerable:tru
 Object.defineProperty(__exports,"createPrimaryNavigationBlockSlots",{enumerable:true,get:()=>createPrimaryNavigationBlockSlots});
 },
 63:(__exports,__require)=>{
-
-
-
-Object.defineProperty(__exports,"renderHtmlComponent",{enumerable:true,get:()=>__require(4)["renderHtmlComponent"]});
-},
-64:(__exports,__require)=>{
-
-
-
-Object.defineProperty(__exports,"PRIMARY_NAVIGATION_DEFAULT_ITEMS",{enumerable:true,get:()=>__require(29)["PRIMARY_NAVIGATION_DEFAULT_ITEMS"]});
-Object.defineProperty(__exports,"renderPrimaryNavigationBar",{enumerable:true,get:()=>__require(29)["renderPrimaryNavigationBar"]});
-},
-65:(__exports,__require)=>{
-const escapeHtml=__require(66)["escapeHtml"];
-const disclosureState=__require(67)["disclosureState"];
-const sidebarNavMarkup=__require(68)["sidebarNavMarkup"];
-const avatarState=__require(73)["avatarState"];
-const DEFAULT_CHECKBOX_CARD_ITEMS=__require(74)["DEFAULT_CHECKBOX_CARD_ITEMS"];
-const renderCheckboxCard=__require(74)["renderCheckboxCard"];
+const escapeHtml=__require(9)["escapeHtml"];
+const disclosureState=__require(6)["disclosureState"];
+const sidebarNavMarkup=__require(34)["sidebarNavMarkup"];
+const avatarState=__require(22)["avatarState"];
+const DEFAULT_CHECKBOX_CARD_ITEMS=__require(64)["DEFAULT_CHECKBOX_CARD_ITEMS"];
+const renderCheckboxCard=__require(64)["renderCheckboxCard"];
 
 
 
@@ -7426,146 +7713,10 @@ Object.defineProperty(__exports,"DEFAULT_CHECKBOX_NAV_GROUPS",{enumerable:true,g
 Object.defineProperty(__exports,"DEFAULT_COLLAPSIBLE_NAV_GROUPS",{enumerable:true,get:()=>DEFAULT_COLLAPSIBLE_NAV_GROUPS});
 Object.defineProperty(__exports,"renderCollapsibleNavigationGroup",{enumerable:true,get:()=>renderCollapsibleNavigationGroup});
 },
-66:(__exports,__require)=>{
-
-
-
-Object.defineProperty(__exports,"escapeHtml",{enumerable:true,get:()=>__require(9)["escapeHtml"]});
-},
-67:(__exports,__require)=>{
-
-
-
-Object.defineProperty(__exports,"disclosureState",{enumerable:true,get:()=>__require(6)["disclosureState"]});
-},
-68:(__exports,__require)=>{
-const renderMarkup=__require(69)["renderMarkup"];
-const slot=__require(70)["slot"];
-const icon=__require(71)["icon"];
-const escapeHtml=__require(66)["escapeHtml"];
-const attrs=__require(72)["attrs"];
-const disclosureState=__require(67)["disclosureState"];
-
-
-
-
-
-
-
-// Item identity belongs to the interactive row; list/group containers are layout only.
-const sidebarItemState = (item = {}) => {
-  const collapsed = Boolean(item.collapsed);
-  const showIcon = item.showIcon !== false;
-  const selected = item.selected === true || item.state === "selected";
-  const disabled = item.disabled === true || item.state === "disabled";
-  const state = disabled ? "disabled" : selected ? "selected" : ["hover", "pressed", "focus"].includes(item.state) ? item.state : "default";
-  const children = Array.isArray(item.children) ? item.children : Array.isArray(item.subItems) ? item.subItems : [];
-  const labelText = item.label ?? "";
-  const leadingMarkup = !collapsed && !showIcon
-    ? ""
-    : item.leading !== undefined
-      ? `<span data-slot="leading">${slot(item.leading)}</span>`
-      : `<span data-slot="leading">${icon(item.icon ?? "navigation/grid")}</span>`;
-  const trailingMarkup = item.trailing !== undefined ? `<span data-slot="trailing">${slot(item.trailing)}</span>` : item.count !== undefined ? `<span class="tui-sidebar-item__count" data-slot="trailing" data-typography-role="body-m">${escapeHtml(item.count)}</span>` : "";
-  const collapsedAttrs = collapsed
-    ? ` aria-label="${escapeHtml(labelText)}" title="${escapeHtml(labelText)}"${children.length ? ' data-sidebar-collapsed-trigger="true" aria-haspopup="menu" aria-expanded="false"' : ""}`
-    : "";
-  const variantName = collapsed ? "collapsed" : !showIcon ? "no-icon" : selected ? "selected" : "default";
-  const iconAttr = !collapsed && !showIcon ? ' data-show-icon="false"' : "";
-  const buttonMarkup = `<button class="tui-component tui-sidebar-item" ${attrs("sidebar", !collapsed && !showIcon ? "Sidebar Item/No Icon" : "Sidebar Item/Default", variantName, state, iconAttr)} type="button"${selected ? ' aria-current="page"' : ""}${disabled ? " disabled" : ""}${collapsedAttrs}>${leadingMarkup}<span data-slot="label" data-typography-role="body-l">${escapeHtml(labelText)}</span>${trailingMarkup}</button>`;
-  if (!collapsed || children.length === 0) return buttonMarkup;
-  const submenuItems = children.map((child) => {
-    const childLabel = typeof child === "string" ? child : child?.label ?? "";
-    const childSelected = typeof child === "object" && child?.selected ? ' aria-selected="true"' : ' aria-selected="false"';
-    return `<button type="button" role="menuitem" class="tui-advanced-menu__item" data-sidebar-submenu-item${childSelected}><span data-slot="label">${escapeHtml(childLabel)}</span></button>`;
-  }).join("");
-  return `<div class="tui-sidebar-item-wrap" data-sidebar-collapsed-item>${buttonMarkup}<div class="tui-advanced-menu__panel tui-sidebar-item__submenu" role="menu" hidden>${submenuItems}</div></div>`;
-};
-const sidebarItemsMarkup = (items = [], collapsed = false, showIcon = true) => items.map(item => sidebarItemState({ ...item, collapsed: item.collapsed ?? collapsed, showIcon: item.showIcon ?? showIcon })).join("");
-const sidebarNavMarkup = ({ items = [], ariaLabel = "主导航", collapsed = false, showIcon = true } = {}) => `<nav class="tui-sidebar" data-sidebar-layout="items" data-collapsed="${collapsed}" data-show-icon="${showIcon}" aria-label="${escapeHtml(ariaLabel)}">${sidebarItemsMarkup(items, collapsed, showIcon)}</nav>`;
-
-function sidebarInstanceCount(options = {}) {
-  if (!Object.hasOwn(options, "items") && !Object.hasOwn(options, "groups") && Object.hasOwn(options, "label")) return 1;
-  const groups = Array.isArray(options.groups) ? options.groups.filter(group => group && Array.isArray(group.items)) : [];
-  return groups.length ? groups.reduce((sum, group) => sum + group.items.length, 0) : (options.items ?? [{}, {}]).length;
-}
-
-const sidebarListState = ({ items = [{ label: "项目", icon: "navigation/grid", count: 24, selected: true }, { label: "最近访问", icon: "navigation/recent" }], groups = [], ariaLabel = "主导航", collapsed = false, showIcon = true } = {}) => {
-  const resolvedGroups = Array.isArray(groups) ? groups.filter((group) => group && Array.isArray(group.items)) : [];
-  if (resolvedGroups.length <= 1) return sidebarNavMarkup({ items: resolvedGroups[0]?.items ?? items, ariaLabel: resolvedGroups[0]?.ariaLabel ?? ariaLabel, collapsed, showIcon });
-  return `<nav class="tui-sidebar-groups" data-sidebar-layout="groups" aria-label="${escapeHtml(ariaLabel)}">${resolvedGroups.map((group, index) => {
-    const expanded = group.expanded !== false;
-    const heading = group.label ?? group.title ?? `导航组 ${index + 1}`;
-    const contentId = group.contentId ?? `sidebar-group-content-${index + 1}`;
-    return disclosureState("collapsible", {
-      title: heading,
-      expanded,
-      disabled: Boolean(group.disabled),
-      state: group.state ?? "default",
-      contentId,
-      content: sidebarNavMarkup({ items: group.items, ariaLabel: group.ariaLabel ?? heading, collapsed, showIcon: group.showIcon ?? showIcon })
-    });
-  }).join("")}</nav>`;
-};
-
-const sidebarState = (options = {}) => !Object.hasOwn(options, "items") && !Object.hasOwn(options, "groups") && Object.hasOwn(options, "label") ? sidebarItemState(options) : sidebarListState(options);
-
-const componentId = "sidebar";
-const renderer = (options = {}) => sidebarState(options);
-const render = (options) => renderMarkup(componentId, options, renderer);
-const __default=render;
-
-Object.defineProperty(__exports,"sidebarItemState",{enumerable:true,get:()=>sidebarItemState});
-Object.defineProperty(__exports,"sidebarItemsMarkup",{enumerable:true,get:()=>sidebarItemsMarkup});
-Object.defineProperty(__exports,"sidebarNavMarkup",{enumerable:true,get:()=>sidebarNavMarkup});
-Object.defineProperty(__exports,"sidebarInstanceCount",{enumerable:true,get:()=>sidebarInstanceCount});
-Object.defineProperty(__exports,"sidebarState",{enumerable:true,get:()=>sidebarState});
-Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
-Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
-__exports.default=__default;
-},
-69:(__exports,__require)=>{
-const escapeHtml=__require(66)["escapeHtml"];
-
-function renderMarkup(name, options, renderer) {
-  const resolvedOptions = name === 'checkbox' && options ? {checked: false, description: '', ...options} : options;
-  const markup = renderer(resolvedOptions);
-  if (/\bdata-renderer-key=/.test(markup)) return markup;
-  return markup.replace(/(<[a-z][^>]*\bdata-component="[^"]+")/i, '$1 data-renderer-key="' + escapeHtml(name) + '"');
-}
-
-Object.defineProperty(__exports,"renderMarkup",{enumerable:true,get:()=>renderMarkup});
-},
-70:(__exports,__require)=>{
-
-
-const slot = (value, fallback = "") => value === undefined || value === null ? fallback : String(value);
-
-Object.defineProperty(__exports,"slot",{enumerable:true,get:()=>slot});
-},
-71:(__exports,__require)=>{
-
-
-
-Object.defineProperty(__exports,"icon",{enumerable:true,get:()=>__require(7)["icon"]});
-},
-72:(__exports,__require)=>{
-
-const attrs = (id, logicalName, variant = "default", state = "default", extra = "") =>
-  `data-component="${id}" data-renderer-key="${id}" data-logical-component="${logicalName}" data-variant="${variant}" data-state="${state}" data-framework="html"${extra}`;
-
-Object.defineProperty(__exports,"attrs",{enumerable:true,get:()=>attrs});
-},
-73:(__exports,__require)=>{
-
-
-
-for(const k of Object.keys(__require(22)))if(k!=='default')Object.defineProperty(__exports,k,{enumerable:true,get:()=>__require(22)[k]});
-},
-74:(__exports,__require)=>{
-const icon=__require(71)["icon"];
-const escapeHtml=__require(66)["escapeHtml"];
-const renderHtmlComponent=__require(63)["renderHtmlComponent"];
+64:(__exports,__require)=>{
+const icon=__require(7)["icon"];
+const escapeHtml=__require(9)["escapeHtml"];
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
 
 
 
@@ -7810,453 +7961,868 @@ Object.defineProperty(__exports,"DEFAULT_SCHEDULE_CARD_ITEMS",{enumerable:true,g
 Object.defineProperty(__exports,"renderScheduleCard",{enumerable:true,get:()=>renderScheduleCard});
 Object.defineProperty(__exports,"renderCard",{enumerable:true,get:()=>renderCard});
 },
-75:(__exports,__require)=>{
+65:(__exports,__require)=>{
 const component=__require(4)["renderHtmlComponent"];
-const renderScheduleCard=__require(74)["renderScheduleCard"];
+const renderScheduleCard=__require(64)["renderScheduleCard"];
 const escape=__require(56)["escape"];
-const loadSchedules=__require(76)["loadSchedules"];
+const createCalendarSources=__require(66)["createCalendarSources"];
+const loadSchedules=__require(66)["loadSchedules"];
 
 
 
 
 
-const pad=n=>String(n).padStart(2,'0')
-const key=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')
-const date=s=>new Date(s+'T12:00:00')
-const shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)
-const first=d=>shift(d,1-d.getDate())
-const monday=d=>shift(d,-((d.getDay()+6)%7))
-const sequence=(d,count)=>Array.from({length:count},(_,i)=>shift(d,i))
-const clock=m=>pad(Math.floor(m/60))+':'+pad(m%60)
-const lunarFormat=new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{month:'long',day:'numeric'})
-function lunar(d){
- const parts=lunarFormat.formatToParts(d)
- const n=Number(parts.find(p=>p.type==='day').value)
- return n===1?parts.find(p=>p.type==='month').value:n===10?'初十':n===20?'二十':n===30?'三十':['初','十','廿'][Math.floor(n/10)]+'〇一二三四五六七八九'[n%10]
+const pad = (n) => String(n).padStart(2, '0')
+const key = (d) => [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join('-')
+const date = (s) => new Date(s + 'T12:00:00')
+const shift = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12)
+const first = (d) => shift(d, 1 - d.getDate())
+const monday = (d) => shift(d, -((d.getDay() + 6) % 7))
+const sequence = (d, count) => Array.from({ length: count }, (_, i) => shift(d, i))
+const clock = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60)
+const lunarFormat = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'long', day: 'numeric' })
+function lunar(d) {
+  const parts = lunarFormat.formatToParts(d)
+  const n = Number(parts.find((p) => p.type === 'day').value)
+  if (n === 1) return parts.find((p) => p.type === 'month').value
+  if (n % 10 === 0) return ['', '初十', '二十', '三十'][n / 10]
+  return ['初', '十', '廿'][Math.floor(n / 10)] + '〇一二三四五六七八九'[n % 10]
 }
-const month=d=>d.getFullYear()+'年'+(d.getMonth()+1)+'月'
-const full=d=>month(d)+d.getDate()+'日'
-const weekday=d=>'周'+'日一二三四五六'[d.getDay()]
-const button=(action,label,iconName,mode=iconName?'icon':'text',variant='ghost')=>component('button',{label,mode,variant,iconName,extraAttrs:' data-cal="'+action+'" aria-label="'+label+'"'})
-const when=e=>e.start==null?'全天':clock(e.start)+'–'+clock(e.end)
-function createCalendar(root,pane,redraw){
- const doc=root.ownerDocument
- const main=doc.createElement('section')
- main.className='cm-calendar'
- const sources=['我的日历','陕西代表处团队日历','产品评审日历','客户拜访排期','会议室 A5-02','会议室 A5-06','中国法定节假日'].map((label,id)=>({id:String(id),label,checked:true}))
- let cursor=new Date(),mini=first(cursor),mode='周',serial=sources.length,timer,toastTimer
- const events=[]
- loadSchedules(sequence(monday(cursor),7).map(key),(cursor.getDay()+6)%7).then(rows=>{events.push(...rows);if(main.isConnected)render(true)})
- const find=id=>sources.find(s=>s.id===String(id))
- const today=()=>key(new Date())
- const options=account=>{
-  sources[0].label=account
-  return {primaryAction:{label:'新建日程'},showCalendar:true,groupItemType:'checkbox',groups:[
-   {label:'我的日历',items:sources.slice(0,1)},{label:'共享日历',items:sources.slice(1)}
-  ]}
- }
- function miniMonth(){
-  const calendar=pane.querySelector('[data-component="calendar"]')
-  calendar.querySelector('strong').textContent=month(mini)
-  const days=sequence(shift(mini,-mini.getDay()),42)
-  calendar.querySelectorAll('[role="gridcell"]').forEach((cell,i)=>{
-   cell.style.display=i>=35&&days[35].getMonth()!==mini.getMonth()?'none':''
-   const d=days[i],selected=key(d)===key(cursor)
-   cell.textContent=cell.dataset.day=String(d.getDate())
-   cell.dataset.date=key(d)
-   cell.setAttribute('aria-label',full(d))
-   cell.classList.toggle('is-selected',selected)
-   cell.classList.toggle('cm-faded',d.getMonth()!==mini.getMonth())
+const month = (d) => d.getFullYear() + '年' + (d.getMonth() + 1) + '月'
+const full = (d) => month(d) + d.getDate() + '日'
+const weekday = (d) => '周' + '日一二三四五六'[d.getDay()]
+const button = (action, label, iconName, mode = iconName ? 'icon' : 'text', variant = 'ghost') =>
+  component('button', {
+    label,
+    mode,
+    variant,
+    iconName,
+    extraAttrs: ' data-cal="' + action + '" aria-label="' + label + '"'
   })
- }
- function bindSidebar(){
-  miniMonth()
-  pane.querySelector('[role="group"][aria-label="共享日历"]').insertAdjacentHTML('beforeend',button('add','添加共享日历','action/add','icon-text'))
-  pane.querySelectorAll('[data-checkbox-card-id]').forEach(row=>{
-   const id=row.dataset.checkboxCardId,input=row.querySelector('input')
-   if(id==='0')row.querySelector('[data-checkbox-card-delete]')?.remove()
-   input.setAttribute('aria-label',find(id).label)
-   input.onchange=()=>{find(id).checked=input.checked;render(true)}
+const when = (e) => (e.start == null ? '全天' : clock(e.start) + '–' + clock(e.end))
+function createCalendar(root, pane, redraw) {
+  const doc = root.ownerDocument
+  const main = doc.createElement('section')
+  main.className = 'cm-calendar'
+  const sources = createCalendarSources()
+  let cursor = new Date(),
+    mini = first(cursor),
+    mode = '周',
+    serial = sources.length,
+    timer,
+    toastTimer
+  const events = []
+  loadSchedules(sequence(monday(cursor), 7).map(key), (cursor.getDay() + 6) % 7).then((rows) => {
+    events.push(...rows)
+    if (main.isConnected) render(true)
   })
-  const rail=pane.querySelector('.tui-block-collapsible-nav-rail')
-  if(rail){
-   const menuItems=(items,groupLabel)=>`<div class="cm-rail-menu__title u-type-body-s">${escape(groupLabel)}</div>`+items.map(s=>`<label class="cm-rail-menu__item" data-rail-cal-item="${escape(s.id)}">${component('checkbox',{label:'',checked:s.checked})}<span class="u-type-body-l">${escape(s.label)}</span></label>`).join('')
-   rail.innerHTML=`<div class="cm-rail-calendars">
-    <div class="cm-rail-group" data-rail-group="mine">${button('rail-mine','我的日历','primary-level/calendar','icon','ghost')}<div class="tui-advanced-menu__panel cm-rail-menu" data-rail-menu="mine" role="menu" hidden>${menuItems(sources.slice(0,1),'我的日历')}</div></div>
-    <div class="cm-rail-group" data-rail-group="shared">${button('rail-shared','共享日历','navigation/contacts','icon','ghost')}<div class="tui-advanced-menu__panel cm-rail-menu" data-rail-menu="shared" role="menu" hidden>${menuItems(sources.slice(1),'共享日历')}</div></div>
-    ${button('add','添加共享日历','action/add','icon','ghost')}
-   </div>`
-   rail.querySelectorAll('[data-rail-cal-item]').forEach(item=>{
-    const id=item.dataset.railCalItem,input=item.querySelector('input')
-    input.setAttribute('aria-label',find(id).label)
-    input.onchange=()=>{
-     find(id).checked=input.checked
-     const mirrored=pane.querySelector('[data-checkbox-card-id="'+id+'"] input')
-     if(mirrored)mirrored.checked=input.checked
-     render(true)
+  const find = (id) => sources.find((s) => s.id === String(id))
+  const today = () => key(new Date())
+  const options = (account) => {
+    sources[0].label = account
+    return {
+      primaryAction: { label: '新建日程' },
+      showCalendar: true,
+      groupItemType: 'checkbox',
+      groups: [
+        { label: '我的日历', items: sources.slice(0, 1) },
+        { label: '共享日历', items: sources.slice(1) }
+      ]
     }
-   })
   }
- }
- function closeRailMenus(){
-  pane.querySelectorAll('[data-rail-menu]').forEach(m=>{m.hidden=true})
-  pane.querySelectorAll('[data-cal="rail-mine"],[data-cal="rail-shared"]').forEach(b=>b.setAttribute('aria-expanded','false'))
- }
- function sidebarClick(e){
-  if(e.target.closest('[data-component="calendar"]'))e.stopPropagation()
-  const t=e.target,cell=t.closest('[data-date]'),row=t.closest('[data-checkbox-card-id]')
-  const railTrigger=t.closest('[data-cal="rail-mine"],[data-cal="rail-shared"]')
-  if(railTrigger){
-   e.stopPropagation()
-   const key=railTrigger.dataset.cal==='rail-mine'?'mine':'shared'
-   const menu=pane.querySelector('[data-rail-menu="'+key+'"]')
-   const wasOpen=menu&&!menu.hidden
-   closeRailMenus()
-   if(menu&&!wasOpen){menu.hidden=false;railTrigger.setAttribute('aria-expanded','true')}
-   return
+  function miniMonth() {
+    const calendar = pane.querySelector('[data-component="calendar"]')
+    calendar.querySelector('strong').textContent = month(mini)
+    const days = sequence(shift(mini, -mini.getDay()), 42)
+    calendar.querySelectorAll('[role="gridcell"]').forEach((cell, i) => {
+      cell.style.display = i >= 35 && days[35].getMonth() !== mini.getMonth() ? 'none' : ''
+      const d = days[i],
+        selected = key(d) === key(cursor)
+      cell.textContent = cell.dataset.day = String(d.getDate())
+      cell.dataset.date = key(d)
+      cell.setAttribute('aria-label', full(d))
+      cell.classList.toggle('is-selected', selected)
+      cell.classList.toggle('cm-faded', d.getMonth() !== mini.getMonth())
+    })
   }
-  if(t.closest('[data-rail-menu]')){e.stopPropagation();return}
-  if(t.closest('[aria-label="新建日程"]'))return editor(false)
-  if(t.closest('[data-cal="add"]')){closeRailMenus();return editor(true)}
-  if(cell){cursor=date(cell.dataset.date);mini=first(cursor);miniMonth();render();return}
-  if(t.closest('[aria-label="上个月"],[aria-label="下个月"]')){
-   mini.setMonth(mini.getMonth()+(t.closest('[aria-label="上个月"]')?-1:1));miniMonth();return
+  function bindSidebar() {
+    miniMonth()
+    pane
+      .querySelector('[role="group"][aria-label="共享日历"]')
+      .insertAdjacentHTML('beforeend', button('add', '添加共享日历', 'action/add', 'icon-text'))
+    pane.querySelectorAll('[data-checkbox-card-id]').forEach((row) => {
+      const id = row.dataset.checkboxCardId,
+        input = row.querySelector('input')
+      if (id === '0') row.querySelector('[data-checkbox-card-delete]')?.remove()
+      input.setAttribute('aria-label', find(id).label)
+      input.onchange = () => {
+        find(id).checked = input.checked
+        render(true)
+      }
+    })
+    const rail = pane.querySelector('.tui-block-collapsible-nav-rail')
+    if (rail) {
+      function railGroup(id, label, icon, items) {
+        const trigger = button('rail-' + id, label, icon, 'icon', 'ghost')
+        const choices = items
+          .map((item) => {
+            const checkbox = component('checkbox', { label: '', checked: item.checked })
+            return (
+              '<label class="cm-rail-menu__item" data-rail-cal-item="' +
+              escape(item.id) +
+              '">' +
+              checkbox +
+              '<span class="u-type-body-l">' +
+              escape(item.label) +
+              '</span></label>'
+            )
+          })
+          .join('')
+        return (
+          '<div class="cm-rail-group" data-rail-group="' +
+          id +
+          '">' +
+          trigger +
+          '<div class="tui-advanced-menu__panel cm-rail-menu" data-rail-menu="' +
+          id +
+          '" role="menu" hidden>' +
+          '<div class="cm-rail-menu__title u-type-body-s">' +
+          escape(label) +
+          '</div>' +
+          choices +
+          '</div></div>'
+        )
+      }
+      rail.innerHTML = `<div class="cm-rail-calendars">
+    ${railGroup('mine', '我的日历', 'primary-level/calendar', sources.slice(0, 1))}
+    ${railGroup('shared', '共享日历', 'navigation/contacts', sources.slice(1))}
+    ${button('add', '添加共享日历', 'action/add', 'icon', 'ghost')}
+   </div>`
+      rail.querySelectorAll('[data-rail-cal-item]').forEach((item) => {
+        const id = item.dataset.railCalItem,
+          input = item.querySelector('input')
+        input.setAttribute('aria-label', find(id).label)
+        input.onchange = () => {
+          find(id).checked = input.checked
+          const mirrored = pane.querySelector('[data-checkbox-card-id="' + id + '"] input')
+          if (mirrored) mirrored.checked = input.checked
+          render(true)
+        }
+      })
+    }
   }
-  if(!row)return
-  if(t.closest('[data-checkbox-card-delete]')){
-   const i=sources.indexOf(find(row.dataset.checkboxCardId))
-   if(i>0){sources.splice(i,1);row.remove();render(true)}
-  }else if(!t.closest('label,input'))row.querySelector('input').click()
- }
- const onDocClick=e=>{if(!e.target.closest('.cm-rail-group'))closeRailMenus()}
- doc.addEventListener('click',onDocClick)
- function mailVisibility(hidden){
-  root.querySelectorAll('[data-pattern-global-title-layer],[data-pattern-region="secondary-list"],[data-pattern-region="main-detail"],[data-pattern-resizer="secondary-list"]').forEach(node=>node.classList.toggle('cm-away',hidden))
- }
- function open(){
-  if(main.isConnected)return
-  root.append(main)
-  mailVisibility(true)
-  doc.addEventListener('click',onDocClick)
-  redraw();render()
-  timer=setInterval(nowLine,15000)
- }
- function close(){
-  if(!main.isConnected)return
-  clearInterval(timer);clearTimeout(toastTimer);doc.removeEventListener('click',onDocClick)
-  main.remove();mailVisibility(false);redraw()
- }
- function page(step){
-  if(!step)cursor=new Date()
-  else if(mode==='月'){
-   const target=first(cursor)
-   target.setMonth(target.getMonth()+step)
-   cursor=shift(target,Math.min(cursor.getDate(),new Date(target.getFullYear(),target.getMonth()+1,0).getDate())-1)
-  }else cursor=shift(cursor,step*(mode==='周'?7:1))
-  mini=first(cursor);miniMonth();render()
- }
- function entries(d){
-  const day=key(d)
-  return events.filter(e=>find(e.owner)?.checked&&day>=e.date&&day<=e.last).sort((a,b)=>a.start-b.start)
- }
- function eventButton(e,style='',compact=false){
-  const status=e.status||(e.owner===0?'organized':e.last<today()?'expired':'shared')
-  const ownerName=e.organizer||find(e.owner)?.label||'赵博海'
-  const location=e.location||(e.start==null?'全天日程':'WeMeeting 会议室')
-  return renderScheduleCard({
-   id:String(events.indexOf(e)),
-   title:e.title,
-   location:compact||e.start==null?'':location,
-   organizer:compact||e.start==null?'':ownerName,
-   status,
-   colorIndex:e.owner??0,
-   timeLabel:when(e),
-   compact:compact||e.start==null,
-   className:'cm-event',
-   extraAttrs:' data-owner="'+e.owner+'" data-event="'+events.indexOf(e)+'"'+(style?' style="'+style+'"':'')
-  })
- }
- const dateNumber=d=>'<span class="cm-number">'+d.getDate()+'</span>'
- function monthGrid(days){
-  return '<div class="cm-month">'+days.slice(0,7).map(d=>'<strong class="u-type-subtitle-m">'+weekday(d)+'</strong>').join('')+days.map(d=>
-   '<div class="cm-cell"><button class="cm-date u-type-body-m '+(d.getMonth()===cursor.getMonth()?'':'cm-faded')+'" data-jump="'+key(d)+'" aria-current="'+(key(d)===today()?'date':'false')+'">'+dateNumber(d)+'<span>· '+lunar(d)+'</span>'+'</button>'+entries(d).map(e=>eventButton(e,'',true)).join('')+'</div>'
-  ).join('')+'</div>'
- }
- function timed(d){
-  const list=entries(d).filter(e=>e.start!=null)
-  // Split each cluster of intersecting meetings into separate lanes.
-  let html=''
-  for(let i=0;i<list.length;){
-   let until=list[i].end
-   const cluster=[]
-   do{const e=list[i++];cluster.push(e);until=Math.max(until,e.end)}while(i<list.length&&list[i].start<until)
-   const w=100/cluster.length
-   cluster.forEach((e,j)=>{html+=eventButton(e,'top:'+e.start/14.4+'%;height:calc('+(e.end-e.start)/14.4+'% - 4px);left:'+j*w+'%;width:calc('+w+'% - 14px)')})
+  function closeRailMenus() {
+    pane.querySelectorAll('[data-rail-menu]').forEach((m) => {
+      m.hidden = true
+    })
+    pane
+      .querySelectorAll('[data-cal="rail-mine"],[data-cal="rail-shared"]')
+      .forEach((b) => b.setAttribute('aria-expanded', 'false'))
   }
-  return '<div class="cm-column">'+html+'</div>'
- }
- function timeline(days){
-  const heads=days.map(d=>'<div class="cm-head"><button class="cm-date u-type-subtitle-m" data-jump="'+key(d)+'" aria-current="'+(key(d)===today()?'date':'false')+'">'+(mode==='周'?dateNumber(d):d.getDate()+' ')+weekday(d)+'</button><span class="u-type-body-s">'+lunar(d)+'</span></div>')
-  const all=days.map(d=>'<div>'+entries(d).filter(e=>e.start==null).map(e=>eventButton(e)).join('')+'</div>')
-  const hours=Array.from({length:24},(_,i)=>'<div class="cm-hour u-type-body-s"><span>'+clock(i*60)+'</span></div>')
-  return '<div class="cm-days"><div></div>'+heads.join('')+'</div><div class="cm-days cm-all u-type-body-s"><span>全天</span>'+all.join('')+'</div><div class="cm-scroll"><div class="cm-axis">'+hours.join('')+'<div class="cm-columns">'+days.map(timed).join('')+'</div><div class="cm-now"><span class="u-type-body-s"></span></div></div></div>'
- }
- function nowLine(){
-  const line=main.querySelector('.cm-now')
-  if(!line)return
-  const d=new Date(),min=d.getHours()*60+d.getMinutes()
-  line.style.top=min/14.4+'%'
-  line.firstElementChild.textContent=clock(min)
- }
- function render(keep=false){
-  const scroll=keep?main.querySelector('.cm-scroll')?.scrollTop:null
-  const start=monday(first(cursor))
-  const days=mode==='月'?sequence(start,shift(start,35).getMonth()===cursor.getMonth()?42:35):mode==='周'?sequence(monday(cursor),7):[cursor]
-  const end=days.at(-1)
-  const title=mode==='月'?month(cursor):mode==='日'?full(cursor)+(key(cursor)===today()?'，今天':''):full(days[0])+' - '+(end.getMonth()+1)+'月'+end.getDate()+'日'
-  main.dataset.view=mode
-  main.innerHTML=component('titlebar',{layout:'two-column',segmentRole:'final-pane',size:'large',showWindowControls:true,showLogo:false,paneTitle:'',slots:{'main-detail-actions':[{id:'tips',label:'提示',icon:'action/mark-important',buttonType:'icon-text-ghost'},{id:'assistant',label:'日程安排助手',icon:'navigation/contacts',buttonType:'icon-text-ghost'},{id:'shared',label:'共享日历',icon:'action/add',buttonType:'icon-text-ghost'}]}})+
-   '<div class="cm-toolbar">'+button('today','今天',null,'text','secondary')+button('prev','上一页','navigation/chevron-right','icon','secondary')+button('next','下一页','navigation/chevron-right','icon','secondary')+
-   '<strong class="u-type-title-l">'+title+'</strong>'+button('refresh','刷新','action/refresh')+component('tabs',{items:['日','周','月'].map(id=>({id,label:id})),value:mode,label:'日历视图'})+'</div>'+
-   '<div class="cm-surface">'+(mode==='月'?monthGrid(days):timeline(days))+'</div><dialog class="cm-dialog"></dialog><output class="cm-toast u-type-body-m"></output>'
-  const bar=main.querySelector('[data-component="titlebar"]')
-  bar.classList.add('cm-bar')
-  bar.querySelector('[data-slot="main-content-title"]')?.remove()
-  const overflowGroup=bar.querySelector('[data-block="titlebar-action-overflow"]')
-  // 日历固定展示三个操作，移除组件默认生成的更多按钮和重复菜单。
-  overflowGroup?.querySelector('[data-overflow-trigger]')?.remove()
-  overflowGroup?.querySelector('.tui-titlebar__overflow-menu')?.remove()
-  main.querySelector('[role="tabpanel"]').remove()
-  nowLine()
-  const area=main.querySelector('.cm-scroll')
-  if(area)area.scrollTop=scroll??main.querySelector('.cm-hour').getBoundingClientRect().height*8
- }
- function notice(text){
-  const output=main.querySelector('output')
-  output.textContent=text
-  clearTimeout(toastTimer)
-  toastTimer=setTimeout(()=>output.textContent='',2400)
- }
- function dialog(title,body,save=false){
-  const box=main.querySelector('dialog')
-  box.innerHTML='<form class="u-type-body-m"><strong class="u-type-title-s">'+escape(title)+'</strong>'+body+'<footer>'+button('close',save?'取消':'关闭')+(save?button('save','保存',null,'text','primary'):'')+'</footer></form>'
-  const form=box.querySelector('form')
-  if(save)form.querySelector('[data-cal="save"]').type='submit'
-  box.showModal()
-  return form
- }
- function editor(shared){
-  const fields=shared?'':'<label>所属日历<select name="owner">'+sources.map(s=>'<option value="'+s.id+'">'+escape(s.label)+'</option>').join('')+'</select></label><label>日期<input type="date" required name="day" value="'+key(cursor)+'"></label><label><input name="all" type="checkbox"> 全天</label><div class="cm-times"><label>开始<input name="start" type="time" required value="09:00"></label><label>结束<input name="end" type="time" required value="10:00"></label></div>'
-  const form=dialog(shared?'添加共享日历':'新建日程','<label>'+(shared?'日历名称':'日程标题')+'<input name="title" maxlength="80" required autofocus></label>'+fields+'<span role="alert"></span>',true)
-  const f=form.elements
-  if(!shared)f.all.onchange=()=>{f.start.disabled=f.end.disabled=f.all.checked}
-  form.onsubmit=e=>{
-   e.preventDefault()
-   const title=f.namedItem('title').value.trim()
-   const fail=msg=>form.querySelector('[role="alert"]').textContent=msg
-   if(!title)return fail('请输入名称')
-   if(shared){
-    if(sources.some(s=>s.label===title))return fail('该日历已存在')
-    sources.push({id:String(serial++),label:title,checked:true})
-   }else{
-    const start=f.all.checked?null:f.start.valueAsNumber/60000,end=f.all.checked?null:f.end.valueAsNumber/60000
-    if(start!==null&&end<=start)return fail('结束时间需晚于开始时间')
-    const owner=Number(f.owner.value)
-    find(owner).checked=true
-    cursor=date(f.day.value);mini=first(cursor)
-    events.push({title,start,end,owner,date:key(cursor),last:key(cursor)})
-   }
-   form.closest('dialog').close()
-   redraw();render(shared)
-   if(shared){
-    const nav=pane.querySelector('[data-menu-block]')
-    nav.scrollTop=nav.scrollHeight
-   }else if(!f.all.checked&&mode!=='月'){
-    const area=main.querySelector('.cm-scroll'),y=f.start.valueAsNumber/3600000*main.querySelector('.cm-hour').getBoundingClientRect().height
-    if(y<area.scrollTop||y>=area.scrollTop+area.clientHeight)area.scrollTop=y
-   }
-   notice(shared?'已添加共享日历':'已创建日程')
+  function sidebarClick(e) {
+    if (e.target.closest('[data-component="calendar"]')) e.stopPropagation()
+    const t = e.target,
+      cell = t.closest('[data-date]'),
+      row = t.closest('[data-checkbox-card-id]')
+    const railTrigger = t.closest('[data-cal="rail-mine"],[data-cal="rail-shared"]')
+    if (railTrigger) {
+      e.stopPropagation()
+      const key = railTrigger.dataset.cal === 'rail-mine' ? 'mine' : 'shared'
+      const menu = pane.querySelector('[data-rail-menu="' + key + '"]')
+      const wasOpen = menu && !menu.hidden
+      closeRailMenus()
+      if (menu && !wasOpen) {
+        menu.hidden = false
+        railTrigger.setAttribute('aria-expanded', 'true')
+      }
+      return
+    }
+    if (t.closest('[data-rail-menu]')) {
+      e.stopPropagation()
+      return
+    }
+    if (t.closest('[aria-label="新建日程"]')) return editor(false)
+    if (t.closest('[data-cal="add"]')) {
+      closeRailMenus()
+      return editor(true)
+    }
+    if (cell) {
+      cursor = date(cell.dataset.date)
+      mini = first(cursor)
+      miniMonth()
+      render()
+      return
+    }
+    if (t.closest('[aria-label="上个月"],[aria-label="下个月"]')) {
+      mini.setMonth(mini.getMonth() + (t.closest('[aria-label="上个月"]') ? -1 : 1))
+      miniMonth()
+      return
+    }
+    if (!row) return
+    if (t.closest('[data-checkbox-card-delete]')) {
+      const i = sources.indexOf(find(row.dataset.checkboxCardId))
+      if (i > 0) {
+        sources.splice(i, 1)
+        row.remove()
+        render(true)
+      }
+    } else if (!t.closest('label,input')) row.querySelector('input').click()
   }
- }
- main.onclick=e=>{
-  const t=e.target.closest('button')
-  if(!t)return
-  const {cal,tab,jump,event}=t.dataset
-  if(event!=null){
-   const item=events[event]
-   return dialog(item.title,'<div>'+item.date+(item.last!==item.date?' 至 '+item.last:'')+'　'+when(item)+'</div><div>'+escape(find(item.owner).label)+'</div>')
+  const onDocClick = (e) => {
+    if (!e.target.closest('.cm-rail-group')) closeRailMenus()
   }
-  if(tab||jump){mode=tab||'日';if(jump)cursor=date(jump);pageDate();return}
-  const action=cal||(t.closest('[data-block="titlebar-action-overflow"],.tui-titlebar__pane-actions,.tui-titlebar__actions')?t.textContent.trim():'')
-  switch(action){
-   case 'close':main.querySelector('dialog').close();break
-   case 'today':page(0);break
-   case 'prev':page(-1);break
-   case 'next':page(1);break
-   case 'refresh':render(true);notice('日程已刷新（离线模拟）');break
-   case '共享日历':editor(true);break
-   case '日历':page(0);notice('已定位到今天');break
-   case '日程安排助手':case '安排助手':case '提示':case '提醒':{
-    const isTip=action==='提示'||action==='提醒'
-    const d=isTip?new Date():cursor
-    dialog(action,'<div>'+full(d)+' · 本地日程</div>'+(entries(d).map(item=>'<div>'+when(item)+'　'+escape(item.title)+'</div>').join('')||'暂无日程')+'<div>'+(isTip?'离线模式下不发送通知':'仅展示已勾选日历的占用时间')+'</div>')
-   }
+  doc.addEventListener('click', onDocClick)
+  function mailVisibility(hidden) {
+    root
+      .querySelectorAll(
+        '[data-pattern-global-title-layer],[data-pattern-region="secondary-list"],[data-pattern-region="main-detail"],[data-pattern-resizer="secondary-list"]'
+      )
+      .forEach((node) => node.classList.toggle('cm-away', hidden))
   }
- }
- function pageDate(){mini=first(cursor);miniMonth();render()}
- return {open,close,options,bindSidebar,sidebarClick,get active(){return main.isConnected}}
+  function open() {
+    if (main.isConnected) return
+    root.append(main)
+    mailVisibility(true)
+    doc.addEventListener('click', onDocClick)
+    redraw()
+    render()
+    timer = setInterval(nowLine, 15000)
+  }
+  function close() {
+    if (!main.isConnected) return
+    clearInterval(timer)
+    clearTimeout(toastTimer)
+    doc.removeEventListener('click', onDocClick)
+    main.remove()
+    mailVisibility(false)
+    redraw()
+  }
+  function page(step) {
+    if (!step) cursor = new Date()
+    else if (mode === '月') {
+      const target = first(cursor)
+      target.setMonth(target.getMonth() + step)
+      cursor = shift(
+        target,
+        Math.min(cursor.getDate(), new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate()) -
+          1
+      )
+    } else cursor = shift(cursor, step * (mode === '周' ? 7 : 1))
+    mini = first(cursor)
+    miniMonth()
+    render()
+  }
+  function entries(d) {
+    const day = key(d)
+    return events
+      .filter((e) => find(e.owner)?.checked && day >= e.date && day <= e.last)
+      .sort((a, b) => a.start - b.start)
+  }
+  function eventStatus(event) {
+    if (event.owner === 0) return 'organized'
+    return event.last < today() ? 'expired' : 'shared'
+  }
+  function eventButton(e, style = '', compact = false) {
+    const status = e.status || eventStatus(e)
+    const ownerName = e.organizer || find(e.owner)?.label || '赵博海'
+    const location = e.location || (e.start == null ? '全天日程' : 'WeMeeting 会议室')
+    return renderScheduleCard({
+      id: String(events.indexOf(e)),
+      title: e.title,
+      location: compact || e.start == null ? '' : location,
+      organizer: compact || e.start == null ? '' : ownerName,
+      status,
+      colorIndex: e.owner ?? 0,
+      timeLabel: when(e),
+      compact: compact || e.start == null,
+      className: 'cm-event',
+      extraAttrs:
+        ' data-owner="' +
+        e.owner +
+        '" data-event="' +
+        events.indexOf(e) +
+        '"' +
+        (style ? ' style="' + style + '"' : '')
+    })
+  }
+  const dateNumber = (d) => '<span class="cm-number">' + d.getDate() + '</span>'
+  function monthGrid(days) {
+    return (
+      '<div class="cm-month">' +
+      days
+        .slice(0, 7)
+        .map((d) => '<strong class="u-type-subtitle-m">' + weekday(d) + '</strong>')
+        .join('') +
+      days
+        .map(
+          (d) =>
+            '<div class="cm-cell"><button class="cm-date u-type-body-m ' +
+            (d.getMonth() === cursor.getMonth() ? '' : 'cm-faded') +
+            '" data-jump="' +
+            key(d) +
+            '" aria-current="' +
+            (key(d) === today() ? 'date' : 'false') +
+            '">' +
+            dateNumber(d) +
+            '<span>· ' +
+            lunar(d) +
+            '</span>' +
+            '</button>' +
+            entries(d)
+              .map((e) => eventButton(e, '', true))
+              .join('') +
+            '</div>'
+        )
+        .join('') +
+      '</div>'
+    )
+  }
+  function timed(d) {
+    const list = entries(d).filter((e) => e.start != null)
+    // Split each cluster of intersecting meetings into separate lanes.
+    let html = ''
+    for (let i = 0; i < list.length; ) {
+      let until = list[i].end
+      const cluster = []
+      do {
+        const e = list[i++]
+        cluster.push(e)
+        until = Math.max(until, e.end)
+      } while (i < list.length && list[i].start < until)
+      const w = 100 / cluster.length
+      cluster.forEach((e, j) => {
+        html += eventButton(
+          e,
+          'top:' +
+            e.start / 14.4 +
+            '%;height:calc(' +
+            (e.end - e.start) / 14.4 +
+            '% - 4px);left:' +
+            j * w +
+            '%;width:calc(' +
+            w +
+            '% - 14px)'
+        )
+      })
+    }
+    return '<div class="cm-column">' + html + '</div>'
+  }
+  function timeline(days) {
+    const heads = days.map(
+      (d) =>
+        '<div class="cm-head"><button class="cm-date u-type-subtitle-m" data-jump="' +
+        key(d) +
+        '" aria-current="' +
+        (key(d) === today() ? 'date' : 'false') +
+        '">' +
+        (mode === '周' ? dateNumber(d) : d.getDate() + ' ') +
+        weekday(d) +
+        '</button><span class="u-type-body-s">' +
+        lunar(d) +
+        '</span></div>'
+    )
+    const all = days.map(
+      (d) =>
+        '<div>' +
+        entries(d)
+          .filter((e) => e.start == null)
+          .map((e) => eventButton(e))
+          .join('') +
+        '</div>'
+    )
+    const hours = Array.from(
+      { length: 24 },
+      (_, i) => '<div class="cm-hour u-type-body-s"><span>' + clock(i * 60) + '</span></div>'
+    )
+    return (
+      '<div class="cm-days"><div></div>' +
+      heads.join('') +
+      '</div><div class="cm-days cm-all u-type-body-s"><span>全天</span>' +
+      all.join('') +
+      '</div><div class="cm-scroll"><div class="cm-axis">' +
+      hours.join('') +
+      '<div class="cm-columns">' +
+      days.map(timed).join('') +
+      '</div><div class="cm-now"><span class="u-type-body-s"></span></div></div></div>'
+    )
+  }
+  function nowLine() {
+    const line = main.querySelector('.cm-now')
+    if (!line) return
+    const d = new Date(),
+      min = d.getHours() * 60 + d.getMinutes()
+    line.style.top = min / 14.4 + '%'
+    line.firstElementChild.textContent = clock(min)
+  }
+  function viewDays() {
+    if (mode === '日') return [cursor]
+    if (mode === '周') return sequence(monday(cursor), 7)
+    const start = monday(first(cursor))
+    const hasSixthWeek = shift(start, 35).getMonth() === cursor.getMonth()
+    return sequence(start, hasSixthWeek ? 42 : 35)
+  }
+
+  function viewTitle(days) {
+    if (mode === '月') return month(cursor)
+    if (mode === '日') return full(cursor) + (key(cursor) === today() ? '，今天' : '')
+    const end = days.at(-1)
+    return full(days[0]) + ' - ' + (end.getMonth() + 1) + '月' + end.getDate() + '日'
+  }
+
+  function render(keep = false) {
+    const scroll = keep ? main.querySelector('.cm-scroll')?.scrollTop : null
+    const days = viewDays()
+    const title = viewTitle(days)
+    main.dataset.view = mode
+    main.innerHTML =
+      component('titlebar', {
+        layout: 'two-column',
+        segmentRole: 'final-pane',
+        size: 'large',
+        showWindowControls: true,
+        showLogo: false,
+        paneTitle: '',
+        slots: {
+          'main-detail-actions': [
+            { id: 'tips', label: '提示', icon: 'action/mark-important', buttonType: 'icon-text-ghost' },
+            {
+              id: 'assistant',
+              label: '日程安排助手',
+              icon: 'navigation/contacts',
+              buttonType: 'icon-text-ghost'
+            },
+            { id: 'shared', label: '共享日历', icon: 'action/add', buttonType: 'icon-text-ghost' }
+          ]
+        }
+      }) +
+      '<div class="cm-toolbar">' +
+      button('today', '今天', null, 'text', 'secondary') +
+      button('prev', '上一页', 'navigation/chevron-right', 'icon', 'secondary') +
+      button('next', '下一页', 'navigation/chevron-right', 'icon', 'secondary') +
+      '<strong class="u-type-title-l">' +
+      title +
+      '</strong>' +
+      button('refresh', '刷新', 'action/refresh') +
+      component('tabs', {
+        items: ['日', '周', '月'].map((id) => ({ id, label: id })),
+        value: mode,
+        label: '日历视图'
+      }) +
+      '</div>' +
+      '<div class="cm-surface">' +
+      (mode === '月' ? monthGrid(days) : timeline(days)) +
+      '</div><dialog class="cm-dialog"></dialog><output class="cm-toast u-type-body-m"></output>'
+    const bar = main.querySelector('[data-component="titlebar"]')
+    bar.classList.add('cm-bar')
+    bar.querySelector('[data-slot="main-content-title"]')?.remove()
+    const overflowGroup = bar.querySelector('[data-block="titlebar-action-overflow"]')
+    // 日历固定展示三个操作，移除组件默认生成的更多按钮和重复菜单。
+    overflowGroup?.querySelector('[data-overflow-trigger]')?.remove()
+    overflowGroup?.querySelector('.tui-titlebar__overflow-menu')?.remove()
+    main.querySelector('[role="tabpanel"]').remove()
+    nowLine()
+    const area = main.querySelector('.cm-scroll')
+    if (area)
+      area.scrollTop = scroll ?? main.querySelector('.cm-hour').getBoundingClientRect().height * 8
+  }
+  function notice(text) {
+    const output = main.querySelector('output')
+    output.textContent = text
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => (output.textContent = ''), 2400)
+  }
+  function dialog(title, body, save = false) {
+    const box = main.querySelector('dialog')
+    box.innerHTML =
+      '<form class="u-type-body-m"><strong class="u-type-title-s">' +
+      escape(title) +
+      '</strong>' +
+      body +
+      '<footer>' +
+      button('close', save ? '取消' : '关闭') +
+      (save ? button('save', '保存', null, 'text', 'primary') : '') +
+      '</footer></form>'
+    const form = box.querySelector('form')
+    if (save) form.querySelector('[data-cal="save"]').type = 'submit'
+    box.showModal()
+    return form
+  }
+  function editor(shared) {
+    const fields = shared
+      ? ''
+      : '<label>所属日历<select name="owner">' +
+        sources.map((s) => '<option value="' + s.id + '">' + escape(s.label) + '</option>').join('') +
+        '</select></label><label>日期<input type="date" required name="day" value="' +
+        key(cursor) +
+        '"></label><label><input name="all" type="checkbox"> 全天</label><div class="cm-times"><label>开始<input name="start" type="time" required value="09:00"></label><label>结束<input name="end" type="time" required value="10:00"></label></div>'
+    const form = dialog(
+      shared ? '添加共享日历' : '新建日程',
+      '<label>' +
+        (shared ? '日历名称' : '日程标题') +
+        '<input name="title" maxlength="80" required autofocus></label>' +
+        fields +
+        '<span role="alert"></span>',
+      true
+    )
+    const f = form.elements
+    if (!shared)
+      f.all.onchange = () => {
+        f.start.disabled = f.end.disabled = f.all.checked
+      }
+    form.onsubmit = (e) => {
+      e.preventDefault()
+      const title = f.namedItem('title').value.trim()
+      const fail = (msg) => (form.querySelector('[role="alert"]').textContent = msg)
+      if (!title) return fail('请输入名称')
+      if (shared) {
+        if (sources.some((s) => s.label === title)) return fail('该日历已存在')
+        sources.push({ id: String(serial++), label: title, checked: true })
+      } else {
+        const start = f.all.checked ? null : f.start.valueAsNumber / 60000,
+          end = f.all.checked ? null : f.end.valueAsNumber / 60000
+        if (start !== null && end <= start) return fail('结束时间需晚于开始时间')
+        const owner = Number(f.owner.value)
+        find(owner).checked = true
+        cursor = date(f.day.value)
+        mini = first(cursor)
+        events.push({ title, start, end, owner, date: key(cursor), last: key(cursor) })
+      }
+      form.closest('dialog').close()
+      redraw()
+      render(shared)
+      if (shared) {
+        const nav = pane.querySelector('[data-menu-block]')
+        nav.scrollTop = nav.scrollHeight
+      } else if (!f.all.checked && mode !== '月') {
+        const area = main.querySelector('.cm-scroll'),
+          y =
+            (f.start.valueAsNumber / 3600000) *
+            main.querySelector('.cm-hour').getBoundingClientRect().height
+        if (y < area.scrollTop || y >= area.scrollTop + area.clientHeight) area.scrollTop = y
+      }
+      notice(shared ? '已添加共享日历' : '已创建日程')
+    }
+  }
+  main.onclick = (e) => {
+    const t = e.target.closest('button')
+    if (!t) return
+    const { cal, tab, jump, event } = t.dataset
+    if (event != null) {
+      const item = events[event]
+      return dialog(
+        item.title,
+        '<div>' +
+          item.date +
+          (item.last !== item.date ? ' 至 ' + item.last : '') +
+          '　' +
+          when(item) +
+          '</div><div>' +
+          escape(find(item.owner).label) +
+          '</div>'
+      )
+    }
+    if (tab || jump) {
+      mode = tab || '日'
+      if (jump) cursor = date(jump)
+      pageDate()
+      return
+    }
+    const action =
+      cal ||
+      (t.closest(
+        '[data-block="titlebar-action-overflow"],.tui-titlebar__pane-actions,.tui-titlebar__actions'
+      )
+        ? t.textContent.trim()
+        : '')
+    switch (action) {
+      case 'close':
+        main.querySelector('dialog').close()
+        break
+      case 'today':
+        page(0)
+        break
+      case 'prev':
+        page(-1)
+        break
+      case 'next':
+        page(1)
+        break
+      case 'refresh':
+        render(true)
+        notice('日程已刷新（离线模拟）')
+        break
+      case '共享日历':
+        editor(true)
+        break
+      case '日历':
+        page(0)
+        notice('已定位到今天')
+        break
+      case '日程安排助手':
+      case '安排助手':
+      case '提示':
+      case '提醒': {
+        const isTip = action === '提示' || action === '提醒'
+        const d = isTip ? new Date() : cursor
+        dialog(
+          action,
+          '<div>' +
+            full(d) +
+            ' · 本地日程</div>' +
+            (entries(d)
+              .map((item) => '<div>' + when(item) + '　' + escape(item.title) + '</div>')
+              .join('') || '暂无日程') +
+            '<div>' +
+            (isTip ? '离线模式下不发送通知' : '仅展示已勾选日历的占用时间') +
+            '</div>'
+        )
+      }
+    }
+  }
+  function pageDate() {
+    mini = first(cursor)
+    miniMonth()
+    render()
+  }
+  return {
+    open,
+    close,
+    options,
+    bindSidebar,
+    sidebarClick,
+    get active() {
+      return main.isConnected
+    }
+  }
 }
 
 Object.defineProperty(__exports,"createCalendar",{enumerable:true,get:()=>createCalendar});
 },
-76:(__exports,__require)=>{
-const sampleSchedules=__require(77)["sampleSchedules"];
+66:(__exports,__require)=>{
 
-async function loadSchedules(week,selected){
- return sampleSchedules(week,selected)
-}
 
-Object.defineProperty(__exports,"loadSchedules",{enumerable:true,get:()=>loadSchedules});
+
+Object.defineProperty(__exports,"createCalendarSources",{enumerable:true,get:()=>__require(67)["initialCalendars"]});
+Object.defineProperty(__exports,"loadSchedules",{enumerable:true,get:()=>__require(67)["sampleSchedules"]});
 },
-77:(__exports,__require)=>{
+67:(__exports,__require)=>{
 
-function sampleSchedules(week,selected){
- const rows=[
-  [1,0,'陕西代表处周计划',null,null,2],[3,3,'西安客户现场调研',null,null,2],
-  [1,0,'代表处晨会',540,600],[0,0,'整理重点项目周报',850,925],
-  [2,1,'Coremail 产品评审',600,690],[4,1,'A5-02 · 渠道沟通',900,960],
-  [3,2,'高新区客户拜访',570,660],[0,2,'需求跟进',810,870],
-  [5,3,'A5-06 · 解决方案交流',630,720],[2,3,'交付方案复审',930,1020],
-  [1,4,'陕西区经营分析会',540,630],[0,4,'本周工作复盘',960,1050],
-  [0,selected,'重点客户回访',720,780],[1,selected,'团队进度同步',480,525]
- ]
- return rows.map(([owner,day,title,start,end,span=1])=>({owner,date:week[day],title,start,end,last:week[day+span-1]}))
+function initialCalendars() {
+  return [
+    '我的日历',
+    '陕西代表处团队日历',
+    '产品评审日历',
+    '客户拜访排期',
+    '会议室 A5-02',
+    '会议室 A5-06',
+    '中国法定节假日'
+  ].map((label, id) => ({ id: String(id), label, checked: true }))
 }
 
+async function sampleSchedules(week, selected) {
+  const rows = [
+    [1, 0, '陕西代表处周计划', null, null, 2],
+    [3, 3, '西安客户现场调研', null, null, 2],
+    [1, 0, '代表处晨会', 540, 600],
+    [0, 0, '整理重点项目周报', 850, 925],
+    [2, 1, 'Coremail 产品评审', 600, 690],
+    [4, 1, 'A5-02 · 渠道沟通', 900, 960],
+    [3, 2, '高新区客户拜访', 570, 660],
+    [0, 2, '需求跟进', 810, 870],
+    [5, 3, 'A5-06 · 解决方案交流', 630, 720],
+    [2, 3, '交付方案复审', 930, 1020],
+    [1, 4, '陕西区经营分析会', 540, 630],
+    [0, 4, '本周工作复盘', 960, 1050],
+    [0, selected, '重点客户回访', 720, 780],
+    [1, selected, '团队进度同步', 480, 525]
+  ]
+  return rows.map(([owner, day, title, start, end, span = 1]) => ({
+    owner,
+    date: week[day],
+    title,
+    start,
+    end,
+    last: week[day + span - 1]
+  }))
+}
+
+Object.defineProperty(__exports,"initialCalendars",{enumerable:true,get:()=>initialCalendars});
 Object.defineProperty(__exports,"sampleSchedules",{enumerable:true,get:()=>sampleSchedules});
 },
-78:(__exports,__require)=>{
+68:(__exports,__require)=>{
 const render=__require(4)["renderHtmlComponent"];
-const sidebarNavMarkup=__require(68)["sidebarNavMarkup"];
+const sidebarNavMarkup=__require(34)["sidebarNavMarkup"];
 const esc=__require(56)["escape"];
+const createSettings=__require(69)["createSettings"];
 
 
 
 
-const TREE=[
- {id:'account',label:'账号',icon:'navigation/contacts',items:[
-  {id:'email-account',label:'电子邮件账号',desc:'管理已绑定邮箱账号与发件人信息'},
-  {id:'signature',label:'签名档',desc:'设置默认邮件签名与新建/回复附加策略'},
-  {id:'archive',label:'归档',desc:'配置本地归档目录与归档保留周期'},
-  {id:'auto-archive',label:'自动归档',desc:'按时间与文件夹规则自动整理历史邮件'}
- ]},
- {id:'general',label:'常规',icon:'action/settings',items:[
-  {id:'notify',label:'通知',desc:'新邮件桌面提醒、声音与免打扰时段'},
-  {id:'rtf',label:'RTF配置',desc:'富文本粘贴清理与默认编码格式偏好'}
- ]},
- {id:'mail',label:'邮件',icon:'primary-level/mail',items:[
-  {id:'send-receive',label:'收发邮件设置',desc:'同步频率、自动标为已读与正文摘要预览'},
-  {id:'rules',label:'来信分类',desc:'管理自动归类、标记与移动规则'},
-  {id:'font',label:'默认写信字体与格式',desc:'新建邮件时默认使用的字体、字号与段落样式'}
- ]},
- {id:'assistant',label:'邮件小助手',icon:'action/mark-important',items:[
-  {id:'assistant-account',label:'账号信息',desc:'查看邮件小助手关联账号与服务状态'}
- ]},
- {id:'help',label:'帮助反馈',icon:'navigation/recent',items:[
-  {id:'client-account',label:'客户端账号',desc:'查看客户端设备标识、反馈提交账号与日志状态'}
- ]},
- {id:'about',label:'关于',icon:'object/file',items:[
-  {id:'release-notes',label:'版本说明',desc:'当前客户端版本号与近期功能更新记录'},
-  {id:'privacy',label:'隐私协议',desc:'数据处理原则与本地离线演示说明'},
-  {id:'inventory',label:'信息清单',desc:'第三方组件与运行环境信息清单'}
- ]}
-]
 
-const prefs={
- primary:'account',
- secondary:'email-account',
- autoMarkRead:true,
- showPreview:true,
- autoSaveDraft:true,
- desktopNotify:true,
- autoArchive:false,
- rtfCleanPaste:true,
- signature:'鸿蒙电脑办公',
- defaultFont:'HarmonyOS Sans',
- defaultSize:'16px'
+// Keep edits across modal openings for the current session.
+const { tree, prefs } = createSettings()
+
+function settingRow(title, desc, control) {
+  return (
+    '<div class="settings-row"><div><strong data-typography-role="subtitle-m">' +
+    esc(title) +
+    '</strong><p data-typography-role="body-m">' +
+    esc(desc) +
+    '</p></div>' +
+    control +
+    '</div>'
+  )
 }
 
-function toggleRow(title,desc,key){
- return `<div class="settings-row"><div><strong data-typography-role="subtitle-m">${esc(title)}</strong><p data-typography-role="body-m">${esc(desc)}</p></div>${render('switch',{label:title,checked:prefs[key],extraAttrs:` data-setting="${key}"`})}</div>`
+function toggleRow(title, desc, key) {
+  return settingRow(
+    title,
+    desc,
+    render('switch', { label: title, checked: prefs[key], extraAttrs: ` data-setting="${key}"` })
+  )
 }
 
-function infoRow(title,desc,value){
- return `<div class="settings-row"><div><strong data-typography-role="subtitle-m">${esc(title)}</strong><p data-typography-role="body-m">${esc(desc)}</p></div><span data-typography-role="body-l">${esc(value)}</span></div>`
+function infoRow(title, desc, value) {
+  return settingRow(title, desc, '<span data-typography-role="body-l">' + esc(value) + '</span>')
 }
 
-function detailMarkup(secId,account){
- switch(secId){
-  case 'email-account':
-   return `<div class="settings-card">${infoRow('当前邮箱账号','用于收发邮件与同步日历日程',account)}${infoRow('显示名称','收件人看到的默认发件人名称','赵博海')}${infoRow('运行模式','当前为离线原型演示环境','本地离线数据')}</div>`
-  case 'signature':
-   return `<div class="settings-card">${infoRow('默认签名档','新建邮件时自动附加的签名内容',prefs.signature)}${toggleRow('新建邮件自动附加签名','仅影响后续新建邮件草稿','autoSaveDraft')}</div>`
-  case 'archive':
-   return `<div class="settings-card">${infoRow('本地归档目录','已归档邮件默认存放位置','本地邮箱 / 归档')}${infoRow('保留策略','超出保留期的邮件可手动归档','永久保留')}</div>`
-  case 'auto-archive':
-   return `<div class="settings-card">${toggleRow('启用自动归档','每月自动将超过 90 天的已读邮件移入归档','autoArchive')}${infoRow('归档触发频率','离线演示环境仅保存开关状态','每月初')}</div>`
-  case 'notify':
-   return `<div class="settings-card">${toggleRow('新邮件桌面通知','收到新邮件时在系统通知中心提醒','desktopNotify')}</div>`
-  case 'rtf':
-   return `<div class="settings-card">${toggleRow('粘贴时清理多余富文本格式','粘贴外部内容时保留清晰排版并移除冗余样式','rtfCleanPaste')}${infoRow('默认正文格式','推荐保持 HTML 富文本模式','HTML')}</div>`
-  case 'send-receive':
-   return `<div class="settings-card">${toggleRow('切换邮件自动标为已读','在阅读窗格打开未读邮件后立即更新状态','autoMarkRead')}${toggleRow('显示正文摘要预览','在邮件列表中展示单行正文摘要','showPreview')}</div>`
-  case 'rules':
-   return `<div class="settings-card">${infoRow('周报自动归类','主题包含「周报」时标记为已整理','已启用（演示）')}${infoRow('客户回访高优先级','来自重点客户域名的邮件自动星标','已启用（演示）')}</div>`
-  case 'font':
-   return `<div class="settings-card">${infoRow('默认字体','新建邮件正文初始字体',prefs.defaultFont)}${infoRow('默认字号','新建邮件正文初始字号',prefs.defaultSize)}</div>`
-  case 'assistant-account':
-   return `<div class="settings-card">${infoRow('绑定账号','邮件小助手当前关联的邮箱账号',account)}${infoRow('服务状态','离线原型环境未连接远端助手服务','离线演示')}</div>`
-  case 'client-account':
-   return `<div class="settings-card">${infoRow('登录账号','提交问题反馈时默认附带的联系人',account)}${infoRow('诊断日志','默认仅保留本地控制台记录','仅本地')}</div>`
-  case 'release-notes':
-   return `<div class="settings-card">${infoRow('当前版本','HarmonyOS PC Coremail 离线原型','v0.1.1')}${infoRow('最近更新','支持三栏设置中心、日程卡片与收起侧栏防遮挡','2026-12')}</div>`
-  case 'privacy':
-   return `<div class="settings-card">${infoRow('数据存储','所有邮件、草稿与日程仅在本地内存中演示','不会上传')}${infoRow('网络访问','离线 HTML 原型不发起外部网络请求','零外联')}</div>`
-  case 'inventory':
-   return `<div class="settings-card">${infoRow('组件库','@text-to-ui/components-html','49 个动态组件')}${infoRow('运行方式','双击离线 HTML 直接运行','无需服务器')}</div>`
-  default:
-   return ''
- }
+function card(...rows) {
+  return '<div class="settings-card">' + rows.join('') + '</div>'
 }
 
-function openSettingsModal(doc,account='zhaobohai@huawei.com'){
- doc.getElementById('settings-layer')?.closest('[data-overlay-id]')?.remove()
- const template=doc.createElement('template')
- template.innerHTML=render('semi-modal',{id:'settings-layer',title:'设置中心',size:'xl',mode:'modal',open:true})
- const layer=template.content.querySelector('[data-overlay-id]')
- const dialog=layer.querySelector('[role=dialog]')
- dialog.id='settings-layer'
- dialog.removeAttribute('onkeydown')
- dialog.removeAttribute('aria-describedby')
- dialog.removeAttribute('aria-labelledby')
- dialog.setAttribute('aria-label','设置中心')
- const t1=render('titlebar',{layout:'three-column',segmentRole:'primary-navigation',size:'medium',label:'设置中心',showLogo:true,showWindowControls:false})
- const t2=render('titlebar',{layout:'three-column',segmentRole:'secondary-pane',size:'medium',paneTitle:'',showLogo:false,showWindowControls:false})
- const t3=render('titlebar',{layout:'three-column',segmentRole:'final-pane',size:'medium',showLogo:false,showWindowControls:true})
- const draw=()=>{
-  const group=TREE.find(g=>g.id===prefs.primary)||TREE[0]
-  const activeItem=group.items.find(it=>it.id===prefs.secondary)||group.items[0]
-  prefs.secondary=activeItem.id
-  const primaryNav=sidebarNavMarkup({
-   ariaLabel:'设置主分类',
-   items:TREE.map(g=>({label:g.label,icon:g.icon,selected:g.id===group.id}))
+function detailMarkup(secId, account) {
+  switch (secId) {
+    case 'email-account':
+      return card(
+        infoRow('当前邮箱账号', '用于收发邮件与同步日历日程', account),
+        infoRow('显示名称', '收件人看到的默认发件人名称', '赵博海'),
+        infoRow('运行模式', '当前为离线原型演示环境', '本地离线数据')
+      )
+    case 'signature':
+      return card(
+        infoRow('默认签名档', '新建邮件时自动附加的签名内容', prefs.signature),
+        toggleRow('新建邮件自动附加签名', '仅影响后续新建邮件草稿', 'autoSaveDraft')
+      )
+    case 'archive':
+      return card(
+        infoRow('本地归档目录', '已归档邮件默认存放位置', '本地邮箱 / 归档'),
+        infoRow('保留策略', '超出保留期的邮件可手动归档', '永久保留')
+      )
+    case 'auto-archive':
+      return card(
+        toggleRow('启用自动归档', '每月自动将超过 90 天的已读邮件移入归档', 'autoArchive'),
+        infoRow('归档触发频率', '离线演示环境仅保存开关状态', '每月初')
+      )
+    case 'notify':
+      return card(toggleRow('新邮件桌面通知', '收到新邮件时在系统通知中心提醒', 'desktopNotify'))
+    case 'rtf':
+      return card(
+        toggleRow(
+          '粘贴时清理多余富文本格式',
+          '粘贴外部内容时保留清晰排版并移除冗余样式',
+          'rtfCleanPaste'
+        ),
+        infoRow('默认正文格式', '推荐保持 HTML 富文本模式', 'HTML')
+      )
+    case 'send-receive':
+      return card(
+        toggleRow('切换邮件自动标为已读', '在阅读窗格打开未读邮件后立即更新状态', 'autoMarkRead'),
+        toggleRow('显示正文摘要预览', '在邮件列表中展示单行正文摘要', 'showPreview')
+      )
+    case 'rules':
+      return card(
+        infoRow('周报自动归类', '主题包含「周报」时标记为已整理', '已启用（演示）'),
+        infoRow('客户回访高优先级', '来自重点客户域名的邮件自动星标', '已启用（演示）')
+      )
+    case 'font':
+      return card(
+        infoRow('默认字体', '新建邮件正文初始字体', prefs.defaultFont),
+        infoRow('默认字号', '新建邮件正文初始字号', prefs.defaultSize)
+      )
+    case 'assistant-account':
+      return card(
+        infoRow('绑定账号', '邮件小助手当前关联的邮箱账号', account),
+        infoRow('服务状态', '离线原型环境未连接远端助手服务', '离线演示')
+      )
+    case 'client-account':
+      return card(
+        infoRow('登录账号', '提交问题反馈时默认附带的联系人', account),
+        infoRow('诊断日志', '默认仅保留本地控制台记录', '仅本地')
+      )
+    case 'release-notes':
+      return card(
+        infoRow('当前版本', 'HarmonyOS PC Coremail 离线原型', 'v0.1.1'),
+        infoRow('最近更新', '支持三栏设置中心、日程卡片与收起侧栏防遮挡', '2026-12')
+      )
+    case 'privacy':
+      return card(
+        infoRow('数据存储', '所有邮件、草稿与日程仅在本地内存中演示', '不会上传'),
+        infoRow('网络访问', '离线 HTML 原型不发起外部网络请求', '零外联')
+      )
+    case 'inventory':
+      return card(
+        infoRow('组件库', '@text-to-ui/components-html', '49 个动态组件'),
+        infoRow('运行方式', '双击离线 HTML 直接运行', '无需服务器')
+      )
+    default:
+      return ''
+  }
+}
+
+function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
+  doc.getElementById('settings-layer')?.closest('[data-overlay-id]')?.remove()
+  const template = doc.createElement('template')
+  template.innerHTML = render('semi-modal', {
+    id: 'settings-layer',
+    title: '设置中心',
+    size: 'xl',
+    mode: 'modal',
+    open: true
   })
-  const secondaryNav=sidebarNavMarkup({
-   ariaLabel:'设置二级分类',
-   showIcon:false,
-   items:group.items.map(it=>({label:it.label,selected:it.id===activeItem.id}))
+  const layer = template.content.querySelector('[data-overlay-id]')
+  const dialog = layer.querySelector('[role=dialog]')
+  dialog.id = 'settings-layer'
+  dialog.removeAttribute('onkeydown')
+  dialog.removeAttribute('aria-describedby')
+  dialog.removeAttribute('aria-labelledby')
+  dialog.setAttribute('aria-label', '设置中心')
+  const t1 = render('titlebar', {
+    layout: 'three-column',
+    segmentRole: 'primary-navigation',
+    size: 'medium',
+    label: '设置中心',
+    showLogo: true,
+    showWindowControls: false
   })
-  dialog.innerHTML=`<div class="settings-window">
+  const t2 = render('titlebar', {
+    layout: 'three-column',
+    segmentRole: 'secondary-pane',
+    size: 'medium',
+    paneTitle: '',
+    showLogo: false,
+    showWindowControls: false
+  })
+  const t3 = render('titlebar', {
+    layout: 'three-column',
+    segmentRole: 'final-pane',
+    size: 'medium',
+    showLogo: false,
+    showWindowControls: true
+  })
+  const draw = () => {
+    const group = tree.find((g) => g.id === prefs.primary) || tree[0]
+    const activeItem = group.items.find((it) => it.id === prefs.secondary) || group.items[0]
+    prefs.secondary = activeItem.id
+    const primaryNav = sidebarNavMarkup({
+      ariaLabel: '设置主分类',
+      items: tree.map((g) => ({ label: g.label, icon: g.icon, selected: g.id === group.id }))
+    })
+    const secondaryNav = sidebarNavMarkup({
+      ariaLabel: '设置二级分类',
+      showIcon: false,
+      items: group.items.map((it) => ({ label: it.label, selected: it.id === activeItem.id }))
+    })
+    dialog.innerHTML = `<div class="settings-window">
    <header class="settings-window__titlebar">
     <div class="settings-tb-col settings-tb-col--1">${t1}</div>
     <div class="settings-tb-col settings-tb-col--2">${t2}</div>
@@ -8267,61 +8833,163 @@ function openSettingsModal(doc,account='zhaobohai@huawei.com'){
     <aside class="settings-col settings-col--secondary" data-settings-secondary>${secondaryNav}</aside>
     <section class="settings-col settings-col--detail">
      <div class="settings-pane__head"><h2 data-typography-role="title-s">${esc(activeItem.label)}</h2><p data-typography-role="body-m">${esc(activeItem.desc)}</p></div>
-     ${detailMarkup(activeItem.id,account)}
+     ${detailMarkup(activeItem.id, account)}
     </section>
    </div>
   </div>`
-  dialog.querySelectorAll('.settings-tb-col--1 [data-slot="logo"]').forEach(el=>{el.remove()})
-  dialog.querySelectorAll('.settings-tb-col--2 [data-slot="secondary-pane-title"]').forEach(el=>{el.textContent=''})
- }
- const close=()=>{
-  doc.removeEventListener('keydown',onKey)
-  layer.remove()
- }
- const onKey=e=>{
-  if(e.key==='Escape')close()
- }
- layer.addEventListener('click',e=>{
-  if(e.target===layer||e.target.closest('[data-settings-close]')||e.target.closest('[data-action="close"]')||e.target.closest('button[aria-label="关闭"]')){
-   close()
-   return
+    dialog.querySelectorAll('.settings-tb-col--1 [data-slot="logo"]').forEach((el) => {
+      el.remove()
+    })
+    dialog.querySelectorAll('.settings-tb-col--2 [data-slot="secondary-pane-title"]').forEach((el) => {
+      el.textContent = ''
+    })
   }
-  const pItem=e.target.closest('[data-settings-primary] .tui-sidebar-item')
-  if(pItem){
-   const idx=[...dialog.querySelectorAll('[data-settings-primary] .tui-sidebar-item')].indexOf(pItem)
-   if(TREE[idx]){
-    prefs.primary=TREE[idx].id
-    prefs.secondary=TREE[idx].items[0].id
-    draw()
-   }
-   return
+  const close = () => {
+    doc.removeEventListener('keydown', onKey)
+    layer.remove()
   }
-  const sItem=e.target.closest('[data-settings-secondary] .tui-sidebar-item')
-  if(sItem){
-   const group=TREE.find(g=>g.id===prefs.primary)||TREE[0]
-   const idx=[...dialog.querySelectorAll('[data-settings-secondary] .tui-sidebar-item')].indexOf(sItem)
-   if(group.items[idx]){
-    prefs.secondary=group.items[idx].id
-    draw()
-   }
+  const onKey = (e) => {
+    if (e.key === 'Escape') close()
   }
- })
- layer.addEventListener('change',e=>{
-  const input=e.target.closest('input[data-setting]')
-  if(input)prefs[input.dataset.setting]=Boolean(input.checked)
- })
- doc.addEventListener('keydown',onKey)
- draw()
- doc.body.append(layer)
+  layer.addEventListener('click', (e) => {
+    if (
+      e.target === layer ||
+      e.target.closest('[data-settings-close]') ||
+      e.target.closest('[data-action="close"]') ||
+      e.target.closest('button[aria-label="关闭"]')
+    ) {
+      close()
+      return
+    }
+    const pItem = e.target.closest('[data-settings-primary] .tui-sidebar-item')
+    if (pItem) {
+      const idx = [...dialog.querySelectorAll('[data-settings-primary] .tui-sidebar-item')].indexOf(
+        pItem
+      )
+      if (tree[idx]) {
+        prefs.primary = tree[idx].id
+        prefs.secondary = tree[idx].items[0].id
+        draw()
+      }
+      return
+    }
+    const sItem = e.target.closest('[data-settings-secondary] .tui-sidebar-item')
+    if (sItem) {
+      const group = tree.find((g) => g.id === prefs.primary) || tree[0]
+      const idx = [...dialog.querySelectorAll('[data-settings-secondary] .tui-sidebar-item')].indexOf(
+        sItem
+      )
+      if (group.items[idx]) {
+        prefs.secondary = group.items[idx].id
+        draw()
+      }
+    }
+  })
+  layer.addEventListener('change', (e) => {
+    const input = e.target.closest('input[data-setting]')
+    if (input) prefs[input.dataset.setting] = Boolean(input.checked)
+  })
+  doc.addEventListener('keydown', onKey)
+  draw()
+  doc.body.append(layer)
 }
 
 Object.defineProperty(__exports,"openSettingsModal",{enumerable:true,get:()=>openSettingsModal});
 },
-79:(__exports,__require)=>{
-const togglePanel=__require(80)["togglePanel"];
-const renderIconButtonGroup=__require(81)["renderIconButtonGroup"];
-const bindSearch=__require(83)["bindSearch"];
-const renderGroupedMailList=__require(84)["renderGroupedMailList"];
+69:(__exports,__require)=>{
+const settingsTree=__require(70)["settingsTree"];
+const defaultPreferences=__require(70)["defaultPreferences"];
+
+
+function createSettings() {
+  return { tree: settingsTree, prefs: { ...defaultPreferences } }
+}
+
+Object.defineProperty(__exports,"createSettings",{enumerable:true,get:()=>createSettings});
+},
+70:(__exports,__require)=>{
+
+const settingsTree = [
+  {
+    id: 'account',
+    label: '账号',
+    icon: 'navigation/contacts',
+    items: [
+      { id: 'email-account', label: '电子邮件账号', desc: '管理已绑定邮箱账号与发件人信息' },
+      { id: 'signature', label: '签名档', desc: '设置默认邮件签名与新建/回复附加策略' },
+      { id: 'archive', label: '归档', desc: '配置本地归档目录与归档保留周期' },
+      { id: 'auto-archive', label: '自动归档', desc: '按时间与文件夹规则自动整理历史邮件' }
+    ]
+  },
+  {
+    id: 'general',
+    label: '常规',
+    icon: 'action/settings',
+    items: [
+      { id: 'notify', label: '通知', desc: '新邮件桌面提醒、声音与免打扰时段' },
+      { id: 'rtf', label: 'RTF配置', desc: '富文本粘贴清理与默认编码格式偏好' }
+    ]
+  },
+  {
+    id: 'mail',
+    label: '邮件',
+    icon: 'primary-level/mail',
+    items: [
+      { id: 'send-receive', label: '收发邮件设置', desc: '同步频率、自动标为已读与正文摘要预览' },
+      { id: 'rules', label: '来信分类', desc: '管理自动归类、标记与移动规则' },
+      { id: 'font', label: '默认写信字体与格式', desc: '新建邮件时默认使用的字体、字号与段落样式' }
+    ]
+  },
+  {
+    id: 'assistant',
+    label: '邮件小助手',
+    icon: 'action/mark-important',
+    items: [{ id: 'assistant-account', label: '账号信息', desc: '查看邮件小助手关联账号与服务状态' }]
+  },
+  {
+    id: 'help',
+    label: '帮助反馈',
+    icon: 'navigation/recent',
+    items: [
+      { id: 'client-account', label: '客户端账号', desc: '查看客户端设备标识、反馈提交账号与日志状态' }
+    ]
+  },
+  {
+    id: 'about',
+    label: '关于',
+    icon: 'object/file',
+    items: [
+      { id: 'release-notes', label: '版本说明', desc: '当前客户端版本号与近期功能更新记录' },
+      { id: 'privacy', label: '隐私协议', desc: '数据处理原则与本地离线演示说明' },
+      { id: 'inventory', label: '信息清单', desc: '第三方组件与运行环境信息清单' }
+    ]
+  }
+]
+
+const defaultPreferences = {
+  primary: 'account',
+  secondary: 'email-account',
+  autoMarkRead: true,
+  showPreview: true,
+  autoSaveDraft: true,
+  desktopNotify: true,
+  autoArchive: false,
+  rtfCleanPaste: true,
+  signature: '鸿蒙电脑办公',
+  defaultFont: 'HarmonyOS Sans',
+  defaultSize: '16px'
+}
+
+Object.defineProperty(__exports,"settingsTree",{enumerable:true,get:()=>settingsTree});
+Object.defineProperty(__exports,"defaultPreferences",{enumerable:true,get:()=>defaultPreferences});
+},
+71:(__exports,__require)=>{
+const groupMessages=__require(57)["groupMessages"];
+const messageCounts=__require(57)["messageCounts"];
+const togglePanel=__require(72)["togglePanel"];
+const renderIconButtonGroup=__require(73)["renderIconButtonGroup"];
+const bindSearch=__require(74)["bindSearch"];
+const renderGroupedMailList=__require(75)["renderGroupedMailList"];
 const bindPatternPaneResizers=__require(53)["bindPatternPaneResizers"];
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
 const filters=__require(56)["filters"];
@@ -8338,111 +9006,210 @@ const escape=__require(56)["escape"];
 
 
 
-function mount(host,{renderComponent}){
-const doc=host.ownerDocument,off=bindPatternPaneResizers(doc),closed=new Set()
-const tool=(id,label,icon)=>'<span data-tool="'+escape(id)+'">'+renderComponent('button',{label,icon},'toolbar-action')+'</span>'
-const search=bindSearch(host,renderComponent,tool)
-let refreshTimer,progress=null
-function renderStatus(rows){
- const footer=host.querySelector('.mail-status')
- if(!footer)return
- if(progress===null){
-  footer.textContent=rows.length+' 封邮件，'+rows.filter(m=>m.unread).length+' 封未读'
-  return
- }
- footer.innerHTML='<div class="receive-progress">'+renderHtmlComponent('progress',{value:progress})+'</div>正在收信'
- footer.querySelector('[role="progressbar"]').setAttribute('aria-label','正在收信')
-}
-function refresh(){
- clearInterval(refreshTimer)
- progress=0
- choose({suggest:false})
- const start=performance.now()
- refreshTimer=setInterval(()=>{
-  progress=Math.min(100,Math.round((performance.now()-start)/14))
-  if(performance.now()-start>=1500){
-   clearInterval(refreshTimer)
-   progress=null
+
+function mount(host, { renderComponent }) {
+  const doc = host.ownerDocument,
+    off = bindPatternPaneResizers(doc),
+    closed = new Set()
+  const tool = (id, label, icon) =>
+    '<span data-tool="' +
+    escape(id) +
+    '">' +
+    renderComponent('button', { label, icon }, 'toolbar-action') +
+    '</span>'
+  const search = bindSearch(host, renderComponent, tool)
+  let refreshTimer,
+    progress = null
+  function renderStatus(rows) {
+    const footer = host.querySelector('.mail-status')
+    if (!footer) return
+    if (progress === null) {
+      const { total, unread } = messageCounts(rows)
+      footer.textContent = total + ' 封邮件，' + unread + ' 封未读'
+      return
+    }
+    footer.innerHTML =
+      '<div class="receive-progress">' +
+      renderHtmlComponent('progress', { value: progress }) +
+      '</div>正在收信'
+    footer.querySelector('[role="progressbar"]').setAttribute('aria-label', '正在收信')
   }
-  renderStatus(visible())
- },70)
-}
-const stop=watch(s=>{
-const rows=visible(),multi=s.multi
-const groups=['今天','本周','上周'].map((title,i)=>({id:'g'+i,title,filled:true,expanded:!closed.has('grouped-mail-g'+i),items:rows.filter(m=>m.group===title)})).filter(g=>g.items.length)
-if(s.query.includes('李东')&&s.query.includes('上周')){
-groups.splice(0,groups.length,...['需要确认或跟进','其他相关邮件'].map((title,i)=>({id:'r'+i,title,filled:true,expanded:!closed.has('grouped-mail-r'+i),items:rows.filter(m=>i?!m.status:m.status)})).filter(g=>g.items.length))
-}
-const heading=(s.query||s.sender||s.subject||s.scope!=='所有文件夹')?'搜索结果':s.folder
-if(['设置','日历'].includes(s.folder)&&!s.query&&s.scope==='所有文件夹'){host.innerHTML='<h2 data-typography-role="title-s">'+s.folder+'</h2><p>'+(s.folder==='日历'?'今天 · 1 项日程':'账号信息')+'</p>';return}
-if(s.folder==='联系人'&&!s.query&&s.scope==='所有文件夹'){host.innerHTML='<h2 data-typography-role="title-s">通讯录</h2><p>最近联系人</p>';return}
-const actions=renderIconButtonGroup({size:'standard',ariaLabel:'邮件列表操作',items:[
-{id:'refresh',label:'刷新',icon:'action/refresh'},
-{id:'multi',label:multi?'取消多选':'多选',icon:'action/multi-select'},
-{id:'filter',label:'筛选',icon:'action/filter'},
-{id:'sort',label:s.reverse?'从旧到新':'从新到旧',icon:'action/sort-ascending'}]})
-const count=s.checked.size
-const all=multi?renderHtmlComponent('checkbox',{label:'',description:'',ariaLabel:'全选',checked:rows.length>0&&count===rows.length,disabled:!rows.length}):''
-const title=multi?'已选择 '+count+' 封':escape(heading)
-let html=search.panel(s,rows)+'<div class="mail-line"><div class="mail-heading">'+all+'<strong data-typography-role="title-s">'+title+'</strong></div>'+actions+'<div class="filter-panel" hidden>'+renderHtmlComponent('dropdown-menu',{panelOnly:true,items:filters,selectedValue:s.filter})+'</div></div>'
-if(s.reverse)groups.reverse()
-html+=rows.length?renderGroupedMailList({groups,selectedId:s.id,multiSelect:multi,checkedIds:s.checked}):'<p>没有匹配的邮件</p>'
-const scrollTop=host.querySelector('.mail-scroll')?.scrollTop||0
-host.innerHTML='<div class="mail-scroll">'+html+'</div><footer class="mail-status" role="status" data-typography-role="body-m"></footer>'
-host.querySelector('.mail-scroll').scrollTop=scrollTop
-renderStatus(rows)
-host.querySelector('[data-action="multi"]').setAttribute('aria-pressed',String(multi))
-if(multi){
- const input=host.querySelector('.mail-heading input')
- input.indeterminate=count>0&&count<rows.length
- input.setAttribute('aria-label','全选')
- for(const card of host.querySelectorAll('[data-message-id]')){
-  const box=card.querySelector('input[type="checkbox"]')
-  box.setAttribute('aria-label','选择 '+card.querySelector('strong').textContent)
- }
-}
-const filter=host.querySelector('[data-action="filter"]')
-filter.setAttribute('aria-haspopup','menu')
-filter.setAttribute('aria-expanded','false')
-})
-function click(e){
-const disclosure=e.target.closest('[aria-controls][data-component="accordion"]')
-if(disclosure){const id=disclosure.getAttribute('aria-controls');if(disclosure.getAttribute('aria-expanded')==='true')closed.add(id);else closed.delete(id);return}
-if(e.target.closest('.mail-heading label')){
- if(e.target.matches('input'))update({checked:new Set(e.target.checked?visible().map(m=>m.id):[])})
- return
-}
-if(e.target.closest('label')&&!e.target.matches('input'))return
-const id=e.target.closest('[data-message-id]')?.dataset.messageId
-if(id){if(state.multi){const set=new Set(state.checked);if(set.has(id))set.delete(id);else set.add(id);update({checked:set})}
-else {const m=state.rows.find(m=>m.id===id);if(m.folder==='草稿箱'){update({id,editor:m.draft});return}m.unread=false;update({id,suggest:false,threadOpen:false})}}
-const action=e.target.closest('.mail-line [data-action]')?.dataset.action
-if(action==='refresh')refresh()
-if(action==='sort')update({reverse:!state.reverse})
-if(action==='filter'){
- e.stopPropagation()
- const panel=host.querySelector('.filter-panel')
- togglePanel(e.target.closest('button'),panel)
-}
-const option=e.target.closest('.filter-panel [role="menuitem"]')
-if(option)choose({filter:option.textContent.trim(),checked:new Set(),suggest:false,advanced:false})
-if(action==='multi')update({multi:!state.multi,checked:new Set()})
-}
-function dismiss(e){
- if(e.type==='keydown'?e.key!=='Escape':e.target.closest('.filter-panel,[data-action="filter"]'))return
- const panel=host.querySelector('.filter-panel')
- if(panel){panel.hidden=true;host.querySelector('[data-action="filter"]').setAttribute('aria-expanded','false')}
-}
-doc.addEventListener('pointerdown',dismiss,true)
-doc.addEventListener('keydown',dismiss)
-host.onclick=click
-host.onkeydown=e=>{if(e.target.matches('[data-message-id]')&&['Enter',' '].includes(e.key)){e.preventDefault();click(e)}}
-return ()=>{clearInterval(refreshTimer);doc.removeEventListener('pointerdown',dismiss,true);doc.removeEventListener('keydown',dismiss);off();stop();search.dispose()}
+  function refresh() {
+    clearInterval(refreshTimer)
+    progress = 0
+    choose({ suggest: false })
+    const start = performance.now()
+    refreshTimer = setInterval(() => {
+      progress = Math.min(100, Math.round((performance.now() - start) / 14))
+      if (performance.now() - start >= 1500) {
+        clearInterval(refreshTimer)
+        progress = null
+      }
+      renderStatus(visible())
+    }, 70)
+  }
+  const stop = watch((s) => {
+    const rows = visible(),
+      multi = s.multi
+    const groups = groupMessages(rows, s.query).map((group) => ({
+      ...group,
+      filled: true,
+      expanded: !closed.has('grouped-mail-' + group.id)
+    }))
+    const heading = s.query || s.sender || s.subject || s.scope !== '所有文件夹' ? '搜索结果' : s.folder
+    if (['设置', '日历'].includes(s.folder) && !s.query && s.scope === '所有文件夹') {
+      host.innerHTML =
+        '<h2 data-typography-role="title-s">' +
+        s.folder +
+        '</h2><p>' +
+        (s.folder === '日历' ? '今天 · 1 项日程' : '账号信息') +
+        '</p>'
+      return
+    }
+    if (s.folder === '联系人' && !s.query && s.scope === '所有文件夹') {
+      host.innerHTML = '<h2 data-typography-role="title-s">通讯录</h2><p>最近联系人</p>'
+      return
+    }
+    const actions = renderIconButtonGroup({
+      size: 'standard',
+      ariaLabel: '邮件列表操作',
+      items: [
+        { id: 'refresh', label: '刷新', icon: 'action/refresh' },
+        { id: 'multi', label: multi ? '取消多选' : '多选', icon: 'action/multi-select' },
+        { id: 'filter', label: '筛选', icon: 'action/filter' },
+        { id: 'sort', label: s.reverse ? '从旧到新' : '从新到旧', icon: 'action/sort-ascending' }
+      ]
+    })
+    const count = s.checked.size
+    const all = multi
+      ? renderHtmlComponent('checkbox', {
+          label: '',
+          description: '',
+          ariaLabel: '全选',
+          checked: rows.length > 0 && count === rows.length,
+          disabled: !rows.length
+        })
+      : ''
+    const title = multi ? '已选择 ' + count + ' 封' : escape(heading)
+    let html =
+      search.panel(s, rows) +
+      '<div class="mail-line"><div class="mail-heading">' +
+      all +
+      '<strong data-typography-role="title-s">' +
+      title +
+      '</strong></div>' +
+      actions +
+      '<div class="filter-panel" hidden>' +
+      renderHtmlComponent('dropdown-menu', {
+        panelOnly: true,
+        items: filters,
+        selectedValue: s.filter
+      }) +
+      '</div></div>'
+    if (s.reverse) groups.reverse()
+    html += rows.length
+      ? renderGroupedMailList({ groups, selectedId: s.id, multiSelect: multi, checkedIds: s.checked })
+      : '<p>没有匹配的邮件</p>'
+    const scrollTop = host.querySelector('.mail-scroll')?.scrollTop || 0
+    host.innerHTML =
+      '<div class="mail-scroll">' +
+      html +
+      '</div><footer class="mail-status" role="status" data-typography-role="body-m"></footer>'
+    host.querySelector('.mail-scroll').scrollTop = scrollTop
+    renderStatus(rows)
+    host.querySelector('[data-action="multi"]').setAttribute('aria-pressed', String(multi))
+    if (multi) {
+      const input = host.querySelector('.mail-heading input')
+      input.indeterminate = count > 0 && count < rows.length
+      input.setAttribute('aria-label', '全选')
+      for (const card of host.querySelectorAll('[data-message-id]')) {
+        const box = card.querySelector('input[type="checkbox"]')
+        box.setAttribute('aria-label', '选择 ' + card.querySelector('strong').textContent)
+      }
+    }
+    const filter = host.querySelector('[data-action="filter"]')
+    filter.setAttribute('aria-haspopup', 'menu')
+    filter.setAttribute('aria-expanded', 'false')
+  })
+  function click(e) {
+    const disclosure = e.target.closest('[aria-controls][data-component="accordion"]')
+    if (disclosure) {
+      const id = disclosure.getAttribute('aria-controls')
+      if (disclosure.getAttribute('aria-expanded') === 'true') closed.add(id)
+      else closed.delete(id)
+      return
+    }
+    if (e.target.closest('.mail-heading label')) {
+      if (e.target.matches('input'))
+        update({ checked: new Set(e.target.checked ? visible().map((m) => m.id) : []) })
+      return
+    }
+    if (e.target.closest('label') && !e.target.matches('input')) return
+    const id = e.target.closest('[data-message-id]')?.dataset.messageId
+    if (id) {
+      if (state.multi) {
+        const set = new Set(state.checked)
+        if (set.has(id)) set.delete(id)
+        else set.add(id)
+        update({ checked: set })
+      } else {
+        const m = state.rows.find((m) => m.id === id)
+        if (m.folder === '草稿箱') {
+          update({ id, editor: m.draft })
+          return
+        }
+        m.unread = false
+        update({ id, suggest: false, threadOpen: false })
+      }
+    }
+    const action = e.target.closest('.mail-line [data-action]')?.dataset.action
+    if (action === 'refresh') refresh()
+    if (action === 'sort') update({ reverse: !state.reverse })
+    if (action === 'filter') {
+      e.stopPropagation()
+      const panel = host.querySelector('.filter-panel')
+      togglePanel(e.target.closest('button'), panel)
+    }
+    const option = e.target.closest('.filter-panel [role="menuitem"]')
+    if (option)
+      choose({ filter: option.textContent.trim(), checked: new Set(), suggest: false, advanced: false })
+    if (action === 'multi') update({ multi: !state.multi, checked: new Set() })
+  }
+  function dismiss(e) {
+    if (
+      e.type === 'keydown'
+        ? e.key !== 'Escape'
+        : e.target.closest('.filter-panel,[data-action="filter"]')
+    )
+      return
+    const panel = host.querySelector('.filter-panel')
+    if (panel) {
+      panel.hidden = true
+      host.querySelector('[data-action="filter"]').setAttribute('aria-expanded', 'false')
+    }
+  }
+  doc.addEventListener('pointerdown', dismiss, true)
+  doc.addEventListener('keydown', dismiss)
+  host.onclick = click
+  host.onkeydown = (e) => {
+    if (e.target.matches('[data-message-id]') && ['Enter', ' '].includes(e.key)) {
+      e.preventDefault()
+      click(e)
+    }
+  }
+  return () => {
+    clearInterval(refreshTimer)
+    doc.removeEventListener('pointerdown', dismiss, true)
+    doc.removeEventListener('keydown', dismiss)
+    off()
+    stop()
+    search.dispose()
+  }
 }
 
 Object.defineProperty(__exports,"mount",{enumerable:true,get:()=>mount});
 },
-80:(__exports,__require)=>{
+72:(__exports,__require)=>{
 
 // Standalone panels share the same open-menu state as the built-in triggers.
 function togglePanel(trigger,panel){
@@ -8483,9 +9250,9 @@ function fitMenu(panel,host){
 Object.defineProperty(__exports,"togglePanel",{enumerable:true,get:()=>togglePanel});
 Object.defineProperty(__exports,"fitMenu",{enumerable:true,get:()=>fitMenu});
 },
-81:(__exports,__require)=>{
-const renderButton=__require(82)["renderButton"];
-const escapeHtml=__require(66)["escapeHtml"];
+73:(__exports,__require)=>{
+const renderButton=__require(15)["renderButton"];
+const escapeHtml=__require(9)["escapeHtml"];
 
 
 
@@ -8539,13 +9306,7 @@ function renderIconButtonGroup({
 Object.defineProperty(__exports,"DEFAULT_ICON_BUTTON_GROUP_ITEMS",{enumerable:true,get:()=>DEFAULT_ICON_BUTTON_GROUP_ITEMS});
 Object.defineProperty(__exports,"renderIconButtonGroup",{enumerable:true,get:()=>renderIconButtonGroup});
 },
-82:(__exports,__require)=>{
-
-
-
-for(const k of Object.keys(__require(15)))if(k!=='default')Object.defineProperty(__exports,k,{enumerable:true,get:()=>__require(15)[k]});
-},
-83:(__exports,__require)=>{
+74:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
 const filters=__require(56)["filters"];
 const state=__require(56)["state"];
@@ -8606,11 +9367,11 @@ return {panel,dispose(){input.removeEventListener('input',change);input.removeEv
 
 Object.defineProperty(__exports,"bindSearch",{enumerable:true,get:()=>bindSearch});
 },
-84:(__exports,__require)=>{
-const renderHtmlComponent=__require(63)["renderHtmlComponent"];
-const escapeHtml=__require(66)["escapeHtml"];
-const DEFAULT_MAIL_CARD_ITEMS=__require(74)["DEFAULT_MAIL_CARD_ITEMS"];
-const renderCard=__require(74)["renderCard"];
+75:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+const escapeHtml=__require(9)["escapeHtml"];
+const DEFAULT_MAIL_CARD_ITEMS=__require(64)["DEFAULT_MAIL_CARD_ITEMS"];
+const renderCard=__require(64)["renderCard"];
 
 
 
@@ -8675,21 +9436,21 @@ function renderGroupedMailList({
 Object.defineProperty(__exports,"DEFAULT_GROUPED_MAIL_LIST",{enumerable:true,get:()=>DEFAULT_GROUPED_MAIL_LIST});
 Object.defineProperty(__exports,"renderGroupedMailList",{enumerable:true,get:()=>renderGroupedMailList});
 },
-85:(__exports,__require)=>{
-const togglePanel=__require(80)["togglePanel"];
-const fitMenu=__require(80)["fitMenu"];
-const fileAction=__require(86)["fileAction"];
-const header=__require(86)["header"];
-const saveFiles=__require(86)["saveFiles"];
-const download=__require(86)["download"];
+76:(__exports,__require)=>{
+const togglePanel=__require(72)["togglePanel"];
+const fitMenu=__require(72)["fitMenu"];
+const fileAction=__require(77)["fileAction"];
+const header=__require(77)["header"];
+const saveFiles=__require(77)["saveFiles"];
+const download=__require(77)["download"];
+const names=__require(57)["names"];
 const watch=__require(56)["watch"];
 const update=__require(56)["update"];
 const current=__require(56)["current"];
 const state=__require(56)["state"];
 const act=__require(56)["act"];
 const esc=__require(56)["escape"];
-const names=__require(56)["names"];
-const drawEditor=__require(87)["drawEditor"];
+const drawEditor=__require(78)["drawEditor"];
 const createSecondaryPageRuntime=__require(53)["createSecondaryPageRuntime"];
 const choose=__require(56)["choose"];
 
@@ -8697,117 +9458,280 @@ const choose=__require(56)["choose"];
 
 
 
-const editor=createSecondaryPageRuntime({layout:'new-page',mode:'runtime'})
-function messageBody(m){
- if(!m.content)return '<div class="plain">'+esc(m.body)+'</div>'
- const {lead,metrics,heading,items,note,signature}=m.content
- const cards=metrics?'<div class="figures">'+metrics.map(([label,value])=>
-  '<div class="metric"><span data-typography-role="body-m">'+esc(label)+'</span><strong data-typography-role="title-s">'+esc(value)+'</strong></div>').join('')+'</div>':''
- const points=items.map(line=>{
-  const [label,detail]=line.split('｜')
-  return '<li>'+(detail?'<strong>'+esc(label)+'</strong>　'+esc(detail):esc(line))+'</li>'
- }).join('')
- return '<section class="report"><p>'+esc(lead)+'</p>'+cards+
-  '<h3 data-typography-role="subtitle-m">'+esc(heading)+'</h3><ul>'+points+'</ul>'+
-  '<blockquote>'+esc(note)+'</blockquote><footer>'+esc(signature)+'</footer></section>'
-}
-function mount(host,{renderComponent}){
-const tool=(id,label,icon)=>'<span data-op="'+id+'">'+renderComponent('button',{label,icon},'toolbar-action')+'</span>'
-const folded=new Set()
-const stop=watch(s=>{
-const m=current()
-if(s.editor){if(host.lastDraft!==s.editor)drawEditor(host,s.editor,contacts,editor);host.lastDraft=s.editor;return}
-host.lastDraft=null
-if(['设置','日历'].includes(s.folder)&&!s.query&&s.scope==='所有文件夹'){host.innerHTML='<h2 data-typography-role="title-s">'+s.folder+'</h2><p>'+(s.folder==='日历'?'14:00　工作计划评审会 · WeMeeting':'当前账号　zhaobohai@huawei.com')+'</p>';return}
-if(s.folder==='联系人'&&!s.query&&s.scope==='所有文件夹'){host.innerHTML='<h2 data-typography-role="title-s">联系人</h2>'+contacts.map((c,i)=>'<div class="contact">'+esc(c.name)+'　'+esc(c.department)+'　'+esc(c.email)+tool('contact-'+i,'写邮件','action/add')+'</div>').join('');return}
-if(s.multi){host.innerHTML='<h2 data-typography-role="title-s">已选择 '+s.checked.size+' 封邮件</h2>'+(s.checked.size?tool('read','已读','action/mark-unread')+tool('delete','删除','action/delete'):'')+[...s.checked].map(id=>'<p>'+esc(s.rows.find(x=>x.id===id)?.subject)+'</p>').join('');return}
-if(!m){host.innerHTML='<p data-typography-role="body-l">没有可阅读的邮件</p>';return}
-host.innerHTML=`<article class="letter">
 
-${header(m,renderComponent,folded.has(m.id))}
-${m.rank&&s.query?'<p class="reason" data-typography-role="body-m">智慧搜索 · 离线匹配　'+esc(m.reasons?.join(' · ')||'李东 · 上周')+'</p>':''}
+const editor = createSecondaryPageRuntime({ layout: 'new-page', mode: 'runtime' })
+function messageBody(m) {
+  if (!m.content) return '<div class="plain">' + esc(m.body) + '</div>'
+  const { lead, metrics, heading, items, note, signature } = m.content
+  const cards = metrics
+    ? '<div class="figures">' +
+      metrics
+        .map(
+          ([label, value]) =>
+            '<div class="metric"><span data-typography-role="body-m">' +
+            esc(label) +
+            '</span><strong data-typography-role="title-s">' +
+            esc(value) +
+            '</strong></div>'
+        )
+        .join('') +
+      '</div>'
+    : ''
+  const points = items
+    .map((line) => {
+      const [label, detail] = line.split('｜')
+      return (
+        '<li>' + (detail ? '<strong>' + esc(label) + '</strong>　' + esc(detail) : esc(line)) + '</li>'
+      )
+    })
+    .join('')
+  return (
+    '<section class="report"><p>' +
+    esc(lead) +
+    '</p>' +
+    cards +
+    '<h3 data-typography-role="subtitle-m">' +
+    esc(heading) +
+    '</h3><ul>' +
+    points +
+    '</ul>' +
+    '<blockquote>' +
+    esc(note) +
+    '</blockquote><footer>' +
+    esc(signature) +
+    '</footer></section>'
+  )
+}
+function threadMarkup(message, state, tool) {
+  if (message.id !== 'result-1') return ''
+  const toggle = tool('thread', state.threadOpen ? '收起会话' : '查看会话（4）', 'navigation/list')
+  if (!state.threadOpen) return toggle
+  return (
+    toggle +
+    state.thread
+      .map(
+        ({ sender, date, subject, body }) =>
+          '<div class="contact"><strong>' +
+          esc(sender) +
+          '　' +
+          esc(date) +
+          '</strong><p>' +
+          esc(subject) +
+          '</p>' +
+          esc(body) +
+          '</div>'
+      )
+      .join('')
+  )
+}
+
+function mount(host, { renderComponent }) {
+  const tool = (id, label, icon) =>
+    '<span data-op="' +
+    id +
+    '">' +
+    renderComponent('button', { label, icon }, 'toolbar-action') +
+    '</span>'
+  const folded = new Set()
+  const stop = watch((s) => {
+    const m = current()
+    if (s.editor) {
+      if (host.lastDraft !== s.editor) drawEditor(host, s.editor, contacts, editor)
+      host.lastDraft = s.editor
+      return
+    }
+    host.lastDraft = null
+    if (['设置', '日历'].includes(s.folder) && !s.query && s.scope === '所有文件夹') {
+      host.innerHTML =
+        '<h2 data-typography-role="title-s">' +
+        s.folder +
+        '</h2><p>' +
+        (s.folder === '日历' ? '14:00　工作计划评审会 · WeMeeting' : '当前账号　zhaobohai@huawei.com') +
+        '</p>'
+      return
+    }
+    if (s.folder === '联系人' && !s.query && s.scope === '所有文件夹') {
+      host.innerHTML =
+        '<h2 data-typography-role="title-s">联系人</h2>' +
+        contacts
+          .map(
+            (c, i) =>
+              '<div class="contact">' +
+              esc(c.name) +
+              '　' +
+              esc(c.department) +
+              '　' +
+              esc(c.email) +
+              tool('contact-' + i, '写邮件', 'action/add') +
+              '</div>'
+          )
+          .join('')
+      return
+    }
+    if (s.multi) {
+      host.innerHTML =
+        '<h2 data-typography-role="title-s">已选择 ' +
+        s.checked.size +
+        ' 封邮件</h2>' +
+        (s.checked.size
+          ? tool('read', '已读', 'action/mark-unread') + tool('delete', '删除', 'action/delete')
+          : '') +
+        [...s.checked]
+          .map((id) => '<p>' + esc(s.rows.find((x) => x.id === id)?.subject) + '</p>')
+          .join('')
+      return
+    }
+    if (!m) {
+      host.innerHTML = '<p data-typography-role="body-l">没有可阅读的邮件</p>'
+      return
+    }
+    host.innerHTML = `<article class="letter">
+
+${header(m, renderComponent, folded.has(m.id))}
+${m.rank && s.query ? '<p class="reason" data-typography-role="body-m">智慧搜索 · 离线匹配　' + esc(m.reasons?.join(' · ') || '李东 · 上周') + '</p>' : ''}
 <div class="body-copy" data-typography-role="body-l">${messageBody(m)}</div>
-${m.id==='result-1'?tool('thread',s.threadOpen?'收起会话':'查看会话（4）','navigation/list')+(s.threadOpen?s.thread.map(t=>'<div class="contact"><strong>'+esc(t.sender)+'　'+esc(t.date)+'</strong><p>'+esc(t.subject)+'</p>'+esc(t.body)+'</div>').join(''):''):''}
-${['已删除','存档'].includes(m.folder)?tool('restore','移回收件箱','navigation/inbox'):''}</article>`
-if(host.dataset.reading!==m.id){host.dataset.reading=m.id;host.closest('[data-pattern-region]')?.scrollTo(0,0)}
-})
-host.onclick=e=>{
-if(e.target.closest('#compose-layer'))return
-const id=e.target.closest('[data-op]')?.dataset.op
-const m=current(),quick=e.target.closest('[data-quick]')?.dataset.quick
-const menu=host.querySelector('.recipient-menu')
-const fileTrigger=e.target.closest('.file-grid [data-slot="menu-trigger"]')
-if(fileTrigger)fitMenu(fileTrigger.closest('article').querySelector('[role=menu]'),host)
-const entry=e.target.closest('.file-grid [role="menuitem"]')
-if(entry){
- const index=[...host.querySelectorAll('.file-grid article')].indexOf(entry.closest('article'))
- fileAction(m,index,entry.dataset.action,host.querySelector('.notice'),state.rows)
- return
-}
-if(quick==='more'){e.stopPropagation();togglePanel(e.target.closest('button'),menu);return}
-if(quick){
- menu.hidden=true
+${threadMarkup(m, s, tool)}
+${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱', 'navigation/inbox') : ''}</article>`
+    if (host.dataset.reading !== m.id) {
+      host.dataset.reading = m.id
+      host.closest('[data-pattern-region]')?.scrollTo(0, 0)
+    }
+  })
+  host.onclick = (e) => {
+    if (e.target.closest('#compose-layer')) return
+    const id = e.target.closest('[data-op]')?.dataset.op
+    const m = current(),
+      quick = e.target.closest('[data-quick]')?.dataset.quick
+    const menu = host.querySelector('.recipient-menu')
+    const fileTrigger = e.target.closest('.file-grid [data-slot="menu-trigger"]')
+    if (fileTrigger) fitMenu(fileTrigger.closest('article').querySelector('[role=menu]'), host)
+    const entry = e.target.closest('.file-grid [role="menuitem"]')
+    if (entry) {
+      const index = [...host.querySelectorAll('.file-grid article')].indexOf(entry.closest('article'))
+      fileAction(m, index, entry.dataset.action, host.querySelector('.notice'), state.rows)
+      return
+    }
+    if (quick === 'more') {
+      e.stopPropagation()
+      togglePanel(e.target.closest('button'), menu)
+      return
+    }
+    if (quick) {
+      menu.hidden = true
 
- const button=e.target.closest('button')
- if(button?.hasAttribute('aria-haspopup')){
-  const panel=button.closest('[data-quick]').querySelector('[role=menu]')
-  fitMenu(panel,host)
- }
- if(button&&!button.hasAttribute('aria-haspopup'))act(quick,button.textContent.trim())
- return
+      const button = e.target.closest('button')
+      if (button?.hasAttribute('aria-haspopup')) {
+        const panel = button.closest('[data-quick]').querySelector('[role=menu]')
+        fitMenu(panel, host)
+      }
+      if (button && !button.hasAttribute('aria-haspopup')) act(quick, button.textContent.trim())
+      return
+    }
+    if (id === 'fold') {
+      if (folded.has(m.id)) folded.delete(m.id)
+      else folded.add(m.id)
+      update({})
+    }
+    if (id === 'save-all') {
+      host.querySelector('.notice').textContent = saveFiles(m)
+    }
+    if (e.target.closest('.recipient-menu')) {
+      const label = e.target.closest('[role=menuitem], [data-value], button')?.textContent.trim()
+      const notice = host.querySelector('.notice'),
+        people = names(m.recipients).split('　')
+      if (label === '复制收件人')
+        navigator.clipboard.writeText(people.join('；')).then(
+          () => (notice.textContent = '已复制收件人'),
+          () => (notice.textContent = people.join('；'))
+        )
+      if (label === '新建群组') {
+        state.group = people
+        notice.textContent = '已在本次会话中创建群组（' + people.length + ' 人）'
+      }
+      if (label === '按群组呼叫') notice.textContent = '离线演示，无法发起群组呼叫'
+      menu.hidden = true
+    }
+    if (id === 'thread') update({ threadOpen: !state.threadOpen })
+    if (id === 'read' || id === 'delete' || id === 'restore' || id === 'archive') act(id)
+    if (id?.startsWith('contact-')) {
+      act('do-compose')
+      update({ editor: { ...state.editor, to: [contacts[Number(id.slice(8))].name] } })
+    }
+  }
+  function command(e) {
+    const m = current(),
+      op = e.detail,
+      notice = host.querySelector('.notice')
+    if (!m || !notice) return
+    if (op === 'export')
+      download(
+        m.subject + '.txt',
+        m.subject + '\n' + m.author + '\n' + host.querySelector('.body-copy').innerText
+      )
+    if (op === 'print') host.ownerDocument.defaultView.print()
+    if (op === 'zoom') host.querySelector('.body-copy').classList.toggle('magnified')
+    if (op === 'find') {
+      const q = window.prompt('查找邮件内容')
+      if (q && !window.find(q, false, false, true)) notice.textContent = '未找到匹配内容'
+    }
+    const draft = {
+      mode: op,
+      to: names(m.recipients).split('　'),
+      cc: m.cc?.length ? names(m.cc).split('　') : [],
+      subject: m.subject,
+      body: m.body
+    }
+    if (op === 'reedit') update({ editor: draft })
+    if (op === 'translate') notice.textContent = '离线演示未连接翻译服务'
+    if (op === 'recall') {
+      if (m.folder !== '已发送') notice.textContent = '仅可撤回本次会话中已发送的邮件'
+      else {
+        m.folder = '草稿箱'
+        m.draft = { ...draft, mailId: m.id }
+        choose({ folder: '草稿箱' })
+      }
+    }
+    if (op === 'move')
+      notice.innerHTML =
+        '移动到 ' +
+        tool('archive', '存档', 'action/archive') +
+        tool('restore', '收件箱', 'navigation/inbox')
+  }
+  host.ownerDocument.addEventListener('mail-command', command)
+  function close(e) {
+    const menu = host.querySelector('.recipient-menu')
+    if (menu && (e.key === 'Escape' || !e.target.closest('.quick'))) menu.hidden = true
+  }
+  host.ownerDocument.addEventListener('pointerdown', close, true)
+  host.ownerDocument.addEventListener('keydown', close)
+  return () => {
+    stop()
+    host.ownerDocument.removeEventListener('mail-command', command)
+    host.ownerDocument.removeEventListener('pointerdown', close, true)
+    host.ownerDocument.removeEventListener('keydown', close)
+  }
 }
-if(id==='fold'){if(folded.has(m.id))folded.delete(m.id);else folded.add(m.id);update({})}
-if(id==='save-all'){
-host.querySelector('.notice').textContent=saveFiles(m)
-}
-if(e.target.closest('.recipient-menu')){
- const label=e.target.closest('[role=menuitem], [data-value], button')?.textContent.trim()
- const notice=host.querySelector('.notice'),people=names(m.recipients).split('　')
- if(label==='复制收件人')navigator.clipboard.writeText(people.join('；')).then(()=>notice.textContent='已复制收件人',()=>notice.textContent=people.join('；'))
- if(label==='新建群组'){state.group=people;notice.textContent='已在本次会话中创建群组（'+people.length+' 人）'}
- if(label==='按群组呼叫')notice.textContent='离线演示，无法发起群组呼叫'
- menu.hidden=true
-}
-if(id==='thread')update({threadOpen:!state.threadOpen})
-if(id==='read'||id==='delete'||id==='restore'||id==='archive')act(id)
-if(id?.startsWith('contact-')){act('do-compose');update({editor:{...state.editor,to:[contacts[Number(id.slice(8))].name]}})}
-
-}
-function command(e){
- const m=current(),op=e.detail,notice=host.querySelector('.notice')
- if(!m||!notice)return
- if(op==='export')download(m.subject+'.txt',m.subject+'\n'+m.author+'\n'+host.querySelector('.body-copy').innerText)
- if(op==='print')host.ownerDocument.defaultView.print()
- if(op==='zoom')host.querySelector('.body-copy').classList.toggle('magnified')
- if(op==='find'){const q=window.prompt('查找邮件内容');if(q&&!window.find(q,false,false,true))notice.textContent='未找到匹配内容'}
- const draft={mode:op,to:names(m.recipients).split('　'),cc:m.cc?.length?names(m.cc).split('　'):[],subject:m.subject,body:m.body}
- if(op==='reedit')update({editor:draft})
- if(op==='translate')notice.textContent='离线演示未连接翻译服务'
- if(op==='recall'){
-  if(m.folder!=='已发送')notice.textContent='仅可撤回本次会话中已发送的邮件'
-  else {m.folder='草稿箱';m.draft={...draft,mailId:m.id};choose({folder:'草稿箱'})}
- }
- if(op==='move')notice.innerHTML='移动到 '+tool('archive','存档','action/archive')+tool('restore','收件箱','navigation/inbox')
-}
-host.ownerDocument.addEventListener('mail-command',command)
-function close(e){const menu=host.querySelector('.recipient-menu');if(menu&&(e.key==='Escape'||!e.target.closest('.quick')))menu.hidden=true}
-host.ownerDocument.addEventListener('pointerdown',close,true)
-host.ownerDocument.addEventListener('keydown',close)
-return ()=>{stop();host.ownerDocument.removeEventListener('mail-command',command);host.ownerDocument.removeEventListener('pointerdown',close,true);host.ownerDocument.removeEventListener('keydown',close)}
-}
-const contacts=['李东','张敏','陈晓','王佳青','Wupanpan','zhuyucheng'].map((name,i)=>({name,initials:['L','Z','C','W','W','Z'][i],department:['伙伴与商业销售部','财务管理部','项目管理部','客户服务部','陕西代表处','综合管理部'][i],email:['lidong','zhangmin','chenxiao','wangjiaqing','wupanpan','zhuyucheng'][i]+'@huawei.com',external:i===3}))
+const contacts = ['李东', '张敏', '陈晓', '王佳青', 'Wupanpan', 'zhuyucheng'].map((name, i) => ({
+  name,
+  initials: ['L', 'Z', 'C', 'W', 'W', 'Z'][i],
+  department: ['伙伴与商业销售部', '财务管理部', '项目管理部', '客户服务部', '陕西代表处', '综合管理部'][
+    i
+  ],
+  email: ['lidong', 'zhangmin', 'chenxiao', 'wangjiaqing', 'wupanpan', 'zhuyucheng'][i] + '@huawei.com',
+  external: i === 3
+}))
 
 
 Object.defineProperty(__exports,"mount",{enumerable:true,get:()=>mount});
 },
-86:(__exports,__require)=>{
+77:(__exports,__require)=>{
 const sentAt=__require(57)["sentAt"];
 const filesFor=__require(57)["filesFor"];
-const icon=__require(71)["icon"];
+const names=__require(57)["names"];
+const icon=__require(7)["icon"];
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
 const esc=__require(56)["escape"];
-const names=__require(56)["names"];
-const reportArchive=__require(58)["reportArchive"];
+const reportArchive=__require(57)["reportArchive"];
 
 
 
@@ -8908,7 +9832,7 @@ Object.defineProperty(__exports,"download",{enumerable:true,get:()=>download});
 Object.defineProperty(__exports,"saveFiles",{enumerable:true,get:()=>saveFiles});
 Object.defineProperty(__exports,"fileAction",{enumerable:true,get:()=>fileAction});
 },
-87:(__exports,__require)=>{
+78:(__exports,__require)=>{
 const render=__require(4)["renderHtmlComponent"];
 const accounts=__require(56)["accounts"];
 const state=__require(56)["state"];
@@ -8916,249 +9840,429 @@ const choose=__require(56)["choose"];
 const reset=__require(56)["reset"];
 const update=__require(56)["update"];
 const esc=__require(56)["escape"];
-const toolbar=__require(88)["toolbar"];
-const bindFormatting=__require(88)["bindFormatting"];
+const toolbar=__require(79)["toolbar"];
+const bindFormatting=__require(79)["bindFormatting"];
 
 
 
 
-let signature='鸿蒙电脑办公'
-const removed=new Set()
-const button=(op,label,variant,icon)=>'<span data-op="'+op+'">'+render('button',{label,variant,mode:icon?'icon-text':'text',icon})+'</span>'
-const attachments=['添加本地附件','添加云空间文件','大附件管理','上传到云空间']
-const policies=['无限访问','全员不可转发','全员可转发','全员只读','全员可编辑','全员可打印']
-function dropdown(op,label,iconName,menuItems){
- return '<div data-op="'+op+'">'+render('button',{mode:'icon-text-dropdown',variant:'secondary-neutral',label,iconName,menuItems})+'</div>'
+let signature = '鸿蒙电脑办公'
+const removed = new Set()
+const button = (op, label, variant, icon) =>
+  '<span data-op="' +
+  op +
+  '">' +
+  render('button', { label, variant, mode: icon ? 'icon-text' : 'text', icon }) +
+  '</span>'
+const attachments = ['添加本地附件', '添加云空间文件', '大附件管理', '上传到云空间']
+const policies = ['无限访问', '全员不可转发', '全员可转发', '全员只读', '全员可编辑', '全员可打印']
+function dropdown(op, label, iconName, menuItems) {
+  return (
+    '<div data-op="' +
+    op +
+    '">' +
+    render('button', {
+      mode: 'icon-text-dropdown',
+      variant: 'secondary-neutral',
+      label,
+      iconName,
+      menuItems
+    }) +
+    '</div>'
+  )
 }
-function actions(){
- return '<div class="compose-actions"><div>'+
- button('send','发送','primary','navigation/sent')+button('draft','保存','secondary-neutral','action/save')+
- dropdown('attach','附件','object/attachment',attachments)+dropdown('encrypt','加密','action/mark-important',policies)+
- '</div><div>'+button('check','检查收件人','ghost','navigation/contacts')+
- '<div data-op="signature">'+render('button',{mode:'split-dropdown',label:'签名',iconName:'action/rename',menuItems:['鸿蒙电脑办公','不使用签名','签名管理']})+'</div>'+
- '<div data-op="more">'+render('button',{mode:'icon',variant:'ghost',icon:'action/more',label:'更多'})+
- '<div class="compose-more" hidden>'+render('dropdown-menu',{panelOnly:true,items:['定时发送','标头栏设置']})+'</div></div></div></div>'
+function actions() {
+  return (
+    '<div class="compose-actions"><div>' +
+    button('send', '发送', 'primary', 'navigation/sent') +
+    button('draft', '保存', 'secondary-neutral', 'action/save') +
+    dropdown('attach', '附件', 'object/attachment', attachments) +
+    dropdown('encrypt', '加密', 'action/mark-important', policies) +
+    '</div><div>' +
+    button('check', '检查收件人', 'ghost', 'navigation/contacts') +
+    '<div data-op="signature">' +
+    render('button', {
+      mode: 'split-dropdown',
+      label: '签名',
+      iconName: 'action/rename',
+      menuItems: ['鸿蒙电脑办公', '不使用签名', '签名管理']
+    }) +
+    '</div>' +
+    '<div data-op="more">' +
+    render('button', { mode: 'icon', variant: 'ghost', icon: 'action/more', label: '更多' }) +
+    '<div class="compose-more" hidden>' +
+    render('dropdown-menu', { panelOnly: true, items: ['定时发送', '标头栏设置'] }) +
+    '</div></div></div></div>'
+  )
 }
 
-function drawEditor(host,d,contacts,editor){
- const doc=host.ownerDocument
- const template=doc.createElement('template')
- template.innerHTML=render('semi-modal',{id:'compose-layer',title:'新建邮件',size:'xl',mode:'modal',open:true})
- const layer=template.content.querySelector('[data-overlay-id]')
- const dialog=layer.querySelector('[role=dialog]')
- dialog.removeAttribute('onkeydown')
- dialog.removeAttribute('aria-describedby')
- dialog.removeAttribute('aria-labelledby')
- dialog.setAttribute('aria-label','新建邮件')
- const leadingSelect=accounts.length>1?{items:accounts,value:d.from||state.account}:null
- const title=render('titlebar',{layout:'standalone',size:'small',label:'新建邮件',leadingSelect})
- const content='<div class="compose-grid">'+actions()+
- '<div class="compose-fields"></div><div class="compose-files"></div>'+
- '<div class="format-bar" role="toolbar" aria-label="正文格式">'+toolbar()+'</div>'+
- '<div class="compose-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="正文" data-typography-role="body-l"></div>'+
- '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="color" hidden><input type="file" data-attachments multiple hidden>'+
- '<div role="status" class="notice"></div></div>'
- dialog.innerHTML='<div class="compose-window">'+editor.render({slots:{titlebar:title,content}})+'</div>'
- const find=q=>dialog.querySelector(q)
- // Standalone Titlebar-S inserts a default logo when the account selector is absent.
- if(!leadingSelect)find('[data-slot=leading] > [data-slot=logo]')?.remove()
- const fields=find('.compose-fields')
- for(const [key,label] of [['to','收件人'],['cc','抄　送'],['bcc','密　送'],['subject','主　题']]){
-  fields.insertAdjacentHTML('beforeend',render('form-field',{label,layout:'inline'}))
-  const row=fields.lastElementChild,subject=key==='subject'
-  if(subject)row.dataset.subject=''
-  else row.dataset.address=key
-  const options=subject?{variant:'underline-text',value:d.subject,trailingSelect:{items:['普通','重要','紧急'],value:d.priority||'普通',surface:'gray',size:'small'}}:
-   {variant:'underline-people',tags:d[key]||[],contacts:contacts.filter(c=>!removed.has(c.name)),contactMenuTitle:'最近联系人',footerItems:[{label:'从通讯录选择',icon:'navigation/contacts'}]}
-  row.querySelector('[data-slot=control]').innerHTML=render('input',{...options,label:label.replace('　',''),showLabel:false,placeholder:''})
- }
- find('[data-op=signature] [role=menu]').lastElementChild.insertAdjacentHTML('beforebegin','<div class="signature-divider" role="separator"></div>')
- const more=find('.compose-more'),trigger=find('[data-op=more] button')
- trigger.setAttribute('aria-haspopup','menu')
- const setMore=open=>{more.hidden=!open;more.firstElementChild.hidden=!open;trigger.setAttribute('aria-expanded',String(open))}
- setMore(false)
- const body=find('.compose-body'),notice=find('.notice')
- const notify=text=>notice.textContent=text
- if(d.html)body.innerHTML=d.html
- else body.textContent=d.body||''
- const files=[...(d.files||[])]
- function listFiles(){
-  find('.compose-files').innerHTML=files.map((f,i)=>button('remove-'+i,f.name+' ×','ghost')).join('')
- }
- listFiles()
- const picker=find('[data-attachments]')
- picker.onchange=()=>{
-  if(!picker.files.length)return
-  for(const file of picker.files)files.push({name:file.name,size:Number((file.size/1048576).toFixed(4))})
-  picker.value=''
-  listFiles()
-  dirty=true
-  notify('离线演示，仅记录附件名称和大小')
- }
- let policy=d.policy||policies[0]
- function syncEncryption(){
-  for(const option of dialog.querySelectorAll('[data-op=encrypt] [role=menuitem]')){
-   const active=option.textContent===policy
-   option.setAttribute('aria-current',String(active))
-   option.classList.toggle('current-policy',active)
-  }
- }
- syncEncryption()
- host.querySelector('#compose-layer')?.remove()
- host.append(layer)
- bindFormatting(dialog,body,notify)
- dialog.focus()
- // Constrain suggestions to the visible editor, keeping the footer reachable.
- function fitContacts(e){
-  const panel=e.target.closest('[data-address]')?.querySelector('[role=listbox]')
-  if(!panel)return
-  requestAnimationFrame(()=>{
-   if(panel.hidden||!panel.isConnected)return
-   const available=dialog.getBoundingClientRect().bottom-panel.getBoundingClientRect().top
-   panel.style.maxHeight='min(55vh, '+Math.max(0,available)+'px)'
+function drawEditor(host, d, contacts, editor) {
+  const doc = host.ownerDocument
+  const template = doc.createElement('template')
+  template.innerHTML = render('semi-modal', {
+    id: 'compose-layer',
+    title: '新建邮件',
+    size: 'xl',
+    mode: 'modal',
+    open: true
   })
- }
- dialog.addEventListener('focusin',fitContacts)
- dialog.addEventListener('click',fitContacts)
- dialog.addEventListener('recentcontactremove',e=>{
-  removed.add(e.detail.value)
-  for(const row of dialog.querySelectorAll('[data-contact-row]'))if(row.dataset.optionValue===e.detail.value)row.remove()
- })
- function addresses(key){
-  const group=find('[data-address="'+key+'"]')
-  const typed=group.querySelector('input').value.trim().split(/[,，;；]+/).map(x=>x.trim()).filter(Boolean)
-  return [...new Set([...group.querySelectorAll('[data-tag-value]')].map(x=>x.dataset.tagValue).concat(typed))]
- }
- function snapshot(){
-  return {...d,files,policy,encrypted:policy!==policies[0],from:find('[data-slot=leading-select] [data-slot=value]')?.textContent||state.account,
-   priority:find('[data-subject] [data-slot=trailing] [data-slot=value]').textContent,
-   to:addresses('to'),cc:addresses('cc'),bcc:addresses('bcc'),subject:find('[data-subject] input').value.trim(),body:body.innerText,html:body.innerHTML}
- }
- function useSignature(on){
-  body.querySelector('[data-signature]')?.remove()
-  if(on)body.insertAdjacentHTML('beforeend','<div data-signature><br>--<br>'+esc(signature)+'</div>')
- }
- function close(){
-  if(dirty&&!window.confirm('放弃本次编辑并关闭写邮件窗口？'))return
-  update({editor:null})
- }
- let dirty=false
- dialog.addEventListener('input',()=>dirty=true)
- dialog.addEventListener('click',e=>{
-  if(e.target.closest('[role=option],[data-remove-tag]'))dirty=true
- })
- dialog.onkeydown=e=>{
-  if(e.key!=='Escape')return
-  if(!more.hidden){setMore(false);return}
-  if(!find('[aria-expanded=true]'))close()
- }
- dialog.onclick=e=>{
-  const target=e.target,op=target.closest('[data-op]')?.dataset.op
-  const item=target.closest('[role=menuitem]')?.textContent.trim()
-  const control=target.closest('[data-slot=titlebar-action]')?.dataset.action
-  if(trigger.contains(target)){
-   const open=more.hidden
-   requestAnimationFrame(()=>setMore(open))
-   return
+  const layer = template.content.querySelector('[data-overlay-id]')
+  const dialog = layer.querySelector('[role=dialog]')
+  dialog.removeAttribute('onkeydown')
+  dialog.removeAttribute('aria-describedby')
+  dialog.removeAttribute('aria-labelledby')
+  dialog.setAttribute('aria-label', '新建邮件')
+  const leadingSelect = accounts.length > 1 ? { items: accounts, value: d.from || state.account } : null
+  const title = render('titlebar', {
+    layout: 'standalone',
+    size: 'small',
+    label: '新建邮件',
+    leadingSelect
+  })
+  const content =
+    '<div class="compose-grid">' +
+    actions() +
+    '<div class="compose-fields"></div><div class="compose-files"></div>' +
+    '<div class="format-bar" role="toolbar" aria-label="正文格式">' +
+    toolbar() +
+    '</div>' +
+    '<div class="compose-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="正文" data-typography-role="body-l"></div>' +
+    '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="color" hidden><input type="file" data-attachments multiple hidden>' +
+    '<div role="status" class="notice"></div></div>'
+  dialog.innerHTML =
+    '<div class="compose-window">' + editor.render({ slots: { titlebar: title, content } }) + '</div>'
+  const find = (q) => dialog.querySelector(q)
+  // Standalone Titlebar-S inserts a default logo when the account selector is absent.
+  if (!leadingSelect) find('[data-slot=leading] > [data-slot=logo]')?.remove()
+  const fields = find('.compose-fields')
+  for (const [key, label] of [
+    ['to', '收件人'],
+    ['cc', '抄　送'],
+    ['bcc', '密　送'],
+    ['subject', '主　题']
+  ]) {
+    fields.insertAdjacentHTML('beforeend', render('form-field', { label, layout: 'inline' }))
+    const row = fields.lastElementChild,
+      subject = key === 'subject'
+    if (subject) row.dataset.subject = ''
+    else row.dataset.address = key
+    const options = subject
+      ? {
+          variant: 'underline-text',
+          value: d.subject,
+          trailingSelect: {
+            items: ['普通', '重要', '紧急'],
+            value: d.priority || '普通',
+            surface: 'gray',
+            size: 'small'
+          }
+        }
+      : {
+          variant: 'underline-people',
+          tags: d[key] || [],
+          contacts: contacts.filter((c) => !removed.has(c.name)),
+          contactMenuTitle: '最近联系人',
+          footerItems: [{ label: '从通讯录选择', icon: 'navigation/contacts' }]
+        }
+    row.querySelector('[data-slot=control]').innerHTML = render('input', {
+      ...options,
+      label: label.replace('　', ''),
+      showLabel: false,
+      placeholder: ''
+    })
   }
-  if(target.closest('[data-op=signature] [aria-haspopup], [data-subject] [aria-haspopup]')){
-   const panel=target.closest('[data-op], [data-subject]').querySelector('[role=menu], [role=listbox]')
-   requestAnimationFrame(()=>{
-    for(const prop of ['left','right','inset-inline-start','inset-inline-end'])panel.style.removeProperty(prop)
-    panel.dataset.align='end'
-   })
+  find('[data-op=signature] [role=menu]').lastElementChild.insertAdjacentHTML(
+    'beforebegin',
+    '<div class="signature-divider" role="separator"></div>'
+  )
+  const more = find('.compose-more'),
+    trigger = find('[data-op=more] button')
+  trigger.setAttribute('aria-haspopup', 'menu')
+  const setMore = (open) => {
+    more.hidden = !open
+    more.firstElementChild.hidden = !open
+    trigger.setAttribute('aria-expanded', String(open))
   }
   setMore(false)
-  if(control==='close')return close()
-  if(control==='maximize'){
-   const wide=dialog.classList.toggle('compose-wide')
-   layer.classList.toggle('compose-full',wide)
-   return
+  const body = find('.compose-body'),
+    notice = find('.notice')
+  const notify = (text) => (notice.textContent = text)
+  if (d.html) body.innerHTML = d.html
+  else body.textContent = d.body || ''
+  const files = [...(d.files || [])]
+  function listFiles() {
+    find('.compose-files').innerHTML = files
+      .map((f, i) => button('remove-' + i, f.name + ' ×', 'ghost'))
+      .join('')
   }
-  if(control==='minimize'||op==='draft'||op==='send')return save(dialog,snapshot(),op==='send')
-  if(target.closest('[data-contact-footer]')){
-   const key=target.closest('[data-address]').dataset.address
-   const values=snapshot()
-   const choice=window.prompt('从通讯录选择，输入序号（可用逗号分隔）\n'+contacts.map((c,i)=>(i+1)+' · '+c.name+' '+c.email).join('\n'))
-   if(choice){
-    const chosen=choice.split(/[,，、 ]+/).map(i=>contacts[Number(i)-1]?.name).filter(Boolean)
-    if(chosen.length){values[key]=[...new Set([...values[key],...chosen])];update({editor:values})}
-   }
-   return
+  listFiles()
+  const picker = find('[data-attachments]')
+  picker.onchange = () => {
+    if (!picker.files.length) return
+    for (const file of picker.files)
+      files.push({ name: file.name, size: Number((file.size / 1048576).toFixed(4)) })
+    picker.value = ''
+    listFiles()
+    dirty = true
+    notify('离线演示，仅记录附件名称和大小')
   }
-  if(op==='check'){
-   const list=['to','cc','bcc'].flatMap(addresses)
-   const invalid=list.filter(x=>x.includes('@')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x))
-   notify(!addresses('to').length?'请先填写收件人':invalid.length?'请检查邮箱地址 '+invalid.join('、'):new Set(list).size!==list.length?'存在重复收件人':'已检查 '+list.length+' 位收件人（离线）')
+  let policy = d.policy || policies[0]
+  function syncEncryption() {
+    for (const option of dialog.querySelectorAll('[data-op=encrypt] [role=menuitem]')) {
+      const active = option.textContent === policy
+      option.setAttribute('aria-current', String(active))
+      option.classList.toggle('current-policy', active)
+    }
   }
-  if(op==='attach'||op==='encrypt'){
-   const group=target.closest('[data-op]')
-   const panel=group.querySelector('[role=menu]')
-   if(!item){
-    requestAnimationFrame(()=>{
-     if(panel.hidden)return
-     const bounds=dialog.getBoundingClientRect()
-     const rect=panel.getBoundingClientRect()
-     if(rect.right>bounds.right && panel.dataset.align==='start'){
-      for(const prop of ['left','right','inset-inline-start','inset-inline-end'])panel.style.removeProperty(prop)
-      panel.dataset.align='end'
-     }
-     panel.style.maxHeight=Math.max(0,Math.min(bounds.bottom,window.innerHeight)-rect.top-8)+'px'
-     panel.style.overflowY='auto'
+  syncEncryption()
+  host.querySelector('#compose-layer')?.remove()
+  host.append(layer)
+  bindFormatting(dialog, body, notify)
+  dialog.focus()
+  // Constrain suggestions to the visible editor, keeping the footer reachable.
+  function fitContacts(e) {
+    const panel = e.target.closest('[data-address]')?.querySelector('[role=listbox]')
+    if (!panel) return
+    requestAnimationFrame(() => {
+      if (panel.hidden || !panel.isConnected) return
+      const available = dialog.getBoundingClientRect().bottom - panel.getBoundingClientRect().top
+      panel.style.maxHeight = 'min(55vh, ' + Math.max(0, available) + 'px)'
     })
-    return
-   }
-   // The shared dropdown replaces its label after selection. Keep action names stable.
-   const label=group.querySelector('[data-slot=label]')
-   requestAnimationFrame(()=>label.textContent=op==='attach'?'附件':'加密')
-   if(op==='encrypt'){
-    policy=item
-    syncEncryption()
-    notify('离线演示，已设为「'+policy+'」')
-    dirty=true
-   }else if(item===attachments[0])picker.click()
-   else notify('离线演示，暂不支持「'+item+'」')
-   return
   }
-  if(op?.startsWith('remove-')){files.splice(Number(op.slice(7)),1);listFiles();dirty=true}
-  if(op==='signature'&&!target.closest('[aria-haspopup]')){
-   if(item==='签名管理'){
-    const text=window.prompt('鸿蒙电脑办公 · 编辑签名',signature)
-    if(!text?.trim())return
-    signature=text.trim()
-    if(!body.querySelector('[data-signature]'))return
-   }
-   useSignature(item!=='不使用签名')
-   dirty=true
+  dialog.addEventListener('focusin', fitContacts)
+  dialog.addEventListener('click', fitContacts)
+  dialog.addEventListener('recentcontactremove', (e) => {
+    removed.add(e.detail.value)
+    for (const row of dialog.querySelectorAll('[data-contact-row]'))
+      if (row.dataset.optionValue === e.detail.value) row.remove()
+  })
+  function addresses(key) {
+    const group = find('[data-address="' + key + '"]')
+    const typed = group
+      .querySelector('input')
+      .value.trim()
+      .split(/[,，;；]+/)
+      .map((x) => x.trim())
+      .filter(Boolean)
+    return [
+      ...new Set(
+        [...group.querySelectorAll('[data-tag-value]')].map((x) => x.dataset.tagValue).concat(typed)
+      )
+    ]
   }
-  if(item==='定时发送')notify('离线演示暂不支持定时发送，可先保存草稿')
-  if(item==='标头栏设置'){
-   const rows=[find('[data-address=cc]'),find('[data-address=bcc]')]
-   if(addresses('cc').length||addresses('bcc').length)return notify('已填写抄送或密送，保留标头栏')
-   for(const row of rows)row.hidden=!row.hidden
+  function snapshot() {
+    return {
+      ...d,
+      files,
+      policy,
+      encrypted: policy !== policies[0],
+      from: find('[data-slot=leading-select] [data-slot=value]')?.textContent || state.account,
+      priority: find('[data-subject] [data-slot=trailing] [data-slot=value]').textContent,
+      to: addresses('to'),
+      cc: addresses('cc'),
+      bcc: addresses('bcc'),
+      subject: find('[data-subject] input').value.trim(),
+      body: body.innerText,
+      html: body.innerHTML
+    }
   }
- }
+  function useSignature(on) {
+    body.querySelector('[data-signature]')?.remove()
+    if (on)
+      body.insertAdjacentHTML('beforeend', '<div data-signature><br>--<br>' + esc(signature) + '</div>')
+  }
+  function close() {
+    if (dirty && !window.confirm('放弃本次编辑并关闭写邮件窗口？')) return
+    update({ editor: null })
+  }
+  let dirty = false
+  dialog.addEventListener('input', () => (dirty = true))
+  dialog.addEventListener('click', (e) => {
+    if (e.target.closest('[role=option],[data-remove-tag]')) dirty = true
+  })
+  dialog.onkeydown = (e) => {
+    if (e.key !== 'Escape') return
+    if (!more.hidden) {
+      setMore(false)
+      return
+    }
+    if (!find('[aria-expanded=true]')) close()
+  }
+  dialog.onclick = (e) => {
+    const target = e.target,
+      op = target.closest('[data-op]')?.dataset.op
+    const item = target.closest('[role=menuitem]')?.textContent.trim()
+    const control = target.closest('[data-slot=titlebar-action]')?.dataset.action
+    if (trigger.contains(target)) {
+      const open = more.hidden
+      requestAnimationFrame(() => setMore(open))
+      return
+    }
+    if (target.closest('[data-op=signature] [aria-haspopup], [data-subject] [aria-haspopup]')) {
+      const panel = target
+        .closest('[data-op], [data-subject]')
+        .querySelector('[role=menu], [role=listbox]')
+      requestAnimationFrame(() => {
+        for (const prop of ['left', 'right', 'inset-inline-start', 'inset-inline-end'])
+          panel.style.removeProperty(prop)
+        panel.dataset.align = 'end'
+      })
+    }
+    setMore(false)
+    if (control === 'close') return close()
+    if (control === 'maximize') {
+      const wide = dialog.classList.toggle('compose-wide')
+      layer.classList.toggle('compose-full', wide)
+      return
+    }
+    if (control === 'minimize' || op === 'draft' || op === 'send')
+      return save(dialog, snapshot(), op === 'send')
+    if (target.closest('[data-contact-footer]')) {
+      const key = target.closest('[data-address]').dataset.address
+      const values = snapshot()
+      const choice = window.prompt(
+        '从通讯录选择，输入序号（可用逗号分隔）\n' +
+          contacts.map((c, i) => i + 1 + ' · ' + c.name + ' ' + c.email).join('\n')
+      )
+      if (choice) {
+        const chosen = choice
+          .split(/[,，、 ]+/)
+          .map((i) => contacts[Number(i) - 1]?.name)
+          .filter(Boolean)
+        if (chosen.length) {
+          values[key] = [...new Set([...values[key], ...chosen])]
+          update({ editor: values })
+        }
+      }
+      return
+    }
+    if (op === 'check') {
+      const list = ['to', 'cc', 'bcc'].flatMap(addresses)
+      const invalid = list.filter((x) => x.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x))
+      notify(
+        !addresses('to').length
+          ? '请先填写收件人'
+          : invalid.length
+            ? '请检查邮箱地址 ' + invalid.join('、')
+            : new Set(list).size !== list.length
+              ? '存在重复收件人'
+              : '已检查 ' + list.length + ' 位收件人（离线）'
+      )
+    }
+    if (op === 'attach' || op === 'encrypt') {
+      const group = target.closest('[data-op]')
+      const panel = group.querySelector('[role=menu]')
+      if (!item) {
+        requestAnimationFrame(() => {
+          if (panel.hidden) return
+          const bounds = dialog.getBoundingClientRect()
+          const rect = panel.getBoundingClientRect()
+          if (rect.right > bounds.right && panel.dataset.align === 'start') {
+            for (const prop of ['left', 'right', 'inset-inline-start', 'inset-inline-end'])
+              panel.style.removeProperty(prop)
+            panel.dataset.align = 'end'
+          }
+          panel.style.maxHeight =
+            Math.max(0, Math.min(bounds.bottom, window.innerHeight) - rect.top - 8) + 'px'
+          panel.style.overflowY = 'auto'
+        })
+        return
+      }
+      // The shared dropdown replaces its label after selection. Keep action names stable.
+      const label = group.querySelector('[data-slot=label]')
+      requestAnimationFrame(() => (label.textContent = op === 'attach' ? '附件' : '加密'))
+      if (op === 'encrypt') {
+        policy = item
+        syncEncryption()
+        notify('离线演示，已设为「' + policy + '」')
+        dirty = true
+      } else if (item === attachments[0]) picker.click()
+      else notify('离线演示，暂不支持「' + item + '」')
+      return
+    }
+    if (op?.startsWith('remove-')) {
+      files.splice(Number(op.slice(7)), 1)
+      listFiles()
+      dirty = true
+    }
+    if (op === 'signature' && !target.closest('[aria-haspopup]')) {
+      if (item === '签名管理') {
+        const text = window.prompt('鸿蒙电脑办公 · 编辑签名', signature)
+        if (!text?.trim()) return
+        signature = text.trim()
+        if (!body.querySelector('[data-signature]')) return
+      }
+      useSignature(item !== '不使用签名')
+      dirty = true
+    }
+    if (item === '定时发送') notify('离线演示暂不支持定时发送，可先保存草稿')
+    if (item === '标头栏设置') {
+      const rows = [find('[data-address=cc]'), find('[data-address=bcc]')]
+      if (addresses('cc').length || addresses('bcc').length)
+        return notify('已填写抄送或密送，保留标头栏')
+      for (const row of rows) row.hidden = !row.hidden
+    }
+  }
 }
 
-function save(host,values,send){
- if(send&&!values.to.length){host.querySelector('.notice').textContent='请先填写收件人';return}
- if(send&&!values.subject){host.querySelector('.notice').textContent='请填写邮件主题';return}
- const folder=send?'已发送':'草稿箱',mailId=values.mailId||'local-'+Date.now()
- const message={from:values.from,encrypted:values.encrypted,policy:values.policy,priority:values.priority,important:values.priority!=="普通",bcc:values.bcc,html:values.html,id:mailId,files:values.files,attachmentCount:values.files?.length,hasAttachment:!!values.files?.length,folder,sender:'我',author:'我',subject:values.subject||'（无主题）',preview:values.body.slice(0,80),body:values.body,group:'今天',time:'刚刚',stamp:new Date().toLocaleString('sv-SE').slice(0,16),recipients:values.to.join('　')||'未填写',cc:values.cc.join('　'),draft:send?null:{...values,mailId}}
- const source=state.rows.find(m=>m.id===values.source)
- if(send&&source&&values.mode==='forward')source.forwarded=true
- const doc=host.ownerDocument,bar=doc.querySelector('[type=search]')
- doc.querySelector('[data-scope-option]')?.click();bar.value=''
- bar.dispatchEvent(new Event('input',{bubbles:true}))
- choose({...reset,editor:null,rows:[message,...state.rows.filter(m=>m.id!==mailId)],folder,id:mailId})
+function save(host, values, send) {
+  if (send && !values.to.length) {
+    host.querySelector('.notice').textContent = '请先填写收件人'
+    return
+  }
+  if (send && !values.subject) {
+    host.querySelector('.notice').textContent = '请填写邮件主题'
+    return
+  }
+  const folder = send ? '已发送' : '草稿箱',
+    mailId = values.mailId || 'local-' + Date.now()
+  const message = {
+    from: values.from,
+    encrypted: values.encrypted,
+    policy: values.policy,
+    priority: values.priority,
+    important: values.priority !== '普通',
+    bcc: values.bcc,
+    html: values.html,
+    id: mailId,
+    files: values.files,
+    attachmentCount: values.files?.length,
+    hasAttachment: !!values.files?.length,
+    folder,
+    sender: '我',
+    author: '我',
+    subject: values.subject || '（无主题）',
+    preview: values.body.slice(0, 80),
+    body: values.body,
+    group: '今天',
+    time: '刚刚',
+    stamp: new Date().toLocaleString('sv-SE').slice(0, 16),
+    recipients: values.to.join('　') || '未填写',
+    cc: values.cc.join('　'),
+    draft: send ? null : { ...values, mailId }
+  }
+  const source = state.rows.find((m) => m.id === values.source)
+  if (send && source && values.mode === 'forward') source.forwarded = true
+  const doc = host.ownerDocument,
+    bar = doc.querySelector('[type=search]')
+  doc.querySelector('[data-scope-option]')?.click()
+  bar.value = ''
+  bar.dispatchEvent(new Event('input', { bubbles: true }))
+  choose({
+    ...reset,
+    editor: null,
+    rows: [message, ...state.rows.filter((m) => m.id !== mailId)],
+    folder,
+    id: mailId
+  })
 }
 
 Object.defineProperty(__exports,"drawEditor",{enumerable:true,get:()=>drawEditor});
 },
-88:(__exports,__require)=>{
-const formatFields=__require(89)["formatFields"];
-const bindFields=__require(89)["bindFields"];
-const place=__require(89)["place"];
+79:(__exports,__require)=>{
+const formatFields=__require(80)["formatFields"];
+const bindFields=__require(80)["bindFields"];
+const place=__require(80)["place"];
 const render=__require(4)["renderHtmlComponent"];
 
 
@@ -9351,241 +10455,345 @@ function bindFormatting(root,body,notify){
 Object.defineProperty(__exports,"toolbar",{enumerable:true,get:()=>toolbar});
 Object.defineProperty(__exports,"bindFormatting",{enumerable:true,get:()=>bindFormatting});
 },
-89:(__exports,__require)=>{
+80:(__exports,__require)=>{
 const render=__require(4)["renderHtmlComponent"];
-const norm=__require(90)["norm"];
-const themes=__require(90)["themes"];
-const local=__require(90)["local"];
-const css=__require(90)["css"];
-const weights=__require(90)["weights"];
-const familyKey=__require(90)["familyKey"];
+const getComposeFonts=__require(81)["getComposeFonts"];
 
 
 
-const blocks={'正文':'p','一级标题':'h1','二级标题':'h2','三级标题':'h3','四级标题':'h4','引用':'blockquote'}
-const sizes=[12,14,16,18,20,24,28,32,36]
-const fonts=[...themes,...local]
-const labels=['样式','字体','字号']
-let recent=[]
-try{
- const saved=JSON.parse(localStorage.getItem('coremail.fonts')||'[]')
- recent=saved.map(([id,w])=>[fonts.find(f=>f.id===id),w]).filter(([f,w])=>f&&weights[w]).slice(0,3)
-}catch{}
+const blocks = {
+  正文: 'p',
+  一级标题: 'h1',
+  二级标题: 'h2',
+  三级标题: 'h3',
+  四级标题: 'h4',
+  引用: 'blockquote'
+}
+const sizes = [12, 14, 16, 18, 20, 24, 28, 32, 36]
+const { fonts, themes, local, norm, css, weights, familyKey } = getComposeFonts()
+const labels = ['样式', '字体', '字号']
+let recent = []
+try {
+  const saved = JSON.parse(localStorage.getItem('coremail.fonts') || '[]')
+  recent = saved
+    .map(([id, w]) => [fonts.find((f) => f.id === id), w])
+    .filter(([f, w]) => f && weights[w])
+    .slice(0, 3)
+} catch {}
 
-function formatFields(){
- return render('select',{label:'样式',showLabel:false,surface:'white',size:'standard',items:Object.keys(blocks),value:'正文'})+
- render('select',{label:'字体',showLabel:false,surface:'white',size:'standard',items:['HarmonyOS Sans'],value:'HarmonyOS Sans'})+
- render('select',{label:'字号',showLabel:false,surface:'white',size:'standard',items:sizes.map(n=>n+'px'),value:'16px'})
+function formatFields() {
+  return (
+    render('select', {
+      label: '样式',
+      showLabel: false,
+      surface: 'white',
+      size: 'standard',
+      items: Object.keys(blocks),
+      value: '正文'
+    }) +
+    render('select', {
+      label: '字体',
+      showLabel: false,
+      surface: 'white',
+      size: 'standard',
+      items: ['HarmonyOS Sans'],
+      value: 'HarmonyOS Sans'
+    }) +
+    render('select', {
+      label: '字号',
+      showLabel: false,
+      surface: 'white',
+      size: 'standard',
+      items: sizes.map((n) => n + 'px'),
+      value: '16px'
+    })
+  )
 }
 
-function place(panel,anchor){
- const r=anchor.getBoundingClientRect()
- const below=innerHeight-r.bottom-12,above=r.top-12
- const up=below<Math.min(panel.scrollHeight,360)&&above>below
- panel.style.maxHeight=Math.min(360,up?above:below)+'px'
- const x=r.left+panel.offsetWidth<=innerWidth-8?r.left:r.right-panel.offsetWidth
- panel.style.left=Math.max(8,Math.min(x,innerWidth-panel.offsetWidth-8))+'px'
- panel.style.top=(up?r.top-panel.offsetHeight-4:r.bottom+4)+'px'
+function place(panel, anchor) {
+  const r = anchor.getBoundingClientRect()
+  const below = innerHeight - r.bottom - 12,
+    above = r.top - 12
+  const up = below < Math.min(panel.scrollHeight, 360) && above > below
+  panel.style.maxHeight = Math.min(360, up ? above : below) + 'px'
+  const x = r.left + panel.offsetWidth <= innerWidth - 8 ? r.left : r.right - panel.offsetWidth
+  panel.style.left = Math.max(8, Math.min(x, innerWidth - panel.offsetWidth - 8)) + 'px'
+  panel.style.top = (up ? r.top - panel.offsetHeight - 4 : r.bottom + 4) + 'px'
 }
 
-function bindFields(bar,body,exec){
- const doc=body.ownerDocument
- const selection=doc.getSelection()
- let saved
- function remember(){
-  if(selection.rangeCount&&body.contains(selection.anchorNode)&&body.contains(selection.focusNode))
-   saved=selection.getRangeAt(0).cloneRange()
- }
- body.addEventListener('blur',remember)
- bar.addEventListener('pointerdown',remember)
- function restore(){
-  body.focus()
-  if(saved&&body.contains(saved.commonAncestorContainer)){
-   selection.removeAllRanges()
-   selection.addRange(saved)
+function bindFields(bar, body, exec) {
+  const doc = body.ownerDocument
+  const selection = doc.getSelection()
+  let saved
+  function remember() {
+    if (
+      selection.rangeCount &&
+      body.contains(selection.anchorNode) &&
+      body.contains(selection.focusNode)
+    )
+      saved = selection.getRangeAt(0).cloneRange()
   }
- }
- // Chrome accepts only 1–7 for fontSize. Convert newly formatted runs to exact pixels.
- let pendingSize
- function convertSize(){
-  if(!pendingSize)return
-  for(const font of body.querySelectorAll('font[size="7"]')){
-   if(pendingSize.previous.has(font))continue
-   font.removeAttribute('size')
-   font.style.fontSize=pendingSize.value
-  }
-  if(!selection.isCollapsed)pendingSize=null
- }
- body.addEventListener('input',convertSize)
- body.addEventListener('pointerdown',()=>{pendingSize=null})
- bar.addEventListener('pointerdown',e=>{
-  if(e.target.closest('[data-format]'))pendingSize=null
- })
- const defaults=['正文',getComputedStyle(body).fontFamily.split(',')[0].replace(/["']/g,''),getComputedStyle(body).fontSize]
- bar.querySelectorAll(':scope > .tui-select').forEach((field,index)=>{
-  const label=labels[index],trigger=field.querySelector('.tui-select__trigger')
-  const input=field.querySelector('input'),control=input||trigger
-  const panel=field.querySelector('[role=listbox]')
-  field.dataset.picker=label
-  control.setAttribute('aria-label',label)
-  panel.id='compose-options-'+index
-  panel.setAttribute('aria-label',label)
-  control.setAttribute('aria-controls',panel.id)
-  panel.className='format-options tui-advanced-menu__panel'
-  panel.popover='manual'
-  panel.hidden=false
-  let value=defaults[index],active=-1
-  if(input)input.value=value
-  else trigger.querySelector('[data-slot=value]').textContent=value
-  const opened=()=>panel.matches(':popover-open')
-  function close(){
-   if(opened())panel.hidePopover()
-   control.setAttribute('aria-expanded','false')
-   control.removeAttribute('aria-activedescendant')
-   if(input)input.value=value
-  }
-  function apply(text,font,weight='Regular'){
-   value=text
-   close()
-   field.closest('.format-overflow:popover-open')?.hidePopover()
-   restore()
-   if(!input)trigger.querySelector('[data-slot=value]').textContent=text
-   if(index===0){
-    exec('formatBlock',blocks[text])
-   }else if(index===1){
-    exec('fontName',css(font))
-    if(font.multi){
-     if(doc.queryCommandState('bold')!==(weight==='Bold'))exec('bold')
-     if(weight==='Light'){
-      for(const node of body.querySelectorAll('font[face]')){
-       if(selection.containsNode(node,true))node.style.fontWeight=weights[weight]
-      }
-     }
+  body.addEventListener('blur', remember)
+  bar.addEventListener('pointerdown', remember)
+  function restore() {
+    body.focus()
+    if (saved && body.contains(saved.commonAncestorContainer)) {
+      selection.removeAllRanges()
+      selection.addRange(saved)
     }
-    recent=[[font,weight],...recent.filter(([f])=>familyKey(f)!==familyKey(font))].slice(0,3)
-    try{localStorage.setItem('coremail.fonts',JSON.stringify(recent.map(([f,w])=>[f.id,w])))}catch{}
-   }else{
-    pendingSize={value,previous:new Set(body.querySelectorAll('font[size="7"]'))}
-    exec('fontSize','7')
-    convertSize()
-   }
-   remember()
   }
-  function show(query=''){
-   active=-1
-   control.removeAttribute('aria-activedescendant')
-   panel.replaceChildren()
-   let count=0
-   function row(text,choose,f,w){
-    const button=doc.createElement('button')
-    button.type='button'
-    button.className='tui-advanced-menu__item'
-    button.id=panel.id+'-'+count++
-    button.setAttribute('role','option')
-    button.setAttribute('aria-selected',String(value===text))
-    const name=doc.createElement('span')
-    name.textContent=text
-    button.append(name)
-    if(f)button.style.fontFamily=css(f)
-    if(w)button.style.fontWeight=weights[w]
-    button.onclick=choose
-    panel.append(button)
-    return button
-   }
-   if(index===0){
-    for(const text of Object.keys(blocks))row(text,()=>apply(text))
-   }else if(index===2){
-    for(const n of sizes)row(n+'px',()=>apply(n+'px'))
-   }else{
-    const q=norm(query)
-    function group(title,list){
-     if(!list.length)return
-     const heading=doc.createElement('div')
-     heading.className='format-heading'
-     heading.textContent=title
-     panel.append(heading)
-     for(const [f,w] of list){
-      const button=row(f.name,()=>apply(f.name,f,w),f,w)
-      if(f.multi){
-       const choices=doc.createElement('span')
-       choices.className='format-weights'
-       for(const weight of Object.keys(weights)){
-        const option=doc.createElement('span')
-        option.textContent=weight
-        option.style.fontWeight=weights[weight]
-        option.onclick=e=>{e.stopPropagation();apply(f.name,f,weight)}
-        choices.append(option)
-       }
-       button.append(choices)
-      }
-     }
+  // Chrome accepts only 1–7 for fontSize. Convert newly formatted runs to exact pixels.
+  let pendingSize
+  function convertSize() {
+    if (!pendingSize) return
+    for (const font of body.querySelectorAll('font[size="7"]')) {
+      if (pendingSize.previous.has(font)) continue
+      font.removeAttribute('size')
+      font.style.fontSize = pendingSize.value
     }
-    const filter=list=>list.filter(f=>f.aliases.some(a=>norm(a).includes(q))).map(f=>[f,'Regular'])
-    if(!q)group('最近使用',recent)
-    group('主题字体',filter(themes))
-    group('本地字体',filter(local))
-    if(!count)panel.textContent='未找到匹配的字体'
-    const more=doc.createElement('a')
-    more.href='https://fonts.google.com/?lang=zh_Hans'
-    more.target='_blank'
-    more.rel='noopener noreferrer'
-    more.textContent='更多字体'
-    more.className='tui-advanced-menu__item'
-    more.onclick=close
-    panel.append(more)
-   }
-   // The shared menu controller hides all closed panels after outside clicks.
-   panel.hidden=false
-   if(!opened())panel.showPopover()
-   panel.scrollTop=0
-   control.setAttribute('aria-expanded','true')
-   place(panel,trigger)
+    if (!selection.isCollapsed) pendingSize = null
   }
-  panel.onmousedown=e=>e.preventDefault()
-  field.onclick=e=>{
-   e.stopPropagation()
-   if(!trigger.contains(e.target))return
-   control.focus()
-   if(opened()&&e.target!==input)close()
-   else if(!opened()){show();input?.select()}
-  }
-  if(input)input.oninput=e=>{e.stopPropagation();show(input.value)}
-  field.onkeydown=e=>{
-   e.stopPropagation()
-   if(e.isComposing)return
-   if(e.key==='Escape'){close();restore();return}
-   if(!['ArrowDown','ArrowUp','Enter'].includes(e.key))return
-   e.preventDefault()
-   if(!opened()){show();return}
-   const options=panel.querySelectorAll('[role=option]')
-   if(e.key==='Enter'){
-    if(index===2&&active<0){
-     const n=Number(input.value.trim().replace(/px$/i,''))
-     if(n>=1&&n<=512)apply(n+'px')
-     else input.select()
-    }else options[Math.max(0,active)]?.click()
-   }else if(options.length){
-    options[active]?.classList.remove('highlight')
-    active=e.key==='ArrowDown'?(active+1)%options.length:active<=0?options.length-1:active-1
-    options[active].classList.add('highlight')
-    control.setAttribute('aria-activedescendant',options[active].id)
-    options[active].scrollIntoView({block:'nearest'})
-   }
-  }
-  field.onfocusout=e=>{if(!field.contains(e.relatedTarget))close()}
-  bar.addEventListener('format-resize',close)
-  panel.addEventListener('beforetoggle',e=>{
-   if(e.newState==='open')window.addEventListener('resize',close)
-   else window.removeEventListener('resize',close)
+  body.addEventListener('input', convertSize)
+  body.addEventListener('pointerdown', () => {
+    pendingSize = null
   })
- })
+  bar.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('[data-format]')) pendingSize = null
+  })
+  const defaults = [
+    '正文',
+    getComputedStyle(body).fontFamily.split(',')[0].replace(/["']/g, ''),
+    getComputedStyle(body).fontSize
+  ]
+  const pickers = []
+  const closeAll = (except = null) => {
+    for (const p of pickers) if (p !== except) p.close()
+  }
+  const onDocPointerDown = (e) => {
+    if (!body.isConnected) {
+      doc.removeEventListener('pointerdown', onDocPointerDown, true)
+      return
+    }
+    for (const p of pickers) {
+      if (p.opened() && !p.field.contains(e.target) && !p.panel.contains(e.target)) p.close()
+    }
+  }
+  doc.addEventListener('pointerdown', onDocPointerDown, true)
+  bar.querySelectorAll(':scope > .tui-select').forEach((field, index) => {
+    const label = labels[index],
+      trigger = field.querySelector('.tui-select__trigger')
+    const input = field.querySelector('input'),
+      control = input || trigger
+    const panel = field.querySelector('[role=listbox]')
+    field.dataset.picker = label
+    control.setAttribute('aria-label', label)
+    panel.id = 'compose-options-' + index
+    panel.setAttribute('aria-label', label)
+    control.setAttribute('aria-controls', panel.id)
+    panel.className = 'format-options tui-advanced-menu__panel'
+    panel.popover = 'manual'
+    panel.hidden = false
+    let value = defaults[index],
+      active = -1
+    if (input) input.value = value
+    else trigger.querySelector('[data-slot=value]').textContent = value
+    const opened = () => panel.matches(':popover-open')
+    function close() {
+      if (opened()) panel.hidePopover()
+      control.setAttribute('aria-expanded', 'false')
+      control.removeAttribute('aria-activedescendant')
+      if (input) input.value = value
+    }
+    const picker = { field, panel, close, opened }
+    pickers.push(picker)
+    function apply(text, font, weight = 'Regular') {
+      value = text
+      close()
+      field.closest('.format-overflow:popover-open')?.hidePopover()
+      restore()
+      if (!input) trigger.querySelector('[data-slot=value]').textContent = text
+      if (index === 0) {
+        exec('formatBlock', blocks[text])
+      } else if (index === 1) {
+        exec('fontName', css(font))
+        if (font.multi) {
+          if (doc.queryCommandState('bold') !== (weight === 'Bold')) exec('bold')
+          if (weight === 'Light') {
+            for (const node of body.querySelectorAll('font[face]')) {
+              if (selection.containsNode(node, true)) node.style.fontWeight = weights[weight]
+            }
+          }
+        }
+        recent = [[font, weight], ...recent.filter(([f]) => familyKey(f) !== familyKey(font))].slice(
+          0,
+          3
+        )
+        try {
+          localStorage.setItem('coremail.fonts', JSON.stringify(recent.map(([f, w]) => [f.id, w])))
+        } catch {}
+      } else {
+        pendingSize = { value, previous: new Set(body.querySelectorAll('font[size="7"]')) }
+        exec('fontSize', '7')
+        convertSize()
+      }
+      remember()
+    }
+    function show(query = '') {
+      active = -1
+      control.removeAttribute('aria-activedescendant')
+      panel.replaceChildren()
+      let count = 0
+      function row(text, choose, f, w) {
+        const button = doc.createElement('button')
+        button.type = 'button'
+        button.className = 'tui-advanced-menu__item'
+        button.id = panel.id + '-' + count++
+        button.setAttribute('role', 'option')
+        button.setAttribute('aria-selected', String(value === text))
+        const name = doc.createElement('span')
+        name.textContent = text
+        button.append(name)
+        if (f) button.style.fontFamily = css(f)
+        if (w) button.style.fontWeight = weights[w]
+        button.onclick = choose
+        panel.append(button)
+        return button
+      }
+      if (index === 0) {
+        for (const text of Object.keys(blocks)) row(text, () => apply(text))
+      } else if (index === 2) {
+        for (const n of sizes) row(n + 'px', () => apply(n + 'px'))
+      } else {
+        const q = norm(query)
+        function group(title, list) {
+          if (!list.length) return
+          const heading = doc.createElement('div')
+          heading.className = 'format-heading'
+          heading.textContent = title
+          panel.append(heading)
+          for (const [f, w] of list) {
+            const button = row(f.name, () => apply(f.name, f, w), f, w)
+            if (f.multi) {
+              const choices = doc.createElement('span')
+              choices.className = 'format-weights'
+              for (const weight of Object.keys(weights)) {
+                const option = doc.createElement('span')
+                option.textContent = weight
+                option.style.fontWeight = weights[weight]
+                option.onclick = (e) => {
+                  e.stopPropagation()
+                  apply(f.name, f, weight)
+                }
+                choices.append(option)
+              }
+              button.append(choices)
+            }
+          }
+        }
+        const filter = (list) =>
+          list.filter((f) => f.aliases.some((a) => norm(a).includes(q))).map((f) => [f, 'Regular'])
+        if (!q) group('最近使用', recent)
+        group('主题字体', filter(themes))
+        group('本地字体', filter(local))
+        if (!count) panel.textContent = '未找到匹配的字体'
+        const more = doc.createElement('a')
+        more.href = 'https://fonts.google.com/?lang=zh_Hans'
+        more.target = '_blank'
+        more.rel = 'noopener noreferrer'
+        more.textContent = '更多字体'
+        more.className = 'tui-advanced-menu__item'
+        more.onclick = close
+        panel.append(more)
+      }
+      // The shared menu controller hides all closed panels after outside clicks.
+      closeAll(picker)
+      panel.hidden = false
+      if (!opened()) panel.showPopover()
+      panel.scrollTop = 0
+      control.setAttribute('aria-expanded', 'true')
+      place(panel, trigger)
+    }
+    panel.onmousedown = (e) => e.preventDefault()
+    field.onclick = (e) => {
+      e.stopPropagation()
+      if (!trigger.contains(e.target)) return
+      control.focus()
+      if (opened() && e.target !== input) close()
+      else if (!opened()) {
+        show()
+        input?.select()
+      }
+    }
+    if (input)
+      input.oninput = (e) => {
+        e.stopPropagation()
+        show(input.value)
+      }
+    field.onkeydown = (e) => {
+      e.stopPropagation()
+      if (e.isComposing) return
+      if (e.key === 'Escape') {
+        close()
+        restore()
+        return
+      }
+      if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return
+      e.preventDefault()
+      if (!opened()) {
+        show()
+        return
+      }
+      const options = panel.querySelectorAll('[role=option]')
+      if (e.key === 'Enter') {
+        if (index === 2 && active < 0) {
+          const n = Number(input.value.trim().replace(/px$/i, ''))
+          if (n >= 1 && n <= 512) apply(n + 'px')
+          else input.select()
+        } else options[Math.max(0, active)]?.click()
+      } else if (options.length) {
+        options[active]?.classList.remove('highlight')
+        active =
+          e.key === 'ArrowDown'
+            ? (active + 1) % options.length
+            : active <= 0
+              ? options.length - 1
+              : active - 1
+        options[active].classList.add('highlight')
+        control.setAttribute('aria-activedescendant', options[active].id)
+        options[active].scrollIntoView({ block: 'nearest' })
+      }
+    }
+    field.onfocusout = (e) => {
+      if (!field.contains(e.relatedTarget)) close()
+    }
+    bar.addEventListener('format-resize', close)
+    panel.addEventListener('beforetoggle', (e) => {
+      if (e.newState === 'open') window.addEventListener('resize', close)
+      else window.removeEventListener('resize', close)
+    })
+  })
 }
 
 Object.defineProperty(__exports,"formatFields",{enumerable:true,get:()=>formatFields});
 Object.defineProperty(__exports,"place",{enumerable:true,get:()=>place});
 Object.defineProperty(__exports,"bindFields",{enumerable:true,get:()=>bindFields});
 },
-90:(__exports,__require)=>{
+81:(__exports,__require)=>{
+const norm=__require(82)["norm"];
+const themes=__require(82)["themes"];
+const local=__require(82)["local"];
+const css=__require(82)["css"];
+const weights=__require(82)["weights"];
+const familyKey=__require(82)["familyKey"];
+
+
+function getComposeFonts() {
+  return { fonts: [...themes, ...local], themes, local, norm, css, weights, familyKey }
+}
+
+Object.defineProperty(__exports,"getComposeFonts",{enumerable:true,get:()=>getComposeFonts});
+},
+82:(__exports,__require)=>{
 
 // Offline snapshot from 字体选择器/index.html. Family, label, PostScript name and style.
 const snapshot=[

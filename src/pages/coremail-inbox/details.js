@@ -1,7 +1,7 @@
-import {sentAt,filesFor} from './message-meta.js'
-import {icon} from '../../skill/shared/core-icon.js'
+import { sentAt, filesFor, names } from '../../api/messages.js'
+import {icon} from '../../../components/_runtime/packages/components-html/src/shared/core-icon.js'
 import {renderHtmlComponent} from '@text-to-ui/components-html'
-import {escape as esc,names} from './state.js'
+import { escape as esc } from './state.js'
 
 const actions=[
  ['reply',['回复','回复带附件']],

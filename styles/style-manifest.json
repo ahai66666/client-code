@@ -11,7 +11,7 @@
   },
   "componentBundle": {
     "path": "components/component-manifest.json",
-    "sha256": "11190c4b3e08b0562df6bcb0b4f054437f18e7bd4a522d4d76161f51b93cf3e7"
+    "sha256": "4b91d29c3a6440dd28b7f66d87db75d16500b6e931d928954bc3c94cfd6347b0"
   },
   "loadOrder": [
     "components/_runtime/packages/tokens/src/index.css",

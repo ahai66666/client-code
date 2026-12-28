@@ -22,3 +22,7 @@
 ```bash
 node scripts/verify.mjs
 ```
+
+## 前端接手
+
+业务接口位于 `src/api/`，示例数据和查询逻辑位于 `src/api/mock/`。离线组件入口未导出邮件和导航所需的五个 Block，项目仅在 `src/skill/blocks/` 保留这些实现。详见[源码与运行时边界](./src/README.md)。

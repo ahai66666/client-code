@@ -5,7 +5,7 @@
   "enforcement": "strict-source",
   "selection": {
     "path": ".text-to-ui/component-selection.json",
-    "sha256": "ae885fef5004df21c3124a69311e3f93ab392938b8b57d7846262a4f210841f9",
+    "sha256": "38676f009538fa045cc28eb131656361ffdfe50a737ac5d34afe6dfa0d8b087e",
     "registryDigest": "1d7bf3e751cd0f7e822eabd57ea884e406a0acf5749f5426a1faf0f9e0827797"
   },
   "registry": "packages/component-contracts/src/components.json",
@@ -24,7 +24,7 @@
     "localModule": "./components/index.js",
     "styles": {
       "path": "styles/style-manifest.json",
-      "sha256": "0a813bdcb96c1764aa43905c976e576069650f8a57c33e9df7c23f3eaa4a5c0a"
+      "sha256": "2fa8597d484dc78fa715d8f3db36f45164295355412fbf73a53366e6d7d9b3e7"
     },
     "localStyleImports": [
       "./styles/index.css"
@@ -33,7 +33,7 @@
     "localComponentStyleImport": "./components/_runtime/packages/component-styles/src/index.css",
     "bundle": {
       "path": "components/component-manifest.json",
-      "sha256": "11190c4b3e08b0562df6bcb0b4f054437f18e7bd4a522d4d76161f51b93cf3e7"
+      "sha256": "4b91d29c3a6440dd28b7f66d87db75d16500b6e931d928954bc3c94cfd6347b0"
     },
     "factoryImport": "renderHtmlComponent",
     "evidenceImport": "collectHtmlComponentEvidence",
@@ -169,7 +169,7 @@
     "structureDigest": "5dbb1e1ac84384131cec98e912071840f8810769ab43aba1d809f20d520ed935",
     "blueprint": {
       "id": "coremail-inbox",
-      "digest": "e72a0c59bd4f8a9130726b77ca43bd6939b50355ab82e175d7a7ca0255e8746b"
+      "digest": "39a03c0c97e4e3d51763251f6177d24f2d123827e2e20fd3bb016cac451ea617"
     }
   },
   "registered": [

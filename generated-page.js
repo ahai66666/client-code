@@ -482,7 +482,7 @@ export const pageBlueprint = {
   "user": "桌面邮箱用户",
   "workObject": "示例邮件",
   "primaryJob": "搜索邮件并阅读正文",
-  "designRationale": "Task default layout",
+  "designRationale": "Use the canonical task Pattern and declared consumer combinations",
   "pattern": {
     "id": "pattern-b-three-pane"
   },

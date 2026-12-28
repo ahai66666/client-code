@@ -1,5 +1,5 @@
-import { renderHtmlComponent } from "../registry.js";
-import { escapeHtml } from "../shared/core-escapeHtml.js";
+import { renderHtmlComponent } from "@text-to-ui/components-html";
+import { escapeHtml } from "../../../components/_runtime/packages/components-html/src/shared/core-escapeHtml.js";
 import { DEFAULT_MAIL_CARD_ITEMS, renderCard } from "./card.js";
 
 export const DEFAULT_GROUPED_MAIL_LIST = Object.freeze([

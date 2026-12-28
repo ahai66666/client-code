@@ -1,7 +1,7 @@
-import { escapeHtml } from "../shared/core-escapeHtml.js";
-import { disclosureState } from "../shared/core-disclosureState.js";
-import { sidebarNavMarkup } from "../sidebar/index.js";
-import { avatarState } from "../avatar/index.js";
+import { escapeHtml } from "../../../components/_runtime/packages/components-html/src/shared/core-escapeHtml.js";
+import { disclosureState } from "../../../components/_runtime/packages/components-html/src/shared/core-disclosureState.js";
+import { sidebarNavMarkup } from "../../../components/_runtime/packages/components-html/src/sidebar/index.js";
+import { avatarState } from "../../../components/_runtime/packages/components-html/src/avatar/index.js";
 import { DEFAULT_CHECKBOX_CARD_ITEMS, renderCheckboxCard } from "./card.js";
 
 export const DEFAULT_CHECKBOX_NAV_GROUPS = Object.freeze([

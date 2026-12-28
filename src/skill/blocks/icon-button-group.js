@@ -1,5 +1,5 @@
-import { renderButton } from "../button/index.js";
-import { escapeHtml } from "../shared/core-escapeHtml.js";
+import { renderButton } from "../../../components/_runtime/packages/components-html/src/button/index.js";
+import { escapeHtml } from "../../../components/_runtime/packages/components-html/src/shared/core-escapeHtml.js";
 
 export const DEFAULT_ICON_BUTTON_GROUP_ITEMS = Object.freeze([
   Object.freeze({ id: "reply", label: "回复", iconName: "action/reply" }),

@@ -1,0 +1,70 @@
+export const settingsTree = [
+  {
+    id: 'account',
+    label: '账号',
+    icon: 'navigation/contacts',
+    items: [
+      { id: 'email-account', label: '电子邮件账号', desc: '管理已绑定邮箱账号与发件人信息' },
+      { id: 'signature', label: '签名档', desc: '设置默认邮件签名与新建/回复附加策略' },
+      { id: 'archive', label: '归档', desc: '配置本地归档目录与归档保留周期' },
+      { id: 'auto-archive', label: '自动归档', desc: '按时间与文件夹规则自动整理历史邮件' }
+    ]
+  },
+  {
+    id: 'general',
+    label: '常规',
+    icon: 'action/settings',
+    items: [
+      { id: 'notify', label: '通知', desc: '新邮件桌面提醒、声音与免打扰时段' },
+      { id: 'rtf', label: 'RTF配置', desc: '富文本粘贴清理与默认编码格式偏好' }
+    ]
+  },
+  {
+    id: 'mail',
+    label: '邮件',
+    icon: 'primary-level/mail',
+    items: [
+      { id: 'send-receive', label: '收发邮件设置', desc: '同步频率、自动标为已读与正文摘要预览' },
+      { id: 'rules', label: '来信分类', desc: '管理自动归类、标记与移动规则' },
+      { id: 'font', label: '默认写信字体与格式', desc: '新建邮件时默认使用的字体、字号与段落样式' }
+    ]
+  },
+  {
+    id: 'assistant',
+    label: '邮件小助手',
+    icon: 'action/mark-important',
+    items: [{ id: 'assistant-account', label: '账号信息', desc: '查看邮件小助手关联账号与服务状态' }]
+  },
+  {
+    id: 'help',
+    label: '帮助反馈',
+    icon: 'navigation/recent',
+    items: [
+      { id: 'client-account', label: '客户端账号', desc: '查看客户端设备标识、反馈提交账号与日志状态' }
+    ]
+  },
+  {
+    id: 'about',
+    label: '关于',
+    icon: 'object/file',
+    items: [
+      { id: 'release-notes', label: '版本说明', desc: '当前客户端版本号与近期功能更新记录' },
+      { id: 'privacy', label: '隐私协议', desc: '数据处理原则与本地离线演示说明' },
+      { id: 'inventory', label: '信息清单', desc: '第三方组件与运行环境信息清单' }
+    ]
+  }
+]
+
+export const defaultPreferences = {
+  primary: 'account',
+  secondary: 'email-account',
+  autoMarkRead: true,
+  showPreview: true,
+  autoSaveDraft: true,
+  desktopNotify: true,
+  autoArchive: false,
+  rtfCleanPaste: true,
+  signature: '鸿蒙电脑办公',
+  defaultFont: 'HarmonyOS Sans',
+  defaultSize: '16px'
+}

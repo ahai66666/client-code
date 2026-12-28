@@ -1817,7 +1817,7 @@
   },
   "pageBlueprint": {
     "id": "coremail-inbox",
-    "sha256": "e72a0c59bd4f8a9130726b77ca43bd6939b50355ab82e175d7a7ca0255e8746b",
+    "sha256": "39a03c0c97e4e3d51763251f6177d24f2d123827e2e20fd3bb016cac451ea617",
     "path": ".text-to-ui/compiled/page-blueprint.json"
   },
   "pageContentRecipes": {
@@ -3103,15 +3103,15 @@
   },
   "generatedSource": {
     "path": "generated-page.js",
-    "sha256": "55b545f812dfeeb7867316858e9f163dc99d82a1f166cf7d7e1db2db2fe5ba75"
+    "sha256": "2b48d796e6dac160e15fabf98cf6a5b294f396e13a31487dc1ce886ddd70e866"
   },
   "componentBundle": {
     "path": "components/component-manifest.json",
-    "sha256": "11190c4b3e08b0562df6bcb0b4f054437f18e7bd4a522d4d76161f51b93cf3e7"
+    "sha256": "4b91d29c3a6440dd28b7f66d87db75d16500b6e931d928954bc3c94cfd6347b0"
   },
   "styleBundle": {
     "path": "styles/style-manifest.json",
-    "sha256": "0a813bdcb96c1764aa43905c976e576069650f8a57c33e9df7c23f3eaa4a5c0a",
+    "sha256": "2fa8597d484dc78fa715d8f3db36f45164295355412fbf73a53366e6d7d9b3e7",
     "stylesheet": "styles/index.css"
   },
   "captureReadiness": {
@@ -3124,17 +3124,17 @@
     {
       "compositionId": "folders",
       "path": "src/pages/coremail-inbox/folders.js",
-      "sha256": "57a0a69c2beaab3e6439a8cd2fce74c218294407fbac0ef27313db945f715bc4"
+      "sha256": "8204b815e00f35b11d4cef8e61eac2c8c2c2a815bc51d1bd49de50d11153edc7"
     },
     {
       "compositionId": "mail-list",
       "path": "src/pages/coremail-inbox/inbox.js",
-      "sha256": "7d0b627c5d003b7ae321183af130e870881e601ea520e35de09bef54354b3ed3"
+      "sha256": "8ada521cc5ad5d4ca76f83179de48d2e7d613c8646aa6eaa1bf142f26fa06e8c"
     },
     {
       "compositionId": "mail-reader",
       "path": "src/pages/coremail-inbox/reader.js",
-      "sha256": "1d11384d20649de3ef16e223a04f0146ca38dd37065a757d301179a3f5597e66"
+      "sha256": "75d3d73f18efcfbb19b880e4f3c9788715dbca3b09d5e2ef9de1ebdbf652eaee"
     }
   ],
   "generatedEntry": {
@@ -3143,6 +3143,6 @@
   },
   "componentUsage": {
     "path": "component-usage.json",
-    "sha256": "225af6d205dcc3d4d9efa2ed256d79fb5841ddef46d98cad393e9b872b9b3ffc"
+    "sha256": "1f75afcbf9735b58e1a093fce98b2278cc90daf969106daf1ce9cc68c07c7d19"
   }
 }

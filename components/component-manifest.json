@@ -4,7 +4,7 @@
   "inputs": {
     "context": {
       "path": ".text-to-ui/context-packet.json",
-      "sha256": "dd832dc5140f3f0085c6e28c318d7c2a4c75b6b4a3ecfab40a1d1ff806ee8cd1"
+      "sha256": "a5d342978f50f11cf79d01b6012769ca74ba3dc6ff988be5979c6105c48d6753"
     },
     "bindings": {
       "path": ".text-to-ui/compiled/page-bindings.json",

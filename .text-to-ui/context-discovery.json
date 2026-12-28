@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T01:16:11.705Z",
+  "generatedAt": "2026-12-28T02:00:12.366Z",
   "repository": {
     "root": "/Users/zhaobohai/.codex/skills/text-to-ui-html-new",
     "strategy": "explicit"
@@ -114,7 +114,7 @@
   "routeMaterials": {
     "schemaVersion": 1,
     "workflowRouteId": "new-page",
-    "digest": "e2d0c7d250cece911157ee5788dfe5094b3418265824e6d6086574a92555b41e",
+    "digest": "8593a00d863c7c3e8352161d312f5c50d2a47fe5c58a5f0e6f4610bcf7724e72",
     "materials": [
       {
         "path": "packages/component-contracts/src/components/accordion.json",
@@ -480,13 +480,13 @@
         "path": "skill-support/references/html-output-rules.md",
         "role": "dynamic-output-contract",
         "required": true,
-        "sha256": "4a2e2c1bfbd4172a8e2e02a5711a5177d25b0650ec3e1c5b859729ef93a5d053"
+        "sha256": "8fd483dce86a0f570373daa4375f36c45fa30840e49377b723782f1d40f56025"
       },
       {
         "path": "skill-support/references/index/generated/resource-index.json",
         "role": "focused-resource-index",
         "required": true,
-        "sha256": "5cb1a641c44a4ae2fe37e0b6eabbbdf5ff9c670b41fe072d814abf6d6d09e732"
+        "sha256": "27d37062b43af8c5da2dc184cefc95998e9548ae1b19f97d84959b24dd0b64df"
       },
       {
         "path": "skill-support/references/index/task-routes.source.json",
@@ -552,7 +552,7 @@
         "path": "skill-support/references/workflows/fast-preview.md",
         "role": "validation",
         "required": true,
-        "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011"
+        "sha256": "aeb49f5b3d131315b9f3b19823d3fcc6ddf4d02efc91b61665c5439c893647d7"
       }
     ]
   },
@@ -6183,7 +6183,7 @@
     }
   ],
   "materialPathPolicy": "materials[].path is a logical ID; open materialReadLocations[].absolute or relative under RULES_ROOT. skill-support/ is not a physical directory.",
-  "materialsDigest": "e2d0c7d250cece911157ee5788dfe5094b3418265824e6d6086574a92555b41e",
+  "materialsDigest": "8593a00d863c7c3e8352161d312f5c50d2a47fe5c58a5f0e6f4610bcf7724e72",
   "materials": [
     {
       "path": "packages/component-contracts/src/components/accordion.json",
@@ -6549,13 +6549,13 @@
       "path": "skill-support/references/html-output-rules.md",
       "role": "dynamic-output-contract",
       "required": true,
-      "sha256": "4a2e2c1bfbd4172a8e2e02a5711a5177d25b0650ec3e1c5b859729ef93a5d053"
+      "sha256": "8fd483dce86a0f570373daa4375f36c45fa30840e49377b723782f1d40f56025"
     },
     {
       "path": "skill-support/references/index/generated/resource-index.json",
       "role": "focused-resource-index",
       "required": true,
-      "sha256": "5cb1a641c44a4ae2fe37e0b6eabbbdf5ff9c670b41fe072d814abf6d6d09e732"
+      "sha256": "27d37062b43af8c5da2dc184cefc95998e9548ae1b19f97d84959b24dd0b64df"
     },
     {
       "path": "skill-support/references/index/task-routes.source.json",
@@ -6621,7 +6621,7 @@
       "path": "skill-support/references/workflows/fast-preview.md",
       "role": "validation",
       "required": true,
-      "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011"
+      "sha256": "aeb49f5b3d131315b9f3b19823d3fcc6ddf4d02efc91b61665c5439c893647d7"
     }
   ],
   "validation": {

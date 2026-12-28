@@ -1,6 +1,6 @@
-import { icon } from "../shared/core-icon.js";
-import { escapeHtml } from "../shared/core-escapeHtml.js";
-import { renderHtmlComponent } from "../registry.js";
+import { icon } from "../../../components/_runtime/packages/components-html/src/shared/core-icon.js";
+import { escapeHtml } from "../../../components/_runtime/packages/components-html/src/shared/core-escapeHtml.js";
+import { renderHtmlComponent } from "@text-to-ui/components-html";
 
 const LOCK_ICON_SVG = '<svg class="tui-icon tui-icon--regular" data-icon-size="16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.5" r="1" fill="none" stroke="currentColor"/></svg>';
 
