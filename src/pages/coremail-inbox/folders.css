@@ -1,6 +1,6 @@
 .cm-away {display:none !important}
 .cm-calendar {
- --rule:var(--layout-navigation-divider-width) solid var(--color-divider);
+ --rule:var(--border-hairline);
  --gutter:var(--size-16);
  --columns:7;
  grid-area:1 / 2 / -1 / -1;
@@ -14,20 +14,20 @@
 }
 .cm-calendar[data-view="日"] {--columns:1}
 .cm-bar,.cm-toolbar,.cm-times,.cm-dialog footer {display:flex;align-items:center;gap:var(--space-3)}
-.cm-bar,.cm-toolbar {flex:none;height:var(--size-15)}
-.cm-calendar > .cm-bar {border-bottom:var(--rule) !important}
+.cm-bar {flex:none;height:var(--size-15)}
+.cm-calendar > .cm-bar {border-bottom:0 !important}
 .cm-bar .tui-titlebar__pane-title {display:none}
-.cm-toolbar {padding-inline:var(--space-6);box-sizing:border-box}
+.cm-toolbar {flex:none;height:var(--size-14);margin-bottom:var(--space-4);padding-inline:var(--space-6);box-sizing:border-box}
 .cm-surface {flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;margin-inline:var(--space-6);border:var(--rule);border-bottom:0;border-radius:var(--radius-3) var(--radius-3) 0 0;overflow:hidden}
 .cm-calendar:not([data-view="月"]) .cm-surface {border:0;border-radius:0}
 .cm-surface>.cm-days:first-child {border-top:0}
-.cm-calendar:not([data-view="月"]) .cm-days:not(.cm-all)>div:first-child,
-.cm-calendar:not([data-view="月"]) .cm-all>span {border:0}
+.cm-calendar:not([data-view="月"]) .cm-days:not(.cm-all)>div:first-child {border:0}
+.cm-calendar:not([data-view="月"]) .cm-all>span {border:0;align-self:stretch;display:grid;place-items:center;border-bottom:var(--space-1) solid var(--color-border)}
 .cm-calendar:not([data-view="月"]) .cm-days:not(.cm-all)>.cm-head {border-top:var(--rule);border-left:var(--rule)}
 .cm-calendar:not([data-view="月"]) .cm-days:not(.cm-all)>.cm-head:nth-child(2) {border-top-left-radius:var(--radius-3)}
 .cm-calendar:not([data-view="月"]) .cm-days:not(.cm-all)>.cm-head:last-child {border-right:var(--rule);border-top-right-radius:var(--radius-3)}
 .cm-calendar:not([data-view="月"]) .cm-days.cm-all {border-top:0}
-.cm-calendar:not([data-view="月"]) .cm-all>div {border-top:var(--rule);border-left:var(--rule);border-bottom:var(--space-1) solid var(--color-divider)}
+.cm-calendar:not([data-view="月"]) .cm-all>div {border-top:var(--rule);border-left:var(--rule);border-bottom:var(--space-1) solid var(--color-border)}
 .cm-calendar:not([data-view="月"]) .cm-all>div:last-child {border-right:var(--rule)}
 .cm-calendar:not([data-view="月"]) .cm-columns {border-right:var(--rule)}
 .cm-toolbar strong {margin-inline:var(--space-3) auto;white-space:nowrap}
@@ -36,7 +36,7 @@
 .cm-days>div,.cm-column,.cm-cell {border-left:var(--rule);min-width:0}
 .cm-head {display:grid;justify-items:center;padding-block:var(--space-2);color:var(--color-text-muted)}
 .cm-date {border:0;background:transparent;cursor:pointer;border-radius:var(--radius-3);padding-inline:var(--space-3);color:var(--color-text)}
-.cm-date:hover,.cm-calendar[data-view="日"] .cm-date[aria-current="date"] {background:var(--color-brand-10)}
+.cm-date:hover {background:var(--color-brand-10)}
 .cm-faded {opacity:var(--state-disabled-opacity)}
 .cm-all {height:var(--size-9);box-sizing:border-box}
 .cm-all>span {align-self:center;color:var(--color-text-muted)}
@@ -51,29 +51,39 @@
 .cm-column .cm-event {position:absolute;box-sizing:border-box}
 .cm-all .cm-event {margin:var(--space-0);width:100%}
 .cm-cell .cm-event {margin-top:var(--space-1);width:100%}
-.cm-now {position:absolute;left:0;right:0;border-top:var(--layout-navigation-divider-width) solid var(--color-danger);pointer-events:none}
+.cm-now {position:absolute;left:0;right:0;pointer-events:none;z-index:2}
 .cm-now span {background:var(--color-black);color:var(--color-white);border-radius:var(--radius-1);transform:translateY(-50%)}
-.cm-month {flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:var(--size-9);grid-auto-rows:minmax(var(--size-17),1fr);overflow:auto}
-.cm-month strong {text-align:center}
-.cm-cell {padding:var(--space-2);overflow:auto;border-top:var(--rule)}
-.cm-calendar[data-view="周"] {--gutter:var(--size-11)}
-[data-view="周"] .cm-days:not(.cm-all) {height:calc(var(--size-15) + var(--space-2));border-top:0}
-[data-view="周"] .cm-days>div:first-child {border-left:0}
-[data-view="周"] .cm-head {align-content:center;gap:var(--space-2);padding:0}
-[data-view="周"] .cm-date,.cm-month .cm-date {display:inline-flex;align-items:center;gap:var(--space-2);padding-block:0}
-[data-view="周"] .cm-number,.cm-month [aria-current="date"] .cm-number {display:grid;place-items:center;flex:none;width:var(--size-8);height:var(--size-8)}
+.cm-now__line {position:absolute;left:var(--gutter);right:0;top:0;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+.cm-now__seg {position:relative;display:block;height:0;border-top:calc(var(--layout-navigation-divider-width) * 2) dashed var(--color-neutral-dark-20)}
+.cm-now__seg.is-today {border-top-color:var(--color-black)}
+.cm-now__seg.is-today::before {content:"";position:absolute;left:0;top:0;width:calc(var(--space-2) + var(--space-1));height:calc(var(--space-2) + var(--space-1));border-radius:var(--radius-full);background:var(--color-black);box-shadow:0 0 0 calc(var(--layout-navigation-divider-width) * 2) var(--color-white);transform:translate(-50%,-50%)}
+.cm-month {flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:var(--size-11);grid-auto-rows:minmax(var(--size-17),1fr);overflow:auto}
+.cm-month>strong {display:grid;place-items:center;height:var(--size-11);border-left:var(--rule);text-align:center}
+.cm-month>strong:first-child {border-left:0}
+.cm-cell {padding:0 var(--space-1) var(--space-2);overflow:auto;border-top:var(--rule)}
+.cm-calendar:not([data-view="月"]) {--gutter:var(--size-11)}
+.cm-calendar:not([data-view="月"]) .cm-days:not(.cm-all) {height:calc(var(--size-15) + var(--space-2));border-top:0}
+.cm-calendar:not([data-view="月"]) .cm-days>div:first-child {border-left:0}
+.cm-calendar:not([data-view="月"]) .cm-head {align-content:center;gap:var(--space-2);padding:0}
+.cm-calendar[data-view="日"] .cm-head {justify-items:start;padding-inline:var(--space-4);text-align:left}
+.cm-calendar:not([data-view="月"]) .cm-date {display:inline-flex;align-items:center;gap:var(--space-2);padding-block:0}
+.cm-month .cm-date {display:flex;width:calc(100% - var(--space-3) - var(--space-4));height:var(--size-8);margin:var(--space-3) var(--space-4) var(--space-1) var(--space-3);padding:0;justify-content:space-between;align-items:center;box-sizing:border-box;text-align:left}
+.cm-month .cm-lunar {color:var(--color-text-muted);text-align:right}
+.cm-calendar:not([data-view="月"]) .cm-number,.cm-month .cm-number {display:grid;place-items:center;flex:none;width:var(--size-8);height:var(--size-8)}
 .cm-date[aria-current="date"] .cm-number {border-radius:50%;background:var(--color-brand-100);color:var(--color-white)}
 [data-view="周"] .cm-days>:nth-last-child(-n+2),
 [data-view="周"] .cm-column:nth-last-child(-n+2),
 .cm-month>:nth-child(7n+6),.cm-month>:nth-child(7n) {background:color-mix(in srgb,var(--color-black) 2%,transparent);color:var(--color-text-subtle)}
 [data-view="周"] .cm-head:nth-last-child(-n+2) .cm-date,
 .cm-month>:is(:nth-child(7n+6),:nth-child(7n)) .cm-date {color:var(--color-text-subtle);opacity:1}
-[data-view="周"] .cm-all {border-bottom:0}
-[data-view="周"] .cm-all>span {color:var(--color-text-subtle)}
-[data-view="周"] .cm-hour:first-child {border-top:0}
-[data-view="周"] .cm-now span {display:grid;place-items:center;height:calc(var(--size-5) + var(--space-1))}
-.cm-cell .cm-event,.cm-all .cm-event {display:block;width:100%;white-space:nowrap;text-overflow:ellipsis}
-.cm-cell .cm-event {margin-top:var(--space-1)}
+.cm-month>:is(:nth-child(7n+6),:nth-child(7n)) .cm-lunar {color:var(--color-text-subtle)}
+.cm-calendar:not([data-view="月"]) .cm-all {border-bottom:0}
+.cm-calendar:not([data-view="月"]) .cm-all>span {color:var(--color-text-subtle)}
+.cm-calendar:not([data-view="月"]) .cm-hour:first-child {border-top:0}
+.cm-calendar:not([data-view="月"]) .cm-now span {display:grid;place-items:center;height:calc(var(--size-5) + var(--space-1))}
+.cm-cell .cm-event,.cm-all .cm-event {display:flex;align-items:center;width:100%;margin:var(--space-1) 0 0;text-align:left;white-space:nowrap;text-overflow:ellipsis}
+.cm-cell .cm-event.is-month {height:var(--size-9);width:calc(100% - var(--space-3) - var(--space-4));margin:var(--space-1) var(--space-4) 0 var(--space-3)}
+.cm-cell .cm-event .tui-block-schedule-card__title,.cm-all .cm-event .tui-block-schedule-card__title {display:block;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
 .cm-dialog {padding:var(--space-7);border:0;border-radius:var(--radius-5);color:var(--color-text);width:calc(var(--size-17) * 5);overflow-wrap:anywhere}
 .cm-dialog::backdrop {background:var(--color-neutral-dark-40)}
 .cm-dialog form {display:grid;gap:var(--space-5)}
@@ -82,12 +92,17 @@
 .cm-times label {flex:1}
 .cm-toast:not(:empty) {position:absolute;bottom:var(--size-9);align-self:center;background:var(--color-black);color:var(--color-white);border-radius:var(--radius-3);padding:var(--space-3) var(--space-5)}
 .cm-toolbar [data-cal="prev"] svg {transform:rotate(180deg)}
-.cm-toolbar [data-cal="today"] {min-width:0;width:auto}
+.cm-today-btn {height:var(--height-button);padding-inline:var(--space-5);display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--radius-button);background:var(--color-button-secondary-bg);color:var(--color-text);font-family:var(--font-sans);font-size:var(--type-body-l-size);line-height:var(--type-body-l-leading);font-weight:var(--type-body-l-weight);white-space:nowrap;cursor:pointer;box-sizing:border-box}
+.cm-today-btn:hover {background:var(--color-button-secondary-hover-bg)}
+.cm-today-btn:active {background:var(--state-layer-pressed)}
+.cm-today-btn:focus-visible {outline:calc(var(--layout-navigation-divider-width) * 4) solid var(--color-focus-ring);outline-offset:var(--space-1)}
 .cm-bar {width:100%;box-sizing:border-box}
 .cm-rail-calendars {display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
 .cm-rail-group {position:relative;display:inline-flex;justify-content:center}
 .cm-rail-menu {position:absolute;left:calc(100% + var(--space-3));top:0;min-width:calc(var(--size-17) * 3);z-index:40;display:flex;flex-direction:column;gap:var(--space-1)}
 .cm-rail-menu[hidden] {display:none}
+[role="group"][aria-label="共享日历"] > .tui-button[data-cal="add"] {height:var(--size-11);min-height:var(--size-11);width:100%;min-width:0 !important;padding:var(--space-3) !important;gap:var(--space-3);justify-content:flex-start;text-align:left;font-size:var(--type-body-m-size);line-height:var(--type-body-m-leading);font-weight:var(--type-body-m-weight);color:var(--color-text-muted);box-sizing:border-box}
+[role="group"][aria-label="共享日历"] > .tui-button[data-cal="add"] .tui-icon {color:var(--color-text-muted)}
 .cm-rail-menu__title {padding:var(--space-2) var(--space-3);color:var(--color-text-muted)}
 .cm-rail-menu__item {display:flex;align-items:center;gap:var(--space-3);height:var(--size-11);padding-inline:var(--space-3);border-radius:var(--radius-3);cursor:pointer;white-space:nowrap}
 .cm-rail-menu__item:hover {background:var(--state-layer-hover)}
@@ -96,3 +111,5 @@
 .tui-button[data-open-settings]:hover {background:var(--color-sidebar-accent);color:var(--color-primary-level-unselected)}
 .tui-button[data-open-settings] [data-slot="icon"] {display:grid;place-items:center;width:var(--size-7);height:var(--size-7)}
 .tui-button[data-open-settings] svg {display:block;width:var(--size-7);height:var(--size-7);color:currentColor}
+svg[data-icon-source="lucide"]:is([data-symbol="text-pen"],[data-symbol="folder-x"]),
+svg[data-icon-source="lucide"]:is([data-symbol="text-pen"],[data-symbol="folder-x"]) path {fill:none !important}

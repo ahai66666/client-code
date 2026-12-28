@@ -9,7 +9,11 @@ const actions=[
  ['forward',['转发','不带附件转发','作为附件转发']]
 ].map(([id,menuItems])=>'<div data-quick="'+id+'">'+renderHtmlComponent('button',{mode:'split-dropdown',iconOnly:true,label:menuItems[0],iconName:'action/'+id,menuItems})+'</div>').join('')+
  '<div data-quick="more">'+renderHtmlComponent('button',{mode:'icon',variant:'ghost',label:'更多',icon:'action/more'})+'</div>'
-const menu=renderHtmlComponent('dropdown-menu',{panelOnly:true,items:['复制收件人','新建群组','按群组呼叫']})
+const menu=renderHtmlComponent('dropdown-menu',{panelOnly:true,items:[
+ {label:'复制收件人',icon:'action/copy'},
+ {label:'新建群组',icon:'navigation/contacts'},
+ {label:'按群组呼叫',icon:'action/headset'}
+]})
 const small=(id,label)=>'<span data-op="'+id+'">'+renderHtmlComponent('button',{label,variant:'ghost',mode:'text',size:'small'})+'</span>'
 
 export function header(m,render,folded){

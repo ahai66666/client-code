@@ -312,4 +312,5 @@ export function bindFields(bar, body, exec) {
       else window.removeEventListener('resize', close)
     })
   })
+  return restore
 }

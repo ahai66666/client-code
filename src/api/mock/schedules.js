@@ -1,13 +1,22 @@
 export function initialCalendars() {
   return [
     '我的日历',
-    '陕西代表处团队日历',
-    '产品评审日历',
-    '客户拜访排期',
-    '会议室 A5-02',
-    '会议室 A5-06',
-    '中国法定节假日'
-  ].map((label, id) => ({ id: String(id), label, checked: true }))
+    'shaanxi.team@huawei.com',
+    'product.review@huawei.com',
+    'customer.visit@huawei.com',
+    'meeting.a502@huawei.com',
+    'meeting.a506@huawei.com',
+    'cn.holiday@huawei.com'
+  ].map((label, id) => {
+    const colorIndex = id % 8
+    return {
+      id: String(id),
+      label,
+      checked: true,
+      colorIndex,
+      checkedColor: `var(--color-schedule-${colorIndex}-solid)`
+    }
+  })
 }
 
 export async function sampleSchedules(week, selected) {
@@ -19,7 +28,7 @@ export async function sampleSchedules(week, selected) {
     [2, 1, 'Coremail 产品评审', 600, 690],
     [4, 1, 'A5-02 · 渠道沟通', 900, 960],
     [3, 2, '高新区客户拜访', 570, 660],
-    [0, 2, '需求跟进', 810, 870],
+    [0, 2, '需求跟进（待确认）', 810, 870, 1, 'shared'],
     [5, 3, 'A5-06 · 解决方案交流', 630, 720],
     [2, 3, '交付方案复审', 930, 1020],
     [1, 4, '陕西区经营分析会', 540, 630],
@@ -27,12 +36,13 @@ export async function sampleSchedules(week, selected) {
     [0, selected, '重点客户回访', 720, 780],
     [1, selected, '团队进度同步', 480, 525]
   ]
-  return rows.map(([owner, day, title, start, end, span = 1]) => ({
+  return rows.map(([owner, day, title, start, end, span = 1, status]) => ({
     owner,
     date: week[day],
     title,
     start,
     end,
-    last: week[day + span - 1]
+    last: week[day + span - 1],
+    ...(status ? { status } : {})
   }))
 }

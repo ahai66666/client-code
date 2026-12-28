@@ -621,3 +621,34 @@ export const data = {
     }
   }
 }
+
+export const coremailMessages = [
+  {
+    id: 'cm-workshop', sender: '林晓晴', email: 'linxiaoqing@coremail.cn',
+    subject: '广州用户沙龙｜请确认演示顺序', date: '今天', time: '10:35',
+    stamp: '2026-04-17 10:35', unread: true,
+    preview: '周五在天河会场彩排。请确认先演示邮件归档，还是先介绍团队日历。'
+  },
+  {
+    id: 'cm-library', sender: '陈一舟', email: 'chenyizhou@coremail.cn',
+    subject: '帮助中心新增迁移指南', date: '昨天', time: '16:20',
+    stamp: '2026-04-16 16:20',
+    preview: '新指南已上线，补充了通讯录导入和旧邮箱自动转发的操作步骤。'
+  },
+  {
+    id: 'cm-studio', sender: '南方录音室', email: 'studio@example.org',
+    subject: '播客第三期剪辑完成', date: '本周', time: '11:25',
+    stamp: '2026-04-14 11:25',
+    preview: '本期访谈时长 28 分钟，开场音乐已换成上次试听的钢琴版本。'
+  },
+  {
+    id: 'cm-invitation', sender: '我', recipients: '林晓晴', folder: '草稿箱',
+    subject: '沙龙嘉宾邀请函初稿', date: '今天', time: '08:45',
+    stamp: '2026-04-17 08:45', preview: '诚邀您参加广州用户沙龙，分享企业协作经验。'
+  },
+  {
+    id: 'cm-feedback', sender: '我', recipients: '陈一舟', folder: '已发送',
+    subject: '官网试用表单反馈', date: '上周', time: '15:12',
+    stamp: '2026-04-09 15:12', preview: '试用申请已收到回执，建议在回执中补充客服工作时间。'
+  }
+]

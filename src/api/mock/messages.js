@@ -1,5 +1,6 @@
-import { data } from './mail.js'
+import { data, coremailMessages } from './mail.js'
 export async function loadMail() {
+  const [primary, secondary] = getMailboxDefaults().accounts
   const mail = structuredClone(data)
   // Search, replies and forwarded messages share the plain-text equivalent.
   for (const detail of Object.values(mail.details)) {
@@ -24,6 +25,7 @@ export async function loadMail() {
       ...r,
       ...m,
       ...detail,
+      account: primary,
       sender: m.sender,
       author: detail.sender || m.sender,
       stamp: detail.date || [m.date, m.time].join(' '),
@@ -32,11 +34,34 @@ export async function loadMail() {
       extra: !mail.inbox.includes(m),
       group: m.date === '今天' ? '今天' : m.date === '本周' || m.date === '昨天' ? '本周' : '上周',
       hasAttachment: !!(m.attachmentCount || detail.attachment),
-      starred: m.starred ?? !!m.important,
+      starred: false,
       body: detail.body || m.preview
     }
   })
-  return { rows, thread: mail.conversation.map((m) => mail.details[m.id]) }
+  for (const m of coremailMessages) {
+    const folder = m.folder || '收件箱'
+    const recipients = m.recipients || secondary
+    rows.push({
+      ...m,
+      account: secondary,
+      folder,
+      recipients,
+      author: m.sender,
+      email: m.email || secondary,
+      body: m.preview,
+      group: m.date === '昨天' ? '本周' : m.date,
+      draft: folder === '草稿箱' ? {
+        mode: 'do-compose', mailId: m.id, from: secondary,
+        to: [recipients], cc: [], subject: m.subject, body: m.preview
+      } : null
+    })
+  }
+  const thread = mail.conversation.map(({ id }) => {
+    const detail = mail.details[id]
+    return { ...detail, id, parentId: 'result-1', account: primary, author: detail.sender,
+      stamp: detail.date, preview: detail.body, folder: '收件箱', hasAttachment: !!detail.attachment }
+  })
+  return { rows, thread }
 }
 
 export function sentAt(m) {
@@ -71,7 +96,7 @@ export function names(v) {
   return Array.isArray(v) ? v.map((x) => x.name).join('　') : v || '我'
 }
 export function getMailboxDefaults() {
-  return { accounts: ['zhaobohai@huawei.com'], inboxId: 'forecast' }
+  return { accounts: ['zhaobohai@huawei.com', 'zhaobohai@coremail.cn'], inboxId: 'forecast' }
 }
 
 export function folderBadge(rows, folder) {
@@ -82,52 +107,65 @@ export function folderBadge(rows, folder) {
 function folderRows(rows, folder) {
   return rows.filter((m) => {
     if (folder === '未读邮件') return m.unread && !m.extra && m.folder === '收件箱'
-    if (folder === '旗标邮件') return m.starred && m.folder !== '已删除'
+    if (folder === '旗标邮件') return m.important && m.folder !== '已删除'
     return m.folder === folder && !m.extra
   })
 }
+export const searchExamples = [
+  '帮我找李东上周发给我需要跟进和确认的邮件',
+  '找本周需要我确认的邮件',
+  '找供应商最近提到交付延期的邮件',
+  '找王经理上周让我审批且带附件的邮件'
+]
+
+export function isSearching(s) {
+  return Boolean(s.searchSession || s.query || s.sender || s.subject || s.recipient || s.content ||
+    s.fileName || s.period !== '不限时间' || s.scope !== '所有文件夹' ||
+    s.field !== '全部' || s.onlyUnread || s.withFiles || s.pending || s.advancedFilter)
+}
+
+function matchesPeriod(m, period) {
+  return period === '不限时间' || m.group === period || (period === '本周' && m.group === '今天')
+}
+
+function addresses(value) {
+  if (!Array.isArray(value)) return value || ''
+  return value.map((person) => [person.name, person.email, person.address].join(' ')).join(' ')
+}
+
 export function visibleMessages(s) {
-  const q = s.query.trim().toLowerCase(),
-    searching = q || s.sender || s.subject || s.scope !== '所有文件夹'
-  const rows = searching
-    ? s.rows.filter((m) => {
-        if (s.scope === '所有文件夹') return m.folder !== '已删除'
-        return m.folder === (s.scope === '当前文件夹' ? s.folder : s.scope)
-      })
-    : folderRows(s.rows, s.folder)
-  const terms = q
-    .replace(
-      /(发给我的|发给我|发来的|发的|的邮件|邮件|需要|帮我找|一下|有关|关于|请找|带有|包含|有附件|附件|未读|上周|本周|今天|待跟进|跟进|待确认|确认或|或|需要我|我|[，。？、 ])/g,
-      ' '
-    )
-    .split(/\s+/)
-    .filter((x) => x && x !== '的')
-  return rows
-    .filter((m) => {
-      const text = [m.subject, m.sender, m.preview, m.body, m.attachment, names(m.recipients), m.status]
-        .join(' ')
-        .toLowerCase()
-      return (
-        terms.every((t) => text.includes(t)) &&
-        [m.sender, m.author].some((v) =>
-          v.toLowerCase().includes(s.sender.toLowerCase().split('@')[0])
-        ) &&
-        m.subject.toLowerCase().includes(s.subject.toLowerCase()) &&
-        (!(q.includes('附件') || s.filter === '带附件') || m.hasAttachment) &&
-        (!(q.includes('未读') || s.filter === '未读') || m.unread) &&
-        (s.filter !== '已标记' || m.starred) &&
-        (s.filter !== '高重要性' || m.important) &&
-        (s.filter !== '提及我' || m.mentioned) &&
-        (!/跟进|待确认/.test(q) || m.status) &&
-        (s.period === '不限时间' ||
-          s.period === m.group ||
-          (s.period === '本周' && m.group === '今天')) &&
-        ['今天', '本周', '上周'].every(
-          (t) => !q.includes(t) || m.group === t || (t === '本周' && m.group === '今天')
-        )
-      )
-    })
-    .sort((a, b) => (s.reverse ? 1 : -1) * sentAt(a).localeCompare(sentAt(b)))
+  const q = (s.searchSession?.effectiveQuery ?? s.query).trim().toLowerCase()
+  const global = isSearching(s) && s.scope === '所有文件夹'
+  const [defaultAccount] = getMailboxDefaults().accounts
+  const accountRows = s.rows.filter((m) => (m.account || defaultAccount) === (s.account || defaultAccount))
+  const rows = global
+    ? accountRows.filter((m) => m.folder !== '已删除')
+    : folderRows(accountRows, s.folder)
+  const smart = s.field === '全部'
+  const period = smart && q.match(/今天|本周|上周/)?.[0]
+  const terms = (smart ? q.replace(/^(帮我找|请找|找)|发给我的?|发来的|发的|的邮件|需要我?|让我|一下|有关|关于|最近提到|且带附件|带有附件|带附件|有附件|附件|未读|上周|本周|今天|待?跟进[和或]?确认|待跟进|跟进|待确认|[，。？、]/g, ' ') : q)
+    .split(/\s+/).filter(Boolean)
+  return rows.filter((m) => {
+    const fields = {
+      发件人: [m.sender, m.author, m.email, m.senderEmail].join(' '),
+      收件人: [addresses(m.recipients), addresses(m.cc)].join(' '),
+      主题: m.subject,
+      正文: [m.preview, m.body].join(' '),
+      附件: filesFor(m).map((file) => file.name).join(' ')
+    }
+    const text = (fields[s.field] ?? [...Object.values(fields), m.status].join(' ')).toLowerCase()
+    const contains = (field, value) => !value || fields[field].toLowerCase().includes(value.toLowerCase())
+    return terms.every((term) => text.includes(term)) &&
+      contains('发件人', s.sender) && contains('收件人', s.recipient) &&
+      contains('主题', s.subject) && contains('正文', s.content) && contains('附件', s.fileName) &&
+      (!period || matchesPeriod(m, period)) && matchesPeriod(m, s.period) &&
+      (!(smart && q.includes('发给我')) || names(m.recipients).includes('我') || contains('收件人', s.account)) &&
+      (!(s.withFiles || s.filter === '带附件' || (smart && q.includes('附件'))) || m.hasAttachment) &&
+      (!(s.onlyUnread || s.filter === '未读' || (smart && q.includes('未读'))) || m.unread) &&
+      (!['已标记', '高重要性'].includes(s.filter) || m.important) &&
+      (s.filter !== '提及我' || m.mentioned) &&
+      (!(s.pending || (smart && /跟进|待确认/.test(q))) || m.status)
+  }).sort((a, b) => (s.reverse ? 1 : -1) * sentAt(a).localeCompare(sentAt(b)))
 }
 
 export function groupMessages(rows, query) {

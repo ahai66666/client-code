@@ -10,22 +10,33 @@ export const filters = ['全部', '未读', '已标记', '带附件', '高重要
 const defaults = getMailboxDefaults()
 export const accounts = defaults.accounts
 export const inboxId = defaults.inboxId
+export const reset = {
+  searchSession: null,
+  query: '',
+  scope: '所有文件夹',
+  filter: '全部',
+  field: '全部',
+  sender: '',
+  recipient: '',
+  subject: '',
+  content: '',
+  fileName: '',
+  period: '不限时间',
+  onlyUnread: false,
+  withFiles: false,
+  pending: false,
+  advancedFilter: false,
+  multi: false,
+  checked: new Set()
+}
 export const state = {
+  ...reset,
   account: accounts[0],
   rows: [],
   thread: [],
   id: inboxId,
   folder: '收件箱',
-  query: '',
-  scope: '所有文件夹',
-  checked: new Set(),
-  multi: false,
-  filter: '全部',
-  sender: '',
-  subject: '',
-  period: '不限时间',
-  advanced: false,
-  history: [],
+  histories: new Map(),
   editor: null
 }
 const listeners = new Set()
@@ -46,32 +57,26 @@ export function escape(value) {
     .replaceAll('"', '&quot;')
 }
 
-export const reset = {
-  query: '',
-  scope: '所有文件夹',
-  advanced: false,
-  filter: '全部',
-  period: '不限时间',
-  sender: '',
-  subject: '',
-  multi: false,
-  checked: new Set(),
-  suggest: false
-}
 export function visible() {
   return visibleMessages(state)
 }
 
+export function selectable(rows = visible()) {
+  if (!state.searchSession) return rows
+  return rows.concat(state.thread.filter(child => child.account === state.account &&
+    child.folder !== '已删除' && rows.some(mail => mail.id === child.parentId)))
+}
+
 export function choose(patch = {}) {
   Object.assign(state, patch)
-  const rows = visible()
+  const rows = selectable()
   if (state.multi)
     state.checked = new Set(rows.filter((m) => state.checked.has(m.id)).map((m) => m.id))
   if (!rows.some((m) => m.id === state.id)) state.id = rows[0]?.id || null
   update({})
 }
 export function current() {
-  return state.rows.find((m) => m.id === state.id)
+  return [...state.rows, ...state.thread].find(m => m.account === state.account && m.id === state.id)
 }
 function composeAttachments(message, variant, forward, asFile) {
   if (asFile)
@@ -90,7 +95,7 @@ function composeAttachments(message, variant, forward, asFile) {
 
 export function act(id, variant = '') {
   const s = state,
-    rows = s.multi ? s.rows.filter((m) => s.checked.has(m.id)) : [current()].filter(Boolean)
+    rows = s.multi ? selectable().filter((m) => s.checked.has(m.id)) : [current()].filter(Boolean)
   if (['reply', 'reply-all', 'forward', 'do-compose'].includes(id)) {
     const m = id === 'do-compose' ? null : current()
     if (id !== 'do-compose' && !m) return
@@ -101,7 +106,7 @@ export function act(id, variant = '') {
       editor: {
         mode: id,
         files,
-        to: m && !forward ? [m.author] : [],
+        to: id === 'do-compose' && variant ? [variant] : m && !forward ? [m.author] : [],
         cc:
           id === 'reply-all'
             ? [...new Set([names(m.recipients), names(m.cc)].join('　').split('　'))].filter(
@@ -122,7 +127,10 @@ export function act(id, variant = '') {
   for (const m of rows) {
     if (id === 'mark-unread') m.unread = true
     if (id === 'read') m.unread = false
-    if (id === 'mark-important') m.starred = !m.starred
+    if (id === 'mark-important') {
+      m.important = !m.important
+      m.starred = false
+    }
     if (id === 'archive' || id === 'delete' || id === 'restore') {
       m.folder = id === 'delete' ? '已删除' : id === 'archive' ? '存档' : '收件箱'
       m.extra = false

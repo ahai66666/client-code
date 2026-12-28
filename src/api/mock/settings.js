@@ -33,7 +33,12 @@ export const settingsTree = [
     id: 'assistant',
     label: '邮件小助手',
     icon: 'action/mark-important',
-    items: [{ id: 'assistant-account', label: '账号信息', desc: '查看邮件小助手关联账号与服务状态' }]
+    items: [
+      { id: 'assistant-account', label: '账号信息', desc: '查看邮件小助手关联账号与服务状态' },
+      { id: 'assistant-archive', label: '邮件存档', desc: '配置小助手自动存档目录与同步范围' },
+      { id: 'assistant-digest', label: '邮件摘要', desc: '设置智能邮件摘要与每日汇总提醒' },
+      { id: 'assistant-rules', label: '规则', desc: '管理小助手自动化分拣与提醒规则' }
+    ]
   },
   {
     id: 'help',
@@ -66,5 +71,16 @@ export const defaultPreferences = {
   rtfCleanPaste: true,
   signature: '鸿蒙电脑办公',
   defaultFont: 'HarmonyOS Sans',
-  defaultSize: '16px'
+  defaultSize: '16px',
+  assistantAccountIndex: 0,
+  assistantAutoArchive: true,
+  assistantDigestDaily: true,
+  assistantDigestImportantOnly: false,
+  assistantRuleVip: true,
+  assistantRuleMeeting: true
 }
+
+export const assistantAccounts = [
+  { employeeId: '00824519', email: 'zhaobohai@huawei.com' },
+  { employeeId: '00918234', email: 'zhaobohai@coremail.cn' }
+]

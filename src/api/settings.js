@@ -1,4 +1,6 @@
-import { settingsTree, defaultPreferences } from './mock/settings.js'
+import { settingsTree, defaultPreferences, assistantAccounts } from './mock/settings.js'
+
+export { assistantAccounts }
 
 export function createSettings() {
   return { tree: settingsTree, prefs: { ...defaultPreferences } }

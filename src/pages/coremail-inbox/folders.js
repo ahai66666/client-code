@@ -1,46 +1,61 @@
 import { bindMailActions } from './title-actions.js'
 import { bindNavigation } from './navigation.js'
 import { createPrimaryNavigationBlockSlots } from '../../skill/blocks/primary-navigation-sidebar.js'
+import { folderGlyphs, setupMailIcons } from './mail-icons.js'
 import { folderBadge } from '../../api/messages.js'
-import { watch, choose, reset, inboxId, act, state } from './state.js'
+import { watch, choose, reset, act, state, accounts } from './state.js'
 const labels = '收件箱 未读邮件 旗标邮件 草稿箱 发件箱 已发送 已删除 垃圾邮件 存档'.split(' ')
-const icons = 'inbox mail-unread starred drafts outbox sent deleted spam archive'.split(' ')
+const icons = 'inbox unread-dot starred drafts outbox sent deleted spam archive'.split(' ')
+const customFolderGlyphs = { 草稿箱: folderGlyphs.draft, 发件箱: folderGlyphs.outbox, 垃圾邮件: folderGlyphs.spam }
 export function mount(host) {
   const doc = host.ownerDocument
-  function open(folder) {
+  function open(folder, account = state.account) {
     doc.querySelector('[data-scope-option]')?.click()
     const input = doc.querySelector('[type=search]')
     if (input) {
       input.value = ''
       input.dispatchEvent(new Event('input', { bubbles: true }))
     }
-    choose({ ...reset, folder, id: folder === '收件箱' ? inboxId : null })
+    choose({ ...reset, account, folder, id: null, threadOpen: false })
   }
   host.addEventListener('openfolder', (e) => open(e.detail))
+  const iconController = new AbortController()
+  const root = host.closest('[data-pattern]') || doc.body
+  setupMailIcons(root, iconController.signal)
   const stop = watch((s) => {
-    const expanded =
-      host.querySelector('[aria-expanded]')?.getAttribute('aria-expanded') !== 'false'
-    const items = labels.map((label, i) => ({
-      label,
-      icon: 'navigation/' + icons[i],
-      selected: label === s.folder,
-      count: folderBadge(s.rows, label)
-    }))
+    const triggers = [...host.querySelectorAll('[aria-expanded]')]
     host.innerHTML = createPrimaryNavigationBlockSlots({
       mode: 'two-level',
       showPrimaryAction: false,
       primaryItems: null,
-      groups: [{ label: s.account, expanded, items }]
+      groups: accounts.map((account, idx) => {
+        const rows = s.rows.filter((m) => (m.account || accounts[0]) === account)
+        return {
+          label: account,
+          expanded: triggers[idx] ? triggers[idx].getAttribute('aria-expanded') !== 'false' : true,
+          items: labels.map((label, i) => ({
+            label,
+            icon: 'navigation/' + icons[i],
+            count: folderBadge(rows, label),
+            selected: account === s.account && label === s.folder
+          }))
+        }
+      })
     })['secondary-navigation-content']
+    host.querySelectorAll('[data-component="sidebar"]').forEach((item, i) => {
+      const glyph = customFolderGlyphs[labels[i % labels.length]]
+      const svg = glyph && item.querySelector('svg')
+      if (svg) svg.outerHTML = glyph
+    })
   })
   host.onclick = (e) => {
     const item = e.target.closest('[data-component="sidebar"]')
-    if (item)
-      open(
-        labels[
-          [...host.querySelectorAll('[data-component="sidebar"]')].indexOf(item) % labels.length
-        ]
-      )
+    if (item) {
+      const allItems = [...host.querySelectorAll('[data-component="sidebar"]')]
+      const idx = allItems.indexOf(item)
+      const groupIdx = Math.floor(idx / labels.length)
+      if (accounts[groupIdx]) open(labels[idx % labels.length], accounts[groupIdx])
+    }
   }
   const dispose = bindNavigation(host),
     unbindActions = bindMailActions(doc)
@@ -77,6 +92,7 @@ export function mount(host) {
   doc.addEventListener('click', onOverflow, true)
   doc.addEventListener('text-to-ui:behavior', onAction)
   return () => {
+    iconController.abort()
     unbindActions()
     dispose()
     stop()

@@ -63,17 +63,35 @@ export function createCalendar(root, pane, redraw) {
   }
   function miniMonth() {
     const calendar = pane.querySelector('[data-component="calendar"]')
+    if (!calendar) return
     calendar.querySelector('strong').textContent = month(mini)
-    const days = sequence(shift(mini, -mini.getDay()), 42)
+    const days = sequence(monday(mini), 42)
+    const nowKey = today()
     calendar.querySelectorAll('[role="gridcell"]').forEach((cell, i) => {
       cell.style.display = i >= 35 && days[35].getMonth() !== mini.getMonth() ? 'none' : ''
       const d = days[i],
-        selected = key(d) === key(cursor)
+        dKey = key(d),
+        selected = dKey === key(cursor),
+        isToday = dKey === nowKey,
+        outside = d.getMonth() !== mini.getMonth(),
+        hasEvent = !outside && events.some((e) => find(e.owner)?.checked && dKey >= e.date && dKey <= e.last)
       cell.textContent = cell.dataset.day = String(d.getDate())
-      cell.dataset.date = key(d)
+      cell.dataset.date = dKey
       cell.setAttribute('aria-label', full(d))
       cell.classList.toggle('is-selected', selected)
-      cell.classList.toggle('cm-faded', d.getMonth() !== mini.getMonth())
+      cell.classList.toggle('is-today', isToday)
+      cell.classList.toggle('is-outside', outside)
+      cell.classList.toggle('has-event', hasEvent)
+      cell.classList.remove('cm-faded')
+      if (isToday) {
+        cell.dataset.today = 'true'
+        cell.setAttribute('aria-current', 'date')
+      } else {
+        delete cell.dataset.today
+        cell.removeAttribute('aria-current')
+      }
+      if (outside) cell.dataset.outsideMonth = 'true'
+      else delete cell.dataset.outsideMonth
     })
   }
   function bindSidebar() {
@@ -97,7 +115,11 @@ export function createCalendar(root, pane, redraw) {
         const trigger = button('rail-' + id, label, icon, 'icon', 'ghost')
         const choices = items
           .map((item) => {
-            const checkbox = component('checkbox', { label: '', checked: item.checked })
+            const checkbox = component('checkbox', {
+              label: '',
+              checked: item.checked,
+              ...(item.checkedColor ? { checkedColor: item.checkedColor } : {})
+            })
             return (
               '<label class="cm-rail-menu__item" data-rail-cal-item="' +
               escape(item.id) +
@@ -253,7 +275,7 @@ export function createCalendar(root, pane, redraw) {
     if (event.owner === 0) return 'organized'
     return event.last < today() ? 'expired' : 'shared'
   }
-  function eventButton(e, style = '', compact = false) {
+  function eventButton(e, style = '', compact = false, isMonth = false) {
     const status = e.status || eventStatus(e)
     const ownerName = e.organizer || find(e.owner)?.label || '赵博海'
     const location = e.location || (e.start == null ? '全天日程' : 'WeMeeting 会议室')
@@ -263,8 +285,9 @@ export function createCalendar(root, pane, redraw) {
       location: compact || e.start == null ? '' : location,
       organizer: compact || e.start == null ? '' : ownerName,
       status,
-      colorIndex: e.owner ?? 0,
+      colorIndex: find(e.owner)?.colorIndex ?? ((Number(e.owner) || 0) % 8),
       timeLabel: when(e),
+      ...(isMonth ? { view: 'month', startTime: e.start == null ? '全天' : clock(e.start) } : {}),
       compact: compact || e.start == null,
       className: 'cm-event',
       extraAttrs:
@@ -287,7 +310,7 @@ export function createCalendar(root, pane, redraw) {
       days
         .map(
           (d) =>
-            '<div class="cm-cell"><button class="cm-date u-type-body-m ' +
+            '<div class="cm-cell"><button class="cm-date u-type-subtitle-m ' +
             (d.getMonth() === cursor.getMonth() ? '' : 'cm-faded') +
             '" data-jump="' +
             key(d) +
@@ -295,12 +318,12 @@ export function createCalendar(root, pane, redraw) {
             (key(d) === today() ? 'date' : 'false') +
             '">' +
             dateNumber(d) +
-            '<span>· ' +
+            '<span class="cm-lunar u-type-body-s">' +
             lunar(d) +
             '</span>' +
             '</button>' +
             entries(d)
-              .map((e) => eventButton(e, '', true))
+              .map((e) => eventButton(e, '', true, true))
               .join('') +
             '</div>'
         )
@@ -346,7 +369,7 @@ export function createCalendar(root, pane, redraw) {
         '" aria-current="' +
         (key(d) === today() ? 'date' : 'false') +
         '">' +
-        (mode === '周' ? dateNumber(d) : d.getDate() + ' ') +
+        dateNumber(d) +
         weekday(d) +
         '</button><span class="u-type-body-s">' +
         lunar(d) +
@@ -365,6 +388,9 @@ export function createCalendar(root, pane, redraw) {
       { length: 24 },
       (_, i) => '<div class="cm-hour u-type-body-s"><span>' + clock(i * 60) + '</span></div>'
     )
+    const nowSegments = days
+      .map((d) => '<i class="cm-now__seg' + (key(d) === today() ? ' is-today' : '') + '"></i>')
+      .join('')
     return (
       '<div class="cm-days"><div></div>' +
       heads.join('') +
@@ -374,7 +400,9 @@ export function createCalendar(root, pane, redraw) {
       hours.join('') +
       '<div class="cm-columns">' +
       days.map(timed).join('') +
-      '</div><div class="cm-now"><span class="u-type-body-s"></span></div></div></div>'
+      '</div><div class="cm-now"><span class="u-type-body-s"></span><div class="cm-now__line">' +
+      nowSegments +
+      '</div></div></div></div>'
     )
   }
   function nowLine() {
@@ -419,7 +447,7 @@ export function createCalendar(root, pane, redraw) {
             {
               id: 'assistant',
               label: '日程安排助手',
-              icon: 'navigation/contacts',
+              icon: 'field/calendar',
               buttonType: 'icon-text-ghost'
             },
             { id: 'shared', label: '共享日历', icon: 'action/add', buttonType: 'icon-text-ghost' }
@@ -427,7 +455,7 @@ export function createCalendar(root, pane, redraw) {
         }
       }) +
       '<div class="cm-toolbar">' +
-      button('today', '今天', null, 'text', 'secondary') +
+      '<button type="button" class="cm-today-btn" data-cal="today" aria-label="今天">今天</button>' +
       button('prev', '上一页', 'navigation/chevron-right', 'icon', 'secondary') +
       button('next', '下一页', 'navigation/chevron-right', 'icon', 'secondary') +
       '<strong class="u-type-title-l">' +
@@ -450,8 +478,17 @@ export function createCalendar(root, pane, redraw) {
     // 日历固定展示三个操作，移除组件默认生成的更多按钮和重复菜单。
     overflowGroup?.querySelector('[data-overflow-trigger]')?.remove()
     overflowGroup?.querySelector('.tui-titlebar__overflow-menu')?.remove()
+    const tipSvg = overflowGroup?.querySelector('[data-action="tips"] svg')
+    if (tipSvg)
+      tipSvg.outerHTML =
+        '<svg class="tui-icon tui-icon--regular" viewBox="-6.81 -91.58 110 110" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M37.73 -4.22Q37.34 -4.22 37.1 -3.98Q36.86 -3.74 36.86 -3.36Q37.25 0.96 40.51 3.98Q43.78 7.01 48.29 7.01Q52.7 7.01 55.97 3.98Q59.23 0.96 59.52 -3.36Q59.52 -3.74 59.33 -3.98Q59.14 -4.22 58.75 -4.22L37.73 -4.22ZM80.26 -23.52Q79.58 -24.48 79.2 -25.54Q78.82 -26.59 78.82 -27.84L78.82 -45.31Q78.82 -51.46 76.37 -57.02Q73.92 -62.59 69.5 -66.77Q65.09 -70.94 59.33 -73.06L58.56 -73.25Q57.89 -73.44 57.22 -73.63Q56.45 -76.51 53.95 -78.34Q51.46 -80.16 48.29 -80.16Q45.02 -80.16 42.53 -78.29Q40.03 -76.42 39.26 -73.63Q33.98 -72 30.43 -69.31Q24.48 -65.09 21.07 -58.61Q17.66 -52.13 17.66 -44.83L17.66 -27.84Q17.66 -26.59 17.33 -25.54Q16.99 -24.48 16.22 -23.52L13.63 -20.26Q12.38 -18.62 12.19 -16.66Q12 -14.69 12.86 -12.86Q13.82 -11.04 15.5 -9.98Q17.18 -8.93 19.2 -8.93L77.18 -8.93Q79.2 -8.93 80.88 -9.98Q82.56 -11.04 83.52 -12.86Q84.38 -14.78 84.19 -16.75Q84 -18.72 82.75 -20.35L80.26 -23.52ZM78.14 -15.55Q78.05 -15.46 77.95 -15.26Q77.76 -15.17 77.62 -15.07Q77.47 -14.98 77.28 -14.98L19.2 -14.98Q18.91 -14.98 18.67 -15.17Q18.43 -15.36 18.24 -15.55Q18.24 -15.74 18.14 -15.84Q18.14 -16.32 18.34 -16.61L20.93 -19.87Q23.71 -23.42 23.71 -27.84L23.71 -44.93Q23.71 -50.69 26.4 -55.87Q29.09 -61.06 33.89 -64.51Q37.06 -66.72 40.7 -67.87Q44.35 -69.02 48.19 -69.02Q52.61 -69.02 57.31 -67.39Q64.22 -64.99 68.5 -58.9Q72.77 -52.8 72.77 -45.41L72.77 -27.84Q72.77 -23.42 75.46 -19.87L77.95 -16.7Q78.24 -16.42 78.24 -16.08Q78.24 -15.74 78.14 -15.55Z"/></svg>'
+    const shareSvg = overflowGroup?.querySelector('[data-action="shared"] svg')
+    if (shareSvg)
+      shareSvg.outerHTML =
+        '<svg class="tui-icon tui-icon--regular" viewBox="-4.08 -74.48 88 88" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M40 3.68Q48.8 3.68 56.48 -0.6Q64.16 -4.88 68.92 -12.28Q73.68 -19.68 74.16 -28.64Q74.24 -29.68 73.52 -30.44Q72.8 -31.2 71.76 -31.28Q70.72 -31.36 69.96 -30.68Q69.2 -30 69.12 -28.96Q68.8 -21.52 64.88 -15.24Q60.96 -8.96 54.6 -5.2Q48.24 -1.44 40.8 -1.28Q32.88 -1.04 26.08 -4.8Q19.28 -8.56 15.16 -15.16Q11.04 -21.76 10.8 -29.68Q10.64 -37.36 14.12 -43.96Q17.6 -50.56 23.84 -54.76Q30.08 -58.96 37.76 -59.52Q38.8 -59.68 39.44 -60.44Q40.08 -61.2 40 -62.24Q39.92 -63.28 39.16 -63.96Q38.4 -64.64 37.36 -64.56Q28.4 -63.84 21.12 -58.96Q13.84 -54.08 9.72 -46.28Q5.6 -38.48 5.84 -29.52Q6.08 -20.4 10.76 -12.8Q15.44 -5.2 23.2 -0.76Q30.96 3.68 40 3.68Z"/><path d="M51.28 -63.84Q50.24 -64.16 49.36 -63.68Q48.48 -63.2 48.16 -62.16Q47.84 -61.12 48.32 -60.24Q48.8 -59.36 49.76 -59.04L62.4 -55.2Q51.36 -51.84 45.64 -45.16Q39.92 -38.48 38.28 -32.92Q36.64 -27.36 36.64 -25.04L36.64 -25.04Q36.64 -24 37.32 -23.24Q38 -22.48 39.04 -22.48Q40.08 -22.48 40.84 -23.2Q41.6 -23.92 41.6 -24.88Q41.6 -26.88 43.12 -31.8Q44.64 -36.72 49.96 -42.44Q55.28 -48.16 65.6 -50.8L61.44 -37.12Q61.12 -36.16 61.6 -35.24Q62.08 -34.32 63.04 -34Q63.92 -33.76 64.92 -34.2Q65.92 -34.64 66.24 -35.68L72 -54.8Q72.32 -55.84 71.84 -56.76Q71.36 -57.68 70.4 -58L51.28 -63.84Z"/></svg>'
     main.querySelector('[role="tabpanel"]').remove()
     nowLine()
+    miniMonth()
     const area = main.querySelector('.cm-scroll')
     if (area)
       area.scrollTop = scroll ?? main.querySelector('.cm-hour').getBoundingClientRect().height * 8
@@ -507,7 +544,14 @@ export function createCalendar(root, pane, redraw) {
       if (!title) return fail('请输入名称')
       if (shared) {
         if (sources.some((s) => s.label === title)) return fail('该日历已存在')
-        sources.push({ id: String(serial++), label: title, checked: true })
+        const colorIndex = serial % 8
+        sources.push({
+          id: String(serial++),
+          label: title,
+          checked: true,
+          colorIndex,
+          checkedColor: `var(--color-schedule-${colorIndex}-solid)`
+        })
       } else {
         const start = f.all.checked ? null : f.start.valueAsNumber / 60000,
           end = f.all.checked ? null : f.end.valueAsNumber / 60000

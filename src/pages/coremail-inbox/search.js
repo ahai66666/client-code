@@ -1,50 +1,179 @@
-import {renderHtmlComponent} from '@text-to-ui/components-html'
-import {filters,state,choose,update,reset,escape} from './state.js'
-export function bindSearch(host,render,tool){
-const doc=host.ownerDocument,bar=doc.querySelector('[data-component="search"]'),input=bar.querySelector('input')
-// Keep the scope menu anchored outside the clipped title segment.
-const scopeMenu=bar.querySelector('[data-scope-option]')?.closest('[role="menu"]')
-const scopeValue=bar.querySelector('[data-slot="value"]')
-const syncScopeLabel=(scope)=>{if(scopeValue)scopeValue.textContent=scope==='当前文件夹'?'当前':'所有'}
-syncScopeLabel(state.scope)
-if(scopeMenu && CSS.supports('position-anchor','--mail-scope')){
- scopeMenu.parentElement.style.anchorName='--mail-scope'
- Object.assign(scopeMenu.style,{position:'fixed',positionAnchor:'--mail-scope',inset:'calc(anchor(bottom) + var(--space-2)) auto auto anchor(left)'})
+import { searchExamples, visibleMessages, parseSearch, suggestSearch, searchConfig,
+  groupSearch, summarizeSearch } from '../../api/messages.js'
+import { filters, state, choose, reset, update } from './state.js'
+import { SmartSearchPanel } from './smart-search-panel.js'
+import { SmartSearchSummaryCard, renderAnalysis } from './smart-search-summary.js'
+import { SearchResultCard } from './search-result-card.js'
+
+const criteriaLabels = {
+  scope: '范围', sender: '发件人', recipient: '收件人', subject: '主题', content: '正文',
+  fileName: '附件名', period: '时间', filter: '状态', onlyUnread: '仅未读',
+  withFiles: '有附件', pending: '需要我处理'
 }
-const history=['李东上周发给我','工作计划','周报','HUAWEI','NEO']
-const field=(key,label,placeholder)=>'<div data-field="'+key+'">'+render('input',{label,placeholder,value:state[key]})+'</div>'
-const picker=(key,label,items)=>'<div data-field="'+key+'">'+renderHtmlComponent('select',{label,items,value:state[key]})+'</div>'
-function panel(s,rows){
-if(s.advanced)return '<div class="criteria">'+field('sender','发件人','姓名或邮箱')+field('subject','主题','输入主题关键词')+picker('period','时间',['不限时间','今天','本周','上周'])+picker('filter','邮件状态',filters)+'<div class="mail-tools">'+tool('apply','搜索','field/search')+tool('reset','重置','action/refresh')+'</div></div>'
-if(s.suggest&&!s.query)return '<div class="criteria"><strong data-typography-role="subtitle-m">搜索历史</strong><div class="mail-tools">'+history.map((q,i)=>tool('history-'+i,q,'navigation/recent')).join('')+'</div></div>'
-const keys=['sender','subject','period','filter','scope'].filter(k=>s[k]!==reset[k])
-if(!s.query&&!keys.length)return ''
-const smart=s.query.includes('李东')&&s.query.includes('上周')
-return '<div class="criteria">'+(smart?render('status-tag',{label:'智慧搜索 · 离线演示'})+'<div data-typography-role="body-m">李东 · 上周 · 发给我　'+rows.filter(x=>x.status).length+' 封需确认或跟进</div>':'')+'<div class="mail-tools">'+keys.map(k=>'<span data-remove="'+k+'">'+render('chips',{label:s[k]})+'</span>').join('')+tool('reset','清空条件','action/close')+'</div></div>'
-}
-function run(q,save=false){
-if(save&&q){const i=history.indexOf(q);if(i>=0)history.splice(i,1);history.unshift(q);history.splice(6)}
-choose({query:q,suggest:false,advanced:false,id:null,checked:new Set(),multi:false,threadOpen:false})
-host.querySelector('.mail-scroll')?.scrollTo(0,0)
-}
-function clear(){input.value='';bar.querySelector('[data-scope-option]')?.click();Object.assign(state,reset);syncScopeLabel(state.scope);input.dispatchEvent(new Event('input',{bubbles:true}))}
-function change(){run(input.value.trim())}
-function key(e){if(e.key==='Enter'){e.preventDefault();run(input.value.trim(),true)}if(e.key==='Escape')clear()}
-function onClick(e){
-const el=e.target,cmd=el.closest('[data-tool]')?.dataset.tool,k=el.closest('[data-remove]')?.dataset.remove
-if(el===input&&!input.value&&!state.advanced){update({suggest:true});host.querySelector('.mail-scroll')?.scrollTo(0,0)}
-else if(el.closest('[data-slot="advanced-search"]')){update({advanced:!state.advanced,suggest:false});host.querySelector('.mail-scroll')?.scrollTo(0,0)}
-else if(el.closest('[data-scope-option]')){const next=el.closest('[data-scope-option]').dataset.scopeOption==='当前文件夹'?'当前文件夹':'所有文件夹';choose({scope:next,id:null,suggest:false});queueMicrotask(()=>syncScopeLabel(next))}
-else if(cmd?.startsWith('history-')){input.value=history[Number(cmd.slice(8))];input.dispatchEvent(new Event('input',{bubbles:true}));run(input.value,true)}
-else if(cmd==='reset')clear()
-else if(cmd==='apply'){
-for(const key of ['sender','subject'])state[key]=host.querySelector('[data-field="'+key+'"] input').value.trim()
-for(const key of ['period','filter'])state[key]=host.querySelector('[data-field="'+key+'"] [data-slot="value"]').textContent.trim()
-run(input.value.trim(),true)
-}
-else if(k){if(k==='scope')bar.querySelector('[data-scope-option]')?.click();choose({[k]:reset[k]})}
-else if(state.suggest&&!bar.contains(el))update({suggest:false})
-}
-input.addEventListener('input',change);input.addEventListener('keydown',key);doc.addEventListener('click',onClick)
-return {panel,dispose(){input.removeEventListener('input',change);input.removeEventListener('keydown',key);doc.removeEventListener('click',onClick)}}
+
+export function bindSearch(host, render, tool) {
+  const accountRows = () => state.rows.filter(m => m.account === state.account)
+  const parse = query => parseSearch(query, accountRows())
+  const scroll = () => host.querySelector('.mail-scroll')
+  const criteria = values => Object.fromEntries(Object.keys(reset)
+    .filter(key => !['searchSession', 'multi', 'checked'].includes(key))
+    .map(key => [key, values[key] ?? reset[key]]))
+  let timer, focusTimer, analysis, signature
+
+  function submit(values) {
+    const original = criteria(values)
+    if (!original.query && Object.keys(original).every(key => original[key] === reset[key])) {
+      choose({ ...reset, checked: new Set() })
+      return
+    }
+    const before = state.searchSession?.before || {
+      ...criteria(state), id: state.id, checked: new Set(state.checked), multi: state.multi,
+      threadOpen: state.threadOpen, reverse: state.reverse, top: scroll()?.scrollTop || 0
+    }
+    const conditions = parse(original.query).map(label => ({key: 'q-' + label, label, term: label}))
+    for (const [key, label] of Object.entries(criteriaLabels)) {
+      if (original[key] !== reset[key]) conditions.push({
+        key, label: typeof original[key] === 'boolean' ? label : label + '：' + original[key]
+      })
+    }
+    const searchSession = { before, original, conditions, removed: new Set(), expanded: new Set() }
+    signature = null
+    choose({ ...original, searchSession, id: null, multi: false, checked: new Set(), threadOpen: false })
+    scroll()?.scrollTo(0, 0)
+  }
+  const panel = SmartSearchPanel({
+    bar: host.ownerDocument.querySelector('[data-component="search"][role="search"]'),
+    render, tool, state, filters, reset, ...searchConfig, parse, submit, visibleMessages,
+    history() {
+      if (!state.histories.has(state.account)) state.histories.set(state.account, [])
+      return state.histories.get(state.account)
+    },
+    suggest: query => suggestSearch(query, accountRows(), searchExamples)
+  })
+
+  function analyze(groups, key) {
+    clearTimeout(timer)
+    signature = key
+    const session = state.searchSession
+    const data = analysis = { ...searchConfig, step: 0 }
+    if (!groups.length) return
+    async function advance() {
+      if (analysis !== data || state.searchSession !== session) return
+      if (data.step + 1 < data.steps.length) {
+        data.step++
+        timer = setTimeout(advance, 500)
+      } else {
+        try {
+          data.summary = await summarizeSearch(groups)
+        } catch {
+          data.failed = true
+        }
+      }
+      if (analysis === data && state.searchSession === session) {
+        // Leave the list, any open menus and the reader mounted during analysis.
+        const section = host.querySelector('.smart-summary')
+        if (!section) return
+        const previous = section.getBoundingClientRect()
+        const list = scroll()
+        const top = list.scrollTop
+        section.outerHTML = renderAnalysis(data)
+        if (previous.bottom <= list.getBoundingClientRect().top) {
+          list.scrollTop = top + host.querySelector('.smart-summary').getBoundingClientRect().height - previous.height
+        }
+      }
+    }
+    timer = setTimeout(advance, 500)
+  }
+
+  function results(rows, toolbar, closed) {
+    const session = state.searchSession
+    const groups = groupSearch(rows, state.thread)
+    const key = JSON.stringify([state.account, state.field, state.filter, session.effectiveQuery, rows.map(m => m.id)])
+    if (signature !== key) analyze(groups, key)
+    const conditions = session.conditions.filter(item => !session.removed.has(item.key))
+    const terms = conditions.map(item => item.term || state[item.key]).filter(value => typeof value === 'string')
+    if (terms.includes('跟进和确认')) terms.push('跟进', '确认')
+    return SmartSearchSummaryCard({
+      fields: searchConfig.fields, field: state.field, conditions, toolbar,
+      adjusted: !!session.removed.size, showAll: session.showAll, analysisData: rows.length ? analysis : null
+    }) + SearchResultCard({ groups, terms, selected: state.id, checked: state.checked, multi: state.multi,
+      expanded: session.expanded, closed, source: session.source })
+  }
+
+  function click(event, closed) {
+    const session = state.searchSession
+    if (!session) return
+    const button = event.target.closest('button')
+    if (!button) return
+    const data = button.dataset
+    const { before, original, removed, expanded } = session
+    const change = patch => {
+      choose({ ...patch, checked: new Set(), id: null })
+      scroll()?.scrollTo(0, 0)
+    }
+    if ('searchBack' in data) {
+      const { top, ...previous } = before
+      choose({ ...previous, searchSession: null })
+      scroll()?.scrollTo(0, top)
+    } else if (data.fieldTab) {
+      change({field: data.fieldTab})
+      host.querySelector('[aria-selected="true"][data-field-tab]')?.scrollIntoView({inline:'nearest', block:'nearest'})
+    } else if ('more' in data) {
+      session.showAll = true
+      update({})
+    } else if ('resetTerms' in data || 'clearFilters' in data || button.closest('[data-condition]')) {
+      if ('clearFilters' in data) {
+        removed.clear()
+        session.conditions.forEach(item => removed.add(item.key))
+      } else if ('resetTerms' in data) removed.clear()
+      else removed.add(button.closest('[data-condition]').dataset.condition)
+      const patch = { ...original, field: 'clearFilters' in data ? '全部' : state.field }
+      if (button.closest('[data-condition]')) patch.filter = state.filter
+      let query = original.query
+      for (const { key, term } of session.conditions) {
+        if (!removed.has(key)) continue
+        if (term) query = query.replaceAll(term, ' ')
+        else patch[key] = reset[key]
+      }
+      session.effectiveQuery = 'clearFilters' in data ? '' : query.trim()
+      patch.advancedFilter = patch.filter !== '全部'
+      change(patch)
+    } else if (data.threadId) {
+      if (expanded.has(data.threadId)) expanded.delete(data.threadId)
+      else expanded.add(data.threadId)
+      update({})
+    } else if (data.source) {
+      const target = [...host.querySelectorAll('[data-message-id]')].find(el => el.dataset.messageId === data.source)
+      closed.delete(target?.closest('[data-slot="content"]')?.id)
+      session.source = data.source
+      update({})
+      host.querySelector('[data-source-focus="true"]')?.scrollIntoView({block: 'center'})
+      clearTimeout(focusTimer)
+      focusTimer = setTimeout(() => {
+        session.source = null
+        if (session === state.searchSession) {
+          host.querySelector('[data-source-focus="true"]')?.setAttribute('data-source-focus', 'false')
+        }
+      }, 1600)
+    } else if (data.vote) {
+      analysis.feedback = analysis.feedback === data.vote ? null : data.vote
+      analysis.reason = null
+      update({})
+    } else if ('reason' in data) {
+      analysis.reason = Number(data.reason)
+      update({})
+    } else if ('retry' in data) {
+      signature = null
+      update({})
+    }
+  }
+  return {
+    click, results, sync: panel.sync,
+    dispose() {
+      analysis = null
+      clearTimeout(timer)
+      clearTimeout(focusTimer)
+      panel.dispose()
+    }
+  }
 }

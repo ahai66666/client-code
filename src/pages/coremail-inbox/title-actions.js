@@ -1,5 +1,6 @@
 import {bindTitlebarOverflow,renderHtmlComponent} from '@text-to-ui/components-html'
-import {act,state} from './state.js'
+import {UNDO_ICON_SVG} from './mail-icons.js'
+import {act,current,state,watch} from './state.js'
 
 const choices={
  reply:['回复','回复（带附件）'],
@@ -27,5 +28,22 @@ export function bindMailActions(doc){
   item.replaceWith(split)
  }
  original.replaceWith(group)
- return bindTitlebarOverflow(group.parentElement)
+ const unbindOverflow=bindTitlebarOverflow(group.parentElement)
+ group.querySelectorAll('[data-action="recall"] svg,[data-overflow-action="recall"] svg').forEach(svg=>{svg.outerHTML=UNDO_ICON_SVG})
+ const syncFlagLabel=()=>{
+  const flagged=Boolean(current()?.important)
+  const text=flagged?'取消旗标':'标记旗标'
+  group.querySelectorAll('[data-action="mark-important"],[data-overflow-action="mark-important"]').forEach(el=>{
+   const labelNode=el.querySelector('[data-slot="label"]')
+   if(labelNode)labelNode.textContent=text
+   el.setAttribute('aria-label',text)
+   if(el.hasAttribute('title'))el.setAttribute('title',text)
+  })
+ }
+ const stopWatch=watch(syncFlagLabel)
+ syncFlagLabel()
+ return ()=>{
+  stopWatch()
+  unbindOverflow?.()
+ }
 }

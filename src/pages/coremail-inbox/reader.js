@@ -1,6 +1,8 @@
+import { readDirectory } from '../../api/contacts.js'
+import { contactDetail } from './contacts.js'
 import { togglePanel, fitMenu } from './menus.js'
 import { fileAction, header, saveFiles, download } from './details.js'
-import { names } from '../../api/messages.js'
+import { isSearching, names } from '../../api/messages.js'
 import { watch, update, current, state, act, escape as esc } from './state.js'
 import { drawEditor } from './compose.js'
 import { createSecondaryPageRuntime } from '@text-to-ui/pattern-runtime'
@@ -81,12 +83,12 @@ export function mount(host, { renderComponent }) {
   const stop = watch((s) => {
     const m = current()
     if (s.editor) {
-      if (host.lastDraft !== s.editor) drawEditor(host, s.editor, contacts, editor)
+      if (host.lastDraft !== s.editor) drawEditor(host, s.editor, readDirectory().rows, editor)
       host.lastDraft = s.editor
       return
     }
     host.lastDraft = null
-    if (['设置', '日历'].includes(s.folder) && !s.query && s.scope === '所有文件夹') {
+    if (['设置', '日历'].includes(s.folder) && !isSearching(s)) {
       host.innerHTML =
         '<h2 data-typography-role="title-s">' +
         s.folder +
@@ -95,22 +97,8 @@ export function mount(host, { renderComponent }) {
         '</p>'
       return
     }
-    if (s.folder === '联系人' && !s.query && s.scope === '所有文件夹') {
-      host.innerHTML =
-        '<h2 data-typography-role="title-s">联系人</h2>' +
-        contacts
-          .map(
-            (c, i) =>
-              '<div class="contact">' +
-              esc(c.name) +
-              '　' +
-              esc(c.department) +
-              '　' +
-              esc(c.email) +
-              tool('contact-' + i, '写邮件', 'action/add') +
-              '</div>'
-          )
-          .join('')
+    if (s.folder === '联系人') {
+      host.innerHTML = contactDetail()
       return
     }
     if (s.multi) {
@@ -198,10 +186,6 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
     }
     if (id === 'thread') update({ threadOpen: !state.threadOpen })
     if (id === 'read' || id === 'delete' || id === 'restore' || id === 'archive') act(id)
-    if (id?.startsWith('contact-')) {
-      act('do-compose')
-      update({ editor: { ...state.editor, to: [contacts[Number(id.slice(8))].name] } })
-    }
   }
   function command(e) {
     const m = current(),
@@ -256,13 +240,4 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
     host.ownerDocument.removeEventListener('keydown', close)
   }
 }
-const contacts = ['李东', '张敏', '陈晓', '王佳青', 'Wupanpan', 'zhuyucheng'].map((name, i) => ({
-  name,
-  initials: ['L', 'Z', 'C', 'W', 'W', 'Z'][i],
-  department: ['伙伴与商业销售部', '财务管理部', '项目管理部', '客户服务部', '陕西代表处', '综合管理部'][
-    i
-  ],
-  email: ['lidong', 'zhangmin', 'chenxiao', 'wangjiaqing', 'wupanpan', 'zhuyucheng'][i] + '@huawei.com',
-  external: i === 3
-}))
 import { choose } from './state.js'

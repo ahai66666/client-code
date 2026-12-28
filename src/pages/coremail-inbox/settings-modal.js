@@ -1,33 +1,26 @@
+import { settingRow } from './list-item.js'
 import { renderHtmlComponent as render } from '@text-to-ui/components-html'
 import { sidebarNavMarkup } from '../../../components/_runtime/packages/components-html/src/sidebar/index.js'
 import { escape as esc } from './state.js'
-import { createSettings } from '../../api/settings.js'
+import { createSettings, assistantAccounts } from '../../api/settings.js'
 
 // Keep edits across modal openings for the current session.
 const { tree, prefs } = createSettings()
-
-function settingRow(title, desc, control) {
-  return (
-    '<div class="settings-row"><div><strong data-typography-role="subtitle-m">' +
-    esc(title) +
-    '</strong><p data-typography-role="body-m">' +
-    esc(desc) +
-    '</p></div>' +
-    control +
-    '</div>'
-  )
-}
 
 function toggleRow(title, desc, key) {
   return settingRow(
     title,
     desc,
-    render('switch', { label: title, checked: prefs[key], extraAttrs: ` data-setting="${key}"` })
+    `<label class="tui-choice tui-switch"><input type="checkbox" role="switch"${prefs[key] ? ' checked' : ''} aria-label="${esc(title)}" data-setting="${key}" /><span class="tui-switch__track" aria-hidden="true"></span></label>`
   )
 }
 
 function infoRow(title, desc, value) {
-  return settingRow(title, desc, '<span data-typography-role="body-l">' + esc(value) + '</span>')
+  return settingRow(
+    title,
+    desc,
+    '<span class="settings-item__value" data-typography-role="body-m">' + esc(value) + '</span>'
+  )
 }
 
 function card(...rows) {
@@ -58,16 +51,9 @@ function detailMarkup(secId, account) {
         infoRow('归档触发频率', '离线演示环境仅保存开关状态', '每月初')
       )
     case 'notify':
-      return card(toggleRow('新邮件桌面通知', '收到新邮件时在系统通知中心提醒', 'desktopNotify'))
+      return card(toggleRow('新邮件到达桌面时通知', '', 'desktopNotify'))
     case 'rtf':
-      return card(
-        toggleRow(
-          '粘贴时清理多余富文本格式',
-          '粘贴外部内容时保留清晰排版并移除冗余样式',
-          'rtfCleanPaste'
-        ),
-        infoRow('默认正文格式', '推荐保持 HTML 富文本模式', 'HTML')
-      )
+      return card(toggleRow('本地的RTF解析器', '', 'rtfCleanPaste'))
     case 'send-receive':
       return card(
         toggleRow('切换邮件自动标为已读', '在阅读窗格打开未读邮件后立即更新状态', 'autoMarkRead'),
@@ -83,10 +69,43 @@ function detailMarkup(secId, account) {
         infoRow('默认字体', '新建邮件正文初始字体', prefs.defaultFont),
         infoRow('默认字号', '新建邮件正文初始字号', prefs.defaultSize)
       )
-    case 'assistant-account':
+    case 'assistant-account': {
+      const current = assistantAccounts[prefs.assistantAccountIndex] || assistantAccounts[0]
       return card(
-        infoRow('绑定账号', '邮件小助手当前关联的邮箱账号', account),
-        infoRow('服务状态', '离线原型环境未连接远端助手服务', '离线演示')
+        infoRow('账号', '', current.employeeId),
+        infoRow('邮箱', '', current.email),
+        infoRow('摘要模型', '', '盘古大模型'),
+        infoRow('状态', '', '离线演示')
+      )
+    }
+    case 'assistant-archive':
+      return card(
+        toggleRow('自动存档', '', 'assistantAutoArchive'),
+        infoRow('存档保留', '', '1 年'),
+        infoRow('存档位置', '', '本地邮箱 / 小助手存档')
+      )
+    case 'assistant-digest': {
+      const current = assistantAccounts[prefs.assistantAccountIndex] || assistantAccounts[0]
+      const accountSelect = render('select', {
+        size: 'standard',
+        surface: 'gray',
+        label: '',
+        showLabel: false,
+        value: current.email,
+        items: assistantAccounts.map((a) => a.email)
+      })
+      return (
+        card(settingRow('电子邮件账号', '', accountSelect)) +
+        card(
+          toggleRow('每日邮件摘要推送', '', 'assistantDigestDaily'),
+          toggleRow('仅摘要重要联系人邮件', '', 'assistantDigestImportantOnly')
+        )
+      )
+    }
+    case 'assistant-rules':
+      return card(
+        toggleRow('VIP 邮件即时提醒', '', 'assistantRuleVip'),
+        toggleRow('会议邀请自动识别', '', 'assistantRuleMeeting')
       )
     case 'client-account':
       return card(
@@ -146,17 +165,18 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     showLogo: false,
     showWindowControls: false
   })
-  const t3 = render('titlebar', {
-    layout: 'three-column',
-    segmentRole: 'final-pane',
-    size: 'medium',
-    showLogo: false,
-    showWindowControls: true
-  })
   const draw = () => {
     const group = tree.find((g) => g.id === prefs.primary) || tree[0]
     const activeItem = group.items.find((it) => it.id === prefs.secondary) || group.items[0]
     prefs.secondary = activeItem.id
+    const t3Dynamic = render('titlebar', {
+      layout: 'two-column',
+      segmentRole: 'final-pane',
+      size: 'medium',
+      paneTitle: activeItem.label,
+      showLogo: false,
+      showWindowControls: true
+    })
     const primaryNav = sidebarNavMarkup({
       ariaLabel: '设置主分类',
       items: tree.map((g) => ({ label: g.label, icon: g.icon, selected: g.id === group.id }))
@@ -166,17 +186,41 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
       showIcon: false,
       items: group.items.map((it) => ({ label: it.label, selected: it.id === activeItem.id }))
     })
+    const assistantPicker =
+      group.id === 'assistant'
+        ? (() => {
+            const cur = assistantAccounts[prefs.assistantAccountIndex] || assistantAccounts[0]
+            return `<div class="settings-assistant-picker">
+              <button type="button" class="settings-assistant-trigger" data-assistant-toggle aria-haspopup="listbox" aria-expanded="false">
+                <span class="settings-assistant-meta">
+                  <strong data-typography-role="subtitle-m">${esc(cur.employeeId)}</strong>
+                  <span data-typography-role="body-m">${esc(cur.email)}</span>
+                </span>
+                <svg class="settings-assistant-chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="settings-assistant-menu" role="listbox" hidden>
+                ${assistantAccounts
+                  .map(
+                    (a, i) => `<button type="button" role="option" aria-selected="${i === prefs.assistantAccountIndex ? 'true' : 'false'}" class="settings-assistant-option${i === prefs.assistantAccountIndex ? ' is-selected' : ''}" data-assistant-index="${i}">
+                      <strong data-typography-role="subtitle-m">${esc(a.employeeId)}</strong>
+                      <span data-typography-role="body-m">${esc(a.email)}</span>
+                    </button>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          })()
+        : ''
     dialog.innerHTML = `<div class="settings-window">
    <header class="settings-window__titlebar">
     <div class="settings-tb-col settings-tb-col--1">${t1}</div>
     <div class="settings-tb-col settings-tb-col--2">${t2}</div>
-    <div class="settings-tb-col settings-tb-col--3">${t3}</div>
+    <div class="settings-tb-col settings-tb-col--3">${t3Dynamic}</div>
    </header>
    <div class="settings-window__body">
     <aside class="settings-col settings-col--primary" data-settings-primary>${primaryNav}</aside>
-    <aside class="settings-col settings-col--secondary" data-settings-secondary>${secondaryNav}</aside>
+    <aside class="settings-col settings-col--secondary" data-settings-secondary>${assistantPicker}${secondaryNav}</aside>
     <section class="settings-col settings-col--detail">
-     <div class="settings-pane__head"><h2 data-typography-role="title-s">${esc(activeItem.label)}</h2><p data-typography-role="body-m">${esc(activeItem.desc)}</p></div>
      ${detailMarkup(activeItem.id, account)}
     </section>
    </div>
@@ -205,6 +249,37 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
       close()
       return
     }
+    const assistantToggle = e.target.closest('[data-assistant-toggle]')
+    if (assistantToggle) {
+      const menu = dialog.querySelector('.settings-assistant-menu')
+      if (menu) {
+        const nextHidden = !menu.hidden
+        menu.hidden = nextHidden
+        assistantToggle.setAttribute('aria-expanded', String(!nextHidden))
+      }
+      return
+    }
+    const assistantOption = e.target.closest('[data-assistant-index]')
+    if (assistantOption) {
+      prefs.assistantAccountIndex = Number(assistantOption.dataset.assistantIndex) || 0
+      draw()
+      return
+    }
+    const openMenu = dialog.querySelector('.settings-assistant-menu:not([hidden])')
+    if (openMenu && !e.target.closest('.settings-assistant-picker')) {
+      openMenu.hidden = true
+      dialog.querySelector('[data-assistant-toggle]')?.setAttribute('aria-expanded', 'false')
+    }
+    const digestOption = e.target.closest('.settings-card [data-component="select"] [role="option"]')
+    if (digestOption) {
+      const val = digestOption.textContent.trim()
+      const idx = assistantAccounts.findIndex((a) => a.email === val)
+      if (idx >= 0) {
+        prefs.assistantAccountIndex = idx
+        setTimeout(draw, 0)
+      }
+      return
+    }
     const pItem = e.target.closest('[data-settings-primary] .tui-sidebar-item')
     if (pItem) {
       const idx = [...dialog.querySelectorAll('[data-settings-primary] .tui-sidebar-item')].indexOf(
@@ -230,6 +305,12 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     }
   })
   layer.addEventListener('change', (e) => {
+    const digestSel = e.target.closest('[data-digest-account]')
+    if (digestSel) {
+      prefs.assistantAccountIndex = Number(digestSel.value) || 0
+      draw()
+      return
+    }
     const input = e.target.closest('input[data-setting]')
     if (input) prefs[input.dataset.setting] = Boolean(input.checked)
   })

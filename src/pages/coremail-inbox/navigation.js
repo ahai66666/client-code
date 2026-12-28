@@ -1,8 +1,10 @@
+import { contactTitle, directoryOptions, directoryClick } from './contacts.js'
 import { renderHtmlComponent as component } from '@text-to-ui/components-html'
 import { renderPrimaryNavigationSidebar } from '../../skill/blocks/primary-navigation-sidebar.js'
 import { createCalendar } from './calendar.js'
 import { openSettingsModal } from './settings-modal.js'
-import { watch, act, state } from './state.js'
+import { applyRailIcons, COMPOSE_ICON_SVG } from './mail-icons.js'
+import { watch, act, state, accounts } from './state.js'
 export function bindNavigation(host) {
   const pane = host.closest('[data-pattern-region="primary-navigation"]'),
     root = pane.closest('[data-pattern]')
@@ -24,10 +26,17 @@ export function bindNavigation(host) {
     )
       renderNavigation(state, true)
   })
+  const syncTitle = contactTitle(root)
+  let lastDirectory
   const calendar = createCalendar(root, pane, () => renderNavigation(state, true))
   const renderNavigation = (s, force = false) => {
     const active = calendar.active ? 1 : Math.max(0, apps.indexOf(s.folder))
-    if (!force && active === lastApp) return
+    const contacts = active === 2
+    syncTitle(contacts)
+    const options = contacts ? directoryOptions() : null
+    const directory = JSON.stringify(options)
+    if (!force && active === lastApp && directory === lastDirectory) return
+    lastDirectory = directory
     lastApp = active
     const primaryItems = apps.map((label, i) => ({
       label,
@@ -39,9 +48,9 @@ export function bindNavigation(host) {
       brandLabel: 'Coremail',
       collapsed,
       primaryItems,
-      ...(calendar.active
+      ...(options || (calendar.active
         ? calendar.options(s.account)
-        : { primaryAction: { label: '写邮件' }, groups: [{ label: s.account, items: [] }] })
+        : { primaryAction: { label: '写邮件' }, groups: accounts.map((label) => ({ label, items: [] })) }))
     })
     const bar = pane.querySelector('.tui-block-primary-nav__bottom > nav')
     bar.insertAdjacentHTML(
@@ -55,10 +64,15 @@ export function bindNavigation(host) {
         extraAttrs: ' data-open-settings title="设置"'
       })
     )
+    applyRailIcons(bar)
     if (calendar.active) calendar.bindSidebar()
-    else pane.querySelector('[data-menu-block]').replaceChildren(host)
+    else if (!contacts) pane.querySelector('[data-menu-block]').replaceChildren(host)
     const compose = pane.querySelector('button[data-variant^="secondary"]')
-    compose.setAttribute('aria-label', calendar.active ? '新建日程' : '写邮件')
+    compose.setAttribute('aria-label', contacts ? '新建联系人' : calendar.active ? '新建日程' : '写邮件')
+    if (!calendar.active && !contacts) {
+      const composeSvg = compose.querySelector('svg')
+      if (composeSvg) composeSvg.outerHTML = COMPOSE_ICON_SVG
+    }
     pane.querySelector('[data-slot="logo"] img').src = brand.logoSrc
   }
   const stop = watch(renderNavigation)
@@ -71,6 +85,7 @@ export function bindNavigation(host) {
     if (app) {
       const i = [...pane.querySelectorAll('[data-component="primary-navigation-item"]')].indexOf(app)
       if (i === 1) {
+        if (state.folder === '联系人') host.dispatchEvent(new CustomEvent('openfolder', { detail: '收件箱' }))
         calendar.open()
         return
       }
@@ -82,10 +97,12 @@ export function bindNavigation(host) {
       return
     }
     if (calendar.active) return calendar.sidebarClick(e)
+    if (state.folder === '联系人') return directoryClick(e, pane)
     if (e.target.closest('button[aria-label="写邮件"]')) act('do-compose')
   }
   return () => {
     stop()
+    syncTitle(false)
     calendar.close()
   }
 }

@@ -1,4 +1,5 @@
 import { renderHtmlComponent as render } from '@text-to-ui/components-html'
+import { composeActionIcons } from './mail-icons.js'
 import { accounts, state, choose, reset, update, escape as esc } from './state.js'
 import { toolbar, bindFormatting } from './formatting.js'
 
@@ -47,7 +48,13 @@ function actions() {
     '<div data-op="more">' +
     render('button', { mode: 'icon', variant: 'ghost', icon: 'action/more', label: '更多' }) +
     '<div class="compose-more" hidden>' +
-    render('dropdown-menu', { panelOnly: true, items: ['定时发送', '标头栏设置'] }) +
+    render('dropdown-menu', {
+      panelOnly: true,
+      items: [
+        { label: '定时发送', icon: 'field/clock' },
+        { label: '标头栏设置', icon: 'action/settings' }
+      ]
+    }) +
     '</div></div></div></div>'
   )
 }
@@ -83,14 +90,56 @@ export function drawEditor(host, d, contacts, editor) {
     toolbar() +
     '</div>' +
     '<div class="compose-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="正文" data-typography-role="body-l"></div>' +
-    '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="color" hidden><input type="file" data-attachments multiple hidden>' +
+    '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="file" data-attachments multiple hidden>' +
     '<div role="status" class="notice"></div></div>'
   dialog.innerHTML =
-    '<div class="compose-window">' + editor.render({ slots: { titlebar: title, content } }) + '</div>'
+    '<div class="compose-window">' +
+    editor.render({ slots: { titlebar: title, content } }) +
+    '</div>' +
+    ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se']
+      .map((dir) => `<div class="compose-resize compose-resize--${dir}" data-resize="${dir}" aria-hidden="true"></div>`)
+      .join('')
   const find = (q) => dialog.querySelector(q)
+  const swapActionIcon = (op, markup) => {
+    const svg = find(`[data-op="${op}"] [data-slot="icon"] svg`)
+    if (svg) svg.outerHTML = markup
+  }
+  for (const [op, icon] of Object.entries(composeActionIcons)) swapActionIcon(op, icon)
   // Standalone Titlebar-S inserts a default logo when the account selector is absent.
   if (!leadingSelect) find('[data-slot=leading] > [data-slot=logo]')?.remove()
   const fields = find('.compose-fields')
+  fields.insertAdjacentHTML(
+    'beforebegin',
+    '<div class="compose-fields-summary" hidden>' +
+      '<span class="compose-fields-summary__text" data-typography-role="body-m"></span>' +
+      render('button', {
+        mode: 'icon',
+        variant: 'ghost',
+        size: 'standard',
+        iconName: 'navigation/chevron-up',
+        label: '展开收件人信息',
+        extraAttrs: ' data-toggle-fields aria-expanded="false"'
+      }) +
+      '</div>'
+  )
+  const summaryRow = find('.compose-fields-summary')
+  const summaryText = find('.compose-fields-summary__text')
+  const formatRecipientSummary = () => {
+    const all = [...new Set([...addresses('to'), ...addresses('cc'), ...addresses('bcc')])]
+    if (!all.length) return '未填写收件人'
+    return `${all.slice(0, 3).join('、')} 等 ${all.length} 位收件人`
+  }
+  const setFieldsCollapsed = (collapsed) => {
+    dialog.classList.toggle('is-fields-collapsed', collapsed)
+    fields.hidden = collapsed
+    summaryRow.hidden = !collapsed
+    if (collapsed) summaryText.textContent = formatRecipientSummary()
+    dialog.querySelectorAll('[data-toggle-fields]').forEach((btn) => {
+      btn.setAttribute('aria-expanded', String(!collapsed))
+      btn.setAttribute('aria-label', collapsed ? '展开收件人信息' : '收起收件人信息')
+      btn.classList.toggle('is-rotated', collapsed)
+    })
+  }
   for (const [key, label] of [
     ['to', '收件人'],
     ['cc', '抄　送'],
@@ -140,6 +189,21 @@ export function drawEditor(host, d, contacts, editor) {
     trigger.setAttribute('aria-expanded', String(open))
   }
   setMore(false)
+  const toRow = find('[data-address="to"]')
+  if (toRow) {
+    toRow.insertAdjacentHTML(
+      'beforeend',
+      render('button', {
+        mode: 'icon',
+        variant: 'ghost',
+        size: 'standard',
+        iconName: 'navigation/chevron-up',
+        label: '收起收件人信息',
+        className: 'compose-fields-toggle',
+        extraAttrs: ' data-toggle-fields aria-expanded="true"'
+      })
+    )
+  }
   const body = find('.compose-body'),
     notice = find('.notice')
   const notify = (text) => (notice.textContent = text)
@@ -227,8 +291,55 @@ export function drawEditor(host, d, contacts, editor) {
     if (on)
       body.insertAdjacentHTML('beforeend', '<div data-signature><br>--<br>' + esc(signature) + '</div>')
   }
+  function hasUnsavedContent() {
+    if (dirty) return true
+    const s = snapshot()
+    const bodyClone = body.cloneNode(true)
+    bodyClone.querySelector('[data-signature]')?.remove()
+    return Boolean(
+      s.subject ||
+        s.to.length ||
+        s.cc.length ||
+        s.bcc.length ||
+        s.files.length ||
+        bodyClone.textContent.trim()
+    )
+  }
+  function openCloseConfirm() {
+    if (dialog.querySelector('.compose-confirm')) return
+    const overlay = doc.createElement('div')
+    overlay.className = 'compose-confirm'
+    overlay.setAttribute('role', 'presentation')
+    overlay.innerHTML =
+      '<div class="tui-dialog__panel compose-confirm__panel" role="dialog" aria-modal="true" aria-labelledby="compose-confirm-title">' +
+      '<h2 id="compose-confirm-title" class="compose-confirm__title" data-typography-role="title-s">关闭前保存草稿吗？</h2>' +
+      '<p class="compose-confirm__desc" data-typography-role="body-l">邮件有未保存的修改。选择“取消”将放弃这些修改并关闭写信窗口。</p>' +
+      '<div class="compose-confirm__actions">' +
+      render('button', { label: '保存草稿', variant: 'primary', mode: 'text', extraAttrs: ' data-confirm="save"' }) +
+      render('button', { label: '继续编辑', variant: 'secondary', mode: 'text', extraAttrs: ' data-confirm="keep"' }) +
+      render('button', { label: '取消', variant: 'secondary', mode: 'text', extraAttrs: ' data-confirm="discard"' }) +
+      '</div></div>'
+    overlay.addEventListener('click', (event) => {
+      event.stopPropagation()
+      const action = event.target.closest('[data-confirm]')?.dataset.confirm
+      if (action === 'save') {
+        overlay.remove()
+        save(dialog, snapshot(), false)
+      } else if (action === 'keep') {
+        overlay.remove()
+      } else if (action === 'discard') {
+        overlay.remove()
+        update({ editor: null })
+      }
+    })
+    dialog.append(overlay)
+    overlay.querySelector('[data-confirm="save"]')?.focus()
+  }
   function close() {
-    if (dirty && !window.confirm('放弃本次编辑并关闭写邮件窗口？')) return
+    if (hasUnsavedContent()) {
+      openCloseConfirm()
+      return
+    }
     update({ editor: null })
   }
   let dirty = false
@@ -238,16 +349,97 @@ export function drawEditor(host, d, contacts, editor) {
   })
   dialog.onkeydown = (e) => {
     if (e.key !== 'Escape') return
+    const confirmOverlay = dialog.querySelector('.compose-confirm')
+    if (confirmOverlay) {
+      confirmOverlay.remove()
+      return
+    }
     if (!more.hidden) {
       setMore(false)
       return
     }
     if (!find('[aria-expanded=true]')) close()
   }
+  let savedBounds = null
+  let resizing = null
+  const onResizeMove = (event) => {
+    if (!resizing) return
+    const { dir, startX, startY, startLeft, startTop, startW, startH } = resizing
+    const dx = event.clientX - startX
+    const dy = event.clientY - startY
+    const vw = doc.defaultView?.innerWidth || 1440
+    const vh = doc.defaultView?.innerHeight || 900
+    const minW = Math.min(560, vw)
+    const minH = Math.min(420, vh)
+    let left = startLeft
+    let top = startTop
+    let width = startW
+    let height = startH
+    if (dir.includes('e')) {
+      width = Math.min(Math.max(startW + dx, minW), vw - startLeft)
+    }
+    if (dir.includes('w')) {
+      const maxW = startLeft + startW
+      width = Math.min(Math.max(startW - dx, minW), maxW)
+      left = startLeft + (startW - width)
+    }
+    if (dir.includes('s')) {
+      height = Math.min(Math.max(startH + dy, minH), vh - startTop)
+    }
+    if (dir.includes('n')) {
+      const maxH = startTop + startH
+      height = Math.min(Math.max(startH - dy, minH), maxH)
+      top = startTop + (startH - height)
+    }
+    dialog.style.left = `${Math.round(left)}px`
+    dialog.style.top = `${Math.round(top)}px`
+    dialog.style.width = `${Math.round(width)}px`
+    dialog.style.height = `${Math.round(height)}px`
+  }
+  const onResizeEnd = () => {
+    if (!resizing) return
+    resizing = null
+    dialog.classList.remove('is-resizing')
+    doc.removeEventListener('pointermove', onResizeMove)
+    doc.removeEventListener('pointerup', onResizeEnd)
+    doc.removeEventListener('pointercancel', onResizeEnd)
+  }
+  dialog.addEventListener('pointerdown', (event) => {
+    const handle = event.target.closest('[data-resize]')
+    if (!handle || dialog.classList.contains('compose-wide')) return
+    event.preventDefault()
+    event.stopPropagation()
+    const rect = dialog.getBoundingClientRect()
+    dialog.classList.add('is-resized', 'is-resizing')
+    dialog.style.position = 'fixed'
+    dialog.style.margin = '0'
+    dialog.style.maxWidth = 'none'
+    dialog.style.maxHeight = 'none'
+    dialog.style.left = `${Math.round(rect.left)}px`
+    dialog.style.top = `${Math.round(rect.top)}px`
+    dialog.style.width = `${Math.round(rect.width)}px`
+    dialog.style.height = `${Math.round(rect.height)}px`
+    resizing = {
+      dir: handle.dataset.resize,
+      startX: event.clientX,
+      startY: event.clientY,
+      startLeft: rect.left,
+      startTop: rect.top,
+      startW: rect.width,
+      startH: rect.height
+    }
+    doc.addEventListener('pointermove', onResizeMove)
+    doc.addEventListener('pointerup', onResizeEnd)
+    doc.addEventListener('pointercancel', onResizeEnd)
+  })
   dialog.onclick = (e) => {
     const target = e.target,
       op = target.closest('[data-op]')?.dataset.op
     const item = target.closest('[role=menuitem]')?.textContent.trim()
+    if (target.closest('[data-toggle-fields]')) {
+      setFieldsCollapsed(!dialog.classList.contains('is-fields-collapsed'))
+      return
+    }
     const control = target.closest('[data-slot=titlebar-action]')?.dataset.action
     if (trigger.contains(target)) {
       const open = more.hidden
@@ -267,8 +459,32 @@ export function drawEditor(host, d, contacts, editor) {
     setMore(false)
     if (control === 'close') return close()
     if (control === 'maximize') {
+      e.stopPropagation()
       const wide = dialog.classList.toggle('compose-wide')
       layer.classList.toggle('compose-full', wide)
+      if (wide) {
+        dialog.dataset.windowMaximized = 'true'
+        savedBounds = {
+          position: dialog.style.position,
+          left: dialog.style.left,
+          top: dialog.style.top,
+          width: dialog.style.width,
+          height: dialog.style.height,
+          margin: dialog.style.margin,
+          maxWidth: dialog.style.maxWidth,
+          maxHeight: dialog.style.maxHeight
+        }
+        for (const prop of ['position', 'left', 'top', 'width', 'height', 'margin', 'max-width', 'max-height']) {
+          dialog.style.removeProperty(prop)
+        }
+      } else {
+        delete dialog.dataset.windowMaximized
+        dialog.querySelectorAll('[data-window-maximized]').forEach((el) => delete el.dataset.windowMaximized)
+        if (savedBounds) {
+          Object.assign(dialog.style, savedBounds)
+          savedBounds = null
+        }
+      }
       return
     }
     if (control === 'minimize' || op === 'draft' || op === 'send')
@@ -373,7 +589,8 @@ function save(host, values, send) {
   const folder = send ? '已发送' : '草稿箱',
     mailId = values.mailId || 'local-' + Date.now()
   const message = {
-    from: values.from,
+    account: values.from || state.account,
+    from: values.from || state.account,
     encrypted: values.encrypted,
     policy: values.policy,
     priority: values.priority,
@@ -407,6 +624,7 @@ function save(host, values, send) {
   choose({
     ...reset,
     editor: null,
+    account: message.account,
     rows: [message, ...state.rows.filter((m) => m.id !== mailId)],
     folder,
     id: mailId
