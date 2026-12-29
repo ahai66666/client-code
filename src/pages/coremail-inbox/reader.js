@@ -1,4 +1,5 @@
-import { readDirectory } from '../../api/contacts.js'
+import { readDirectory, addContact } from '../../api/contacts.js'
+import { icon as hmIcon } from '../../../components/_runtime/packages/components-html/src/shared/core-icon.js'
 import { contactDetail } from './contacts.js'
 import { togglePanel, fitMenu } from './menus.js'
 import { fileAction, header, saveFiles, download } from './details.js'
@@ -132,6 +133,47 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
   })
   host.onclick = (e) => {
     if (e.target.closest('#compose-layer')) return
+    const addBtn = e.target.closest('[data-add-contact]')
+    if (addBtn) {
+      e.stopPropagation()
+      if (!addBtn.disabled) {
+        addContact({
+          name: addBtn.dataset.personName || '联系人',
+          email: addBtn.dataset.personEmail || '',
+          department: addBtn.dataset.personDept || '陕西代表处',
+          title: '同事',
+          phone: '138-0000-0000',
+          tel: '029-8888-0000',
+          address: '西安办公区',
+          group: '所有联系人',
+          notes: '从邮件收件人添加'
+        })
+        addBtn.disabled = true
+        addBtn.setAttribute('aria-label', '已在通讯录')
+        addBtn.setAttribute('title', '已在通讯录')
+        const iconSlot = addBtn.querySelector('[data-slot="icon"]')
+        if (iconSlot) iconSlot.innerHTML = hmIcon('action/check', '', { size: 20 })
+        const notice = host.querySelector('.notice')
+        if (notice) notice.textContent = '已添加「' + addBtn.dataset.personName + '」到通讯录'
+      }
+      return
+    }
+    const hoverAct = e.target.closest('[data-hover-action]')
+    if (hoverAct) {
+      e.stopPropagation()
+      const kind = hoverAct.dataset.hoverAction
+      const name = hoverAct.dataset.personName || ''
+      const email = hoverAct.dataset.personEmail || ''
+      const notice = host.querySelector('.notice')
+      if (kind === 'mail') {
+        update({ editor: { mode: 'new', to: email, subject: '', body: '', source: '' } })
+      } else if (kind === 'message') {
+        if (notice) notice.textContent = '已发起消息沟通：' + name
+      } else if (kind === 'call') {
+        if (notice) notice.textContent = '正在呼叫：' + name
+      }
+      return
+    }
     const id = e.target.closest('[data-op]')?.dataset.op
     const m = current(),
       quick = e.target.closest('[data-quick]')?.dataset.quick

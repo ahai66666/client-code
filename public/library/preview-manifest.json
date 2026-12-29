@@ -37,7 +37,7 @@
     "components/_runtime/packages/components-html/src/avatar/index.js": "e84afddb9c32f4e96cb22dbb996005445bd2b44943cea5bf2a8f0db668385184",
     "components/_runtime/packages/components-html/src/dropdown-menu/index.js": "841e32a6945edbec3592bd04171e2c9d7e321e2de41073c10aa3043b49ed6d23",
     "components/_runtime/packages/components-html/src/shared/advanced-menuComponent.js": "acb063b794dc23649e06e5402c72ef0508510698d35567997a10dc7a18fad7ea",
-    "components/_runtime/packages/components-html/src/form-field/index.js": "da016d40503a6aba6e978b0ee57cb530b0346e33349c0053b0de34b1449ed28b",
+    "components/_runtime/packages/components-html/src/form-field/index.js": "35c07cd3de94eb043638f53a9e8a9a0f21d1f20931e051f5fd3d50a5602cb9b8",
     "components/_runtime/packages/components-html/src/input/index.js": "992287a88872123da9851746934a494f373dde24d455951139a7566a82651c69",
     "components/_runtime/packages/components-html/src/shared/core-renderInputTagChip.js": "35aa1a04ae0c641c8b2c7070201892cd060ca3d3c5d3771a3db39747319e0494",
     "components/_runtime/packages/components-html/src/select/index.js": "1761615eafc76f276d3612ac74be4cdbcda1d34234ec0956bdca7ab058b98f11",
@@ -97,8 +97,8 @@
     "src/pages/coremail-inbox/smart-search-summary.js": "5bc2d6ce1ba942ac1aea01baa776cb11c8345697d663f2a3325710e44f855e96",
     "src/pages/coremail-inbox/search-result-card.js": "a429ee3069c4f7f78093c2fd41b27b612d618feb4ea0bfc33cf766d7d1a3b775",
     "src/skill/blocks/grouped-mail-list.js": "9ecea8b429b5d13931616ee26fad53b539b2a130128bea462da1f42f8f5ebc01",
-    "src/pages/coremail-inbox/reader.js": "7a2b2aec8a4d2114e4bc96f59ccaaa6183dd88477409df15eda3f680d911dc2e",
-    "src/pages/coremail-inbox/details.js": "2d176f9ade45ad943a5be7585a75260f049d7edd38d2ad509eea57bd190e6bae",
+    "src/pages/coremail-inbox/reader.js": "39884e4dd638c04850d292cc006baea197170dd9bde83d383772fda6ac9938a6",
+    "src/pages/coremail-inbox/details.js": "0cbe2fdb9797b4474f33cea9f85ed928d4dd97f3c1fdc7d111f0397b0df200c1",
     "src/pages/coremail-inbox/compose.js": "f854a78e9f937e06caca22298cb3123718d566afdbfcb378031323b3a71579d8",
     "src/pages/coremail-inbox/formatting.js": "cfdf241e97411ab2663cee0fecd83a3470a419ff918fbb884d8cd50a976a2862",
     "src/pages/coremail-inbox/format-splits.js": "7c5df8dc2dd901c6da2cc03ee15cee8b0e0ac8692c0e6aa84bc30144cf79e477",
@@ -119,12 +119,12 @@
     "components/_runtime/packages/tokens/src/tokens.utility.css": "8952af44a1067c6cedce86719f978c34349358f5afcc2d276cfdf909ffc04576",
     "styles/base.css": "825b030d295fe93a319a828005195b7d2cecece705704f646251ef2174d6c066",
     "components/_runtime/packages/components-html/src/styles.css": "1d28986d87641e5f1ab3f9ad09dc544f2da22ea714ca01bf468e41ea206b2914",
-    "components/_runtime/packages/component-styles/src/index.css": "9689cee54fb5ec0bcc2541c9f1d505fb8694ebaf4a1ae21a84539cc570851b5f",
+    "components/_runtime/packages/component-styles/src/index.css": "0897c626820e13cda78fa0e95abbae22da38779c2ffb9325acad4ff2cd23948e",
     "components/_runtime/packages/components-html/src/pattern-shell.css": "80b2bc4d86f991be0031cb4284a9c5d7e0060a0ef278631806753c7b5232a08f",
     "components/_runtime/packages/pattern-runtime/src/styles.css": "1605005fa7defda274686f5ff2b904f499ed517b4dc00dbaa6643f1faa2080b3",
     "src/pages/coremail-inbox/folders.css": "8fe3606d59797caf6b453bb53b96e10f1087505520bb215ef7b29b0bcdeff17f",
     "src/pages/coremail-inbox/inbox.css": "d883e27991d991173bc37de541465c0524ebb2b4d2e3362900c2e2e431031293",
-    "src/pages/coremail-inbox/reader.css": "a75377a04724f3dced45efe9d722dcabe206820d5231379d225e338582322cbe",
+    "src/pages/coremail-inbox/reader.css": "0b5d9b116642667b030ca3c6246b56fc7320c0609c3eceef8bb3baacffcc1168",
     "styles/page-composition.css": "933dba39314b01cb005fcd5e40f39c0e40d43629bc530b5df94dc8cdee5571cd",
     "src/assets/uploads/logo.png": "72a19c128e688937737ccacb0df1f49c893b6506d45c2573199cad9fe367f9fd"
   },
@@ -138,15 +138,15 @@
       "bytes": 2962
     },
     "public/library/runtime/app.js": {
-      "sha256": "6e6d2fe86e4405ac7b7e228c8e8e4e956b27049a01b5e5b5d3407ce1a5870dbc",
-      "bytes": 866854
+      "sha256": "6153754841c735097a7cdfb25d072b750f5784951d31c6626345af84e62d7ef1",
+      "bytes": 872509
     },
     "public/library/styles/app.css": {
-      "sha256": "d2545ae447afc99f3997f5fae1128febe33d112d8184c59ab5961ff0790e112b",
-      "bytes": 284987
+      "sha256": "e764154ba7d015cbeb8b8a42932e9860a6408ac12f0e32dde97d8d66f93077a9",
+      "bytes": 287367
     }
   },
-  "bundleSha256": "def0bd5f7176ed1d8569ab8461809ce308e71fffdd14bb53d74d8c43d73483d4",
-  "totalBytes": 1155125,
+  "bundleSha256": "d3f63766f7e2377ef0314434a74e1db1e87468532f602a2fe379930a623f8a7f",
+  "totalBytes": 1163160,
   "sources": false
 }

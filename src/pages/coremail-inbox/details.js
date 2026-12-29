@@ -1,4 +1,5 @@
 import { sentAt, filesFor, names } from '../../api/messages.js'
+import { readDirectory } from '../../api/contacts.js'
 import {icon} from '../../../components/_runtime/packages/components-html/src/shared/core-icon.js'
 import {renderHtmlComponent} from '@text-to-ui/components-html'
 import { escape as esc } from './state.js'
@@ -20,11 +21,38 @@ export function header(m,render,folded){
  const files=filesFor(m),total=Number(files.reduce((n,f)=>n+f.size,0).toFixed(2))
  function people(value){
   if(!value?.length)return '—'
-  const people=Array.isArray(value)?value:names(value).split('　').map(name=>({name}))
-  return people.map(p=>{
+  const list=Array.isArray(value)?value:names(value).split('　').map(name=>({name}))
+  const directory=(readDirectory().contacts||[])
+  return list.map((p,idx)=>{
    const tone=p.busy?'danger':p.online?'success':'neutral'
    const status={danger:'忙',success:'空闲',neutral:'离线'}[tone]
-   return '<span class="person-item" title="'+esc(p.name)+' · '+status+'">'+render('status-tag',{label:p.name,tone})+'<span class="person-sep" aria-hidden="true">；</span></span>'
+   const matched=directory.find(c=>c.name===p.name||c.email===p.email)
+   const empNo=p.employeeId||matched?.employeeId||String(518231+idx*107).padStart(8,'0')
+   const email=p.email||matched?.email||(p.id?p.id+'@huawei.com':(p.name==='我'?'zhaobohai@huawei.com':'member'+(idx+1)+'@huawei.com'))
+   const dept=p.department||matched?.department||'陕西代表处'
+   const inDir=Boolean(matched)
+   const personAttr=`data-person-name="${esc(p.name)}" data-person-emp="${esc(empNo)}" data-person-email="${esc(email)}" data-person-dept="${esc(dept)}"`
+   const readonlyField=(label,val)=>`<section class="tui-component tui-form-field" data-component="form-field" data-logical-component="Form Field/Readonly" data-variant="readonly" data-state="default" data-framework="html" data-layout="readonly" data-readonly="true"><span data-slot="label" data-typography-role="body-m">${esc(label)}</span><span class="tui-form-field__readonly-value" data-slot="value" data-typography-role="body-m">${esc(val)}</span></section>`
+   const hoverPanel=`<div class="tui-advanced-hover-card__panel recipient-hover-card__panel" role="tooltip">
+    <div class="recipient-hover-card__head">
+     <div class="recipient-hover-card__identity">
+      <strong data-typography-role="title-s">${esc(p.name)} ${esc(empNo)}</strong>
+      <span data-typography-role="body-m">${esc(email)}</span>
+     </div>
+     <button type="button" class="tui-component tui-button tui-button--icon" data-component="button" data-variant="ghost" data-mode="icon" data-size="standard" data-add-contact ${personAttr} aria-label="${inDir?'已在通讯录':'添加到通讯录'}" title="${inDir?'已在通讯录':'添加到通讯录'}"${inDir?' disabled':''}><span data-slot="icon">${icon(inDir?'action/check':'action/add','',{size:20})}</span></button>
+    </div>
+    <div class="recipient-hover-card__actions">
+     <button type="button" class="tui-component tui-button recipient-hover-card__action" data-component="button" data-variant="secondary" data-mode="icon-text" data-size="standard" data-hover-action="mail" ${personAttr}><span data-slot="icon">${icon('navigation/mail-unread','',{size:20})}</span><span data-slot="label" data-typography-role="body-l">发邮件</span></button>
+     <button type="button" class="tui-component tui-button recipient-hover-card__action" data-component="button" data-variant="secondary" data-mode="icon-text" data-size="standard" data-hover-action="message" ${personAttr}><span data-slot="icon">${icon('navigation/contacts','',{size:20})}</span><span data-slot="label" data-typography-role="body-l">消息</span></button>
+     <button type="button" class="tui-component tui-button recipient-hover-card__action" data-component="button" data-variant="secondary" data-mode="icon-text" data-size="standard" data-hover-action="call" ${personAttr}><span data-slot="icon">${icon('action/headset','',{size:20})}</span><span data-slot="label" data-typography-role="body-l">呼叫</span></button>
+    </div>
+    <div class="recipient-hover-card__divider" role="separator"></div>
+    <div class="recipient-hover-card__fields">
+     ${readonlyField('工号',empNo)}
+     ${readonlyField('部门',dept)}
+    </div>
+   </div>`
+   return '<span class="person-item tui-advanced-hover-card">'+render('status-tag',{label:p.name,tone})+hoverPanel+'<span class="person-sep" aria-hidden="true">；</span></span>'
   }).join('')
  }
  const address=m.email||(/^[a-z0-9._-]+$/i.test(m.author)?m.author.toLowerCase()+'@huawei.com':'')

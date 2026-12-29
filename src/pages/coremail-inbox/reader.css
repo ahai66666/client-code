@@ -101,6 +101,18 @@
 [data-composition-id="mail-reader"] .compose-grid [hidden] {display:none}
 [data-composition-id="mail-reader"] .compose-full {padding:0}
 [data-composition-id="mail-reader"] .compose-actions .current-policy::after {content:"✓";margin-inline-start:auto;color:var(--color-text-brand)}
+.person-item:hover > [data-component="status-tag"],.person-item:focus-within > [data-component="status-tag"] {background:var(--color-neutral-dark-05);border-radius:var(--radius-1)}
+.person-item > [data-component="status-tag"] {padding-inline:var(--space-2);padding-block:var(--space-1);border-radius:var(--radius-1);transition:background .12s ease}
+.recipient-hover-card__panel {top:calc(100% + var(--space-2));bottom:auto;left:0;z-index:40;min-width:calc(var(--size-17) * 5);max-width:calc(var(--size-17) * 6);padding:calc(var(--space-5) + var(--space-2));gap:var(--space-0);border:var(--layout-navigation-divider-width) solid var(--color-border);border-radius:var(--radius-4);background:var(--color-white);color:var(--color-text);box-shadow:var(--shadow-4)}
+.recipient-hover-card__head {display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-5)}
+.recipient-hover-card__head > [data-component="button"] {flex:none}
+.recipient-hover-card__identity {display:flex;flex-direction:column;gap:var(--space-1);min-width:0}
+.recipient-hover-card__identity strong {color:var(--color-text);white-space:nowrap}
+.recipient-hover-card__identity span {color:var(--color-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recipient-hover-card__actions {display:flex;align-items:center;gap:var(--space-3)}
+.recipient-hover-card__action {flex:1 1 0;min-width:0 !important;width:auto;padding-inline:var(--space-3) !important;white-space:nowrap}
+.recipient-hover-card__divider {height:var(--layout-navigation-divider-width);margin-block:calc(var(--space-5) + var(--space-2));background:var(--color-neutral-dark-10)}
+.recipient-hover-card__fields {display:grid;gap:var(--space-0)}
 .settings-window {display:flex;flex-direction:column;height:82vh;min-width:0;background:var(--color-surface);overflow:hidden}
 .settings-window__titlebar {flex:none;display:grid;grid-template-columns:200px 220px minmax(0,1fr);border-bottom:0}
 .settings-tb-col {min-width:0}
