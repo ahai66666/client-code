@@ -1,4 +1,4 @@
-import { renderGroupedMailList } from '../../skill/blocks/grouped-mail-list.js'
+import { renderGroupedMailList } from '@text-to-ui/components-html/blocks/grouped-mail-list'
 import { escape } from './state.js'
 
 function highlightText(value, terms) {

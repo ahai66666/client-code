@@ -1,4 +1,5 @@
 import { renderHtmlComponent } from '@text-to-ui/components-html'
+import { customAssetAttrs as smartSummaryAssetAttrs } from '../../custom-assets/smart-search-summary/index.js'
 import { icon as hmIcon } from '../../../components/_runtime/packages/components-html/src/shared/core-icon.js'
 import { escape } from './state.js'
 
@@ -27,7 +28,7 @@ export function renderAnalysis({ steps, step, summary, failed, feedback, reasons
         <button aria-label="点踩" data-vote="down" aria-pressed="${feedback === 'down'}">${thumb}</button>
       </div>${feedback === 'down' ? '<div class="smart-reasons">' + options + '</div>' : ''}`
   }
-  return `<section class="smart-summary" data-typography-role="body-m">
+  return `<section class="smart-summary" ${smartSummaryAssetAttrs()} data-typography-role="body-m">
     <header>${hmIcon('field/search', '', { size: 20 })}
       <strong data-typography-role="subtitle-m">智慧搜索</strong><span role="status">${status}</span>
     </header>${content}</section>`

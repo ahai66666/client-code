@@ -1,6 +1,6 @@
 import { contactTitle, directoryOptions, directoryClick } from './contacts.js'
 import { renderHtmlComponent as component } from '@text-to-ui/components-html'
-import { renderPrimaryNavigationSidebar } from '../../skill/blocks/primary-navigation-sidebar.js'
+import { renderPrimaryNavigationSidebar } from '@text-to-ui/components-html/blocks/primary-navigation-sidebar'
 import { createCalendar } from './calendar.js'
 import { openSettingsModal } from './settings-modal.js'
 import { applyRailIcons, COMPOSE_ICON_SVG } from './mail-icons.js'
@@ -76,7 +76,7 @@ export function bindNavigation(host) {
     pane.querySelector('[data-slot="logo"] img').src = brand.logoSrc
   }
   const stop = watch(renderNavigation)
-  pane.onclick = (e) => {
+  const onPaneClick = (e) => {
     if (e.target.closest('[data-open-settings]')) {
       openSettingsModal(pane.ownerDocument, state.account)
       return
@@ -100,7 +100,9 @@ export function bindNavigation(host) {
     if (state.folder === '联系人') return directoryClick(e, pane)
     if (e.target.closest('button[aria-label="写邮件"]')) act('do-compose')
   }
+  pane.addEventListener('click', onPaneClick)
   return () => {
+    pane.removeEventListener('click', onPaneClick)
     stop()
     syncTitle(false)
     calendar.close()

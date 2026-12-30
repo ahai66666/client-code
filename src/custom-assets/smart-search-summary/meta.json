@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "smart-search-summary",
+  "name": "智慧搜索摘要卡",
+  "category": "block-candidate",
+  "reason": "现有卡片不支持 AI 分步分析进度、引用溯源与点赞/点踩反馈",
+  "query": "搜索摘要卡片",
+  "reviewedCandidates": [
+    "search",
+    "list-card",
+    "chips",
+    "combobox",
+    "hover-card"
+  ],
+  "basedOn": [
+    "chips",
+    "button",
+    "status-tag"
+  ],
+  "page": "coremail-inbox",
+  "reusable": true,
+  "status": "candidate",
+  "createdAt": "2026-12-29"
+}

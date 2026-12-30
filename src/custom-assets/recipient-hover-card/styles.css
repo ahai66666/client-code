@@ -1,0 +1,8 @@
+[data-custom-asset="recipient-hover-card"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-3);
+  background: var(--color-surface);
+}

@@ -1,6 +1,6 @@
 import { bindMailActions } from './title-actions.js'
 import { bindNavigation } from './navigation.js'
-import { createPrimaryNavigationBlockSlots } from '../../skill/blocks/primary-navigation-sidebar.js'
+import { createPrimaryNavigationBlockSlots } from '@text-to-ui/components-html/blocks/primary-navigation-sidebar'
 import { folderGlyphs, setupMailIcons } from './mail-icons.js'
 import { folderBadge } from '../../api/messages.js'
 import { watch, choose, reset, act, state, accounts } from './state.js'

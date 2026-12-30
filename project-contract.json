@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "project": "coremail",
+  "skillVersion": "0.1.1",
+  "pages": [
+    {
+      "id": "coremail-inbox",
+      "label": "邮件工作台",
+      "icon": "primary-level/mail"
+    }
+  ],
+  "sharedState": [
+    "account"
+  ],
+  "sharedEvents": [
+    "openfolder",
+    "mail-command",
+    "text-to-ui:behavior"
+  ]
+}

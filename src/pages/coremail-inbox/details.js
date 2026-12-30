@@ -2,6 +2,7 @@ import { sentAt, filesFor, names } from '../../api/messages.js'
 import { readDirectory } from '../../api/contacts.js'
 import {icon} from '../../../components/_runtime/packages/components-html/src/shared/core-icon.js'
 import {renderHtmlComponent} from '@text-to-ui/components-html'
+import { customAssetAttrs as recipientCardAssetAttrs } from '../../custom-assets/recipient-hover-card/index.js'
 import { escape as esc } from './state.js'
 
 const actions=[
@@ -52,7 +53,7 @@ export function header(m,render,folded){
      ${readonlyField('部门',dept)}
     </div>
    </div>`
-   return '<span class="person-item tui-advanced-hover-card">'+render('status-tag',{label:p.name,tone})+hoverPanel+'<span class="person-sep" aria-hidden="true">；</span></span>'
+   return `<span class="person-item tui-advanced-hover-card" ${recipientCardAssetAttrs()}>`+render('status-tag',{label:p.name,tone})+hoverPanel+'<span class="person-sep" aria-hidden="true">；</span></span>'
   }).join('')
  }
  const address=m.email||(/^[a-z0-9._-]+$/i.test(m.author)?m.author.toLowerCase()+'@huawei.com':'')

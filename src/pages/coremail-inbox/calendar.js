@@ -1,5 +1,5 @@
 import { renderHtmlComponent as component } from '@text-to-ui/components-html'
-import { renderScheduleCard } from '../../skill/blocks/card.js'
+import { renderScheduleCard } from '@text-to-ui/components-html/blocks/card'
 import { escape } from './state.js'
 import { createCalendarSources, loadSchedules } from '../../api/schedules.js'
 

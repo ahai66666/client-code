@@ -1,6 +1,6 @@
 import { avatarState } from '../../../components/_runtime/packages/components-html/src/avatar/index.js'
 import { renderHtmlComponent as render } from '@text-to-ui/components-html'
-import { renderIconButtonGroup } from '../../skill/blocks/icon-button-group.js'
+import { renderIconButtonGroup } from '@text-to-ui/components-html/blocks/icon-button-group'
 import { readDirectory, addGroup, addContact, deleteContacts } from '../../api/contacts.js'
 import { act, update, escape as esc } from './state.js'
 import { settingRow } from './list-item.js'

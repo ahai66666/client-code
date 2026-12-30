@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "recipient-hover-card",
+  "name": "收件人名片悬浮卡",
+  "category": "block-candidate",
+  "reason": "现有 hover-card 仅提供容器，缺少企业联系人快捷动作与只读工号部门组合",
+  "query": "悬浮卡片",
+  "reviewedCandidates": [
+    "hover-card",
+    "list-card"
+  ],
+  "basedOn": [
+    "hover-card",
+    "button",
+    "form-field",
+    "status-tag"
+  ],
+  "page": "coremail-inbox",
+  "reusable": true,
+  "status": "candidate",
+  "createdAt": "2026-12-29"
+}
