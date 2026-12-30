@@ -28,7 +28,7 @@ export function bindSearch(host, render, tool) {
     }
     const before = state.searchSession?.before || {
       ...criteria(state), id: state.id, checked: new Set(state.checked), multi: state.multi,
-      threadOpen: state.threadOpen, reverse: state.reverse, top: scroll()?.scrollTop || 0
+      reverse: state.reverse, top: scroll()?.scrollTop || 0
     }
     const conditions = parse(original.query).map(label => ({key: 'q-' + label, label, term: label}))
     for (const [key, label] of Object.entries(criteriaLabels)) {
@@ -38,7 +38,7 @@ export function bindSearch(host, render, tool) {
     }
     const searchSession = { before, original, conditions, removed: new Set(), expanded: new Set() }
     signature = null
-    choose({ ...original, searchSession, id: null, multi: false, checked: new Set(), threadOpen: false })
+    choose({ ...original, searchSession, id: null, multi: false, checked: new Set() })
     scroll()?.scrollTo(0, 0)
   }
   const panel = SmartSearchPanel({
@@ -87,7 +87,7 @@ export function bindSearch(host, render, tool) {
 
   function results(rows, toolbar, closed) {
     const session = state.searchSession
-    const groups = groupSearch(rows, state.thread)
+    const groups = groupSearch(rows, [])
     const key = JSON.stringify([state.account, state.field, state.filter, session.effectiveQuery, rows.map(m => m.id)])
     if (signature !== key) analyze(groups, key)
     const conditions = session.conditions.filter(item => !session.removed.has(item.key))
@@ -138,10 +138,6 @@ export function bindSearch(host, render, tool) {
       session.effectiveQuery = 'clearFilters' in data ? '' : query.trim()
       patch.advancedFilter = patch.filter !== '全部'
       change(patch)
-    } else if (data.threadId) {
-      if (expanded.has(data.threadId)) expanded.delete(data.threadId)
-      else expanded.add(data.threadId)
-      update({})
     } else if (data.source) {
       const target = [...host.querySelectorAll('[data-message-id]')].find(el => el.dataset.messageId === data.source)
       closed.delete(target?.closest('[data-slot="content"]')?.id)

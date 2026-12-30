@@ -1,6 +1,7 @@
+import { quoteMarkup, toggleQuote } from './conversation-reader.js'
 import { renderHtmlComponent as render } from '@text-to-ui/components-html'
 import { composeActionIcons } from './mail-icons.js'
-import { accounts, state, choose, reset, update, escape as esc } from './state.js'
+import { accounts, state, choose, grouped, reset, update, escape as esc } from './state.js'
 import { toolbar, bindFormatting } from './formatting.js'
 
 let signature = '鸿蒙电脑办公'
@@ -79,7 +80,7 @@ export function drawEditor(host, d, contacts, editor) {
   const title = render('titlebar', {
     layout: 'standalone',
     size: 'small',
-    label: '新建邮件',
+    label: ({reply:'回复','reply-all':'回复全部',forward:'转发'})[d.mode] || '新建邮件',
     leadingSelect
   })
   const content =
@@ -209,6 +210,15 @@ export function drawEditor(host, d, contacts, editor) {
   const notify = (text) => (notice.textContent = text)
   if (d.html) body.innerHTML = d.html
   else body.textContent = d.body || ''
+  if (d.quoteId) {
+    body.insertAdjacentHTML('afterend',quoteMarkup(d,true))
+    const quote = find('.quote-area')
+    if (quote) quote.onclick = event => {
+      if (!event.target.closest('[data-op]')) return
+      event.stopPropagation()
+      toggleQuote(event.target)
+    }
+  }
   const files = [...(d.files || [])]
   function listFiles() {
     find('.compose-files').innerHTML = files
@@ -615,7 +625,19 @@ function save(host, values, send) {
     draft: send ? null : { ...values, mailId }
   }
   const source = state.rows.find((m) => m.id === values.source)
-  if (send && source && values.mode === 'forward') source.forwarded = true
+  const reply = send && source && source.account === message.account &&
+    ['reply','reply-all'].includes(values.mode)
+  message.quoteId = source?.account === message.account ? values.quoteId : null
+  message.isForward = values.mode === 'forward'
+  if (send && source && message.isForward) source.forwarded = true
+  if (reply) {
+    source.conversationId ||= source.id
+    message.conversationId = source.conversationId
+    message.replyTo = source.id
+  }
+  const inbox = reply && state.threaded && state.rows.find(item =>
+    item.account === message.account && item.conversationId === message.conversationId &&
+    item.folder === '收件箱' && !item.extra)
   const doc = host.ownerDocument,
     bar = doc.querySelector('[type=search]')
   doc.querySelector('[data-scope-option]')?.click()
@@ -626,7 +648,14 @@ function save(host, values, send) {
     editor: null,
     account: message.account,
     rows: [message, ...state.rows.filter((m) => m.id !== mailId)],
-    folder,
+    folder: inbox ? '收件箱' : folder,
     id: mailId
   })
+  if (inbox) {
+    const lead = grouped().find(g => g.all.includes(message))?.lead
+    if (lead) {
+      update({expandedThread:lead.id})
+      doc.querySelector('.mail-thread-stack [aria-selected="true"]')?.scrollIntoView({block:'nearest'})
+    }
+  }
 }

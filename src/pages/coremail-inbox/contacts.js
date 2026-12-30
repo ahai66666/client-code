@@ -3,7 +3,7 @@ import { renderHtmlComponent as render } from '@text-to-ui/components-html'
 import { renderIconButtonGroup } from '@text-to-ui/components-html/blocks/icon-button-group'
 import { readDirectory, addGroup, addContact, deleteContacts } from '../../api/contacts.js'
 import { act, update, escape as esc } from './state.js'
-import { settingRow } from './list-item.js'
+import { card, settingRow } from './list-item.js'
 
 const fields = {
   email: '电子邮箱', phone: '手机号码', tel: '办公电话', department: '部门',
@@ -213,9 +213,9 @@ export function contactDetail() {
   const subtitle = [current.title, current.department].filter(Boolean).join(' · ')
   const rows = Object.entries(fields).map(([key, label]) =>
     settingRow(label, '', '<span class="contact-value" title="' + esc(current[key]) + '" data-typography-role="body-l">' +
-      esc(current[key] || '—') + '</span>', false))
+      esc(current[key] || '—') + '</span>'))
   return `<div class="contact-profile">${avatarState(current)}
     <div><strong data-typography-role="title-m">${esc(current.name)}</strong>
     <div data-typography-role="body-m">${esc(subtitle)}</div></div></div>
-    <div class="settings-card contact-fields">${rows.join('')}</div>`
+    <div class="contact-fields">${card(...rows)}</div>`
 }

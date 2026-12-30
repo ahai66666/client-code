@@ -1,4 +1,6 @@
-import { settingRow } from './list-item.js'
+import { mountAutoReply } from './auto-reply.js'
+import { state, toggleConversations } from './state.js'
+import { card, settingRow } from './list-item.js'
 import { renderHtmlComponent as render } from '@text-to-ui/components-html'
 import { sidebarNavMarkup } from '../../../components/_runtime/packages/components-html/src/sidebar/index.js'
 import { escape as esc } from './state.js'
@@ -8,11 +10,12 @@ import { createSettings, assistantAccounts } from '../../api/settings.js'
 const { tree, prefs } = createSettings()
 
 function toggleRow(title, desc, key) {
-  return settingRow(
-    title,
-    desc,
-    `<label class="tui-choice tui-switch"><input type="checkbox" role="switch"${prefs[key] ? ' checked' : ''} aria-label="${esc(title)}" data-setting="${key}" /><span class="tui-switch__track" aria-hidden="true"></span></label>`
-  )
+  const template = document.createElement('template')
+  template.innerHTML = render('switch', { checked: Boolean(prefs[key]), label: '', description: '' })
+  const input = template.content.querySelector('input')
+  input.dataset.setting = key
+  input.setAttribute('aria-label', title)
+  return settingRow(title, desc, template.innerHTML)
 }
 
 function infoRow(title, desc, value) {
@@ -23,12 +26,25 @@ function infoRow(title, desc, value) {
   )
 }
 
-function card(...rows) {
-  return '<div class="settings-card">' + rows.join('') + '</div>'
+function accountSelector(email) {
+  return render('select', {
+        size: 'standard',
+        surface: 'gray',
+        label: '',
+        showLabel: false,
+        value: email,
+        items: assistantAccounts.map((a) => a.email)
+      })
 }
 
-function detailMarkup(secId, account) {
+function detailMarkup(secId, account, replyAccount) {
   switch (secId) {
+    case 'conversation':
+      prefs.threaded = state.threaded
+      return card(toggleRow('会话模式', '将同一主题的邮件归为一组', 'threaded'))
+    case 'auto-reply':
+      return card(settingRow('电子邮件账号', '', accountSelector(replyAccount))) +
+        '<div id="wm-auto-panel"></div>'
     case 'email-account':
       return card(
         infoRow('当前邮箱账号', '用于收发邮件与同步日历日程', account),
@@ -86,16 +102,8 @@ function detailMarkup(secId, account) {
       )
     case 'assistant-digest': {
       const current = assistantAccounts[prefs.assistantAccountIndex] || assistantAccounts[0]
-      const accountSelect = render('select', {
-        size: 'standard',
-        surface: 'gray',
-        label: '',
-        showLabel: false,
-        value: current.email,
-        items: assistantAccounts.map((a) => a.email)
-      })
       return (
-        card(settingRow('电子邮件账号', '', accountSelect)) +
+        card(settingRow('电子邮件账号', '', accountSelector(current.email))) +
         card(
           toggleRow('每日邮件摘要推送', '', 'assistantDigestDaily'),
           toggleRow('仅摘要重要联系人邮件', '', 'assistantDigestImportantOnly')
@@ -124,7 +132,7 @@ function detailMarkup(secId, account) {
       )
     case 'inventory':
       return card(
-        infoRow('组件库', '@text-to-ui/components-html', '49 个动态组件'),
+        infoRow('组件库', '@text-to-ui/components-html', '鸿蒙 PC 组件库'),
         infoRow('运行方式', '双击离线 HTML 直接运行', '无需服务器')
       )
     default:
@@ -136,7 +144,7 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
   doc.getElementById('settings-layer')?.closest('[data-overlay-id]')?.remove()
   const template = doc.createElement('template')
   template.innerHTML = render('semi-modal', {
-    id: 'settings-layer',
+    id: 'settings-overlay',
     title: '设置中心',
     size: 'xl',
     mode: 'modal',
@@ -157,18 +165,20 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     showLogo: true,
     showWindowControls: false
   })
-  const t2 = render('titlebar', {
-    layout: 'three-column',
-    segmentRole: 'secondary-pane',
-    size: 'medium',
-    paneTitle: '',
-    showLogo: false,
-    showWindowControls: false
-  })
+  let replyAccount = account
   const draw = () => {
+    dialog.dispatchEvent(new Event('close'))
     const group = tree.find((g) => g.id === prefs.primary) || tree[0]
     const activeItem = group.items.find((it) => it.id === prefs.secondary) || group.items[0]
     prefs.secondary = activeItem.id
+    const t2 = render('titlebar', {
+      layout: 'three-column',
+      segmentRole: 'secondary-pane',
+      size: 'medium',
+      paneTitle: group.label,
+      showLogo: false,
+      showWindowControls: false
+    })
     const t3Dynamic = render('titlebar', {
       layout: 'two-column',
       segmentRole: 'final-pane',
@@ -221,19 +231,20 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     <aside class="settings-col settings-col--primary" data-settings-primary>${primaryNav}</aside>
     <aside class="settings-col settings-col--secondary" data-settings-secondary>${assistantPicker}${secondaryNav}</aside>
     <section class="settings-col settings-col--detail">
-     ${detailMarkup(activeItem.id, account)}
+     ${detailMarkup(activeItem.id, account, replyAccount)}
     </section>
    </div>
   </div>`
+    if (activeItem.id === 'auto-reply') {
+      mountAutoReply(dialog.querySelector('#wm-auto-panel'), dialog, replyAccount)
+    }
     dialog.querySelectorAll('.settings-tb-col--1 [data-slot="logo"]').forEach((el) => {
       el.remove()
-    })
-    dialog.querySelectorAll('.settings-tb-col--2 [data-slot="secondary-pane-title"]').forEach((el) => {
-      el.textContent = ''
     })
   }
   const close = () => {
     doc.removeEventListener('keydown', onKey)
+    dialog.dispatchEvent(new Event('close'))
     layer.remove()
   }
   const onKey = (e) => {
@@ -248,6 +259,18 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     ) {
       close()
       return
+    }
+    const picker = dialog.querySelector('.settings-card .tui-select')
+    if (picker) {
+      const trigger = picker.querySelector('.tui-select__trigger')
+      const menu = picker.querySelector('.tui-select__menu')
+      const toggle = trigger.contains(e.target)
+      menu.hidden = !(toggle && menu.hidden)
+      trigger.setAttribute('aria-expanded', String(!menu.hidden))
+      if (toggle) {
+        e.stopPropagation()
+        return
+      }
     }
     const assistantToggle = e.target.closest('[data-assistant-toggle]')
     if (assistantToggle) {
@@ -275,7 +298,8 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
       const val = digestOption.textContent.trim()
       const idx = assistantAccounts.findIndex((a) => a.email === val)
       if (idx >= 0) {
-        prefs.assistantAccountIndex = idx
+        if (prefs.secondary === 'auto-reply') replyAccount = val
+        else prefs.assistantAccountIndex = idx
         setTimeout(draw, 0)
       }
       return
@@ -287,7 +311,7 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
       )
       if (tree[idx]) {
         prefs.primary = tree[idx].id
-        prefs.secondary = tree[idx].items[0].id
+        prefs.secondary = prefs.primary === 'mail' ? 'conversation' : tree[idx].items[0].id
         draw()
       }
       return
@@ -313,6 +337,7 @@ export function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     }
     const input = e.target.closest('input[data-setting]')
     if (input) prefs[input.dataset.setting] = Boolean(input.checked)
+    if (input?.dataset.setting === 'threaded') toggleConversations(input.checked)
   })
   doc.addEventListener('keydown', onKey)
   draw()

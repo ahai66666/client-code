@@ -1,3 +1,4 @@
+import { prepareConversations } from './conversations.js'
 import { data, coremailMessages } from './mail.js'
 export async function loadMail() {
   const [primary, secondary] = getMailboxDefaults().accounts
@@ -5,14 +6,12 @@ export async function loadMail() {
   // Search, replies and forwarded messages share the plain-text equivalent.
   for (const detail of Object.values(mail.details)) {
     if (!detail.content) continue
-    const { lead, metrics = [], heading, items, note, signature } = detail.content
+    const { lead, metrics = [], heading, items } = detail.content
     detail.body = [
       lead,
       ...metrics.map((pair) => pair.join('　')),
       heading,
-      ...items,
-      note,
-      signature
+      ...items
     ].join('\n')
   }
 
@@ -40,7 +39,7 @@ export async function loadMail() {
   })
   for (const m of coremailMessages) {
     const folder = m.folder || '收件箱'
-    const recipients = m.recipients || secondary
+    const recipients = m.recipients || [{name:'赵博海', email:secondary}]
     rows.push({
       ...m,
       account: secondary,
@@ -61,7 +60,8 @@ export async function loadMail() {
     return { ...detail, id, parentId: 'result-1', account: primary, author: detail.sender,
       stamp: detail.date, preview: detail.body, folder: '收件箱', hasAttachment: !!detail.attachment }
   })
-  return { rows, thread }
+  prepareConversations(rows, thread)
+  return { rows }
 }
 
 export function sentAt(m) {

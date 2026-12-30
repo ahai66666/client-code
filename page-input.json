@@ -197,6 +197,7 @@
           "id": "mail-list-accordion",
           "behavior": "mail-list-accordion"
         },
+        {"id":"mail-reply-alert","use":"alert","options":{"title":"关闭","detail":"自动回复已开启"},"behavior":"mail-reply-alert"},
         {
           "use": "checkbox",
           "options": {
@@ -336,6 +337,11 @@
             "meta": "附件大小"
           }
         },
+        {"id": "mail-date-picker", "behavior": "mail-date-picker", "use": "date-picker", "options": {"label":"日期"}},
+        {"id": "mail-time-picker", "behavior": "mail-time-picker", "use": "time-picker", "options": {"label":"时间"}},
+        {"id": "mail-badge", "use": "badge", "options": {"label":"4"}},
+        {"id": "mail-settings-item", "behavior": "mail-settings-item", "use": "list-card", "context":"repeated-list-row", "options": {"title":"邮件设置"}},
+        {"id": "mail-switch", "behavior": "mail-switch", "use": "switch", "options": {"label":"会话模式"}},
         {
           "id": "compose-window",
           "use": "semi-modal",
@@ -365,6 +371,11 @@
     }
   ],
   "interactions": [
+    {"id":"mail-reply-alert","kind":"component-native","triggers":["mail-reply-alert"],"outcome":"关闭当前账号自动回复"},
+    {"id": "mail-settings-item", "kind": "component-native", "triggers": ["mail-settings-item"], "outcome": "展示邮件设置项及其控件"},
+    {"id": "mail-switch", "kind": "component-native", "triggers": ["mail-switch"], "outcome": "切换邮件设置"},
+    {"id": "mail-time-picker", "kind": "component-native", "triggers": ["mail-time-picker"], "outcome": "选择回复时间"},
+    {"id": "mail-date-picker", "kind": "component-native", "triggers": ["mail-date-picker"], "outcome": "选择回复日期"},
     {
       "id": "do-compose",
       "kind": "open-secondary-page",

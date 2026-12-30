@@ -45,3 +45,25 @@ export function deleteContacts(ids) {
     if (ids.has(rows[i].id)) rows.splice(i, 1)
   }
 }
+
+const spellings = {
+  周子涵:'Zhou Zihan',
+  吴盼盼:'Wu Panpan', 朱宇成:'Zhu Yucheng', 郝文君:'Hao Wenjun', 王雅萍:'Wang Yaping',
+  张敏:'Zhang Min', 陈晓:'Chen Xiao', 李东:'Li Dong', 王佳青:'Wang Jiaqing',
+  林晓晴:'Lin Xiaoqing', 陈一舟:'Chen Yizhou', 赵博海:'Zhao Bohai', 我:'Zhao Bohai',
+  林静:'Lin Jing', 赵诚:'Zhao Cheng'
+}
+export function displayName(value) {
+  return Object.hasOwn(spellings,value) ? spellings[value] : value
+}
+
+const demoPresence = {
+  赵博海:'success', 我:'success', 陈晓:'success', 张敏:'danger', 王雅萍:'danger',
+  朱宇成:'success', 李东:'success', 吴盼盼:'success', 王佳青:'success',
+  林晓晴:'success', 陈一舟:'danger'
+}
+export function recipientPresence(person) {
+  if (person.busy) return 'danger'
+  if (person.online !== undefined) return person.online ? 'success' : 'neutral'
+  return Object.hasOwn(demoPresence,person.name) ? demoPresence[person.name] : 'neutral'
+}

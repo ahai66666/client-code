@@ -30,9 +30,9 @@ const toggleDisclosure=__require(4)["toggleDisclosure"];
 const selectSidebarItem=__require(4)["selectSidebarItem"];
 const bindColorReferences=__require(4)["bindColorReferences"];
 const createModuleRenderer=__require(4)["createModuleRenderer"];
-const mountComposite0=__require(55)["mount"];
-const mountComposite1=__require(79)["mount"];
-const mountComposite2=__require(87)["mount"];
+const mountComposite0=__require(63)["mount"];
+const mountComposite1=__require(89)["mount"];
+const mountComposite2=__require(98)["mount"];
 
 
 
@@ -79,8 +79,8 @@ function mountGeneratedPage(root = document.querySelector("#app")) {
   };
   for (const type of ["click", "input", "change"]) root.addEventListener(type, execute);
   { const host = root.querySelector("[data-composition-id=\"folders\"]"); if (!host) throw new Error("Missing composite host: folders"); const cleanup = mountComposite0(host, { renderComponent: createModuleRenderer(renderHtmlComponent, [{"id":"sidebar","context":"secondary-navigation","inputs":{"label":{},"icon":{},"selected":{},"collapsed":{"type":"boolean","default":false},"count":{},"items":{"type":"array","default":[],"items":{"type":"object","required":["label"],"properties":{"label":{"type":"string","nonEmpty":true},"icon":{"type":"string","nonEmpty":true},"selected":{"type":"boolean"},"collapsed":{"type":"boolean"},"disabled":{"type":"boolean"},"count":{"type":["number","string"]}}}},"groups":{"type":"array","default":[],"items":{"type":"object","required":["label","items"],"properties":{"label":{"type":"string","nonEmpty":true},"ariaLabel":{"type":"string","nonEmpty":true},"expanded":{"type":"boolean"},"items":{"type":"array","items":{"type":"object","required":["label"],"properties":{"label":{"type":"string","nonEmpty":true},"icon":{"type":"string","nonEmpty":true},"selected":{"type":"boolean"},"collapsed":{"type":"boolean"},"disabled":{"type":"boolean"},"count":{"type":["number","string"]}}}}}}},"ariaLabel":{"type":"string","default":"主导航"},"disabled":{},"state":{"enum":["default","hover","pressed","focus","selected","disabled"]},"leading":{},"trailing":{}},"slots":["leading","label","trailing"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null}], {secondaryTitlebar:false}) }); if (typeof cleanup === "function") cleanups.push(cleanup); }
-  { const host = root.querySelector("[data-composition-id=\"mail-list\"]"); if (!host) throw new Error("Missing composite host: mail-list"); const cleanup = mountComposite1(host, { renderComponent: createModuleRenderer(renderHtmlComponent, [{"id":"accordion","context":null,"inputs":{"title":{},"label":{},"detail":{"type":"string","default":"基础信息、成员与通知方式"},"expanded":{"type":"boolean","default":false},"contentId":{"type":"string","default":"accordion-content"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","pressed","focus","disabled","open"],"type":"string","default":"default"},"filled":{"type":"boolean","default":false}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"checkbox","context":"selection-control","inputs":{"label":{"type":"string","default":"同步到云端"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","selected"]},"checkedColor":{}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"button","context":"toolbar-action","inputs":{"label":{"type":"string"},"variant":{"enum":["primary","secondary","ghost","danger","secondary-neutral","secondary-brand"],"type":"string"},"size":{"enum":["standard","small"],"type":"string","default":"standard"},"mode":{"enum":["text","icon-text","icon","split-dropdown","icon-text-dropdown"],"type":"string","default":"text"},"iconOnly":{"type":"boolean","default":false},"icon":{},"iconSize":{},"disabled":{"type":"boolean","default":false},"menuItems":{}},"slots":["icon","label","trigger","menu"],"slotSchemas":{},"fixed":{"variant":"ghost","size":"standard","mode":"icon-text"},"requiredProps":[],"allowedModes":null},{"id":"input","context":null,"inputs":{"value":{"type":"string","default":""},"placeholder":{"type":"string"},"disabled":{"type":"boolean","default":false},"error":{},"variant":{"enum":["default","error","disabled","tag-entry","underline-text","underline-people"],"type":"string","default":"default"},"label":{"type":"string"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]},"defaultTags":{},"surface":{"type":"string","default":"white"}},"slots":["label","leading","value","trailing","help","tags","suggestions"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"chips","context":null,"inputs":{"label":{"type":"string","default":"操作块"},"icon":{},"closable":{"type":"boolean","default":true},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","pressed","disabled"],"type":"string","default":"default"}},"slots":["leading","label","close"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"select","context":null,"inputs":{"label":{"type":"string","default":"状态"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","open","error"]}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"status-tag","context":null,"inputs":{"label":{},"tone":{"type":"string","default":"success"}},"slots":["label"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"calendar","context":null,"inputs":{"label":{},"value":{},"disabled":{},"state":{"enum":["default","hover","focus","disabled"]},"size":{"enum":["default","small"],"type":"string","default":"default"},"eventDays":{"type":"array"},"selectedDay":{"type":"string","default":"7"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"tabs","context":null,"inputs":{"label":{"type":"string","default":"项目视图"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","selected"],"type":"string","default":"default"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"progress","context":null,"inputs":{"label":{},"value":{"type":"number","default":68},"disabled":{},"state":{"enum":["default","hover","focus","disabled","loading"]}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null}], {secondaryTitlebar:false}) }); if (typeof cleanup === "function") cleanups.push(cleanup); }
-  { const host = root.querySelector("[data-composition-id=\"mail-reader\"]"); if (!host) throw new Error("Missing composite host: mail-reader"); const cleanup = mountComposite2(host, { renderComponent: createModuleRenderer(renderHtmlComponent, [{"id":"input","context":null,"inputs":{"value":{"type":"string","default":""},"placeholder":{"type":"string"},"disabled":{"type":"boolean","default":false},"error":{},"variant":{"enum":["default","error","disabled","tag-entry","underline-text","underline-people"],"type":"string","default":"default"},"label":{"type":"string"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]},"defaultTags":{},"surface":{"type":"string","default":"white"}},"slots":["label","leading","value","trailing","help","tags","suggestions"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"combobox","context":null,"inputs":{"label":{"type":"string","default":"字体"},"value":{"type":"string","default":"思源黑体"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","open","error"]}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"textarea","context":null,"inputs":{"label":{"type":"string","default":"项目说明"},"value":{"type":"string","default":"统一 HarmonyOS PC 客户端中的布局、组件与交互规则。"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","error"],"type":"string","default":"default"}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"button","context":"toolbar-action","inputs":{"label":{"type":"string"},"variant":{"enum":["primary","secondary","ghost","danger","secondary-neutral","secondary-brand"],"type":"string"},"size":{"enum":["standard","small"],"type":"string","default":"standard"},"mode":{"enum":["text","icon-text","icon","split-dropdown","icon-text-dropdown"],"type":"string","default":"text"},"iconOnly":{"type":"boolean","default":false},"icon":{},"iconSize":{},"disabled":{"type":"boolean","default":false},"menuItems":{}},"slots":["icon","label","trigger","menu"],"slotSchemas":{},"fixed":{"variant":"ghost","size":"standard","mode":"icon-text"},"requiredProps":[],"allowedModes":null},{"id":"status-tag","context":null,"inputs":{"label":{},"tone":{"type":"string","default":"success"}},"slots":["label"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"dropdown-menu","context":null,"inputs":{"label":{"type":"string","default":"操作菜单"},"value":{"type":"string","default":"新建、导入、导出"},"disabled":{},"state":{"enum":["default","hover","focus","disabled","open"]},"variant":{"enum":["default","contact"],"type":"string","default":"default"},"showTitle":{"type":"boolean","default":true},"items":{"type":"array"},"panelOnly":{"type":"boolean","default":false},"contacts":{"type":"array"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"attachment","context":"message-attachment","inputs":{"type":{},"name":{},"meta":{},"leading":{},"content":{},"actions":{},"disabled":{"type":"boolean","default":false}},"slots":["leading","title","content","description","actions","menu-trigger","menu"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"semi-modal","context":null,"inputs":{"open":{"type":"boolean","default":false},"size":{"type":"string","default":"m"},"surface":{"type":"string","default":"white"},"mode":{"type":"string","default":"non-modal"},"title":{"type":"string","default":"编辑项目设置"}},"slots":["title","description","content","actions","close"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"form-field","context":"form-field","inputs":{"label":{},"required":{"type":"boolean","default":false},"error":{"type":"string","default":""},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","error","disabled"]},"surface":{"type":"string","default":"white"},"control":{"type":"string","default":"input","enum":["input","select","readonly","tag-entry"]},"readonly":{"type":"boolean","default":false},"value":{"type":"string","default":"客户端设计系统"},"layout":{"type":"string","enum":["inline","stacked"]},"placeholder":{"type":"string","default":"输入姓名后按 Enter"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]}},"slots":["label","control","error"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null}], {secondaryTitlebar:true}) }); if (typeof cleanup === "function") cleanups.push(cleanup); }
+  { const host = root.querySelector("[data-composition-id=\"mail-list\"]"); if (!host) throw new Error("Missing composite host: mail-list"); const cleanup = mountComposite1(host, { renderComponent: createModuleRenderer(renderHtmlComponent, [{"id":"accordion","context":null,"inputs":{"title":{},"label":{},"detail":{"type":"string","default":"基础信息、成员与通知方式"},"expanded":{"type":"boolean","default":false},"contentId":{"type":"string","default":"accordion-content"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","pressed","focus","disabled","open"],"type":"string","default":"default"},"filled":{"type":"boolean","default":false}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"alert","context":null,"inputs":{"title":{"type":"string","default":"查看详情"},"detail":{},"expanded":{},"contentId":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled"],"type":"string","default":"default"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"checkbox","context":"selection-control","inputs":{"label":{"type":"string","default":"同步到云端"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","selected"]},"checkedColor":{}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"button","context":"toolbar-action","inputs":{"label":{"type":"string"},"variant":{"enum":["primary","secondary","ghost","danger","secondary-neutral","secondary-brand"],"type":"string"},"size":{"enum":["standard","small"],"type":"string","default":"standard"},"mode":{"enum":["text","icon-text","icon","split-dropdown","icon-text-dropdown"],"type":"string","default":"text"},"iconOnly":{"type":"boolean","default":false},"icon":{},"iconSize":{},"disabled":{"type":"boolean","default":false},"menuItems":{}},"slots":["icon","label","trigger","menu"],"slotSchemas":{},"fixed":{"variant":"ghost","size":"standard","mode":"icon-text"},"requiredProps":[],"allowedModes":null},{"id":"input","context":null,"inputs":{"value":{"type":"string","default":""},"placeholder":{"type":"string"},"disabled":{"type":"boolean","default":false},"error":{},"variant":{"enum":["default","error","disabled","tag-entry","underline-text","underline-people"],"type":"string","default":"default"},"label":{"type":"string"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]},"defaultTags":{},"surface":{"type":"string","default":"white"}},"slots":["label","leading","value","trailing","help","tags","suggestions"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"chips","context":null,"inputs":{"label":{"type":"string","default":"操作块"},"icon":{},"closable":{"type":"boolean","default":true},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","pressed","disabled"],"type":"string","default":"default"}},"slots":["leading","label","close"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"select","context":null,"inputs":{"label":{"type":"string","default":"状态"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","open","error"]}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"status-tag","context":null,"inputs":{"label":{},"tone":{"type":"string","default":"success"}},"slots":["label"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"calendar","context":null,"inputs":{"label":{},"value":{},"disabled":{},"state":{"enum":["default","hover","focus","disabled"]},"size":{"enum":["default","small"],"type":"string","default":"default"},"eventDays":{"type":"array"},"selectedDay":{"type":"string","default":"7"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"tabs","context":null,"inputs":{"label":{"type":"string","default":"项目视图"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","selected"],"type":"string","default":"default"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"progress","context":null,"inputs":{"label":{},"value":{"type":"number","default":68},"disabled":{},"state":{"enum":["default","hover","focus","disabled","loading"]}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null}], {secondaryTitlebar:false}) }); if (typeof cleanup === "function") cleanups.push(cleanup); }
+  { const host = root.querySelector("[data-composition-id=\"mail-reader\"]"); if (!host) throw new Error("Missing composite host: mail-reader"); const cleanup = mountComposite2(host, { renderComponent: createModuleRenderer(renderHtmlComponent, [{"id":"input","context":null,"inputs":{"value":{"type":"string","default":""},"placeholder":{"type":"string"},"disabled":{"type":"boolean","default":false},"error":{},"variant":{"enum":["default","error","disabled","tag-entry","underline-text","underline-people"],"type":"string","default":"default"},"label":{"type":"string"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]},"defaultTags":{},"surface":{"type":"string","default":"white"}},"slots":["label","leading","value","trailing","help","tags","suggestions"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"combobox","context":null,"inputs":{"label":{"type":"string","default":"字体"},"value":{"type":"string","default":"思源黑体"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","open","error"]}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"textarea","context":null,"inputs":{"label":{"type":"string","default":"项目说明"},"value":{"type":"string","default":"统一 HarmonyOS PC 客户端中的布局、组件与交互规则。"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","error"],"type":"string","default":"default"}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"button","context":"toolbar-action","inputs":{"label":{"type":"string"},"variant":{"enum":["primary","secondary","ghost","danger","secondary-neutral","secondary-brand"],"type":"string"},"size":{"enum":["standard","small"],"type":"string","default":"standard"},"mode":{"enum":["text","icon-text","icon","split-dropdown","icon-text-dropdown"],"type":"string","default":"text"},"iconOnly":{"type":"boolean","default":false},"icon":{},"iconSize":{},"disabled":{"type":"boolean","default":false},"menuItems":{}},"slots":["icon","label","trigger","menu"],"slotSchemas":{},"fixed":{"variant":"ghost","size":"standard","mode":"icon-text"},"requiredProps":[],"allowedModes":null},{"id":"status-tag","context":null,"inputs":{"label":{},"tone":{"type":"string","default":"success"}},"slots":["label"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"dropdown-menu","context":null,"inputs":{"label":{"type":"string","default":"操作菜单"},"value":{"type":"string","default":"新建、导入、导出"},"disabled":{},"state":{"enum":["default","hover","focus","disabled","open"]},"variant":{"enum":["default","contact"],"type":"string","default":"default"},"showTitle":{"type":"boolean","default":true},"items":{"type":"array"},"panelOnly":{"type":"boolean","default":false},"contacts":{"type":"array"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"attachment","context":"message-attachment","inputs":{"type":{},"name":{},"meta":{},"leading":{},"content":{},"actions":{},"disabled":{"type":"boolean","default":false}},"slots":["leading","title","content","description","actions","menu-trigger","menu"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"date-picker","context":null,"inputs":{"label":{"type":"string","default":"日期"},"value":{"type":"string","default":"2026-08-07"},"disabled":{},"state":{"enum":["default","hover","focus","disabled","open","error"]}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"time-picker","context":null,"inputs":{"label":{"type":"string","default":"时间"},"value":{"type":"string","default":"09:30"},"disabled":{},"state":{"enum":["default","hover","focus","disabled","open","error"]}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"badge","context":null,"inputs":{"label":{"type":"string","default":"进行中"},"tone":{"type":"string","default":"info"},"disabled":{}},"slots":["label"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"list-card","context":"repeated-list-row","inputs":{"title":{},"description":{},"meta":{},"selected":{},"unread":{},"items":{"type":"array","items":{"type":"object"}},"trailingSlot":{"type":"string"}},"slots":["leading","title","description","trailing"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"switch","context":null,"inputs":{"label":{"type":"string","default":"自动同步"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","selected"]}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"semi-modal","context":null,"inputs":{"open":{"type":"boolean","default":false},"size":{"type":"string","default":"m"},"surface":{"type":"string","default":"white"},"mode":{"type":"string","default":"non-modal"},"title":{"type":"string","default":"编辑项目设置"}},"slots":["title","description","content","actions","close"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"form-field","context":"form-field","inputs":{"label":{},"required":{"type":"boolean","default":false},"error":{"type":"string","default":""},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","error","disabled"]},"surface":{"type":"string","default":"white"},"control":{"type":"string","default":"input","enum":["input","select","readonly","tag-entry"]},"readonly":{"type":"boolean","default":false},"value":{"type":"string","default":"客户端设计系统"},"layout":{"type":"string","enum":["inline","stacked"]},"placeholder":{"type":"string","default":"输入姓名后按 Enter"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]}},"slots":["label","control","error"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null}], {secondaryTitlebar:true}) }); if (typeof cleanup === "function") cleanups.push(cleanup); }
   const colorReferences = bindColorReferences(root);
   root.__tuiColorReferences = colorReferences;
   cleanups.push(() => { colorReferences.dispose(); delete root.__tuiColorReferences; });
@@ -107,7 +107,7 @@ Object.defineProperty(__exports,"mountGeneratedPage",{enumerable:true,get:()=>mo
 },
 3:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const renderPatternHtml=__require(54)["renderPatternHtml"];
+const renderPatternHtml=__require(62)["renderPatternHtml"];
 
 
 
@@ -116,7 +116,7 @@ const patternContract = {
   "source": "assets/design-system/pattern-contracts.json",
   "schemaVersion": 1,
   "patternDigest": "d6214cd479aa006ea260d7cd8fd68c1b85fac4f1f13b0bd2f2f9ea764810b2eb",
-  "structureDigest": "5dbb1e1ac84384131cec98e912071840f8810769ab43aba1d809f20d520ed935"
+  "structureDigest": "84b360921e6b91fe484091ef4b3d1b140ee142da3f2cfcaafff4b33b8a5357e5"
 };
 const titlebarScene = {
   "schemaVersion": 1,
@@ -680,6 +680,31 @@ const pageBlueprint = {
   ],
   "interactions": [
     {
+      "id": "mail-reply-alert",
+      "trigger": "component-native",
+      "taskOutcome": "关闭当前账号自动回复"
+    },
+    {
+      "id": "mail-settings-item",
+      "trigger": "component-native",
+      "taskOutcome": "展示邮件设置项及其控件"
+    },
+    {
+      "id": "mail-switch",
+      "trigger": "component-native",
+      "taskOutcome": "切换邮件设置"
+    },
+    {
+      "id": "mail-time-picker",
+      "trigger": "component-native",
+      "taskOutcome": "选择回复时间"
+    },
+    {
+      "id": "mail-date-picker",
+      "trigger": "component-native",
+      "taskOutcome": "选择回复日期"
+    },
+    {
       "id": "do-compose",
       "trigger": "open-secondary-page",
       "taskOutcome": "写邮件"
@@ -953,6 +978,7 @@ const pageContentRecipes = {
       "kind": "page-composite",
       "bindingIds": [
         "mail-list-accordion",
+        "mail-reply-alert",
         "mail-list-checkbox",
         "mail-list-toolbar-icon-text-action",
         "mail-list-input",
@@ -997,6 +1023,11 @@ const pageContentRecipes = {
         "mail-reader-status-tag",
         "mail-reader-dropdown-menu",
         "enclosure",
+        "mail-date-picker",
+        "mail-time-picker",
+        "mail-badge",
+        "mail-settings-item",
+        "mail-switch",
         "compose-window",
         "compose-field"
       ],
@@ -1102,6 +1133,46 @@ const stylePlan = {
 const behaviorPlan = {
   "schemaVersion": 1,
   "interactions": [
+    {
+      "id": "mail-reply-alert",
+      "kind": "component-native",
+      "outcome": "关闭当前账号自动回复",
+      "triggerBindingIds": [
+        "mail-reply-alert"
+      ]
+    },
+    {
+      "id": "mail-settings-item",
+      "kind": "component-native",
+      "outcome": "展示邮件设置项及其控件",
+      "triggerBindingIds": [
+        "mail-settings-item"
+      ]
+    },
+    {
+      "id": "mail-switch",
+      "kind": "component-native",
+      "outcome": "切换邮件设置",
+      "triggerBindingIds": [
+        "mail-switch"
+      ]
+    },
+    {
+      "id": "mail-time-picker",
+      "kind": "component-native",
+      "outcome": "选择回复时间",
+      "triggerBindingIds": [
+        "mail-time-picker"
+      ]
+    },
+    {
+      "id": "mail-date-picker",
+      "kind": "component-native",
+      "outcome": "选择回复日期",
+      "triggerBindingIds": [
+        "mail-date-picker"
+      ]
+    },
     {
       "id": "do-compose",
       "kind": "open-secondary-page",
@@ -1392,7 +1463,7 @@ function renderGeneratedPage() {
     contract: runtimePatternContract,
     mode: "runtime",
     framework: "html",
-    structureDigest: "5dbb1e1ac84384131cec98e912071840f8810769ab43aba1d809f20d520ed935",
+    structureDigest: "84b360921e6b91fe484091ef4b3d1b140ee142da3f2cfcaafff4b33b8a5357e5",
     slots: {
     "global-title-layer": renderHtmlComponent("titlebar", {"label":"Coremail","layout":"three-column","segmentRole":"primary-navigation","size":"large"}),
     "global-primary-action": "<div data-composition-id=\"write\" data-content-recipe=\"write-recipe\" class=\"tui-business-stack\">" + "<span data-tui-behavior=\"do-compose\">" + renderHtmlComponent("button", {"label":"写邮件","icon":"action/add","variant":"primary","size":"standard","mode":"text"}) + "</span>" + "</div>",
@@ -1403,8 +1474,8 @@ function renderGeneratedPage() {
     },
     regionContent: {
     "primary-navigation": "",
-    "secondary-list": "<div data-composition-id=\"lookup\" data-content-recipe=\"lookup-recipe\" class=\"tui-business-stack\">" + "" + "</div>" + "<div data-composition-id=\"mail-list\" data-content-recipe=\"mail-list-recipe\" class=\"tui-business-stack\">" + "<span data-tui-behavior=\"mail-list-accordion\">" + renderHtmlComponent("accordion", {"title":"今天"}) + "</span>" + "<span data-tui-behavior=\"mail-list-checkbox\">" + renderHtmlComponent("checkbox", {"label":"选择邮件"}) + "</span>" + "<span data-tui-behavior=\"mail-list-toolbar-icon-text-action\">" + renderHtmlComponent("button", {"label":"多选","icon":"action/multi-select","variant":"ghost","size":"standard","mode":"icon-text"}) + "</span>" + "<span data-tui-behavior=\"mail-list-input\">" + renderHtmlComponent("input", {"label":"发件人"}) + "</span>" + "<span data-tui-behavior=\"mail-list-chips\">" + renderHtmlComponent("chips", {"label":"有附件"}) + "</span>" + "<span data-tui-behavior=\"mail-list-select\">" + renderHtmlComponent("select", {"label":"时间"}) + "</span>" + "<span data-tui-behavior=\"mail-list-status-tag\">" + renderHtmlComponent("status-tag", {"label":"智慧搜索"}) + "</span>" + renderHtmlComponent("calendar", {}) + "<span data-tui-behavior=\"schedule-tabs\">" + renderHtmlComponent("tabs", {}) + "</span>" + renderHtmlComponent("progress", {"value":0}) + "</div>",
-    "main-detail": "<div data-composition-id=\"system-detail-header\" data-content-recipe=\"system-detail-header-recipe\">" + "" + "</div>" + "<div data-composition-id=\"mail-reader\" data-content-recipe=\"mail-reader-recipe\" class=\"tui-business-stack\">" + "<span data-tui-behavior=\"mail-reader-input\">" + renderHtmlComponent("input", {"label":"收件人"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-combobox\">" + renderHtmlComponent("combobox", {"label":"字体和字号"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-textarea\">" + renderHtmlComponent("textarea", {"label":"正文"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-toolbar-icon-text-action\">" + renderHtmlComponent("button", {"label":"发送","icon":"navigation/sent","variant":"ghost","size":"standard","mode":"icon-text"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-status-tag\">" + renderHtmlComponent("status-tag", {"label":"离线演示"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-dropdown-menu\">" + renderHtmlComponent("dropdown-menu", {"label":"联系人"}) + "</span>" + renderHtmlComponent("attachment", {"name":"邮件附件","meta":"附件大小"}) + renderHtmlComponent("semi-modal", {"title":"写邮件","size":"xl"}) + renderHtmlComponent("form-field", {"label":"收件人"}) + "</div>"
+    "secondary-list": "<div data-composition-id=\"lookup\" data-content-recipe=\"lookup-recipe\" class=\"tui-business-stack\">" + "" + "</div>" + "<div data-composition-id=\"mail-list\" data-content-recipe=\"mail-list-recipe\" class=\"tui-business-stack\">" + "<span data-tui-behavior=\"mail-list-accordion\">" + renderHtmlComponent("accordion", {"title":"今天"}) + "</span>" + "<span data-tui-behavior=\"mail-reply-alert\">" + renderHtmlComponent("alert", {"title":"关闭","detail":"自动回复已开启"}) + "</span>" + "<span data-tui-behavior=\"mail-list-checkbox\">" + renderHtmlComponent("checkbox", {"label":"选择邮件"}) + "</span>" + "<span data-tui-behavior=\"mail-list-toolbar-icon-text-action\">" + renderHtmlComponent("button", {"label":"多选","icon":"action/multi-select","variant":"ghost","size":"standard","mode":"icon-text"}) + "</span>" + "<span data-tui-behavior=\"mail-list-input\">" + renderHtmlComponent("input", {"label":"发件人"}) + "</span>" + "<span data-tui-behavior=\"mail-list-chips\">" + renderHtmlComponent("chips", {"label":"有附件"}) + "</span>" + "<span data-tui-behavior=\"mail-list-select\">" + renderHtmlComponent("select", {"label":"时间"}) + "</span>" + "<span data-tui-behavior=\"mail-list-status-tag\">" + renderHtmlComponent("status-tag", {"label":"智慧搜索"}) + "</span>" + renderHtmlComponent("calendar", {}) + "<span data-tui-behavior=\"schedule-tabs\">" + renderHtmlComponent("tabs", {}) + "</span>" + renderHtmlComponent("progress", {"value":0}) + "</div>",
+    "main-detail": "<div data-composition-id=\"system-detail-header\" data-content-recipe=\"system-detail-header-recipe\">" + "" + "</div>" + "<div data-composition-id=\"mail-reader\" data-content-recipe=\"mail-reader-recipe\" class=\"tui-business-stack\">" + "<span data-tui-behavior=\"mail-reader-input\">" + renderHtmlComponent("input", {"label":"收件人"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-combobox\">" + renderHtmlComponent("combobox", {"label":"字体和字号"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-textarea\">" + renderHtmlComponent("textarea", {"label":"正文"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-toolbar-icon-text-action\">" + renderHtmlComponent("button", {"label":"发送","icon":"navigation/sent","variant":"ghost","size":"standard","mode":"icon-text"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-status-tag\">" + renderHtmlComponent("status-tag", {"label":"离线演示"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-dropdown-menu\">" + renderHtmlComponent("dropdown-menu", {"label":"联系人"}) + "</span>" + renderHtmlComponent("attachment", {"name":"邮件附件","meta":"附件大小"}) + "<span data-tui-behavior=\"mail-date-picker\">" + renderHtmlComponent("date-picker", {"label":"日期"}) + "</span>" + "<span data-tui-behavior=\"mail-time-picker\">" + renderHtmlComponent("time-picker", {"label":"时间"}) + "</span>" + renderHtmlComponent("badge", {"label":"4"}) + "<span data-tui-behavior=\"mail-settings-item\">" + renderHtmlComponent("list-card", {"title":"邮件设置"}) + "</span>" + "<span data-tui-behavior=\"mail-switch\">" + renderHtmlComponent("switch", {"label":"会话模式"}) + "</span>" + renderHtmlComponent("semi-modal", {"title":"写邮件","size":"xl"}) + renderHtmlComponent("form-field", {"label":"收件人"}) + "</div>"
     }
   });
 }
@@ -1421,24 +1492,30 @@ Object.defineProperty(__exports,"renderGeneratedPage",{enumerable:true,get:()=>r
 4:(__exports,__require)=>{
 const render0=__require(5)["render"];
 const render1=__require(13)["render"];
-const render2=__require(15)["render"];
+const render2=__require(14)["render"];
 const render3=__require(16)["render"];
-const render4=__require(18)["render"];
-const render5=__require(19)["render"];
+const render4=__require(17)["render"];
+const render5=__require(18)["render"];
 const render6=__require(20)["render"];
-const render7=__require(23)["render"];
-const render8=__require(25)["render"];
-const render9=__require(26)["render"];
-const render10=__require(29)["render"];
-const render11=__require(30)["render"];
-const render12=__require(31)["render"];
-const render13=__require(28)["render"];
-const render14=__require(32)["render"];
-const render15=__require(34)["render"];
-const render16=__require(35)["render"];
-const render17=__require(36)["render"];
-const render18=__require(37)["render"];
-const render19=__require(38)["render"];
+const render7=__require(21)["render"];
+const render8=__require(22)["render"];
+const render9=__require(25)["render"];
+const render10=__require(27)["render"];
+const render11=__require(29)["render"];
+const render12=__require(30)["render"];
+const render13=__require(33)["render"];
+const render14=__require(35)["render"];
+const render15=__require(36)["render"];
+const render16=__require(37)["render"];
+const render17=__require(32)["render"];
+const render18=__require(38)["render"];
+const render19=__require(40)["render"];
+const render20=__require(41)["render"];
+const render21=__require(42)["render"];
+const render22=__require(43)["render"];
+const render23=__require(44)["render"];
+const render24=__require(45)["render"];
+const render25=__require(46)["render"];
 
 
 
@@ -1467,21 +1544,27 @@ const render19=__require(38)["render"];
 
 
 
-const components = Object.freeze({ "accordion": render0, "attachment": render1, "button": render2, "calendar": render3, "checkbox": render4, "chips": render5, "combobox": render6, "dropdown-menu": render7, "form-field": render8, "input": render9, "primary-navigation-item": render10, "progress": render11, "search": render12, "select": render13, "semi-modal": render14, "sidebar": render15, "status-tag": render16, "tabs": render17, "textarea": render18, "titlebar": render19 });
+
+
+
+
+
+
+const components = Object.freeze({ "accordion": render0, "alert": render1, "attachment": render2, "badge": render3, "button": render4, "calendar": render5, "checkbox": render6, "chips": render7, "combobox": render8, "date-picker": render9, "dropdown-menu": render10, "form-field": render11, "input": render12, "list-card": render13, "primary-navigation-item": render14, "progress": render15, "search": render16, "select": render17, "semi-modal": render18, "sidebar": render19, "status-tag": render20, "switch": render21, "tabs": render22, "textarea": render23, "time-picker": render24, "titlebar": render25 });
 const selectedComponentIds = Object.freeze(Object.keys(components));
 function renderHtmlComponent(id, options = {}) {
   if (!Object.hasOwn(components, id)) throw new Error("Component is not prepared for this page: " + id);
   return components[id](options);
 }
 
-Object.defineProperty(__exports,"bindColorReferences",{enumerable:true,get:()=>__require(41)["bindColorReferences"]});
-Object.defineProperty(__exports,"selectSidebarItem",{enumerable:true,get:()=>__require(44)["selectSidebarItem"]});
-Object.defineProperty(__exports,"toggleDisclosure",{enumerable:true,get:()=>__require(45)["toggleDisclosure"]});
-Object.defineProperty(__exports,"collectHtmlComponentEvidence",{enumerable:true,get:()=>__require(46)["collectHtmlComponentEvidence"]});
-Object.defineProperty(__exports,"bindInputTagEntry",{enumerable:true,get:()=>__require(49)["bindInputTagEntry"]});
-Object.defineProperty(__exports,"bindTitlebarOverflow",{enumerable:true,get:()=>__require(50)["bindTitlebarOverflow"]});
-Object.defineProperty(__exports,"bindComponentInteractions",{enumerable:true,get:()=>__require(51)["bindComponentInteractions"]});
-Object.defineProperty(__exports,"createModuleRenderer",{enumerable:true,get:()=>__require(53)["createModuleRenderer"]});
+Object.defineProperty(__exports,"bindColorReferences",{enumerable:true,get:()=>__require(49)["bindColorReferences"]});
+Object.defineProperty(__exports,"selectSidebarItem",{enumerable:true,get:()=>__require(52)["selectSidebarItem"]});
+Object.defineProperty(__exports,"toggleDisclosure",{enumerable:true,get:()=>__require(53)["toggleDisclosure"]});
+Object.defineProperty(__exports,"collectHtmlComponentEvidence",{enumerable:true,get:()=>__require(54)["collectHtmlComponentEvidence"]});
+Object.defineProperty(__exports,"bindInputTagEntry",{enumerable:true,get:()=>__require(57)["bindInputTagEntry"]});
+Object.defineProperty(__exports,"bindTitlebarOverflow",{enumerable:true,get:()=>__require(58)["bindTitlebarOverflow"]});
+Object.defineProperty(__exports,"bindComponentInteractions",{enumerable:true,get:()=>__require(59)["bindComponentInteractions"]});
+Object.defineProperty(__exports,"createModuleRenderer",{enumerable:true,get:()=>__require(61)["createModuleRenderer"]});
 Object.defineProperty(__exports,"selectedComponentIds",{enumerable:true,get:()=>selectedComponentIds});
 Object.defineProperty(__exports,"renderHtmlComponent",{enumerable:true,get:()=>renderHtmlComponent});
 },
@@ -2017,7 +2100,39 @@ Object.defineProperty(__exports,"renderMarkup",{enumerable:true,get:()=>renderMa
 },
 13:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
-const icon=__require(14)["icon"];
+const attrs=__require(11)["attrs"];
+const icon=__require(7)["icon"];
+const escapeHtml=__require(9)["escapeHtml"];
+
+
+
+
+
+const feedbackIcon = (id, tone) => ({ info: "status/info", success: "status/success", warning: "status/warning", danger: "status/danger", neutral: "status/neutral" }[tone] ?? "status/info");
+
+const feedbackRole = (id, tone) => id === "alert" && (tone === "warning" || tone === "danger") ? "alert" : "status";
+
+const feedbackState = (id, tone, title, message, { disabled = false, state = "default" } = {}) => `<div class="tui-component tui-${id} tui-${id}--${escapeHtml(tone)}" ${attrs(id, `${id[0].toUpperCase()}${id.slice(1)}/Default`, tone, disabled ? "disabled" : state)} role="${feedbackRole(id, tone)}"><span class="tui-${id}__icon">${icon(feedbackIcon(id, tone), "", { size: 20 })}</span><span class="tui-${id}__message" data-slot="content" data-typography-role="${id === "toast" ? "body-m" : "subtitle-s"}">${escapeHtml(message ?? title)}</span>${id === "alert" ? `<span class="tui-alert__actions" data-slot="actions"><button class="tui-button tui-button--ghost tui-alert__action" type="button" data-slot="action" data-variant="ghost" data-mode="text" data-size="small" data-button-type="small-ghost" data-typography-role="body-m"${disabled ? " disabled" : ""}>${escapeHtml(title)}</button><button class="tui-icon-button" data-slot="close" type="button" aria-label="关闭"${disabled ? " disabled" : ""}>${icon("action/close", "", { size: 20 })}</button></span>` : `<button class="tui-icon-button" data-slot="close" type="button" aria-label="关闭"${disabled ? " disabled" : ""}>${icon("action/close", "", { size: 20 })}</button>`}</div>`;
+
+const alertState = ({ tone, variant, title = "查看详情", message, detail, disabled = false, state = "default" } = {}) =>
+  feedbackState("alert", tone ?? variant ?? "info", title, message ?? detail ?? "系统将在今晚自动完成更新。", { disabled, state });
+
+const componentId = "alert";
+const renderer = (options = {}) => alertState(options);
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"feedbackIcon",{enumerable:true,get:()=>feedbackIcon});
+Object.defineProperty(__exports,"feedbackRole",{enumerable:true,get:()=>feedbackRole});
+Object.defineProperty(__exports,"feedbackState",{enumerable:true,get:()=>feedbackState});
+Object.defineProperty(__exports,"alertState",{enumerable:true,get:()=>alertState});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+14:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const icon=__require(15)["icon"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
 
@@ -2050,7 +2165,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-14:(__exports,__require)=>{
+15:(__exports,__require)=>{
 const iconMarkup=__require(8)["iconMarkup"];
 
 
@@ -2058,7 +2173,27 @@ const icon = (name, size = 20, kind = "auto") => iconMarkup(name, { size, kind }
 
 Object.defineProperty(__exports,"icon",{enumerable:true,get:()=>icon});
 },
-15:(__exports,__require)=>{
+16:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const escapeHtml=__require(9)["escapeHtml"];
+const attrs=__require(11)["attrs"];
+
+
+
+
+const badgeState = ({ label = "进行中", tone = "info" } = {}) => `<span class="tui-component tui-badge tui-badge--${escapeHtml(tone)}" ${attrs("badge", "Badge/Default", tone, "default")} data-typography-role="body-s">${escapeHtml(label)}</span>`;
+
+const componentId = "badge";
+const renderer = (options = {}) => badgeState(options);
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"badgeState",{enumerable:true,get:()=>badgeState});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+17:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const icon=__require(7)["icon"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -2157,12 +2292,12 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-16:(__exports,__require)=>{
+18:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
-const icon=__require(14)["icon"];
-const calendarWeekMarkup=__require(17)["calendarWeekMarkup"];
-const calendarDayMarkup=__require(17)["calendarDayMarkup"];
+const icon=__require(15)["icon"];
+const calendarWeekMarkup=__require(19)["calendarWeekMarkup"];
+const calendarDayMarkup=__require(19)["calendarDayMarkup"];
 
 
 
@@ -2188,7 +2323,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-17:(__exports,__require)=>{
+19:(__exports,__require)=>{
 
 const calendarDays = [
   "27", "28", "29", "30", "31", "1", "2",
@@ -2234,7 +2369,7 @@ Object.defineProperty(__exports,"calendarWeekMarkup",{enumerable:true,get:()=>ca
 Object.defineProperty(__exports,"DEFAULT_CALENDAR_EVENT_DAYS",{enumerable:true,get:()=>DEFAULT_CALENDAR_EVENT_DAYS});
 Object.defineProperty(__exports,"calendarDayMarkup",{enumerable:true,get:()=>calendarDayMarkup});
 },
-18:(__exports,__require)=>{
+20:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const icon=__require(7)["icon"];
 const attrs=__require(11)["attrs"];
@@ -2262,7 +2397,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-19:(__exports,__require)=>{
+21:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const icon=__require(7)["icon"];
@@ -2288,12 +2423,12 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-20:(__exports,__require)=>{
+22:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
 const icon=__require(7)["icon"];
-const menu=__require(21)["menu"];
+const menu=__require(23)["menu"];
 
 
 
@@ -2315,10 +2450,10 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-21:(__exports,__require)=>{
-const icon=__require(14)["icon"];
+23:(__exports,__require)=>{
+const icon=__require(15)["icon"];
 const escapeHtml=__require(9)["escapeHtml"];
-const avatarState=__require(22)["avatarState"];
+const avatarState=__require(24)["avatarState"];
 
 
 
@@ -2424,7 +2559,7 @@ Object.defineProperty(__exports,"DEFAULT_CONTACT_FOOTER_ITEMS",{enumerable:true,
 Object.defineProperty(__exports,"renderContactMenuContent",{enumerable:true,get:()=>renderContactMenuContent});
 Object.defineProperty(__exports,"menu",{enumerable:true,get:()=>menu});
 },
-22:(__exports,__require)=>{
+24:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -2464,13 +2599,55 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-23:(__exports,__require)=>{
+25:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const picker=__require(26)["picker"];
+const calendar=__require(18)["calendar"];
+
+
+
+
+const datePicker = ({
+  label = "日期",
+  value = "2026-08-07"
+} = {}) => picker(
+  "date-picker",
+  "Date Picker/Default",
+  label,
+  value,
+  "field/calendar",
+  `${calendar({ className: "tui-calendar--embedded" })}<footer><button type="button" data-action="clear" data-typography-role="body-l">清除</button><button type="button" data-action="today" data-typography-role="body-l">今天</button></footer>`
+);
+
+const componentId = "date-picker";
+const renderer = (options = {}) => datePicker(options);
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"datePicker",{enumerable:true,get:()=>datePicker});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+26:(__exports,__require)=>{
+const attrs=__require(11)["attrs"];
+const escapeHtml=__require(9)["escapeHtml"];
+const icon=__require(15)["icon"];
+
+
+
+
+const picker = (id, logicalName, label, value, iconName, panel) => `<div class="tui-component tui-picker" ${attrs(id, logicalName)}><label data-typography-role="body-m">${escapeHtml(label)}</label><button class="tui-picker__trigger" type="button" aria-haspopup="dialog" aria-expanded="false"><span data-slot="value" data-typography-role="body-l">${escapeHtml(value)}</span>${icon(iconName, 20)}</button><div class="tui-picker__panel" role="dialog" hidden>${panel}</div></div>`;
+
+Object.defineProperty(__exports,"picker",{enumerable:true,get:()=>picker});
+},
+27:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
-const menu=__require(21)["menu"];
-const renderContactMenuContent=__require(21)["renderContactMenuContent"];
-const menuComponent=__require(24)["menuComponent"];
+const menu=__require(23)["menu"];
+const renderContactMenuContent=__require(23)["renderContactMenuContent"];
+const menuComponent=__require(28)["menuComponent"];
 
 
 
@@ -2534,11 +2711,11 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-24:(__exports,__require)=>{
+28:(__exports,__require)=>{
 const escapeHtml=__require(9)["escapeHtml"];
 const attrs=__require(11)["attrs"];
-const icon=__require(14)["icon"];
-const menu=__require(21)["menu"];
+const icon=__require(15)["icon"];
+const menu=__require(23)["menu"];
 
 
 
@@ -2548,12 +2725,12 @@ const menuComponent = (id, logicalName, label, value, items, { className = "", s
 
 Object.defineProperty(__exports,"menuComponent",{enumerable:true,get:()=>menuComponent});
 },
-25:(__exports,__require)=>{
+29:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
-const inputState=__require(26)["inputState"];
-const selectState=__require(28)["selectState"];
+const inputState=__require(30)["inputState"];
+const selectState=__require(32)["selectState"];
 
 
 
@@ -2616,17 +2793,17 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-26:(__exports,__require)=>{
+30:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
-const renderInputTagChip=__require(27)["renderInputTagChip"];
+const renderInputTagChip=__require(31)["renderInputTagChip"];
 const escapeHtml=__require(9)["escapeHtml"];
 const attrs=__require(11)["attrs"];
 const icon=__require(7)["icon"];
-const renderButton=__require(15)["renderButton"];
-const selectState=__require(28)["selectState"];
-const DEFAULT_CONTACT_MENU_ITEMS=__require(21)["DEFAULT_CONTACT_MENU_ITEMS"];
-const DEFAULT_CONTACT_FOOTER_ITEMS=__require(21)["DEFAULT_CONTACT_FOOTER_ITEMS"];
-const renderContactMenuContent=__require(21)["renderContactMenuContent"];
+const renderButton=__require(17)["renderButton"];
+const selectState=__require(32)["selectState"];
+const DEFAULT_CONTACT_MENU_ITEMS=__require(23)["DEFAULT_CONTACT_MENU_ITEMS"];
+const DEFAULT_CONTACT_FOOTER_ITEMS=__require(23)["DEFAULT_CONTACT_FOOTER_ITEMS"];
+const renderContactMenuContent=__require(23)["renderContactMenuContent"];
 
 
 
@@ -2784,7 +2961,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-27:(__exports,__require)=>{
+31:(__exports,__require)=>{
 const escapeHtml=__require(9)["escapeHtml"];
 const icon=__require(7)["icon"];
 
@@ -2794,12 +2971,12 @@ const renderInputTagChip = (label) => `<span class="tui-component tui-chip tui-i
 
 Object.defineProperty(__exports,"renderInputTagChip",{enumerable:true,get:()=>renderInputTagChip});
 },
-28:(__exports,__require)=>{
+32:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
 const icon=__require(7)["icon"];
-const menu=__require(21)["menu"];
+const menu=__require(23)["menu"];
 
 
 
@@ -2834,7 +3011,94 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-29:(__exports,__require)=>{
+33:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const itemState=__require(34)["itemState"];
+
+
+
+const listCardState = (options = {}) => {
+  const { items, ...singleOptions } = options;
+  if (Array.isArray(items)) {
+    return `<div class="tui-component tui-list-card-group" data-component="list-card" data-logical-component="List Item/White Surface/Default" data-variant="collection" data-state="default" data-framework="html" role="list">${items.map((item, index) => itemState({
+      title: "HarmonyOS 组件规范",
+      description: "刚刚更新 · 12 位成员",
+      trailingText: "进行中",
+      selected: index === 0,
+      ...item,
+      id: `list-card-${index + 1}`,
+      logicalName: "List Item/White Surface/Default",
+    })).join("")}</div>`;
+  }
+  return itemState({
+    title: "HarmonyOS 组件规范",
+    description: "刚刚更新 · 12 位成员",
+    trailingText: "进行中",
+    selected: true,
+    ...singleOptions,
+    id: "list-card",
+    logicalName: "List Item/White Surface/Default"
+  });
+};
+
+const componentId = "list-card";
+const renderer = (options = {}) => listCardState(options);
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"listCardState",{enumerable:true,get:()=>listCardState});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+34:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const icon=__require(7)["icon"];
+const checkboxIndicator=__require(20)["checkboxIndicator"];
+const escapeHtml=__require(9)["escapeHtml"];
+const slot=__require(10)["slot"];
+const attrs=__require(11)["attrs"];
+
+
+
+
+
+
+
+const itemTrailing = (type = "text-arrow", value = "详情") => {
+  if (type === "icon") return `<span class="tui-item__trailing tui-item__trailing--icon" data-slot="trailing">${icon("action/more", "", { size: 20 })}</span>`;
+  if (type === "radio") return `<label class="tui-item__trailing tui-choice" data-slot="trailing"><input type="radio" checked aria-label="已选中"/><span class="tui-radio__indicator" aria-hidden="true"></span></label>`;
+  if (type === "checkbox") return `<label class="tui-item__trailing tui-choice tui-checkbox" data-slot="trailing"><input type="checkbox" checked aria-label="已选中"/>${checkboxIndicator()}</label>`;
+  if (type === "switch") return `<label class="tui-item__trailing tui-choice tui-switch" data-slot="trailing"><input type="checkbox" role="switch" checked aria-label="已开启"/><span class="tui-switch__track" aria-hidden="true"></span></label>`;
+  if (type === "notification-arrow") return `<span class="tui-item__trailing tui-item__trailing--notification-arrow" data-slot="trailing"><span class="tui-item__notification-dot" aria-label="有新事件"></span>${icon("navigation/chevron-right", "", { size: 20 })}</span>`;
+  return `<span class="tui-item__trailing tui-item__trailing--text-arrow" data-slot="trailing" data-typography-role="body-m"><span>${escapeHtml(value)}</span>${icon("navigation/chevron-right", "", { size: 20 })}</span>`;
+};
+
+const itemState = ({ title = "HarmonyOS 组件规范", description = "", supporting = "", lines = description ? supporting ? 3 : 2 : 1, leadingIcon = "navigation/grid", trailing = "text-arrow", trailingText = "详情", id = "list-card", logicalName = "List Item/White Surface/Default", leading, titleSlot, descriptionSlot, supportingSlot, content, trailingSlot, actions, selected = false, disabled = false } = {}) => {
+  const state = disabled ? "disabled" : selected ? "selected" : "default";
+  const leadingMarkup = slot(leading, `<span class="tui-item__leading" data-slot="leading">${icon(leadingIcon, "", { size: 24 })}</span>`);
+  const titleMarkup = slot(titleSlot, escapeHtml(title));
+  const descriptionMarkup = slot(descriptionSlot, description ? escapeHtml(description) : "");
+  const supportingMarkup = slot(supportingSlot, supporting ? escapeHtml(supporting) : "");
+  const contentMarkup = slot(content, `<span data-slot="title" data-typography-role="body-l">${titleMarkup}</span>${descriptionMarkup ? `<span data-slot="description" data-typography-role="body-m">${descriptionMarkup}</span>` : ""}${supportingMarkup ? `<span data-slot="supporting" data-typography-role="body-s">${supportingMarkup}</span>` : ""}`);
+  const trailingMarkup = trailingSlot !== undefined
+    ? slot(trailingSlot)
+    : (typeof trailing === "string" && /<[^>]+>/.test(trailing) ? trailing : itemTrailing(trailing, trailingText));
+  return `<div class="tui-component ${id === "list-card" ? "tui-list-card" : "tui-item"}" role="button" tabindex="${disabled ? "-1" : "0"}" ${attrs(id, logicalName, `line-${lines}`, state, ` data-lines="${lines}"`)}${selected ? " aria-selected=\"true\"" : ""}${disabled ? " aria-disabled=\"true\"" : ""}>${leadingMarkup}<span class="tui-item__content" data-slot="content">${contentMarkup}</span>${trailingMarkup}${actions ? `<span class="tui-item__actions" data-slot="actions">${slot(actions)}</span>` : ""}</div>`;
+};
+
+const componentId = "item";
+const renderer = (options = {}) => itemState({ id: "item", logicalName: "List Item/White Surface/Default", ...options });
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"itemTrailing",{enumerable:true,get:()=>itemTrailing});
+Object.defineProperty(__exports,"itemState",{enumerable:true,get:()=>itemState});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+35:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const escapeHtml=__require(9)["escapeHtml"];
 const attrs=__require(11)["attrs"];
@@ -2897,7 +3161,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-30:(__exports,__require)=>{
+36:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -2917,10 +3181,10 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-31:(__exports,__require)=>{
+37:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const escapeHtml=__require(9)["escapeHtml"];
-const dropdownMenu=__require(23)["dropdownMenu"];
+const dropdownMenu=__require(27)["dropdownMenu"];
 const attrs=__require(11)["attrs"];
 const icon=__require(7)["icon"];
 
@@ -2956,13 +3220,13 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-32:(__exports,__require)=>{
+38:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
-const icon=__require(14)["icon"];
+const icon=__require(15)["icon"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
-const closeOverlayHandler=__require(33)["closeOverlayHandler"];
-const escapeOverlayHandler=__require(33)["escapeOverlayHandler"];
+const closeOverlayHandler=__require(39)["closeOverlayHandler"];
+const escapeOverlayHandler=__require(39)["escapeOverlayHandler"];
 
 
 
@@ -3001,7 +3265,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-33:(__exports,__require)=>{
+39:(__exports,__require)=>{
 
 const openOverlayHandler = `const l=this.nextElementSibling;l.hidden=false;const d=l.querySelector('.tui-dialog');d.dataset.state='open';d.focus()`;
 
@@ -3013,7 +3277,7 @@ Object.defineProperty(__exports,"openOverlayHandler",{enumerable:true,get:()=>op
 Object.defineProperty(__exports,"closeOverlayHandler",{enumerable:true,get:()=>closeOverlayHandler});
 Object.defineProperty(__exports,"escapeOverlayHandler",{enumerable:true,get:()=>escapeOverlayHandler});
 },
-34:(__exports,__require)=>{
+40:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const slot=__require(10)["slot"];
 const icon=__require(7)["icon"];
@@ -3099,7 +3363,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-35:(__exports,__require)=>{
+41:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const escapeHtml=__require(9)["escapeHtml"];
 const attrs=__require(11)["attrs"];
@@ -3132,7 +3396,30 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-36:(__exports,__require)=>{
+42:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const attrs=__require(11)["attrs"];
+const escapeHtml=__require(9)["escapeHtml"];
+
+
+
+
+const switchState = ({ checked = true, disabled = false, label = "自动同步", description } = {}) => {
+  const resolvedDescription = description !== undefined ? description : (label === "自动同步" ? "已开启" : "");
+  return `<label class="tui-component tui-choice tui-switch" ${attrs("switch", "Switch/Default", "default", disabled ? "disabled" : checked ? "selected" : "default")}><input type="checkbox" role="switch"${checked ? " checked" : ""}${disabled ? " disabled" : ""}/><span class="tui-switch__track" aria-hidden="true"></span>${label ? `<span data-slot="label" data-typography-role="body-m">${escapeHtml(label)}</span>` : ""}${resolvedDescription ? `<span data-slot="description" data-typography-role="body-m">${escapeHtml(resolvedDescription)}</span>` : ""}</label>`;
+};
+
+const componentId = "switch";
+const renderer = (options = {}) => switchState(options);
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"switchState",{enumerable:true,get:()=>switchState});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+43:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -3175,7 +3462,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-37:(__exports,__require)=>{
+44:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -3195,19 +3482,48 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-38:(__exports,__require)=>{
+45:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
-const resolveTitlebarSegment=__require(39)["resolveTitlebarSegment"];
+const picker=__require(26)["picker"];
 const escapeHtml=__require(9)["escapeHtml"];
-const renderButton=__require(15)["renderButton"];
+
+
+
+
+const timePicker = ({
+  label = "时间",
+  value = "09:30"
+} = {}) => {
+  const [selectedHour = "09", selectedMinute = "30"] = String(value).split(":");
+  const hours = [...new Set(["08", "09", "10", selectedHour])].sort();
+  const minutes = [...new Set(["25", "30", "35", selectedMinute])].sort();
+  const panel = `<div class="tui-picker__columns"><div><span data-typography-role="body-s">时</span>${hours.map((d) => `<button type="button" data-time-hour="${escapeHtml(d)}" data-typography-role="body-l" class="${d === selectedHour ? "is-selected" : ""}">${escapeHtml(d)}</button>`).join("")}</div><b data-typography-role="body-l">:</b><div><span data-typography-role="body-s">分</span>${minutes.map((d) => `<button type="button" data-time-minute="${escapeHtml(d)}" data-typography-role="body-l" class="${d === selectedMinute ? "is-selected" : ""}">${escapeHtml(d)}</button>`).join("")}</div></div><footer><button type="button" data-action="clear" data-typography-role="body-l">清除</button><button type="button" data-action="confirm" data-typography-role="body-l">确定</button></footer>`;
+  return picker("time-picker", "Time Picker/Default", label, value, "field/clock", panel);
+};
+
+const componentId = "time-picker";
+const renderer = (options = {}) => timePicker(options);
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"timePicker",{enumerable:true,get:()=>timePicker});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+46:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const resolveTitlebarSegment=__require(47)["resolveTitlebarSegment"];
+const escapeHtml=__require(9)["escapeHtml"];
+const renderButton=__require(17)["renderButton"];
 const attrs=__require(11)["attrs"];
 const icon=__require(7)["icon"];
-const searchState=__require(31)["searchState"];
-const selectState=__require(28)["selectState"];
-const titlebarActionType=__require(40)["titlebarActionType"];
-const isTitlebarOverflowTrigger=__require(40)["isTitlebarOverflowTrigger"];
-const normalizeTitlebarActions=__require(40)["normalizeTitlebarActions"];
-const renderTitlebarActionOverflow=__require(40)["renderTitlebarActionOverflow"];
+const searchState=__require(37)["searchState"];
+const selectState=__require(32)["selectState"];
+const titlebarActionType=__require(48)["titlebarActionType"];
+const isTitlebarOverflowTrigger=__require(48)["isTitlebarOverflowTrigger"];
+const normalizeTitlebarActions=__require(48)["normalizeTitlebarActions"];
+const renderTitlebarActionOverflow=__require(48)["renderTitlebarActionOverflow"];
 
 
 
@@ -3278,7 +3594,7 @@ Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 Object.defineProperty(__exports,"renderTitlebarSegment",{enumerable:true,get:()=>renderTitlebarSegment});
 __exports.default=__default;
 },
-39:(__exports,__require)=>{
+47:(__exports,__require)=>{
 
 const TITLEBAR_SEGMENT_PRESETS = Object.freeze({
   standalone: { layout: 'standalone', segmentRole: 'global' },
@@ -3385,9 +3701,9 @@ Object.defineProperty(__exports,"resolveTitlebarSegment",{enumerable:true,get:()
 Object.defineProperty(__exports,"createTitlebarSegments",{enumerable:true,get:()=>createTitlebarSegments});
 Object.defineProperty(__exports,"createTitlebarPreviewScenes",{enumerable:true,get:()=>createTitlebarPreviewScenes});
 },
-40:(__exports,__require)=>{
-const renderButton=__require(15)["renderButton"];
-const buttonContent=__require(15)["buttonContent"];
+48:(__exports,__require)=>{
+const renderButton=__require(17)["renderButton"];
+const buttonContent=__require(17)["buttonContent"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
 const icon=__require(7)["icon"];
@@ -3468,11 +3784,11 @@ Object.defineProperty(__exports,"isTitlebarOverflowTrigger",{enumerable:true,get
 Object.defineProperty(__exports,"normalizeTitlebarActions",{enumerable:true,get:()=>normalizeTitlebarActions});
 Object.defineProperty(__exports,"renderTitlebarActionOverflow",{enumerable:true,get:()=>renderTitlebarActionOverflow});
 },
-41:(__exports,__require)=>{
-const variableReferences=__require(42)["variableReferences"];
-const colorReferenceClass=__require(42)["colorReferenceClass"];
-const projectColorSelectors=__require(42)["projectColorSelectors"];
-const canonicalColorVariables=__require(43)["canonicalColorVariables"];
+49:(__exports,__require)=>{
+const variableReferences=__require(50)["variableReferences"];
+const colorReferenceClass=__require(50)["colorReferenceClass"];
+const projectColorSelectors=__require(50)["projectColorSelectors"];
+const canonicalColorVariables=__require(51)["canonicalColorVariables"];
 
 
 
@@ -3629,12 +3945,12 @@ function bindColorReferences(root, { colorVariables = [] } = {}) {
   return controller;
 }
 
-Object.defineProperty(__exports,"variableReferences",{enumerable:true,get:()=>__require(42)["variableReferences"]});
-Object.defineProperty(__exports,"colorReferenceClass",{enumerable:true,get:()=>__require(42)["colorReferenceClass"]});
-Object.defineProperty(__exports,"projectColorSelectors",{enumerable:true,get:()=>__require(42)["projectColorSelectors"]});
+Object.defineProperty(__exports,"variableReferences",{enumerable:true,get:()=>__require(50)["variableReferences"]});
+Object.defineProperty(__exports,"colorReferenceClass",{enumerable:true,get:()=>__require(50)["colorReferenceClass"]});
+Object.defineProperty(__exports,"projectColorSelectors",{enumerable:true,get:()=>__require(50)["projectColorSelectors"]});
 Object.defineProperty(__exports,"bindColorReferences",{enumerable:true,get:()=>bindColorReferences});
 },
-42:(__exports,__require)=>{
+50:(__exports,__require)=>{
 
 // Balanced CSS component values: strings, comments, escapes, functions and blocks.
 // Shared by the value reader and selector projection; no DOM or dependencies.
@@ -3771,7 +4087,7 @@ Object.defineProperty(__exports,"variableReferences",{enumerable:true,get:()=>va
 Object.defineProperty(__exports,"colorReferenceClass",{enumerable:true,get:()=>colorReferenceClass});
 Object.defineProperty(__exports,"projectColorSelectors",{enumerable:true,get:()=>projectColorSelectors});
 },
-43:(__exports,__require)=>{
+51:(__exports,__require)=>{
 
 // Generated from packages/tokens/src/tokens.colors.css. Do not edit.
 const canonicalColorVariables = Object.freeze([
@@ -3977,7 +4293,7 @@ const canonicalColorVariables = Object.freeze([
 
 Object.defineProperty(__exports,"canonicalColorVariables",{enumerable:true,get:()=>canonicalColorVariables});
 },
-44:(__exports,__require)=>{
+52:(__exports,__require)=>{
 
 function selectSidebarItem(target) {
   if (!target?.matches?.('button.tui-sidebar-item[data-component="sidebar"]') || target.disabled) return false;
@@ -3994,7 +4310,7 @@ function selectSidebarItem(target) {
 
 Object.defineProperty(__exports,"selectSidebarItem",{enumerable:true,get:()=>selectSidebarItem});
 },
-45:(__exports,__require)=>{
+53:(__exports,__require)=>{
 
 // The trigger owns identity and state; the surrounding scope only relates content.
 function toggleDisclosure(trigger) {
@@ -4011,9 +4327,9 @@ function toggleDisclosure(trigger) {
 
 Object.defineProperty(__exports,"toggleDisclosure",{enumerable:true,get:()=>toggleDisclosure});
 },
-46:(__exports,__require)=>{
-const componentIdentityEvidence=__require(47)["componentIdentityEvidence"];
-const collectComponentIdentityViolations=__require(47)["collectComponentIdentityViolations"];
+54:(__exports,__require)=>{
+const componentIdentityEvidence=__require(55)["componentIdentityEvidence"];
+const collectComponentIdentityViolations=__require(55)["collectComponentIdentityViolations"];
 
 
 function collectHtmlComponentEvidence(root = document) {
@@ -4173,8 +4489,8 @@ Object.defineProperty(__exports,"collectHtmlComponentEvidence",{enumerable:true,
 Object.defineProperty(__exports,"visualNodeState",{enumerable:true,get:()=>visualNodeState});
 Object.defineProperty(__exports,"collectHtmlVisualSnapshot",{enumerable:true,get:()=>collectHtmlVisualSnapshot});
 },
-47:(__exports,__require)=>{
-const componentIdentityContracts=__require(48)["componentIdentityContracts"];
+55:(__exports,__require)=>{
+const componentIdentityContracts=__require(56)["componentIdentityContracts"];
 
 
 function componentIdentityEvidence(node) {
@@ -4253,7 +4569,7 @@ Object.defineProperty(__exports,"componentIdentityEvidence",{enumerable:true,get
 Object.defineProperty(__exports,"validateComponentIdentityEvidence",{enumerable:true,get:()=>validateComponentIdentityEvidence});
 Object.defineProperty(__exports,"collectComponentIdentityViolations",{enumerable:true,get:()=>collectComponentIdentityViolations});
 },
-48:(__exports,__require)=>{
+56:(__exports,__require)=>{
 
 // Generated from component-contracts/src/components/*.json. Do not edit.
 const componentIdentityContracts = Object.freeze({
@@ -4284,8 +4600,8 @@ const componentIdentityContracts = Object.freeze({
 
 Object.defineProperty(__exports,"componentIdentityContracts",{enumerable:true,get:()=>componentIdentityContracts});
 },
-49:(__exports,__require)=>{
-const renderInputTagChip=__require(27)["renderInputTagChip"];
+57:(__exports,__require)=>{
+const renderInputTagChip=__require(31)["renderInputTagChip"];
 
 
 function bindInputTagEntry(root = document) {
@@ -4496,7 +4812,7 @@ function bindInputTagEntry(root = document) {
 
 Object.defineProperty(__exports,"bindInputTagEntry",{enumerable:true,get:()=>bindInputTagEntry});
 },
-50:(__exports,__require)=>{
+58:(__exports,__require)=>{
 
 /**
  * Shared browser behavior for Titlebar main-detail action groups.
@@ -4639,12 +4955,12 @@ function bindTitlebarOverflow(root, { onAction = () => {} } = {}) {
 
 Object.defineProperty(__exports,"bindTitlebarOverflow",{enumerable:true,get:()=>bindTitlebarOverflow});
 },
-51:(__exports,__require)=>{
-const selectSidebarItem=__require(44)["selectSidebarItem"];
-const toggleDisclosure=__require(45)["toggleDisclosure"];
-const bindInputTagEntry=__require(49)["bindInputTagEntry"];
-const bindTitlebarOverflow=__require(50)["bindTitlebarOverflow"];
-const bindCustomAssetInspector=__require(52)["bindCustomAssetInspector"];
+59:(__exports,__require)=>{
+const selectSidebarItem=__require(52)["selectSidebarItem"];
+const toggleDisclosure=__require(53)["toggleDisclosure"];
+const bindInputTagEntry=__require(57)["bindInputTagEntry"];
+const bindTitlebarOverflow=__require(58)["bindTitlebarOverflow"];
+const bindCustomAssetInspector=__require(60)["bindCustomAssetInspector"];
 
 
 
@@ -5765,7 +6081,7 @@ const bindComponentInteractions = (root, options = {}) => {
 
 Object.defineProperty(__exports,"bindComponentInteractions",{enumerable:true,get:()=>bindComponentInteractions});
 },
-52:(__exports,__require)=>{
+60:(__exports,__require)=>{
 
 const STYLE_ATTR = "data-tui-asset-inspector-style";
 const PANEL_ATTR = "data-tui-asset-inspector-panel";
@@ -6213,7 +6529,7 @@ function bindCustomAssetInspector(root) {
 
 Object.defineProperty(__exports,"bindCustomAssetInspector",{enumerable:true,get:()=>bindCustomAssetInspector});
 },
-53:(__exports,__require)=>{
+61:(__exports,__require)=>{
 
 function validateValue(value,schema,location){
  if(!schema)return;
@@ -6286,7 +6602,7 @@ Object.defineProperty(__exports,"optionsFor",{enumerable:true,get:()=>optionsFor
 Object.defineProperty(__exports,"checkSlots",{enumerable:true,get:()=>checkSlots});
 Object.defineProperty(__exports,"createModuleRenderer",{enumerable:true,get:()=>createModuleRenderer});
 },
-54:(__exports,__require)=>{
+62:(__exports,__require)=>{
 
 const SLOT_CARDINALITY_RE = /^(\d+)(?:\.\.(\d+|n))?$/;
 
@@ -6651,19 +6967,19 @@ Object.defineProperty(__exports,"renderSecondaryPageHtml",{enumerable:true,get:(
 Object.defineProperty(__exports,"createSecondaryPageRuntime",{enumerable:true,get:()=>createSecondaryPageRuntime});
 Object.defineProperty(__exports,"tokenCssVariable",{enumerable:true,get:()=>tokenCssVariable});
 },
-55:(__exports,__require)=>{
-const bindMailActions=__require(56)["bindMailActions"];
-const bindNavigation=__require(64)["bindNavigation"];
-const createPrimaryNavigationBlockSlots=__require(70)["createPrimaryNavigationBlockSlots"];
-const folderGlyphs=__require(57)["folderGlyphs"];
-const setupMailIcons=__require(57)["setupMailIcons"];
-const folderBadge=__require(59)["folderBadge"];
-const watch=__require(58)["watch"];
-const choose=__require(58)["choose"];
-const reset=__require(58)["reset"];
-const act=__require(58)["act"];
-const state=__require(58)["state"];
-const accounts=__require(58)["accounts"];
+63:(__exports,__require)=>{
+const bindMailActions=__require(64)["bindMailActions"];
+const bindNavigation=__require(75)["bindNavigation"];
+const createPrimaryNavigationBlockSlots=__require(81)["createPrimaryNavigationBlockSlots"];
+const folderGlyphs=__require(65)["folderGlyphs"];
+const setupMailIcons=__require(65)["setupMailIcons"];
+const folderBadge=__require(69)["folderBadge"];
+const watch=__require(66)["watch"];
+const choose=__require(66)["choose"];
+const reset=__require(66)["reset"];
+const act=__require(66)["act"];
+const state=__require(66)["state"];
+const accounts=__require(66)["accounts"];
 
 
 
@@ -6682,7 +6998,7 @@ function mount(host) {
       input.value = ''
       input.dispatchEvent(new Event('input', { bubbles: true }))
     }
-    choose({ ...reset, account, folder, id: null, threadOpen: false })
+    choose({ ...reset, account, folder, id: null })
   }
   host.addEventListener('openfolder', (e) => open(e.detail))
   const iconController = new AbortController()
@@ -6769,22 +7085,22 @@ function mount(host) {
 
 Object.defineProperty(__exports,"mount",{enumerable:true,get:()=>mount});
 },
-56:(__exports,__require)=>{
+64:(__exports,__require)=>{
 const bindTitlebarOverflow=__require(4)["bindTitlebarOverflow"];
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const UNDO_ICON_SVG=__require(57)["UNDO_ICON_SVG"];
-const act=__require(58)["act"];
-const current=__require(58)["current"];
-const state=__require(58)["state"];
-const watch=__require(58)["watch"];
+const UNDO_ICON_SVG=__require(65)["UNDO_ICON_SVG"];
+const act=__require(66)["act"];
+const current=__require(66)["current"];
+const state=__require(66)["state"];
+const watch=__require(66)["watch"];
 
 
 
 
 const choices={
- reply:['回复','回复（带附件）'],
- 'reply-all':['回复全部','回复全部（带附件）'],
- forward:['转发','不带附件转发','作为附件转发']
+ reply:['回复','回复（带附件）','引用原文','不引用原文'],
+ 'reply-all':['回复全部','回复全部（带附件）','引用原文','不引用原文'],
+ forward:['转发','不带附件转发','作为附件转发','引用原文','不引用原文']
 }
 
 function bindMailActions(doc){
@@ -6829,7 +7145,7 @@ function bindMailActions(doc){
 
 Object.defineProperty(__exports,"bindMailActions",{enumerable:true,get:()=>bindMailActions});
 },
-57:(__exports,__require)=>{
+65:(__exports,__require)=>{
 
 
 // Generated from packages/components-html/src/component-icons.svg. Do not edit by hand.
@@ -7309,6 +7625,7 @@ const folderGlyphs = {
 
 const UNDO_ICON_SVG = `<svg class="tui-icon tui-icon--regular" width="24" height="24" viewBox="0 0 24 24" data-icon-source="HarmonyOS-Symbol" data-symbol="undo" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="fill:none"><path d="M9 5 3 11l6 6" fill="none"/><path d="M3 11h11a6 6 0 0 1 6 6v2" fill="none"/></svg>`;
 
+const LOCK_ICON_SVG = '<svg data-symbol="lock" data-icon-source="HarmonyOS-Symbol" width="16" height="16" viewBox="0 0 1000 1000" fill="currentColor" aria-hidden="true"><g transform="translate(0 880) scale(1 -1)"><path d="M688 503V628Q688 679 662.5 722.0Q637 765 594.0 790.0Q551 815 500 815Q449 815 406.0 790.0Q363 765 338.0 722.0Q313 679 313 628V503H262Q230 503 203.5 487.5Q177 472 161.5 445.5Q146 419 146 388V61Q146 29 161.5 2.5Q177 -24 203.5 -39.5Q230 -55 262 -55H738Q769 -55 796.0 -39.5Q823 -24 838.5 3.0Q854 30 854 61V388Q854 419 838.5 445.5Q823 472 796.5 487.5Q770 503 738 503ZM500 753Q534 753 562.5 736.0Q591 719 608.0 690.5Q625 662 625 628V503H375V628Q375 662 392.0 690.5Q409 719 437.5 736.0Q466 753 500 753ZM738 7H262Q240 7 224.0 23.0Q208 39 208 61V388Q208 410 224.0 425.5Q240 441 262 441H313H688H738Q760 441 776.0 425.5Q792 410 792 388V61Q792 39 776.0 23.0Q760 7 738 7ZM423 224Q423 193 446.0 170.0Q469 147 500 147Q532 147 554.5 170.0Q577 193 577 224Q577 256 554.5 278.5Q532 301 500 301Q469 301 446.0 278.5Q423 256 423 224Z"/></g></svg>'
 const FLAG_FILL_ICON_SVG = `<svg class="tui-icon tui-icon--solid" width="16" height="16" viewBox="0 0 24 24" data-icon-source="HarmonyOS-Symbol" data-symbol="flag_fill" fill="currentColor" aria-hidden="true"><path d="M5.75 3a.75.75 0 0 0-.75.75v16.5a.75.75 0 0 0 1.5 0v-5.73c1.66-.83 3.47-.83 5.26-.01 2.13.97 4.35 1.13 6.77.26A.75.75 0 0 0 19 14.06V4.64a.75.75 0 0 0-1.01-.7c-2.06.76-3.92.62-5.7-.2C10.57 2.95 8.63 2.75 6.5 3.63V3.75A.75.75 0 0 0 5.75 3Z" fill="currentColor"/></svg>`;
 
 // V48 compose.js action glyphs.
@@ -7404,6 +7721,7 @@ Object.defineProperty(__exports,"iconMarkup",{enumerable:true,get:()=>iconMarkup
 Object.defineProperty(__exports,"COMPOSE_ICON_SVG",{enumerable:true,get:()=>COMPOSE_ICON_SVG});
 Object.defineProperty(__exports,"folderGlyphs",{enumerable:true,get:()=>folderGlyphs});
 Object.defineProperty(__exports,"UNDO_ICON_SVG",{enumerable:true,get:()=>UNDO_ICON_SVG});
+Object.defineProperty(__exports,"LOCK_ICON_SVG",{enumerable:true,get:()=>LOCK_ICON_SVG});
 Object.defineProperty(__exports,"FLAG_FILL_ICON_SVG",{enumerable:true,get:()=>FLAG_FILL_ICON_SVG});
 Object.defineProperty(__exports,"composeActionIcons",{enumerable:true,get:()=>composeActionIcons});
 Object.defineProperty(__exports,"RESTORE_ICON_SVG",{enumerable:true,get:()=>RESTORE_ICON_SVG});
@@ -7412,12 +7730,18 @@ Object.defineProperty(__exports,"applyRailIcons",{enumerable:true,get:()=>applyR
 Object.defineProperty(__exports,"applyIcons",{enumerable:true,get:()=>applyIcons});
 Object.defineProperty(__exports,"setupMailIcons",{enumerable:true,get:()=>setupMailIcons});
 },
-58:(__exports,__require)=>{
-const loadMail=__require(59)["loadMail"];
-const filesFor=__require(59)["filesFor"];
-const names=__require(59)["names"];
-const visibleMessages=__require(59)["visibleMessages"];
-const getMailboxDefaults=__require(59)["getMailboxDefaults"];
+66:(__exports,__require)=>{
+const readPreferences=__require(67)["readPreferences"];
+const savePreferences=__require(67)["savePreferences"];
+const loadMail=__require(69)["loadMail"];
+const collectThreads=__require(69)["collectThreads"];
+const conversationFor=__require(69)["conversationFor"];
+const sentAt=__require(69)["sentAt"];
+const filesFor=__require(69)["filesFor"];
+const names=__require(69)["names"];
+const visibleMessages=__require(69)["visibleMessages"];
+const getMailboxDefaults=__require(69)["getMailboxDefaults"];
+
 
 
 const filters = ['全部', '未读', '已标记', '带附件', '高重要性', '提及我']
@@ -7447,7 +7771,8 @@ const state = {
   ...reset,
   account: accounts[0],
   rows: [],
-  thread: [],
+  threaded: readPreferences(accounts[0]).threaded !== false,
+  expandedThread: null,
   id: inboxId,
   folder: '收件箱',
   histories: new Map(),
@@ -7475,22 +7800,40 @@ function visible() {
   return visibleMessages(state)
 }
 
+function grouped(rows = visible()) {
+  return collectThreads(state, rows, sentAt)
+}
+
+function conversation(mail) {
+  return conversationFor(state, mail, sentAt)
+}
+
 function selectable(rows = visible()) {
-  if (!state.searchSession) return rows
-  return rows.concat(state.thread.filter(child => child.account === state.account &&
-    child.folder !== '已删除' && rows.some(mail => mail.id === child.parentId)))
+  return state.multi ? rows : grouped(rows).flatMap(group => group.all)
+}
+
+function toggleConversations(enabled) {
+  savePreferences(state.account, {threaded:enabled})
+  const selected = current()
+  const patch = { threaded: enabled, expandedThread: null, multi: false, checked: new Set() }
+  if (!enabled && selected && !visible().includes(selected)) {
+    Object.assign(patch, reset, {folder:selected.folder})
+  }
+  choose(patch)
 }
 
 function choose(patch = {}) {
+  if (patch.account) state.threaded = readPreferences(patch.account).threaded !== false
   Object.assign(state, patch)
+  if ('folder' in patch || 'filter' in patch || 'searchSession' in patch) state.expandedThread = null
   const rows = selectable()
   if (state.multi)
     state.checked = new Set(rows.filter((m) => state.checked.has(m.id)).map((m) => m.id))
-  if (!rows.some((m) => m.id === state.id)) state.id = rows[0]?.id || null
+  if (!rows.some((m) => m.id === state.id)) state.id = grouped()[0]?.lead.id || null
   update({})
 }
 function current() {
-  return [...state.rows, ...state.thread].find(m => m.account === state.account && m.id === state.id)
+  return state.rows.find(m => m.account === state.account && m.id === state.id)
 }
 function composeAttachments(message, variant, forward, asFile) {
   if (asFile)
@@ -7507,31 +7850,34 @@ function composeAttachments(message, variant, forward, asFile) {
   return include ? filesFor(message) : []
 }
 
-function act(id, variant = '') {
+function act(id, variant = '', target = current(), selection = null) {
   const s = state,
-    rows = s.multi ? selectable().filter((m) => s.checked.has(m.id)) : [current()].filter(Boolean)
+    rows = selection || (s.multi ? selectable().filter((m) => s.checked.has(m.id)) : [target].filter(Boolean))
   if (['reply', 'reply-all', 'forward', 'do-compose'].includes(id)) {
-    const m = id === 'do-compose' ? null : current()
+    const m = id === 'do-compose' ? null : target
     if (id !== 'do-compose' && !m) return
     const forward = id === 'forward'
     const asFile = variant === '作为附件转发'
+    const include = m && !asFile && variant !== '不引用原文'
     const files = composeAttachments(m, variant, forward, asFile)
+    const recipients = m && !forward ?
+      (m.author === '我' ? names(m.recipients).split('　') : [m.author]) : []
+    const excluded = new Set([...recipients, '我', s.account, '赵博海', ''])
     update({
       editor: {
         mode: id,
         files,
-        to: id === 'do-compose' && variant ? [variant] : m && !forward ? [m.author] : [],
+        to: id === 'do-compose' && variant ? [variant] : recipients,
         cc:
           id === 'reply-all'
             ? [...new Set([names(m.recipients), names(m.cc)].join('　').split('　'))].filter(
-                (x) => x !== '我' && x !== m.author
+                (x) => !excluded.has(x)
               )
             : [],
-        subject: m ? (forward ? '转发：' : '回复：') + m.subject : '',
-        body:
-          m && !asFile
-            ? '\n\n—— 原始邮件 ——\n' + m.author + '　' + m.stamp + '\n' + (m.body || m.preview)
-            : '',
+        subject: m ? (forward ? '转发：' : '回复：') + m.subject.replace(/^(?:回复：)+/, '') : '',
+        body: '',
+        account: s.account,
+        quoteId: include ? m.id : null,
         source: m?.id
       }
     })
@@ -7546,7 +7892,9 @@ function act(id, variant = '') {
       m.starred = false
     }
     if (id === 'archive' || id === 'delete' || id === 'restore') {
-      m.folder = id === 'delete' ? '已删除' : id === 'archive' ? '存档' : '收件箱'
+      if (id === 'delete') m.previous = m.folder
+      m.folder = id === 'delete' ? '已删除' : id === 'archive' ? '存档' :
+        (m.folder === '已删除' && m.previous) || '收件箱'
       m.extra = false
     }
   }
@@ -7563,38 +7911,184 @@ Object.defineProperty(__exports,"update",{enumerable:true,get:()=>update});
 Object.defineProperty(__exports,"watch",{enumerable:true,get:()=>watch});
 Object.defineProperty(__exports,"escape",{enumerable:true,get:()=>escape});
 Object.defineProperty(__exports,"visible",{enumerable:true,get:()=>visible});
+Object.defineProperty(__exports,"grouped",{enumerable:true,get:()=>grouped});
+Object.defineProperty(__exports,"conversation",{enumerable:true,get:()=>conversation});
 Object.defineProperty(__exports,"selectable",{enumerable:true,get:()=>selectable});
+Object.defineProperty(__exports,"toggleConversations",{enumerable:true,get:()=>toggleConversations});
 Object.defineProperty(__exports,"choose",{enumerable:true,get:()=>choose});
 Object.defineProperty(__exports,"current",{enumerable:true,get:()=>current});
 Object.defineProperty(__exports,"act",{enumerable:true,get:()=>act});
 },
-59:(__exports,__require)=>{
+67:(__exports,__require)=>{
+const settingsTree=__require(68)["settingsTree"];
+const defaultPreferences=__require(68)["defaultPreferences"];
+const assistantAccounts=__require(68)["assistantAccounts"];
 
 
 
 
+function createSettings() {
+  return { tree: settingsTree, prefs: { ...defaultPreferences } }
+}
 
-Object.defineProperty(__exports,"loadMail",{enumerable:true,get:()=>__require(60)["loadMail"]});
-Object.defineProperty(__exports,"groupMessages",{enumerable:true,get:()=>__require(60)["groupMessages"]});
-Object.defineProperty(__exports,"messageCounts",{enumerable:true,get:()=>__require(60)["messageCounts"]});
-Object.defineProperty(__exports,"visibleMessages",{enumerable:true,get:()=>__require(60)["visibleMessages"]});
-Object.defineProperty(__exports,"isSearching",{enumerable:true,get:()=>__require(60)["isSearching"]});
-Object.defineProperty(__exports,"searchExamples",{enumerable:true,get:()=>__require(60)["searchExamples"]});
-Object.defineProperty(__exports,"getMailboxDefaults",{enumerable:true,get:()=>__require(60)["getMailboxDefaults"]});
-Object.defineProperty(__exports,"folderBadge",{enumerable:true,get:()=>__require(60)["folderBadge"]});
-Object.defineProperty(__exports,"names",{enumerable:true,get:()=>__require(60)["names"]});
-Object.defineProperty(__exports,"filesFor",{enumerable:true,get:()=>__require(60)["filesFor"]});
-Object.defineProperty(__exports,"sentAt",{enumerable:true,get:()=>__require(60)["sentAt"]});
-Object.defineProperty(__exports,"reportArchive",{enumerable:true,get:()=>__require(62)["reportArchive"]});
-Object.defineProperty(__exports,"searchConfig",{enumerable:true,get:()=>__require(63)["searchConfig"]});
-Object.defineProperty(__exports,"suggestSearch",{enumerable:true,get:()=>__require(63)["suggestSearch"]});
-Object.defineProperty(__exports,"parseSearch",{enumerable:true,get:()=>__require(63)["parseSearch"]});
-Object.defineProperty(__exports,"groupSearch",{enumerable:true,get:()=>__require(63)["groupSearch"]});
-Object.defineProperty(__exports,"summarizeSearch",{enumerable:true,get:()=>__require(63)["summarizeSearch"]});
+
+
+Object.defineProperty(__exports,"assistantAccounts",{enumerable:true,get:()=>assistantAccounts});
+Object.defineProperty(__exports,"createSettings",{enumerable:true,get:()=>createSettings});
+Object.defineProperty(__exports,"readPreferences",{enumerable:true,get:()=>__require(68)["readPreferences"]});
+Object.defineProperty(__exports,"savePreferences",{enumerable:true,get:()=>__require(68)["savePreferences"]});
 },
-60:(__exports,__require)=>{
-const data=__require(61)["data"];
-const coremailMessages=__require(61)["coremailMessages"];
+68:(__exports,__require)=>{
+
+const settingsTree = [
+  {
+    id: 'account',
+    label: '账号',
+    icon: 'navigation/contacts',
+    items: [
+      { id: 'email-account', label: '电子邮件账号', desc: '管理已绑定邮箱账号与发件人信息' },
+      { id: 'signature', label: '签名档', desc: '设置默认邮件签名与新建/回复附加策略' },
+      { id: 'archive', label: '归档', desc: '配置本地归档目录与归档保留周期' },
+      { id: 'auto-archive', label: '自动归档', desc: '按时间与文件夹规则自动整理历史邮件' }
+    ]
+  },
+  {
+    id: 'general',
+    label: '常规',
+    icon: 'action/settings',
+    items: [
+      { id: 'notify', label: '通知', desc: '新邮件桌面提醒、声音与免打扰时段' },
+      { id: 'rtf', label: 'RTF配置', desc: '富文本粘贴清理与默认编码格式偏好' }
+    ]
+  },
+  {
+    id: 'mail',
+    label: '邮件',
+    icon: 'primary-level/mail',
+    items: [
+      { id: 'send-receive', label: '收发邮件设置', desc: '同步频率、自动标为已读与正文摘要预览' },
+      { id: 'rules', label: '来信分类', desc: '管理自动归类、标记与移动规则' },
+      { id: 'font', label: '默认写信字体与格式', desc: '新建邮件时默认使用的字体、字号与段落样式' },
+      { id: 'conversation', label: '会话模式', desc: '将同一主题的邮件归为一组' },
+      { id: 'auto-reply', label: '自动回复', desc: '收到来信，系统将自动回复你设置的内容' }
+    ]
+  },
+  {
+    id: 'assistant',
+    label: '邮件小助手',
+    icon: 'action/mark-important',
+    items: [
+      { id: 'assistant-account', label: '账号信息', desc: '查看邮件小助手关联账号与服务状态' },
+      { id: 'assistant-archive', label: '邮件存档', desc: '配置小助手自动存档目录与同步范围' },
+      { id: 'assistant-digest', label: '邮件摘要', desc: '设置智能邮件摘要与每日汇总提醒' },
+      { id: 'assistant-rules', label: '规则', desc: '管理小助手自动化分拣与提醒规则' }
+    ]
+  },
+  {
+    id: 'help',
+    label: '帮助反馈',
+    icon: 'navigation/recent',
+    items: [
+      { id: 'client-account', label: '客户端账号', desc: '查看客户端设备标识、反馈提交账号与日志状态' }
+    ]
+  },
+  {
+    id: 'about',
+    label: '关于',
+    icon: 'object/file',
+    items: [
+      { id: 'release-notes', label: '版本说明', desc: '当前客户端版本号与近期功能更新记录' },
+      { id: 'privacy', label: '隐私协议', desc: '数据处理原则与本地离线演示说明' },
+      { id: 'inventory', label: '信息清单', desc: '第三方组件与运行环境信息清单' }
+    ]
+  }
+]
+
+const defaultPreferences = {
+  primary: 'mail',
+  secondary: 'conversation',
+  autoMarkRead: true,
+  showPreview: true,
+  autoSaveDraft: true,
+  desktopNotify: true,
+  autoArchive: false,
+  rtfCleanPaste: true,
+  signature: '鸿蒙电脑办公',
+  defaultFont: 'HarmonyOS Sans',
+  defaultSize: '16px',
+  assistantAccountIndex: 0,
+  assistantAutoArchive: true,
+  assistantDigestDaily: true,
+  assistantDigestImportantOnly: false,
+  assistantRuleVip: true,
+  assistantRuleMeeting: true
+}
+
+const assistantAccounts = [
+  { employeeId: '00824519', email: 'zhaobohai@huawei.com' },
+  { employeeId: '00918234', email: 'zhaobohai@coremail.cn' }
+]
+
+const accountPreferences = new Map()
+function readPreferences(account) {
+  if (!accountPreferences.has(account)) {
+    let preferences = {}
+    try {
+      preferences = JSON.parse(localStorage.getItem('coremail.prefs.' + account)) || {}
+    } catch {}
+    accountPreferences.set(account, preferences)
+  }
+  return accountPreferences.get(account)
+}
+
+function savePreferences(account, patch) {
+  const preferences = Object.assign(readPreferences(account), patch)
+  try {
+    localStorage.setItem('coremail.prefs.' + account, JSON.stringify(preferences))
+  } catch {} // Previews with storage disabled keep settings in memory.
+}
+
+Object.defineProperty(__exports,"settingsTree",{enumerable:true,get:()=>settingsTree});
+Object.defineProperty(__exports,"defaultPreferences",{enumerable:true,get:()=>defaultPreferences});
+Object.defineProperty(__exports,"assistantAccounts",{enumerable:true,get:()=>assistantAccounts});
+Object.defineProperty(__exports,"readPreferences",{enumerable:true,get:()=>readPreferences});
+Object.defineProperty(__exports,"savePreferences",{enumerable:true,get:()=>savePreferences});
+},
+69:(__exports,__require)=>{
+
+
+
+
+
+
+
+Object.defineProperty(__exports,"loadMail",{enumerable:true,get:()=>__require(70)["loadMail"]});
+Object.defineProperty(__exports,"groupMessages",{enumerable:true,get:()=>__require(70)["groupMessages"]});
+Object.defineProperty(__exports,"messageCounts",{enumerable:true,get:()=>__require(70)["messageCounts"]});
+Object.defineProperty(__exports,"visibleMessages",{enumerable:true,get:()=>__require(70)["visibleMessages"]});
+Object.defineProperty(__exports,"isSearching",{enumerable:true,get:()=>__require(70)["isSearching"]});
+Object.defineProperty(__exports,"searchExamples",{enumerable:true,get:()=>__require(70)["searchExamples"]});
+Object.defineProperty(__exports,"getMailboxDefaults",{enumerable:true,get:()=>__require(70)["getMailboxDefaults"]});
+Object.defineProperty(__exports,"folderBadge",{enumerable:true,get:()=>__require(70)["folderBadge"]});
+Object.defineProperty(__exports,"names",{enumerable:true,get:()=>__require(70)["names"]});
+Object.defineProperty(__exports,"filesFor",{enumerable:true,get:()=>__require(70)["filesFor"]});
+Object.defineProperty(__exports,"sentAt",{enumerable:true,get:()=>__require(70)["sentAt"]});
+Object.defineProperty(__exports,"reportArchive",{enumerable:true,get:()=>__require(73)["reportArchive"]});
+Object.defineProperty(__exports,"searchConfig",{enumerable:true,get:()=>__require(74)["searchConfig"]});
+Object.defineProperty(__exports,"suggestSearch",{enumerable:true,get:()=>__require(74)["suggestSearch"]});
+Object.defineProperty(__exports,"parseSearch",{enumerable:true,get:()=>__require(74)["parseSearch"]});
+Object.defineProperty(__exports,"groupSearch",{enumerable:true,get:()=>__require(74)["groupSearch"]});
+Object.defineProperty(__exports,"summarizeSearch",{enumerable:true,get:()=>__require(74)["summarizeSearch"]});
+Object.defineProperty(__exports,"collectThreads",{enumerable:true,get:()=>__require(71)["collectThreads"]});
+Object.defineProperty(__exports,"conversationFor",{enumerable:true,get:()=>__require(71)["conversationFor"]});
+Object.defineProperty(__exports,"quotedMessages",{enumerable:true,get:()=>__require(71)["quotedMessages"]});
+Object.defineProperty(__exports,"sameConversation",{enumerable:true,get:()=>__require(71)["sameConversation"]});
+},
+70:(__exports,__require)=>{
+const prepareConversations=__require(71)["prepareConversations"];
+const data=__require(72)["data"];
+const coremailMessages=__require(72)["coremailMessages"];
+
 
 async function loadMail() {
   const [primary, secondary] = getMailboxDefaults().accounts
@@ -7602,14 +8096,12 @@ async function loadMail() {
   // Search, replies and forwarded messages share the plain-text equivalent.
   for (const detail of Object.values(mail.details)) {
     if (!detail.content) continue
-    const { lead, metrics = [], heading, items, note, signature } = detail.content
+    const { lead, metrics = [], heading, items } = detail.content
     detail.body = [
       lead,
       ...metrics.map((pair) => pair.join('　')),
       heading,
-      ...items,
-      note,
-      signature
+      ...items
     ].join('\n')
   }
 
@@ -7637,7 +8129,7 @@ async function loadMail() {
   })
   for (const m of coremailMessages) {
     const folder = m.folder || '收件箱'
-    const recipients = m.recipients || secondary
+    const recipients = m.recipients || [{name:'赵博海', email:secondary}]
     rows.push({
       ...m,
       account: secondary,
@@ -7658,7 +8150,8 @@ async function loadMail() {
     return { ...detail, id, parentId: 'result-1', account: primary, author: detail.sender,
       stamp: detail.date, preview: detail.body, folder: '收件箱', hasAttachment: !!detail.attachment }
   })
-  return { rows, thread }
+  prepareConversations(rows, thread)
+  return { rows }
 }
 
 function sentAt(m) {
@@ -7795,7 +8288,136 @@ Object.defineProperty(__exports,"visibleMessages",{enumerable:true,get:()=>visib
 Object.defineProperty(__exports,"groupMessages",{enumerable:true,get:()=>groupMessages});
 Object.defineProperty(__exports,"messageCounts",{enumerable:true,get:()=>messageCounts});
 },
-61:(__exports,__require)=>{
+71:(__exports,__require)=>{
+
+// Parent links describe replies. Different people can reply to the same message.
+function prepareConversations(rows, history) {
+  const mail = id => rows.find(m => m.id === id)
+  function add(id, root, sender, when, body, parent, copy = {}) {
+    const topic = mail(root)
+    const mine = sender === '我'
+    const entry = {
+      account: topic.account, id, sender, author: sender, stamp: when, time: when.slice(-5),
+      subject: topic.subject, body, preview: body, recipients: mine ? topic.sender : '我',
+      group: when.startsWith('今天') ? '今天' : '本周',
+      folder: mine ? '已发送' : '收件箱', ...copy,
+      conversationId: root, replyTo: parent, quoteId: parent
+    }
+    rows.push(entry)
+  }
+  function connect(root, parent) {
+    Object.assign(mail(root), { conversationId: root, replyTo: parent, quoteId: parent })
+  }
+  add('batch-start', 'forecast', '吴盼盼', '昨天 15:05',
+    '请各项目负责人核实下周收货地址和现场联系人，明天中午前统一锁定运输计划。', null,
+    { recipients: '赵博海　张敏　陈晓', files: [{name:'到货清单.xlsx',size:0.8}], hasAttachment:true, forwarded:true, highPriority:true, important:true })
+  add('batch-west', 'forecast', '张敏', '昨天 16:20',
+    '高新园区的收货地址不变。周一上午我在现场，可以签收首批 24 台设备。', 'batch-start')
+  add('batch-east', 'forecast', '陈晓', '昨天 17:12',
+    '经开园区确认周二上午到货，请提前一天提供车牌号，我来登记。', 'batch-start')
+  add('batch-me', 'forecast', '我', '今天 08:14',
+    '两处园区的安排已确认。宝鸡机房进场许可还在审批，可以先预留周三的车辆吗？', 'batch-east')
+  connect('forecast', 'batch-me')
+  mail('forecast').cc = '张敏　陈晓'
+  add('plan-start', 'meeting-notice', '朱宇成', '昨天 10:26',
+    '明天下午两点召开年度计划评审会，请各地负责人提前整理二季度的项目进展。', null)
+  add('plan-me', 'meeting-notice', '我', '昨天 15:40',
+    '宝鸡的同事在客户现场，能否改为线上评审？', 'plan-start')
+  connect('meeting-notice', 'plan-me')
+  const attendees = names => names.split(', ').map((name, i) => ({
+    name, email: name.replace(' ', '').toLowerCase() + '@huawei.com',
+    online: i % 6 !== 5, busy: i % 4 === 2
+  }))
+  Object.assign(mail('meeting-notice'), {
+    recipients: attendees('Zhao Bohai, Chen Xiao, Zhang Min, Wang Jiaqing, Li Dong, Wu Panpan, Liu Yuxuan, Lin Xiaoqing, Zhou Zihan, Zhang Zichen, Wang Jingyi, Cheng Xiaoyu, Deng Zhiming, Li Jiayi, Sun Haoran, Xu Wenjing, Chen Yizhou, Gao Ziyang, Zhao Mingyuan, Cao Xiaohan, Lin Zixuan, Zhou Xiaowen, Jiang Yutong, Han Yiming'),
+    cc: attendees('Wang Yaping, Hao Wenjun, Liang Jiaxin, Sun Qingyang, Tang Xiaoyu, Fu Zixuan, Yu Haotian, Ma Yuchen, Yang Shanshan, Guo Wenbo, Luo Siyuan, Liu Xiaofeng, Xie Yutong, Song Zihan, Zheng Minghao, Shen Xiaoyu, Yu Jiaqi, Zhang Haoran, Yan Jiaming, Feng Jiayi, Qian Cheng, Lin Jing, Zhu Yiran, Wei Yiming'),
+    attachmentCount: 12,
+    forwarded: true, highPriority: true, hasAttachment: true,
+    files: [
+      ['年度计划评审议程.pdf', 1.2], ['年度目标分解.xlsx', 0.6],
+      ['一季度复盘.pptx', 3.5], ['签约进度.xlsx', 0.4],
+      ['回款明细.xlsx', 0.3], ['西安客户计划.pptx', 2.6],
+      ['宝鸡客户计划.pptx', 1.8], ['资源申请表.xlsx', 0.2],
+      ['跨部门协作清单.docx', 0.3], ['项目排期.pdf', 0.8],
+      ['风险跟踪表.xlsx', 0.2], ['会议纪要模板.docx', 0.1]
+    ].map(([name, size]) => ({name, size}))
+  })
+  add('meeting-topic', 'weekly-review', '李东', '周一 11:10',
+    '明天周会请确认首批试点部门和账号开通数量。', null)
+  connect('weekly-review', 'meeting-topic')
+  let parent = null
+  for (const entry of history) {
+    Object.assign(entry, { group:'上周', time:entry.stamp.slice(-5), extra:false,
+      conversationId:'result-1', replyTo:parent, quoteId:parent,
+      folder: entry.sender === '我' ? '已发送' : '收件箱' })
+    rows.push(entry)
+    parent = entry.id
+  }
+  mail('quote-final').stamp = '上周四 16:42'
+  connect('result-1', parent)
+  mail('result-1').extra = false
+}
+
+function sameConversation(a, b) {
+  if (!a || !b || a.account !== b.account) return false
+  if (a.id === b.id) return true
+  if (!a.conversationId || a.conversationId !== b.conversationId) return false
+  if ([a,b].some(m => ['草稿箱','发件箱'].includes(m.folder))) return false
+  return ![a,b].some(m => ['已删除','垃圾邮件'].includes(m.folder)) || a.folder === b.folder
+}
+
+function conversationFor(state, mail, sentAt) {
+  if (!mail || !state.threaded) return mail ? [mail] : []
+  return state.rows.filter(m => sameConversation(mail, m))
+    .sort((a,b) => sentAt(b).localeCompare(sentAt(a)))
+}
+
+function collectThreads(state, hits, sentAt) {
+  const groups = []
+  const visited = new Set()
+  for (const hit of hits) {
+    if (visited.has(hit.id)) continue
+    const all = conversationFor(state, hit, sentAt)
+    all.forEach(m => visited.add(m.id))
+    const matches = all.filter(m => hits.includes(m))
+    const restricted = state.searchSession || state.filter !== '全部' ||
+      ['未读邮件','旗标邮件'].includes(state.folder)
+    const lead = restricted ? matches[0] : all.find(m => m.sender !== '我') || all[0]
+    const summary = {
+      ...lead, unread: all.some(m => m.unread),
+      subject: lead.subject.replace(/^(?:(?:回复|re)[:：]\s*)+/i, ''),
+      group: restricted ? lead.group : all[0].group
+    }
+    if (restricted && matches.length < all.length) {
+      summary.preview = matches.length + ' 封匹配 · ' + (lead.preview || lead.body)
+    }
+    groups.push({lead, summary, matches, all})
+  }
+  if (state.searchSession) return groups
+  return groups.sort((a,b) => (state.reverse ? 1 : -1) *
+    sentAt(a.all[0]).localeCompare(sentAt(b.all[0])))
+}
+
+function quotedMessages(state, mail) {
+  const result = []
+  const seen = new Set([mail.id])
+  let cursor = mail
+  while (cursor.quoteId && !seen.has(cursor.quoteId)) {
+    cursor = state.rows.find(m => m.id === cursor.quoteId && m.account === mail.account)
+    if (!cursor) break
+    seen.add(cursor.id)
+    result.push(cursor)
+  }
+  return result
+}
+
+Object.defineProperty(__exports,"prepareConversations",{enumerable:true,get:()=>prepareConversations});
+Object.defineProperty(__exports,"sameConversation",{enumerable:true,get:()=>sameConversation});
+Object.defineProperty(__exports,"conversationFor",{enumerable:true,get:()=>conversationFor});
+Object.defineProperty(__exports,"collectThreads",{enumerable:true,get:()=>collectThreads});
+Object.defineProperty(__exports,"quotedMessages",{enumerable:true,get:()=>quotedMessages});
+},
+72:(__exports,__require)=>{
 
 const data = {
   "inbox": [
@@ -7842,7 +8464,7 @@ const data = {
     },
     {
       "id": "device-progress",
-      "sender": "伙伴运营中心",
+      "sender": "林静",
       "subject": "两项商机报备已通过审核",
       "preview": "本次提交的 3 项报备中，2 项已通过，另有 1 项需要补充客户授权信息。",
       "time": "07:54",
@@ -7850,7 +8472,7 @@ const data = {
     },
     {
       "id": "logistics",
-      "sender": "物流服务中心",
+      "sender": "赵诚",
       "subject": "运输更新｜首批设备已抵达西安",
       "preview": "运单 230132509 已于 17:10 到达西安分拨中心，预计明天上午送至高新园区。",
       "time": "昨天",
@@ -8104,7 +8726,7 @@ const data = {
         },
         {
           "name": "ZhaoYun",
-          "online": false
+          "online": true
         },
         {
           "name": "ChenXiao",
@@ -8112,7 +8734,7 @@ const data = {
         },
         {
           "name": "SunWei",
-          "online": false
+          "busy": true, "online": true
         }
       ],
       "kind": "report",
@@ -8124,8 +8746,6 @@ const data = {
           "宝鸡 · 智慧园区｜完成机房勘察。客户同意分两批进场，首批安装时间待物业确认。",
           "咸阳 · 伙伴培训｜12 家伙伴参加方案演练，收集到 6 条产品建议。"
         ],
-        "note": "下周一 10:00 前，请各区域负责人在项目进度表中补齐预计签约日和下一次客户拜访时间。",
-        "signature": "吴盼盼 · 伙伴与商业销售部",
         "metrics": [
           [
             "本月签约",
@@ -8146,7 +8766,7 @@ const data = {
       "sender": "朱宇成",
       "subject": "今日 14:00｜陕西代表处年度计划评审",
       "date": "今天 09:42",
-      "recipients": "项目组成员",
+      "recipients": "赵博海　陈晓　张敏　王佳青　李东",
       "body": "会议将于本周四 14:00 在 WeMeeting 召开，请提前准备工作计划。",
       "content": {
         "lead": "各位好，下午的评审改为线上举行。请沿用原日历邀请中的 WeMeeting 会议号，预留 45 分钟。",
@@ -8155,16 +8775,14 @@ const data = {
           "14:00　回顾一季度签约和回款进度。",
           "14:10　西安、宝鸡两地负责人分别介绍二季度重点客户。",
           "14:30　确认需要跨部门协调的资源和负责人。"
-        ],
-        "note": "请在 12:00 前更新共享文档中标黄的数字，会上只讨论有分歧的部分。",
-        "signature": "朱宇成 · 陕西代表处"
+        ]
       }
     },
     "forecast": {
       "sender": "吴盼盼",
       "subject": "请在午前确认下周到货批次",
       "date": "今天 09:18",
-      "recipients": "陕西代表处",
+      "recipients": "赵博海　王雅萍　朱宇成",
       "body": "请关注本周重点客户交付预测，及时同步风险与资源需求。",
       "content": {
         "lead": "西安两批设备已出库，宝鸡机房的进场时间仍待物业确认。今天中午锁定下周的运输计划。",
@@ -8173,16 +8791,14 @@ const data = {
           "西安高新园区｜周一上午，首批 24 台，由张敏现场签收。",
           "西安经开园区｜周二下午，第二批 16 台，需提前登记车牌。",
           "宝鸡数据中心｜暂留周三上午的车辆，等进场许可后再发货。"
-        ],
-        "note": "如果收货地址或联系人有变，请回复项目名称、新地址和联系电话。",
-        "signature": "吴盼盼"
+        ]
       }
     },
     "withdraw": {
       "sender": "郝文君",
       "subject": "差旅报销单撤核销失败，请协助核对",
       "date": "今天 08:31",
-      "recipients": "财务协同组",
+      "recipients": "张敏　赵博海",
       "body": "@zhaobohai 当前单据撤核销失败，还请协助定位并反馈处理进展，谢谢。",
       "content": {
         "lead": "博海，你好。昨天退回的差旅单修改了成本中心，重新提交时仍提示原凭证已核销。",
@@ -8190,13 +8806,11 @@ const data = {
         "items": [
           "报销单号｜TR-0416-083，西安至宝鸡客户走访。",
           "最近操作｜今天 08:20 撤回单据，08:28 再次提交。"
-        ],
-        "note": "麻烦核对原凭证是否已解除关联。确认前我会保留当前单据，避免重复报销。",
-        "signature": "郝文君"
+        ]
       }
     },
     "logistics": {
-      "sender": "物流服务中心",
+      "sender": "赵诚",
       "subject": "运输更新｜首批设备已抵达西安",
       "date": "昨天 17:28",
       "recipients": "我",
@@ -8207,9 +8821,7 @@ const data = {
         "items": [
           "送货地点｜园区二号楼一层收货区。",
           "货物明细｜交换机 8 箱，随箱配件 2 箱。"
-        ],
-        "note": "请在签收前检查外包装和封签。如有破损，请拍照并在回单中注明箱号。",
-        "signature": "物流服务中心"
+        ]
       }
     },
     "plan-2026": {
@@ -8224,9 +8836,7 @@ const data = {
         "items": [
           "里程碑｜填写客户可以验收的交付结果和日期。",
           "资源需求｜注明所需人员、投入天数及最晚到位时间。"
-        ],
-        "note": "请于明天 12:00 前完成更新。已确认的年度目标无需重复填写。",
-        "signature": "王雅萍"
+        ]
       }
     },
     "weekly-budget": {
@@ -8241,9 +8851,7 @@ const data = {
         "items": [
           "培训场地费由 3.6 万元调至 2.4 万元。",
           "客户走访费由 2 万元调至 3.2 万元，两项合计保持 5.6 万元。"
-        ],
-        "note": "请在周三下班前回复是否同意。确认后我会更新财务台账。",
-        "signature": "张敏"
+        ]
       }
     },
     "weekly-review": {
@@ -8259,9 +8867,7 @@ const data = {
           "李东｜周三前确认试点名单和部门归属。",
           "陈晓｜周四上午完成账号开通，抽查登录权限。",
           "赵博海｜周五整理首轮反馈，标注影响日常工作的项目。"
-        ],
-        "note": "试点期间如遇登录失败，请记录发生时间和客户端版本，便于定位。",
-        "signature": "陈晓"
+        ]
       }
     },
     "weekly-delivery": {
@@ -8277,9 +8883,7 @@ const data = {
           "13:40　在园区南门集合，凭身份证换取访客证。",
           "14:00　完成网络连通性检查和账号验证。",
           "16:30　与客户核对验收记录，留出半小时处理遗漏项。"
-        ],
-        "note": "请在周三中午前把到场人员名单发给我，我来统一申请门禁。",
-        "signature": "李东"
+        ]
       }
     },
     "lastweek-issues": {
@@ -8294,9 +8898,7 @@ const data = {
         "items": [
           "通讯录同步延迟｜已调整同步间隔，周一由陈晓回访。",
           "会议邀请时区偏差｜已复现跨时区场景，周二由研发提供修复版本。"
-        ],
-        "note": "请在客户确认后登记复测结果和版本号，方便后续查询。",
-        "signature": "王佳青"
+        ]
       }
     },
     "lastweek-training": {
@@ -8312,9 +8914,7 @@ const data = {
           "00:00　首次登录与多设备同步。",
           "08:30　创建团队日历，设置成员可见范围。",
           "21:15　常见权限问题排查与答疑。"
-        ],
-        "note": "在学习中心搜索「团队协作入门」即可找到回放和练习。欢迎回复你希望下次演示的场景。",
-        "signature": "陈晓"
+        ]
       }
     },
     "result-1": {
@@ -8360,9 +8960,7 @@ const data = {
         "items": [
           "请保留整页边缘、合同编号和骑缝章。",
           "核对签署日期后，将签章页并入合同正文最后一页。"
-        ],
-        "note": "请直接回复合并后的 PDF，我会沿用原审批单号继续办理。",
-        "signature": "李东"
+        ]
       }
     },
     "result-3": {
@@ -8404,8 +9002,8 @@ const data = {
     },
     "device-progress": {
       "date": "今天 07:54",
-      "recipients": "渠道运营组",
-      "sender": "伙伴运营中心",
+      "recipients": "赵博海　王佳青　李东",
+      "sender": "林静",
       "subject": "两项商机报备已通过审核",
       "content": {
         "lead": "本次提交的 3 项报备中，2 项已通过，另有 1 项需要补充客户授权信息。",
@@ -8413,9 +9011,7 @@ const data = {
         "items": [
           "西安实验室扩容、咸阳园区改造｜报备已生效，保护期至 7 月 15 日。",
           "宝鸡数据中心｜授权书缺少有效期，请由合作伙伴补齐后重新提交。"
-        ],
-        "note": "补交时请沿用原报备编号，以保留首次提交时间。",
-        "signature": "伙伴运营中心"
+        ]
       }
     }
   }
@@ -8435,7 +9031,7 @@ const coremailMessages = [
     preview: '新指南已上线，补充了通讯录导入和旧邮箱自动转发的操作步骤。'
   },
   {
-    id: 'cm-studio', sender: '南方录音室', email: 'studio@example.org',
+    id: 'cm-studio', sender: '周子涵', email: 'zhouzihan@example.org',
     subject: '播客第三期剪辑完成', date: '本周', time: '11:25',
     stamp: '2026-04-14 11:25',
     preview: '本期访谈时长 28 分钟，开场音乐已换成上次试听的钢琴版本。'
@@ -8455,13 +9051,13 @@ const coremailMessages = [
 Object.defineProperty(__exports,"data",{enumerable:true,get:()=>data});
 Object.defineProperty(__exports,"coremailMessages",{enumerable:true,get:()=>coremailMessages});
 },
-62:(__exports,__require)=>{
+73:(__exports,__require)=>{
 
 const reportArchive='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'
 
 Object.defineProperty(__exports,"reportArchive",{enumerable:true,get:()=>reportArchive});
 },
-63:(__exports,__require)=>{
+74:(__exports,__require)=>{
 
 const searchConfig = {
   fields: ['全部', '发件人', '收件人', '主题', '附件', '正文'],
@@ -8523,20 +9119,20 @@ Object.defineProperty(__exports,"suggestSearch",{enumerable:true,get:()=>suggest
 Object.defineProperty(__exports,"groupSearch",{enumerable:true,get:()=>groupSearch});
 Object.defineProperty(__exports,"summarizeSearch",{enumerable:true,get:()=>summarizeSearch});
 },
-64:(__exports,__require)=>{
-const contactTitle=__require(65)["contactTitle"];
-const directoryOptions=__require(65)["directoryOptions"];
-const directoryClick=__require(65)["directoryClick"];
+75:(__exports,__require)=>{
+const contactTitle=__require(76)["contactTitle"];
+const directoryOptions=__require(76)["directoryOptions"];
+const directoryClick=__require(76)["directoryClick"];
 const component=__require(4)["renderHtmlComponent"];
-const renderPrimaryNavigationSidebar=__require(70)["renderPrimaryNavigationSidebar"];
-const createCalendar=__require(73)["createCalendar"];
-const openSettingsModal=__require(76)["openSettingsModal"];
-const applyRailIcons=__require(57)["applyRailIcons"];
-const COMPOSE_ICON_SVG=__require(57)["COMPOSE_ICON_SVG"];
-const watch=__require(58)["watch"];
-const act=__require(58)["act"];
-const state=__require(58)["state"];
-const accounts=__require(58)["accounts"];
+const renderPrimaryNavigationSidebar=__require(81)["renderPrimaryNavigationSidebar"];
+const createCalendar=__require(84)["createCalendar"];
+const openSettingsModal=__require(87)["openSettingsModal"];
+const applyRailIcons=__require(65)["applyRailIcons"];
+const COMPOSE_ICON_SVG=__require(65)["COMPOSE_ICON_SVG"];
+const watch=__require(66)["watch"];
+const act=__require(66)["act"];
+const state=__require(66)["state"];
+const accounts=__require(66)["accounts"];
 
 
 
@@ -8650,18 +9246,19 @@ function bindNavigation(host) {
 
 Object.defineProperty(__exports,"bindNavigation",{enumerable:true,get:()=>bindNavigation});
 },
-65:(__exports,__require)=>{
-const avatarState=__require(22)["avatarState"];
+76:(__exports,__require)=>{
+const avatarState=__require(24)["avatarState"];
 const render=__require(4)["renderHtmlComponent"];
-const renderIconButtonGroup=__require(66)["renderIconButtonGroup"];
-const readDirectory=__require(67)["readDirectory"];
-const addGroup=__require(67)["addGroup"];
-const addContact=__require(67)["addContact"];
-const deleteContacts=__require(67)["deleteContacts"];
-const act=__require(58)["act"];
-const update=__require(58)["update"];
-const esc=__require(58)["escape"];
-const settingRow=__require(69)["settingRow"];
+const renderIconButtonGroup=__require(77)["renderIconButtonGroup"];
+const readDirectory=__require(78)["readDirectory"];
+const addGroup=__require(78)["addGroup"];
+const addContact=__require(78)["addContact"];
+const deleteContacts=__require(78)["deleteContacts"];
+const act=__require(66)["act"];
+const update=__require(66)["update"];
+const esc=__require(66)["escape"];
+const card=__require(80)["card"];
+const settingRow=__require(80)["settingRow"];
 
 
 
@@ -8877,11 +9474,11 @@ function contactDetail() {
   const subtitle = [current.title, current.department].filter(Boolean).join(' · ')
   const rows = Object.entries(fields).map(([key, label]) =>
     settingRow(label, '', '<span class="contact-value" title="' + esc(current[key]) + '" data-typography-role="body-l">' +
-      esc(current[key] || '—') + '</span>', false))
+      esc(current[key] || '—') + '</span>'))
   return `<div class="contact-profile">${avatarState(current)}
     <div><strong data-typography-role="title-m">${esc(current.name)}</strong>
     <div data-typography-role="body-m">${esc(subtitle)}</div></div></div>
-    <div class="settings-card contact-fields">${rows.join('')}</div>`
+    <div class="contact-fields">${card(...rows)}</div>`
 }
 
 Object.defineProperty(__exports,"directoryOptions",{enumerable:true,get:()=>directoryOptions});
@@ -8891,8 +9488,8 @@ Object.defineProperty(__exports,"renderContacts",{enumerable:true,get:()=>render
 Object.defineProperty(__exports,"contactClick",{enumerable:true,get:()=>contactClick});
 Object.defineProperty(__exports,"contactDetail",{enumerable:true,get:()=>contactDetail});
 },
-66:(__exports,__require)=>{
-const renderButton=__require(15)["renderButton"];
+77:(__exports,__require)=>{
+const renderButton=__require(17)["renderButton"];
 const escapeHtml=__require(9)["escapeHtml"];
 
 
@@ -8947,16 +9544,18 @@ function renderIconButtonGroup({
 Object.defineProperty(__exports,"DEFAULT_ICON_BUTTON_GROUP_ITEMS",{enumerable:true,get:()=>DEFAULT_ICON_BUTTON_GROUP_ITEMS});
 Object.defineProperty(__exports,"renderIconButtonGroup",{enumerable:true,get:()=>renderIconButtonGroup});
 },
-67:(__exports,__require)=>{
+78:(__exports,__require)=>{
 
 
 
-Object.defineProperty(__exports,"readDirectory",{enumerable:true,get:()=>__require(68)["readDirectory"]});
-Object.defineProperty(__exports,"addContact",{enumerable:true,get:()=>__require(68)["addContact"]});
-Object.defineProperty(__exports,"addGroup",{enumerable:true,get:()=>__require(68)["addGroup"]});
-Object.defineProperty(__exports,"deleteContacts",{enumerable:true,get:()=>__require(68)["deleteContacts"]});
+Object.defineProperty(__exports,"recipientPresence",{enumerable:true,get:()=>__require(79)["recipientPresence"]});
+Object.defineProperty(__exports,"displayName",{enumerable:true,get:()=>__require(79)["displayName"]});
+Object.defineProperty(__exports,"readDirectory",{enumerable:true,get:()=>__require(79)["readDirectory"]});
+Object.defineProperty(__exports,"addContact",{enumerable:true,get:()=>__require(79)["addContact"]});
+Object.defineProperty(__exports,"addGroup",{enumerable:true,get:()=>__require(79)["addGroup"]});
+Object.defineProperty(__exports,"deleteContacts",{enumerable:true,get:()=>__require(79)["deleteContacts"]});
 },
-68:(__exports,__require)=>{
+79:(__exports,__require)=>{
 
 const all = '所有联系人'
 const test = '测试联系人'
@@ -9006,45 +9605,76 @@ function deleteContacts(ids) {
   }
 }
 
+const spellings = {
+  周子涵:'Zhou Zihan',
+  吴盼盼:'Wu Panpan', 朱宇成:'Zhu Yucheng', 郝文君:'Hao Wenjun', 王雅萍:'Wang Yaping',
+  张敏:'Zhang Min', 陈晓:'Chen Xiao', 李东:'Li Dong', 王佳青:'Wang Jiaqing',
+  林晓晴:'Lin Xiaoqing', 陈一舟:'Chen Yizhou', 赵博海:'Zhao Bohai', 我:'Zhao Bohai',
+  林静:'Lin Jing', 赵诚:'Zhao Cheng'
+}
+function displayName(value) {
+  return Object.hasOwn(spellings,value) ? spellings[value] : value
+}
+
+const demoPresence = {
+  赵博海:'success', 我:'success', 陈晓:'success', 张敏:'danger', 王雅萍:'danger',
+  朱宇成:'success', 李东:'success', 吴盼盼:'success', 王佳青:'success',
+  林晓晴:'success', 陈一舟:'danger'
+}
+function recipientPresence(person) {
+  if (person.busy) return 'danger'
+  if (person.online !== undefined) return person.online ? 'success' : 'neutral'
+  return Object.hasOwn(demoPresence,person.name) ? demoPresence[person.name] : 'neutral'
+}
+
 Object.defineProperty(__exports,"readDirectory",{enumerable:true,get:()=>readDirectory});
 Object.defineProperty(__exports,"addGroup",{enumerable:true,get:()=>addGroup});
 Object.defineProperty(__exports,"addContact",{enumerable:true,get:()=>addContact});
 Object.defineProperty(__exports,"deleteContacts",{enumerable:true,get:()=>deleteContacts});
+Object.defineProperty(__exports,"displayName",{enumerable:true,get:()=>displayName});
+Object.defineProperty(__exports,"recipientPresence",{enumerable:true,get:()=>recipientPresence});
 },
-69:(__exports,__require)=>{
-const esc=__require(58)["escape"];
+80:(__exports,__require)=>{
+const render=__require(4)["renderHtmlComponent"];
 
 
-function settingRow(title, desc, trailingSlot, interactive = true) {
-  const hasDesc = Boolean(desc)
-  return (
-    `<div class="tui-component tui-item" ${interactive ? 'role="button" tabindex="0"' : ''} data-component="item" data-renderer-key="item" data-logical-component="List Item/White Surface/Default" data-variant="line-${hasDesc ? 2 : 1}" data-state="default" data-framework="html" data-lines="${hasDesc ? 2 : 1}">` +
-    '<span class="tui-item__content" data-slot="content">' +
-    '<span data-slot="title" data-typography-role="body-l">' +
-    esc(title) +
-    '</span>' +
-    (hasDesc
-      ? '<span data-slot="description" data-typography-role="body-m">' + esc(desc) + '</span>'
-      : '') +
-    '</span>' +
-    '<span class="tui-item__trailing" data-slot="trailing">' +
-    trailingSlot +
-    '</span>' +
-    '</div>'
-  )
+function settingRow(title, description, trailingSlot) {
+  return {
+    title,
+    description,
+    leading: '',
+    selected: false,
+    trailingSlot: `<span class="tui-item__trailing" data-slot="trailing">${trailingSlot}</span>`
+  }
+}
+
+function card(...rows) {
+  const template = document.createElement('template')
+  const custom = typeof rows[0] === 'string'
+  template.innerHTML = render('list-card', { items: custom ? [] : rows })
+  const group = template.content.firstElementChild
+  group.classList.add('settings-card')
+  if (custom) group.innerHTML = rows[0]
+  group.setAttribute('role', 'group')
+  for (const row of group.children) {
+    row.setAttribute('role', 'group')
+    row.removeAttribute('tabindex')
+  }
+  return group.outerHTML
 }
 
 Object.defineProperty(__exports,"settingRow",{enumerable:true,get:()=>settingRow});
+Object.defineProperty(__exports,"card",{enumerable:true,get:()=>card});
 },
-70:(__exports,__require)=>{
-const renderButtonComponent=__require(15)["render"];
-const renderSidebarComponent=__require(34)["render"];
-const renderTitlebarComponent=__require(38)["render"];
-const renderCalendarComponent=__require(16)["render"];
-const PRIMARY_NAVIGATION_DEFAULT_ITEMS=__require(29)["PRIMARY_NAVIGATION_DEFAULT_ITEMS"];
-const renderPrimaryNavigationBar=__require(29)["renderPrimaryNavigationBar"];
-const DEFAULT_COLLAPSIBLE_NAV_GROUPS=__require(71)["DEFAULT_COLLAPSIBLE_NAV_GROUPS"];
-const renderCollapsibleNavigationGroup=__require(71)["renderCollapsibleNavigationGroup"];
+81:(__exports,__require)=>{
+const renderButtonComponent=__require(17)["render"];
+const renderSidebarComponent=__require(40)["render"];
+const renderTitlebarComponent=__require(46)["render"];
+const renderCalendarComponent=__require(18)["render"];
+const PRIMARY_NAVIGATION_DEFAULT_ITEMS=__require(35)["PRIMARY_NAVIGATION_DEFAULT_ITEMS"];
+const renderPrimaryNavigationBar=__require(35)["renderPrimaryNavigationBar"];
+const DEFAULT_COLLAPSIBLE_NAV_GROUPS=__require(82)["DEFAULT_COLLAPSIBLE_NAV_GROUPS"];
+const renderCollapsibleNavigationGroup=__require(82)["renderCollapsibleNavigationGroup"];
 
 
 
@@ -9275,13 +9905,13 @@ function createPrimaryNavigationBlockSlots(options = {}) {
 Object.defineProperty(__exports,"renderPrimaryNavigationSidebar",{enumerable:true,get:()=>renderPrimaryNavigationSidebar});
 Object.defineProperty(__exports,"createPrimaryNavigationBlockSlots",{enumerable:true,get:()=>createPrimaryNavigationBlockSlots});
 },
-71:(__exports,__require)=>{
+82:(__exports,__require)=>{
 const escapeHtml=__require(9)["escapeHtml"];
 const disclosureState=__require(6)["disclosureState"];
-const sidebarNavMarkup=__require(34)["sidebarNavMarkup"];
-const avatarState=__require(22)["avatarState"];
-const DEFAULT_CHECKBOX_CARD_ITEMS=__require(72)["DEFAULT_CHECKBOX_CARD_ITEMS"];
-const renderCheckboxCard=__require(72)["renderCheckboxCard"];
+const sidebarNavMarkup=__require(40)["sidebarNavMarkup"];
+const avatarState=__require(24)["avatarState"];
+const DEFAULT_CHECKBOX_CARD_ITEMS=__require(83)["DEFAULT_CHECKBOX_CARD_ITEMS"];
+const renderCheckboxCard=__require(83)["renderCheckboxCard"];
 
 
 
@@ -9438,11 +10068,11 @@ Object.defineProperty(__exports,"DEFAULT_CHECKBOX_NAV_GROUPS",{enumerable:true,g
 Object.defineProperty(__exports,"DEFAULT_COLLAPSIBLE_NAV_GROUPS",{enumerable:true,get:()=>DEFAULT_COLLAPSIBLE_NAV_GROUPS});
 Object.defineProperty(__exports,"renderCollapsibleNavigationGroup",{enumerable:true,get:()=>renderCollapsibleNavigationGroup});
 },
-72:(__exports,__require)=>{
+83:(__exports,__require)=>{
 const icon=__require(7)["icon"];
 const escapeHtml=__require(9)["escapeHtml"];
-const renderCheckboxComponent=__require(18)["render"];
-const renderButtonComponent=__require(15)["render"];
+const renderCheckboxComponent=__require(20)["render"];
+const renderButtonComponent=__require(17)["render"];
 
 
 
@@ -9703,12 +10333,12 @@ Object.defineProperty(__exports,"DEFAULT_SCHEDULE_CARD_ITEMS",{enumerable:true,g
 Object.defineProperty(__exports,"renderScheduleCard",{enumerable:true,get:()=>renderScheduleCard});
 Object.defineProperty(__exports,"renderCard",{enumerable:true,get:()=>renderCard});
 },
-73:(__exports,__require)=>{
+84:(__exports,__require)=>{
 const component=__require(4)["renderHtmlComponent"];
-const renderScheduleCard=__require(72)["renderScheduleCard"];
-const escape=__require(58)["escape"];
-const createCalendarSources=__require(74)["createCalendarSources"];
-const loadSchedules=__require(74)["loadSchedules"];
+const renderScheduleCard=__require(83)["renderScheduleCard"];
+const escape=__require(66)["escape"];
+const createCalendarSources=__require(85)["createCalendarSources"];
+const loadSchedules=__require(85)["loadSchedules"];
 
 
 
@@ -10384,14 +11014,14 @@ function createCalendar(root, pane, redraw) {
 
 Object.defineProperty(__exports,"createCalendar",{enumerable:true,get:()=>createCalendar});
 },
-74:(__exports,__require)=>{
+85:(__exports,__require)=>{
 
 
 
-Object.defineProperty(__exports,"createCalendarSources",{enumerable:true,get:()=>__require(75)["initialCalendars"]});
-Object.defineProperty(__exports,"loadSchedules",{enumerable:true,get:()=>__require(75)["sampleSchedules"]});
+Object.defineProperty(__exports,"createCalendarSources",{enumerable:true,get:()=>__require(86)["initialCalendars"]});
+Object.defineProperty(__exports,"loadSchedules",{enumerable:true,get:()=>__require(86)["sampleSchedules"]});
 },
-75:(__exports,__require)=>{
+86:(__exports,__require)=>{
 
 function initialCalendars() {
   return [
@@ -10445,13 +11075,19 @@ async function sampleSchedules(week, selected) {
 Object.defineProperty(__exports,"initialCalendars",{enumerable:true,get:()=>initialCalendars});
 Object.defineProperty(__exports,"sampleSchedules",{enumerable:true,get:()=>sampleSchedules});
 },
-76:(__exports,__require)=>{
-const settingRow=__require(69)["settingRow"];
+87:(__exports,__require)=>{
+const mountAutoReply=__require(88)["mountAutoReply"];
+const state=__require(66)["state"];
+const toggleConversations=__require(66)["toggleConversations"];
+const card=__require(80)["card"];
+const settingRow=__require(80)["settingRow"];
 const render=__require(4)["renderHtmlComponent"];
-const sidebarNavMarkup=__require(34)["sidebarNavMarkup"];
-const esc=__require(58)["escape"];
-const createSettings=__require(77)["createSettings"];
-const assistantAccounts=__require(77)["assistantAccounts"];
+const sidebarNavMarkup=__require(40)["sidebarNavMarkup"];
+const esc=__require(66)["escape"];
+const createSettings=__require(67)["createSettings"];
+const assistantAccounts=__require(67)["assistantAccounts"];
+
+
 
 
 
@@ -10462,11 +11098,12 @@ const assistantAccounts=__require(77)["assistantAccounts"];
 const { tree, prefs } = createSettings()
 
 function toggleRow(title, desc, key) {
-  return settingRow(
-    title,
-    desc,
-    `<label class="tui-choice tui-switch"><input type="checkbox" role="switch"${prefs[key] ? ' checked' : ''} aria-label="${esc(title)}" data-setting="${key}" /><span class="tui-switch__track" aria-hidden="true"></span></label>`
-  )
+  const template = document.createElement('template')
+  template.innerHTML = render('switch', { checked: Boolean(prefs[key]), label: '', description: '' })
+  const input = template.content.querySelector('input')
+  input.dataset.setting = key
+  input.setAttribute('aria-label', title)
+  return settingRow(title, desc, template.innerHTML)
 }
 
 function infoRow(title, desc, value) {
@@ -10477,12 +11114,25 @@ function infoRow(title, desc, value) {
   )
 }
 
-function card(...rows) {
-  return '<div class="settings-card">' + rows.join('') + '</div>'
+function accountSelector(email) {
+  return render('select', {
+        size: 'standard',
+        surface: 'gray',
+        label: '',
+        showLabel: false,
+        value: email,
+        items: assistantAccounts.map((a) => a.email)
+      })
 }
 
-function detailMarkup(secId, account) {
+function detailMarkup(secId, account, replyAccount) {
   switch (secId) {
+    case 'conversation':
+      prefs.threaded = state.threaded
+      return card(toggleRow('会话模式', '将同一主题的邮件归为一组', 'threaded'))
+    case 'auto-reply':
+      return card(settingRow('电子邮件账号', '', accountSelector(replyAccount))) +
+        '<div id="wm-auto-panel"></div>'
     case 'email-account':
       return card(
         infoRow('当前邮箱账号', '用于收发邮件与同步日历日程', account),
@@ -10540,16 +11190,8 @@ function detailMarkup(secId, account) {
       )
     case 'assistant-digest': {
       const current = assistantAccounts[prefs.assistantAccountIndex] || assistantAccounts[0]
-      const accountSelect = render('select', {
-        size: 'standard',
-        surface: 'gray',
-        label: '',
-        showLabel: false,
-        value: current.email,
-        items: assistantAccounts.map((a) => a.email)
-      })
       return (
-        card(settingRow('电子邮件账号', '', accountSelect)) +
+        card(settingRow('电子邮件账号', '', accountSelector(current.email))) +
         card(
           toggleRow('每日邮件摘要推送', '', 'assistantDigestDaily'),
           toggleRow('仅摘要重要联系人邮件', '', 'assistantDigestImportantOnly')
@@ -10578,7 +11220,7 @@ function detailMarkup(secId, account) {
       )
     case 'inventory':
       return card(
-        infoRow('组件库', '@text-to-ui/components-html', '49 个动态组件'),
+        infoRow('组件库', '@text-to-ui/components-html', '鸿蒙 PC 组件库'),
         infoRow('运行方式', '双击离线 HTML 直接运行', '无需服务器')
       )
     default:
@@ -10590,7 +11232,7 @@ function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
   doc.getElementById('settings-layer')?.closest('[data-overlay-id]')?.remove()
   const template = doc.createElement('template')
   template.innerHTML = render('semi-modal', {
-    id: 'settings-layer',
+    id: 'settings-overlay',
     title: '设置中心',
     size: 'xl',
     mode: 'modal',
@@ -10611,18 +11253,20 @@ function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     showLogo: true,
     showWindowControls: false
   })
-  const t2 = render('titlebar', {
-    layout: 'three-column',
-    segmentRole: 'secondary-pane',
-    size: 'medium',
-    paneTitle: '',
-    showLogo: false,
-    showWindowControls: false
-  })
+  let replyAccount = account
   const draw = () => {
+    dialog.dispatchEvent(new Event('close'))
     const group = tree.find((g) => g.id === prefs.primary) || tree[0]
     const activeItem = group.items.find((it) => it.id === prefs.secondary) || group.items[0]
     prefs.secondary = activeItem.id
+    const t2 = render('titlebar', {
+      layout: 'three-column',
+      segmentRole: 'secondary-pane',
+      size: 'medium',
+      paneTitle: group.label,
+      showLogo: false,
+      showWindowControls: false
+    })
     const t3Dynamic = render('titlebar', {
       layout: 'two-column',
       segmentRole: 'final-pane',
@@ -10675,19 +11319,20 @@ function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     <aside class="settings-col settings-col--primary" data-settings-primary>${primaryNav}</aside>
     <aside class="settings-col settings-col--secondary" data-settings-secondary>${assistantPicker}${secondaryNav}</aside>
     <section class="settings-col settings-col--detail">
-     ${detailMarkup(activeItem.id, account)}
+     ${detailMarkup(activeItem.id, account, replyAccount)}
     </section>
    </div>
   </div>`
+    if (activeItem.id === 'auto-reply') {
+      mountAutoReply(dialog.querySelector('#wm-auto-panel'), dialog, replyAccount)
+    }
     dialog.querySelectorAll('.settings-tb-col--1 [data-slot="logo"]').forEach((el) => {
       el.remove()
-    })
-    dialog.querySelectorAll('.settings-tb-col--2 [data-slot="secondary-pane-title"]').forEach((el) => {
-      el.textContent = ''
     })
   }
   const close = () => {
     doc.removeEventListener('keydown', onKey)
+    dialog.dispatchEvent(new Event('close'))
     layer.remove()
   }
   const onKey = (e) => {
@@ -10702,6 +11347,18 @@ function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     ) {
       close()
       return
+    }
+    const picker = dialog.querySelector('.settings-card .tui-select')
+    if (picker) {
+      const trigger = picker.querySelector('.tui-select__trigger')
+      const menu = picker.querySelector('.tui-select__menu')
+      const toggle = trigger.contains(e.target)
+      menu.hidden = !(toggle && menu.hidden)
+      trigger.setAttribute('aria-expanded', String(!menu.hidden))
+      if (toggle) {
+        e.stopPropagation()
+        return
+      }
     }
     const assistantToggle = e.target.closest('[data-assistant-toggle]')
     if (assistantToggle) {
@@ -10729,7 +11386,8 @@ function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
       const val = digestOption.textContent.trim()
       const idx = assistantAccounts.findIndex((a) => a.email === val)
       if (idx >= 0) {
-        prefs.assistantAccountIndex = idx
+        if (prefs.secondary === 'auto-reply') replyAccount = val
+        else prefs.assistantAccountIndex = idx
         setTimeout(draw, 0)
       }
       return
@@ -10741,7 +11399,7 @@ function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
       )
       if (tree[idx]) {
         prefs.primary = tree[idx].id
-        prefs.secondary = tree[idx].items[0].id
+        prefs.secondary = prefs.primary === 'mail' ? 'conversation' : tree[idx].items[0].id
         draw()
       }
       return
@@ -10767,6 +11425,7 @@ function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
     }
     const input = e.target.closest('input[data-setting]')
     if (input) prefs[input.dataset.setting] = Boolean(input.checked)
+    if (input?.dataset.setting === 'threaded') toggleConversations(input.checked)
   })
   doc.addEventListener('keydown', onKey)
   draw()
@@ -10775,136 +11434,251 @@ function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
 
 Object.defineProperty(__exports,"openSettingsModal",{enumerable:true,get:()=>openSettingsModal});
 },
-77:(__exports,__require)=>{
-const settingsTree=__require(78)["settingsTree"];
-const defaultPreferences=__require(78)["defaultPreferences"];
-const assistantAccounts=__require(78)["assistantAccounts"];
+88:(__exports,__require)=>{
+const render=__require(4)["renderHtmlComponent"];
+const readPreferences=__require(67)["readPreferences"];
+const savePreferences=__require(67)["savePreferences"];
+const card=__require(80)["card"];
+const settingRow=__require(80)["settingRow"];
 
 
 
 
-function createSettings() {
-  return { tree: settingsTree, prefs: { ...defaultPreferences } }
+const localDate = d => [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'),
+  String(d.getDate()).padStart(2,'0')].join('-')
+const mailButton = options => render('button', options)
+function projected(markup) {
+  const template = document.createElement('template')
+  template.innerHTML = markup
+  return template.content.firstElementChild
+}
+function node(tag, className) {
+  const el = document.createElement(tag)
+  el.className = className
+  return el
 }
 
-Object.defineProperty(__exports,"assistantAccounts",{enumerable:true,get:()=>assistantAccounts});
-Object.defineProperty(__exports,"createSettings",{enumerable:true,get:()=>createSettings});
-},
-78:(__exports,__require)=>{
+function mountAutoReply(panel, dialog, account) {
+ const doc = document
+ const $ = id => panel.querySelector('#' + id)
+ const owner = readPreferences(account)
+ const save = () => {
+   savePreferences(account, {autoReply: owner.autoReply})
+   doc.dispatchEvent(new CustomEvent('coremail:auto-reply', {detail: account}))
+ }
+ const now=new Date()
+ const stamp=d=>localDate(d)+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')
+ const values=()=>owner.autoReply||{enabled:false,start:stamp(now),end:'',message:'您好，已收到您的邮件。目前休假中，假期结束后会尽快答复您。',contacts:false}
 
-const settingsTree = [
-  {
-    id: 'account',
-    label: '账号',
-    icon: 'navigation/contacts',
-    items: [
-      { id: 'email-account', label: '电子邮件账号', desc: '管理已绑定邮箱账号与发件人信息' },
-      { id: 'signature', label: '签名档', desc: '设置默认邮件签名与新建/回复附加策略' },
-      { id: 'archive', label: '归档', desc: '配置本地归档目录与归档保留周期' },
-      { id: 'auto-archive', label: '自动归档', desc: '按时间与文件夹规则自动整理历史邮件' }
-    ]
-  },
-  {
-    id: 'general',
-    label: '常规',
-    icon: 'action/settings',
-    items: [
-      { id: 'notify', label: '通知', desc: '新邮件桌面提醒、声音与免打扰时段' },
-      { id: 'rtf', label: 'RTF配置', desc: '富文本粘贴清理与默认编码格式偏好' }
-    ]
-  },
-  {
-    id: 'mail',
-    label: '邮件',
-    icon: 'primary-level/mail',
-    items: [
-      { id: 'send-receive', label: '收发邮件设置', desc: '同步频率、自动标为已读与正文摘要预览' },
-      { id: 'rules', label: '来信分类', desc: '管理自动归类、标记与移动规则' },
-      { id: 'font', label: '默认写信字体与格式', desc: '新建邮件时默认使用的字体、字号与段落样式' }
-    ]
-  },
-  {
-    id: 'assistant',
-    label: '邮件小助手',
-    icon: 'action/mark-important',
-    items: [
-      { id: 'assistant-account', label: '账号信息', desc: '查看邮件小助手关联账号与服务状态' },
-      { id: 'assistant-archive', label: '邮件存档', desc: '配置小助手自动存档目录与同步范围' },
-      { id: 'assistant-digest', label: '邮件摘要', desc: '设置智能邮件摘要与每日汇总提醒' },
-      { id: 'assistant-rules', label: '规则', desc: '管理小助手自动化分拣与提醒规则' }
-    ]
-  },
-  {
-    id: 'help',
-    label: '帮助反馈',
-    icon: 'navigation/recent',
-    items: [
-      { id: 'client-account', label: '客户端账号', desc: '查看客户端设备标识、反馈提交账号与日志状态' }
-    ]
-  },
-  {
-    id: 'about',
-    label: '关于',
-    icon: 'object/file',
-    items: [
-      { id: 'release-notes', label: '版本说明', desc: '当前客户端版本号与近期功能更新记录' },
-      { id: 'privacy', label: '隐私协议', desc: '数据处理原则与本地离线演示说明' },
-      { id: 'inventory', label: '信息清单', desc: '第三方组件与运行环境信息清单' }
-    ]
+ const choice = label => render('checkbox', {label, checked:false, description:''})
+ const switchCard = projected(card(settingRow('自动回复','收到来信，系统将自动回复你设置的内容',
+   render('switch',{label:'',checked:false,description:''}))))
+ panel.append(switchCard)
+ const toggle=switchCard.querySelector('[role="switch"]')
+ toggle.setAttribute('aria-label','自动回复')
+ for(const s of toggle.closest('label').querySelectorAll('[data-slot="label"],[data-slot="description"]'))s.textContent=''
+ const body=node('div','wm-auto')
+ const formats=[['bold','B','加粗'],['italic','I','斜体'],['underline','U','下划线'],['insertUnorderedList','• ≡','项目符号'],['removeFormat','清除格式','清除格式']]
+ body.innerHTML=`<h3 class="ar-heading">选择回复时间</h3>${card(`<div class="wm-ar-block">
+ <div class="wm-times" id="ar-times"><div class="ar-pair" id="ar-start"><span>开始时间</span></div><div class="ar-pair" id="ar-end"><span>结束时间</span></div></div></div>`)}
+ <h3 class="ar-heading">自动回复内容</h3>${card(`<div class="wm-ar-block" id="ar-message">
+ <div class="wm-rich"><div class="wm-format" role="group" aria-label="文字格式">${formats.map(([cmd,label])=>'<span id="ar-'+cmd+'">'+mailButton({variant:'ghost',size:'small',mode:'text',label})+'</span>').join('')}</div>
+ <div id="ar-text" data-typography-role="body-m" role="textbox" aria-multiline="true" aria-label="自动回复内容" contenteditable="true" data-placeholder="请输入自动回复内容"></div></div></div>`)}
+ ${card(`<div class="wm-ar-block" id="ar-contacts">${choice('仅回复通讯录联系人邮件')}</div>`)}
+ <div class="wm-auto-feedback" role="status" id="ar-note" data-typography-role="body-m"></div>
+ <div class="wm-end"><span id="ar-save">${mailButton({variant:'primary',size:'standard',label:'保存'})}</span><span id="ar-reset">${mailButton({variant:'ghost',size:'standard',label:'取消'})}</span></div>`
+ panel.append(body)
+ const contacts=$('ar-contacts').querySelector('input')
+
+ const start=$('ar-start'),end=$('ar-end'),message=$('ar-text'),note=$('ar-note')
+
+ const pickerTemplates = [render('date-picker'), render('time-picker')]
+ const pad=n=>String(n).padStart(2,'0')
+ for(const row of [start,end]){
+  const vals=['',''],buttons=[]
+  const title=row.firstElementChild.textContent
+  function refresh(){
+   const [day,time]=vals
+   buttons[0].querySelector('[data-slot=value]').textContent=day||'选择日期'
+   buttons[1].querySelector('[data-slot=value]').textContent=time||'选择时间'
+   buttons.forEach((btn,i)=>btn.setAttribute('aria-label',title+(i?'时分':'日期')+' '+btn.textContent))
   }
-]
+  Object.defineProperty(row,'value',{get:()=>vals.every(Boolean)?vals.join('T'):'',set:v=>{[vals[0],vals[1]]=(v||'T').split('T');refresh()}})
+  Object.defineProperty(row,'partial',{get:()=>vals.some(Boolean)&&!vals.every(Boolean)})
+  row.focus=()=>buttons[vals[0]&&!vals[1]?1:0].focus()
+  pickerTemplates.forEach((markup,i)=>{
+   const picker=projected(markup),btn=picker.querySelector('button'),panel=picker.querySelector('.tui-picker__panel')
+   row.append(picker);buttons.push(btn)
+   btn.onclick=e=>{
+    e.stopPropagation()
+    if(btn.getAttribute('aria-expanded')==='true'){btn._dismiss();return}
+    const pop=panel.cloneNode(true),ctl=new AbortController(),opts={signal:ctl.signal}
+    pop.hidden=false;pop.classList.add('ar-popup');pop.setAttribute('aria-label',title+(i?'时分':'日期'));doc.body.append(pop)
+    btn.setAttribute('aria-expanded','true')
+    function close(){ctl.abort();pop.remove();btn.setAttribute('aria-expanded','false')}
+    btn._dismiss=close
+    pop.onclick=e=>e.stopPropagation()
+    function commit(v){vals[i]=v;refresh();dirty();close();btn.focus()}
+    doc.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)&&!btn.contains(e.target))close()},{...opts,capture:true})
+    doc.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();btn.focus()}},{...opts,capture:true})
+    dialog.addEventListener('close',close,opts)
+    window.addEventListener('resize',close,opts)
+    row.closest('.settings-col--detail').addEventListener('scroll',close,opts)
+    pop.querySelector('[data-action=clear]').onclick=()=>commit('')
+    if(!i){
+     const cursor=vals[0]?new Date(vals[0]+'T12:00'):new Date()
+     cursor.setDate(1)
+     function draw(delta){
+      cursor.setMonth(cursor.getMonth()+delta)
+      const y=cursor.getFullYear(),m=cursor.getMonth(),days=pop.querySelector('.tui-calendar__days')
+      pop.querySelector('strong').textContent=y+'年'+pad(m+1)+'月'
+      days.replaceChildren()
+      for(let j=0;j<42;j++){
+       const day=new Date(y,m,j+1-((cursor.getDay()+6)%7)),v=localDate(day),button=node('button',v===vals[0]?'is-selected':'')
+       button.type='button';button.textContent=day.getDate();button.setAttribute('aria-label',v);button.dataset.date=v
+       if(day.getMonth()!==m)button.style.opacity='.45'
+       button.onclick=()=>commit(v);days.append(button)
+      }
+     }
+     pop.querySelector('.tui-calendar__prev').onclick=()=>draw(-1)
+     pop.querySelector('.tui-calendar__next').onclick=()=>draw(1)
+     pop.querySelector('[data-action=today]').onclick=()=>commit(localDate(new Date()))
+     draw(0)
+    }else{
+     const t=(vals[1]||'00:00').split(':')
+     pop.querySelectorAll('.tui-picker__columns>div').forEach((col,k)=>{
+      const items=[...col.querySelectorAll('button')],key=k?'timeMinute':'timeHour'
+      function paint(){
+       const limit=k?60:24
+       items.forEach((item,j)=>{
+        const v=pad((Number(t[k])+j-1+limit)%limit)
+        item.textContent=item.dataset[key]=v
+        item.classList.toggle('is-selected', j===1)
+        item.setAttribute('aria-pressed',String(j===1))
+       })
+      }
+      function move(delta){
+       t[k]=pad((Number(t[k])+delta+(k?60:24))%(k?60:24))
+       paint()
+      }
+      items.forEach(item=>item.onclick=()=>{t[k]=item.dataset[key];paint();items[1].focus({preventScroll:true})})
+      col.onkeydown=e=>{
+       if(['ArrowUp','ArrowDown','PageUp','PageDown'].includes(e.key)){
+        e.preventDefault();move((e.key.endsWith('Up')?-1:1)*(e.key.startsWith('Page')?5:1))
+       }
+      }
+      let last=-Infinity
+      col.addEventListener('wheel',e=>{
+       e.preventDefault()
+       if(e.deltaY&&e.timeStamp-last>75){move(Math.sign(e.deltaY));last=e.timeStamp}
+      },{passive:false})
+      paint()
+     })
+     pop.querySelector('[data-action=confirm]').onclick=()=>commit(t.join(':'))
+    }
+    const r=btn.getBoundingClientRect(),h=pop.offsetHeight
+    pop.style.left=Math.max(8,Math.min(i?r.right-pop.offsetWidth:r.left,innerWidth-pop.offsetWidth-8))+'px'
+    pop.style.top=Math.max(8,Math.min(innerHeight-h-8,r.bottom+h+12<innerHeight?r.bottom+4:r.top>h+12?r.top-h-4:r.bottom+4))+'px'
+    ;(pop.querySelector('.is-selected')||pop.querySelector('[data-date], [data-time-hour]'))?.focus({preventScroll:true})
+   }
+  })
+ }
+ end.insertAdjacentHTML('beforeend','<div id="ar-end-help" data-typography-role="body-m">不填结束时间，将持续回复，直到手动关闭。</div>')
+ end.querySelectorAll('.tui-picker__trigger').forEach(button=>button.setAttribute('aria-describedby','ar-end-help'))
+ const clean = html => {
+   const fragment = doc.createElement('template')
+   fragment.innerHTML = html
+   for (const el of fragment.content.querySelectorAll('*')) {
+     if (!/^(B|STRONG|I|EM|U|BR|DIV|P|LI|OL|UL)$/.test(el.tagName)) el.replaceWith(...el.childNodes)
+     else for (const attr of [...el.attributes]) el.removeAttribute(attr.name)
+   }
+   return fragment.innerHTML
+ }
+ for(const [cmd,label,title] of formats){
+  const button=$('ar-'+cmd).querySelector('button')
+  button.title=title;button.setAttribute('aria-label',title)
+  button.onmousedown=e=>e.preventDefault()
+  button.onclick=e=>{e.preventDefault();message.focus();doc.execCommand(cmd,false,null);dirty()}
+ }
+ message.onpaste=e=>{e.preventDefault();doc.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
+ message.ondrop=e=>e.preventDefault()
+ function status(text,error=false){
+  note.textContent=text;note.classList.toggle('wm-error',error)
+ }
+ function sync(){
+  contacts.closest("label").dataset.state=contacts.checked?"selected":"default"
+  toggle.closest('label').dataset.state=toggle.checked?'selected':'default'
+  body.hidden=!toggle.checked
 
-const defaultPreferences = {
-  primary: 'account',
-  secondary: 'email-account',
-  autoMarkRead: true,
-  showPreview: true,
-  autoSaveDraft: true,
-  desktopNotify: true,
-  autoArchive: false,
-  rtfCleanPaste: true,
-  signature: '鸿蒙电脑办公',
-  defaultFont: 'HarmonyOS Sans',
-  defaultSize: '16px',
-  assistantAccountIndex: 0,
-  assistantAutoArchive: true,
-  assistantDigestDaily: true,
-  assistantDigestImportantOnly: false,
-  assistantRuleVip: true,
-  assistantRuleMeeting: true
+ }
+ function restore(){
+  const v=values()
+  toggle.checked=v.enabled;contacts.checked=v.contacts
+  start.value=v.start;end.value=v.scheduled===false?'':v.end;if(v.rich)message.innerHTML=clean(v.rich)
+  else message.textContent=v.message
+  sync()
+  status('')
+ }
+ function dirty(){sync();status('')}
+ toggle.onchange=()=>{
+  if(toggle.checked)return dirty()
+  owner.autoReply={...values(),enabled:false}
+  save();restore()
+ }
+ contacts.onchange=start.oninput=end.oninput=dirty
+ message.oninput=()=>{if(!message.textContent.trim())message.replaceChildren();dirty()}
+ $('ar-reset').querySelector('button').onclick=restore
+ $('ar-save').querySelector('button').onclick=()=>{
+  function invalid(input,text){status(text,true);input.focus()}
+  if(toggle.checked){
+   if(!start.value)return invalid(start,'请选择开始时间')
+   if(end.partial)return invalid(end,'请完整选择结束日期和时间，或将两项都留空')
+   if(end.value && Date.parse(end.value)<=Date.parse(start.value))return invalid(end,'结束时间须晚于开始时间')
+   if(end.value && Date.parse(end.value)<=Date.now())return invalid(end,'结束时间须晚于当前时间')
+  }
+  const plain=(message.innerText||message.textContent||'').trim()
+  if(toggle.checked&&!plain)return invalid(message,'请填写自动回复内容')
+  owner.autoReply={enabled:toggle.checked,contacts:contacts.checked,start:start.value,end:end.value,message:plain,rich:clean(message.innerHTML)}
+  save()
+  restore()
+ }
+ restore()
 }
 
-const assistantAccounts = [
-  { employeeId: '00824519', email: 'zhaobohai@huawei.com' },
-  { employeeId: '00918234', email: 'zhaobohai@coremail.cn' }
-]
-
-Object.defineProperty(__exports,"settingsTree",{enumerable:true,get:()=>settingsTree});
-Object.defineProperty(__exports,"defaultPreferences",{enumerable:true,get:()=>defaultPreferences});
-Object.defineProperty(__exports,"assistantAccounts",{enumerable:true,get:()=>assistantAccounts});
+Object.defineProperty(__exports,"mountAutoReply",{enumerable:true,get:()=>mountAutoReply});
 },
-79:(__exports,__require)=>{
-const renderContacts=__require(65)["renderContacts"];
-const contactClick=__require(65)["contactClick"];
-const isSearching=__require(59)["isSearching"];
-const groupMessages=__require(59)["groupMessages"];
-const messageCounts=__require(59)["messageCounts"];
-const togglePanel=__require(80)["togglePanel"];
-const renderIconButtonGroup=__require(66)["renderIconButtonGroup"];
-const bindSearch=__require(81)["bindSearch"];
-const renderGroupedMailList=__require(86)["renderGroupedMailList"];
-const FLAG_FILL_ICON_SVG=__require(57)["FLAG_FILL_ICON_SVG"];
-const getSortIconSvg=__require(57)["getSortIconSvg"];
-const bindPatternPaneResizers=__require(54)["bindPatternPaneResizers"];
+89:(__exports,__require)=>{
+const LOCK_ICON_SVG=__require(65)["LOCK_ICON_SVG"];
+const readPreferences=__require(67)["readPreferences"];
+const savePreferences=__require(67)["savePreferences"];
+const decorateGroups=__require(90)["decorateGroups"];
+const selectFromList=__require(90)["selectFromList"];
+const listLeads=__require(90)["listLeads"];
+const renderContacts=__require(76)["renderContacts"];
+const contactClick=__require(76)["contactClick"];
+const isSearching=__require(69)["isSearching"];
+const groupMessages=__require(69)["groupMessages"];
+const messageCounts=__require(69)["messageCounts"];
+const togglePanel=__require(91)["togglePanel"];
+const renderIconButtonGroup=__require(77)["renderIconButtonGroup"];
+const bindSearch=__require(92)["bindSearch"];
+const renderGroupedMailList=__require(97)["renderGroupedMailList"];
+const FLAG_FILL_ICON_SVG=__require(65)["FLAG_FILL_ICON_SVG"];
+const getSortIconSvg=__require(65)["getSortIconSvg"];
+const bindPatternPaneResizers=__require(62)["bindPatternPaneResizers"];
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const filters=__require(58)["filters"];
-const watch=__require(58)["watch"];
-const update=__require(58)["update"];
-const choose=__require(58)["choose"];
-const state=__require(58)["state"];
-const visible=__require(58)["visible"];
-const selectable=__require(58)["selectable"];
-const escape=__require(58)["escape"];
+const filters=__require(66)["filters"];
+const watch=__require(66)["watch"];
+const update=__require(66)["update"];
+const choose=__require(66)["choose"];
+const state=__require(66)["state"];
+const visible=__require(66)["visible"];
+const grouped=__require(66)["grouped"];
+const selectable=__require(66)["selectable"];
+const escape=__require(66)["escape"];
+
+
+
 
 
 
@@ -10956,12 +11730,77 @@ function mount(host, { renderComponent }) {
       renderStatus(visible())
     }, 70)
   }
+  let replyTimer
+  function syncReplyNotice(event) {
+    const account = state.account
+    if (event && event.detail !== account) return
+    clearTimeout(replyTimer)
+    host.querySelector('.mail-reply-notice')?.remove()
+    const heading = host.querySelector('.mail-scroll .mail-line')
+    const reply = readPreferences(account).autoReply
+    if (!heading || !reply?.enabled) return
+
+    const now = Date.now()
+    const end = reply.scheduled === false ? NaN : Date.parse(reply.end)
+    if (end <= now) {
+      savePreferences(account, {autoReply: {...reply, enabled: false}})
+      return
+    }
+    const start = Date.parse(reply.start)
+    const pending = start > now
+    const next = pending ? start : end
+    if (next > now) {
+      replyTimer = setTimeout(syncReplyNotice, Math.min(next - now, 2147483647))
+    }
+    const template = doc.createElement('template')
+    template.innerHTML = renderHtmlComponent('alert', {
+      title: '关闭',
+      detail: pending ? '自动回复已定时' : '自动回复已开启'
+    })
+    const notice = template.content.firstElementChild
+    notice.classList.add('mail-reply-notice')
+    notice.querySelector('[data-slot="close"]')?.remove()
+    const action = notice.querySelector('[data-slot="action"]')
+    action.title = '关闭自动回复'
+    action.addEventListener('click', e => {
+      e.stopPropagation()
+      const prefs = readPreferences(account)
+      savePreferences(account, {autoReply: {...prefs.autoReply, enabled: false}})
+      syncReplyNotice()
+    })
+    heading.after(notice)
+  }
+  doc.addEventListener('coremail:auto-reply', syncReplyNotice)
+
+  const root = host.closest("#app")
+  const hideModes = () => root.removeAttribute('data-mail-modes')
+  function revealModes(e) {
+    const nearCorner = e.clientX >= doc.documentElement.clientWidth - 196 && e.clientY >= doc.documentElement.clientHeight - 116
+    root.toggleAttribute('data-mail-modes', nearCorner)
+  }
+  doc.addEventListener('pointermove', revealModes, true)
+  root.addEventListener('pointerleave', hideModes)
+  window.addEventListener('blur', hideModes)
+  let countByTime = false
+  function placeCounts() {
+    for (const badge of host.querySelectorAll('.thread-count')) {
+      const card = badge.closest('[data-message-id]')
+      const slot = countByTime ? card.querySelector('.tui-block-mail-card__subject-row') : card
+      badge.setAttribute('aria-label', countByTime ? badge.dataset.countLabel || badge.getAttribute('aria-label') : badge.querySelector('.thread-detail-link').textContent)
+      if (badge.parentElement !== slot) slot.append(badge)
+    }
+    const label = host.querySelector('.mail-count-mode [data-slot="label"]')
+    if (label) label.textContent = countByTime ? '会话入口 · 时间右侧' : '会话入口 · 摘要下方'
+  }
+  let conversations = []
   const stop = watch((s) => {
     search.sync()
     if (s.folder === '联系人') return renderContacts(host)
     const rows = visible(),
       multi = s.multi
-    const groups = groupMessages(rows, s.query).map((group) => ({
+    conversations = grouped(rows)
+    const leads = listLeads(conversations)
+    const groups = groupMessages(leads, s.query).map((group) => ({
       ...group,
       filled: true,
       expanded: !closed.has('grouped-mail-' + group.id)
@@ -11001,7 +11840,7 @@ function mount(host, { renderComponent }) {
       renderHtmlComponent('dropdown-menu', { panelOnly: true, items: filters, selectedValue: s.filter }) +
       '</div>'
     if (s.reverse) groups.reverse()
-    const html = s.searchSession ? search.results(rows, {
+    const html = s.searchSession ? search.results(leads, {
       actions, filter: filterMenu, count: multi ? all + '<strong data-typography-role="title-s">已选择 ' + count + ' 封</strong>' : ''
     }, closed) : '<div class="mail-line"><div class="mail-heading">' + all +
       '<strong data-typography-role="title-s">' + title + '</strong></div>' + actions + filterMenu + '</div>' +
@@ -11013,12 +11852,20 @@ function mount(host, { renderComponent }) {
       '<div class="mail-scroll">' +
       html +
       '</div><footer class="mail-status" role="status" data-typography-role="body-m"></footer>'
+    syncReplyNotice()
+    decorateGroups(host, conversations)
+    if (host.querySelector('.thread-count')) {
+      host.insertAdjacentHTML('beforeend', '<span class="mail-count-mode">' +
+        renderHtmlComponent('button', {variant:'ghost',size:'small',mode:'text',label:'数字标签'}) + '</span>')
+      placeCounts()
+    }
     host.querySelector('.mail-scroll').scrollTop = scrollTop
     const tabs = host.querySelector('[role="tablist"]')
     if (tabs) tabs.scrollLeft = tabScroll
     renderStatus(rows)
     const sortSvg = host.querySelector('[data-action="sort"] svg')
     if (sortSvg) sortSvg.outerHTML = getSortIconSvg(Boolean(s.reverse))
+    host.querySelectorAll('.tui-block-mail-card__status-icon[aria-label="加密邮件"]').forEach(el => { el.innerHTML = LOCK_ICON_SVG })
     host.querySelectorAll('.tui-block-mail-card__status-icon.is-important svg').forEach((svg) => {
       svg.outerHTML = FLAG_FILL_ICON_SVG
     })
@@ -11037,6 +11884,11 @@ function mount(host, { renderComponent }) {
     filter.setAttribute('aria-expanded', 'false')
   })
   function click(e) {
+    if (e.target.closest('.mail-count-mode')) {
+      countByTime = !countByTime
+      placeCounts()
+      return
+    }
     if (state.folder === '联系人') return contactClick(e)
     search.click(e, closed)
     const disclosure = e.target.closest('[aria-controls][data-component="accordion"]')
@@ -11054,21 +11906,8 @@ function mount(host, { renderComponent }) {
     if (e.target.closest('label') && !e.target.matches('input')) return
     const id = e.target.closest('[data-message-id]')?.dataset.messageId
     if (id) {
-      if (state.multi) {
-        const set = new Set(state.checked)
-        if (set.has(id)) set.delete(id)
-        else set.add(id)
-        update({ checked: set })
-      } else {
-        const m = selectable().find((m) => m.id === id)
-        if (!m) return
-        if (m.folder === '草稿箱') {
-          update({ id, editor: m.draft })
-          return
-        }
-        m.unread = false
-        choose({ id, threadOpen: false })
-      }
+      selectFromList(host, e.target, id, conversations)
+      return
     }
     const action = e.target.closest('.mail-line [data-action]')?.dataset.action
     if (action === 'refresh') refresh()
@@ -11081,7 +11920,7 @@ function mount(host, { renderComponent }) {
     const option = e.target.closest('.filter-panel [role="menuitem"]')
     if (option)
       choose({ filter: option.textContent.trim(), checked: new Set(), advancedFilter: isSearching(state) && option.textContent.trim() !== '全部' })
-    if (action === 'multi') update({ multi: !state.multi, checked: new Set() })
+    if (action === 'multi') update({ multi: !state.multi, expandedThread:null, checked: new Set() })
   }
   function dismiss(e) {
     if (
@@ -11106,6 +11945,12 @@ function mount(host, { renderComponent }) {
     }
   }
   return () => {
+    clearTimeout(replyTimer)
+    doc.removeEventListener('coremail:auto-reply', syncReplyNotice)
+    doc.removeEventListener('pointermove', revealModes, true)
+    root.removeEventListener('pointerleave', hideModes)
+    window.removeEventListener('blur', hideModes)
+    hideModes()
     clearInterval(refreshTimer)
     doc.removeEventListener('pointerdown', dismiss, true)
     doc.removeEventListener('keydown', dismiss)
@@ -11117,7 +11962,147 @@ function mount(host, { renderComponent }) {
 
 Object.defineProperty(__exports,"mount",{enumerable:true,get:()=>mount});
 },
-80:(__exports,__require)=>{
+90:(__exports,__require)=>{
+const render=__require(4)["renderHtmlComponent"];
+const icon=__require(7)["icon"];
+const renderCard=__require(83)["renderCard"];
+const choose=__require(66)["choose"];
+const state=__require(66)["state"];
+const update=__require(66)["update"];
+
+
+
+
+
+function listLeads(groups) {
+  return groups.map(({lead, summary}) =>
+    state.expandedThread === lead.id && !state.multi ? lead : summary)
+}
+
+function renderCardDetails(host, groups) {
+  const messages = new Map(groups.flatMap(group => group.all.map(m => [m.id,m])))
+  for (const card of host.querySelectorAll('[data-message-id]')) {
+    const mail = messages.get(card.dataset.messageId)
+    if (mail?.sender === '我') {
+      card.querySelector('.tui-block-mail-card__sender').textContent = '赵博海'
+    }
+    const flag = card.querySelector('.is-important')
+    if (flag) {
+      flag.title = '旗标'
+      flag.setAttribute('aria-label','旗标')
+    }
+    if (!mail?.highPriority) continue
+    const top = card.querySelector('.tui-block-mail-card__top')
+    let icons = top.querySelector('.tui-block-mail-card__status-icons')
+    if (!icons) {
+      icons = document.createElement('span')
+      icons.className = 'tui-block-mail-card__status-icons'
+      top.insertBefore(icons,top.querySelector('.thread-count'))
+    }
+    const priority = document.createElement('span')
+    priority.className = 'tui-block-mail-card__status-icon'
+    priority.title = '重要'
+    priority.setAttribute('aria-label','重要')
+    priority.innerHTML = icon('status/error','',{size:16})
+    icons.insertBefore(priority,flag)
+  }
+}
+
+function decorateGroups(host, groups) {
+  const byId = new Map(groups.map(group => [group.lead.id,group]))
+  for (const card of host.querySelectorAll('[data-message-id]')) {
+    const group = byId.get(card.dataset.messageId)
+    if (!group || group.all.length < 2) continue
+    const {lead, matches, all} = group
+    const open = !state.multi && state.expandedThread === lead.id
+    if (state.multi) {
+      const input = card.querySelector('input')
+      const count = matches.filter(m => state.checked.has(m.id)).length
+      input.checked = count === matches.length
+      input.indeterminate = count > 0 && !input.checked
+      continue
+    }
+    const count = document.createElement('button')
+    count.className = 'thread-count'
+    count.dataset.expand = lead.id
+    count.setAttribute('aria-label', (open ? '收起' : '展开') + '会话中的 ' + all.length + ' 封邮件')
+    count.setAttribute('aria-expanded', String(open))
+    count.innerHTML = render('badge',{label:String(all.length),tone:'info'})
+    count.firstElementChild.insertAdjacentHTML('beforeend',
+      icon(open ? 'navigation/chevron-up' : 'navigation/chevron-down','',{size:16}))
+    count.insertAdjacentHTML("beforeend", `<span class="thread-detail-link" data-typography-role="body-s">${icon(open ? "navigation/chevron-up" : "navigation/chevron-down","",{size:16})}${open ? "收起会话组" : "展开会话组"}(${all.length})</span>`)
+    count.dataset.countLabel = count.getAttribute("aria-label")
+    card.append(count)
+    const tag = '<span class="thread-own" data-typography-role="body-s">发件箱</span>'
+    if (lead.sender === '我') card.querySelector('.tui-block-mail-card__top').insertAdjacentHTML('beforeend',tag)
+    if (!open) {
+      if (all.some(m => m.id === state.id)) {
+        card.dataset.state = 'selected'
+        card.setAttribute('aria-selected','true')
+        card.classList.add('is-selected')
+      }
+      continue
+    }
+    const stack = document.createElement('div')
+    stack.className = 'mail-thread-stack'
+    card.replaceWith(stack)
+    stack.append(card)
+    for (const child of all) {
+      if (child.id === lead.id) continue
+      stack.insertAdjacentHTML('beforeend',renderCard({
+        ...child, type:'mail', selected:child.id === state.id
+      }))
+      if (child.sender === '我') {
+        stack.lastElementChild.querySelector('.tui-block-mail-card__top').insertAdjacentHTML('beforeend',tag)
+      }
+    }
+  }
+  renderCardDetails(host, groups)
+}
+
+function selectFromList(host, element, id, groups) {
+  const group = groups.find(g => g.all.some(m => m.id === id))
+  if (!group) return
+  const {lead, all, matches} = group
+  if (state.multi) {
+    const checked = new Set(state.checked)
+    const remove = matches.every(mail => checked.has(mail.id))
+    for (const mail of matches) {
+      if (remove) checked.delete(mail.id)
+      else checked.add(mail.id)
+    }
+    choose({ checked })
+    return
+  }
+  const badge = element.closest('[data-expand]')
+  const opened = state.expandedThread === lead.id
+  const scroll = host.querySelector('.mail-scroll')
+  const position = element.closest('[data-message-id]').getBoundingClientRect().top
+  if (badge && opened) {
+    choose({expandedThread:null})
+  } else {
+    const mail = all.find(m => m.id === id)
+    if (mail.folder === '草稿箱') {
+      choose({id, editor:mail.draft, expandedThread:null})
+      return
+    }
+    // Opening an unread result may remove its row, but keep the reader on this message.
+    mail.unread = false
+    update({id, expandedThread:(badge || opened) && all.length > 1 ? lead.id : null})
+  }
+  const nextScroll = host.querySelector('.mail-scroll')
+  const next = [...nextScroll.querySelectorAll('[data-message-id]')].find(el => el.dataset.messageId === id)
+  if (next && scroll !== nextScroll) {
+    nextScroll.scrollTop += next.getBoundingClientRect().top - position
+    if (badge) next.querySelector('[data-expand]')?.focus({preventScroll:true})
+  }
+}
+
+Object.defineProperty(__exports,"listLeads",{enumerable:true,get:()=>listLeads});
+Object.defineProperty(__exports,"decorateGroups",{enumerable:true,get:()=>decorateGroups});
+Object.defineProperty(__exports,"selectFromList",{enumerable:true,get:()=>selectFromList});
+},
+91:(__exports,__require)=>{
 
 // Standalone panels share the same open-menu state as the built-in triggers.
 function togglePanel(trigger,panel){
@@ -11158,23 +12143,23 @@ function fitMenu(panel,host){
 Object.defineProperty(__exports,"togglePanel",{enumerable:true,get:()=>togglePanel});
 Object.defineProperty(__exports,"fitMenu",{enumerable:true,get:()=>fitMenu});
 },
-81:(__exports,__require)=>{
-const searchExamples=__require(59)["searchExamples"];
-const visibleMessages=__require(59)["visibleMessages"];
-const parseSearch=__require(59)["parseSearch"];
-const suggestSearch=__require(59)["suggestSearch"];
-const searchConfig=__require(59)["searchConfig"];
-const groupSearch=__require(59)["groupSearch"];
-const summarizeSearch=__require(59)["summarizeSearch"];
-const filters=__require(58)["filters"];
-const state=__require(58)["state"];
-const choose=__require(58)["choose"];
-const reset=__require(58)["reset"];
-const update=__require(58)["update"];
-const SmartSearchPanel=__require(82)["SmartSearchPanel"];
-const SmartSearchSummaryCard=__require(83)["SmartSearchSummaryCard"];
-const renderAnalysis=__require(83)["renderAnalysis"];
-const SearchResultCard=__require(85)["SearchResultCard"];
+92:(__exports,__require)=>{
+const searchExamples=__require(69)["searchExamples"];
+const visibleMessages=__require(69)["visibleMessages"];
+const parseSearch=__require(69)["parseSearch"];
+const suggestSearch=__require(69)["suggestSearch"];
+const searchConfig=__require(69)["searchConfig"];
+const groupSearch=__require(69)["groupSearch"];
+const summarizeSearch=__require(69)["summarizeSearch"];
+const filters=__require(66)["filters"];
+const state=__require(66)["state"];
+const choose=__require(66)["choose"];
+const reset=__require(66)["reset"];
+const update=__require(66)["update"];
+const SmartSearchPanel=__require(93)["SmartSearchPanel"];
+const SmartSearchSummaryCard=__require(94)["SmartSearchSummaryCard"];
+const renderAnalysis=__require(94)["renderAnalysis"];
+const SearchResultCard=__require(96)["SearchResultCard"];
 
 
 
@@ -11204,7 +12189,7 @@ function bindSearch(host, render, tool) {
     }
     const before = state.searchSession?.before || {
       ...criteria(state), id: state.id, checked: new Set(state.checked), multi: state.multi,
-      threadOpen: state.threadOpen, reverse: state.reverse, top: scroll()?.scrollTop || 0
+      reverse: state.reverse, top: scroll()?.scrollTop || 0
     }
     const conditions = parse(original.query).map(label => ({key: 'q-' + label, label, term: label}))
     for (const [key, label] of Object.entries(criteriaLabels)) {
@@ -11214,7 +12199,7 @@ function bindSearch(host, render, tool) {
     }
     const searchSession = { before, original, conditions, removed: new Set(), expanded: new Set() }
     signature = null
-    choose({ ...original, searchSession, id: null, multi: false, checked: new Set(), threadOpen: false })
+    choose({ ...original, searchSession, id: null, multi: false, checked: new Set() })
     scroll()?.scrollTo(0, 0)
   }
   const panel = SmartSearchPanel({
@@ -11263,7 +12248,7 @@ function bindSearch(host, render, tool) {
 
   function results(rows, toolbar, closed) {
     const session = state.searchSession
-    const groups = groupSearch(rows, state.thread)
+    const groups = groupSearch(rows, [])
     const key = JSON.stringify([state.account, state.field, state.filter, session.effectiveQuery, rows.map(m => m.id)])
     if (signature !== key) analyze(groups, key)
     const conditions = session.conditions.filter(item => !session.removed.has(item.key))
@@ -11314,10 +12299,6 @@ function bindSearch(host, render, tool) {
       session.effectiveQuery = 'clearFilters' in data ? '' : query.trim()
       patch.advancedFilter = patch.filter !== '全部'
       change(patch)
-    } else if (data.threadId) {
-      if (expanded.has(data.threadId)) expanded.delete(data.threadId)
-      else expanded.add(data.threadId)
-      update({})
     } else if (data.source) {
       const target = [...host.querySelectorAll('[data-message-id]')].find(el => el.dataset.messageId === data.source)
       closed.delete(target?.closest('[data-slot="content"]')?.id)
@@ -11356,9 +12337,9 @@ function bindSearch(host, render, tool) {
 
 Object.defineProperty(__exports,"bindSearch",{enumerable:true,get:()=>bindSearch});
 },
-82:(__exports,__require)=>{
+93:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const escape=__require(58)["escape"];
+const escape=__require(66)["escape"];
 
 
 
@@ -11673,11 +12654,11 @@ function SmartSearchPanel({
 
 Object.defineProperty(__exports,"SmartSearchPanel",{enumerable:true,get:()=>SmartSearchPanel});
 },
-83:(__exports,__require)=>{
+94:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const smartSummaryAssetAttrs=__require(84)["customAssetAttrs"];
+const smartSummaryAssetAttrs=__require(95)["customAssetAttrs"];
 const hmIcon=__require(7)["icon"];
-const escape=__require(58)["escape"];
+const escape=__require(66)["escape"];
 
 
 
@@ -11737,7 +12718,7 @@ function SmartSearchSummaryCard({ fields, field, conditions, showAll, adjusted, 
 Object.defineProperty(__exports,"renderAnalysis",{enumerable:true,get:()=>renderAnalysis});
 Object.defineProperty(__exports,"SmartSearchSummaryCard",{enumerable:true,get:()=>SmartSearchSummaryCard});
 },
-84:(__exports,__require)=>{
+95:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
 
 
@@ -11758,9 +12739,9 @@ Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>custo
 Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
 Object.defineProperty(__exports,"renderSmartSearchSummary",{enumerable:true,get:()=>renderSmartSearchSummary});
 },
-85:(__exports,__require)=>{
-const renderGroupedMailList=__require(86)["renderGroupedMailList"];
-const escape=__require(58)["escape"];
+96:(__exports,__require)=>{
+const renderGroupedMailList=__require(97)["renderGroupedMailList"];
+const escape=__require(66)["escape"];
 
 
 
@@ -11793,6 +12774,7 @@ function SearchResultCard({ groups, terms, selected, checked, multi, closed, sou
       time: mail.time || mail.stamp,
       unread: Boolean(mail.unread),
       important: Boolean(mail.important),
+      forwarded: Boolean(mail.forwarded),
       starred: false,
       encrypted: Boolean(mail.encrypted),
       hasAttachment: Boolean(mail.hasAttachment)
@@ -11824,11 +12806,11 @@ function SearchResultCard({ groups, terms, selected, checked, multi, closed, sou
 
 Object.defineProperty(__exports,"SearchResultCard",{enumerable:true,get:()=>SearchResultCard});
 },
-86:(__exports,__require)=>{
+97:(__exports,__require)=>{
 const renderAccordionComponent=__require(5)["render"];
 const escapeHtml=__require(9)["escapeHtml"];
-const DEFAULT_MAIL_CARD_ITEMS=__require(72)["DEFAULT_MAIL_CARD_ITEMS"];
-const renderCard=__require(72)["renderCard"];
+const DEFAULT_MAIL_CARD_ITEMS=__require(83)["DEFAULT_MAIL_CARD_ITEMS"];
+const renderCard=__require(83)["renderCard"];
 
 
 
@@ -11894,28 +12876,37 @@ function renderGroupedMailList({
 Object.defineProperty(__exports,"DEFAULT_GROUPED_MAIL_LIST",{enumerable:true,get:()=>DEFAULT_GROUPED_MAIL_LIST});
 Object.defineProperty(__exports,"renderGroupedMailList",{enumerable:true,get:()=>renderGroupedMailList});
 },
-87:(__exports,__require)=>{
-const readDirectory=__require(67)["readDirectory"];
-const addContact=__require(67)["addContact"];
+98:(__exports,__require)=>{
+const bindFloatingScroll=__require(99)["bindFloatingScroll"];
+const handlePeople=__require(100)["handlePeople"];
+const layoutReader=__require(100)["layoutReader"];
+const createThreadReader=__require(101)["createThreadReader"];
+const quoteMarkup=__require(101)["quoteMarkup"];
+const readDirectory=__require(78)["readDirectory"];
+const addContact=__require(78)["addContact"];
 const hmIcon=__require(7)["icon"];
-const contactDetail=__require(65)["contactDetail"];
-const togglePanel=__require(80)["togglePanel"];
-const fitMenu=__require(80)["fitMenu"];
-const fileAction=__require(88)["fileAction"];
-const header=__require(88)["header"];
-const saveFiles=__require(88)["saveFiles"];
-const download=__require(88)["download"];
-const isSearching=__require(59)["isSearching"];
-const names=__require(59)["names"];
-const watch=__require(58)["watch"];
-const update=__require(58)["update"];
-const current=__require(58)["current"];
-const state=__require(58)["state"];
-const act=__require(58)["act"];
-const esc=__require(58)["escape"];
-const drawEditor=__require(90)["drawEditor"];
-const createSecondaryPageRuntime=__require(54)["createSecondaryPageRuntime"];
-const choose=__require(58)["choose"];
+const contactDetail=__require(76)["contactDetail"];
+const togglePanel=__require(91)["togglePanel"];
+const fitMenu=__require(91)["fitMenu"];
+const fileAction=__require(102)["fileAction"];
+const header=__require(102)["header"];
+const saveFiles=__require(102)["saveFiles"];
+const download=__require(102)["download"];
+const isSearching=__require(69)["isSearching"];
+const names=__require(69)["names"];
+const watch=__require(66)["watch"];
+const update=__require(66)["update"];
+const current=__require(66)["current"];
+const conversation=__require(66)["conversation"];
+const choose=__require(66)["choose"];
+const state=__require(66)["state"];
+const act=__require(66)["act"];
+const esc=__require(66)["escape"];
+const drawEditor=__require(104)["drawEditor"];
+const createSecondaryPageRuntime=__require(62)["createSecondaryPageRuntime"];
+
+
+
 
 
 
@@ -11928,7 +12919,7 @@ const choose=__require(58)["choose"];
 const editor = createSecondaryPageRuntime({ layout: 'new-page', mode: 'runtime' })
 function messageBody(m) {
   if (!m.content) return '<div class="plain">' + esc(m.body) + '</div>'
-  const { lead, metrics, heading, items, note, signature } = m.content
+  const { lead, metrics, heading, items } = m.content
   const cards = metrics
     ? '<div class="figures">' +
       metrics
@@ -11960,37 +12951,9 @@ function messageBody(m) {
     esc(heading) +
     '</h3><ul>' +
     points +
-    '</ul>' +
-    '<blockquote>' +
-    esc(note) +
-    '</blockquote><footer>' +
-    esc(signature) +
-    '</footer></section>'
+    '</ul></section>'
   )
 }
-function threadMarkup(message, state, tool) {
-  if (message.id !== 'result-1') return ''
-  const toggle = tool('thread', state.threadOpen ? '收起会话' : '查看会话（4）', 'navigation/list')
-  if (!state.threadOpen) return toggle
-  return (
-    toggle +
-    state.thread
-      .map(
-        ({ sender, date, subject, body }) =>
-          '<div class="contact"><strong>' +
-          esc(sender) +
-          '　' +
-          esc(date) +
-          '</strong><p>' +
-          esc(subject) +
-          '</p>' +
-          esc(body) +
-          '</div>'
-      )
-      .join('')
-  )
-}
-
 function mount(host, { renderComponent }) {
   const tool = (id, label, icon) =>
     '<span data-op="' +
@@ -11998,7 +12961,12 @@ function mount(host, { renderComponent }) {
     '">' +
     renderComponent('button', { label, icon }, 'toolbar-action') +
     '</span>'
-  const folded = new Set()
+  const removeScroll = bindFloatingScroll(host.ownerDocument)
+  const expandedFiles = new Set()
+  const limitRecipients = () => layoutReader(host)
+  const sizing = new ResizeObserver(limitRecipients)
+  sizing.observe(host)
+  const thread = createThreadReader(host,messageBody,expandedFiles)
   const stop = watch((s) => {
     const m = current()
     if (s.editor) {
@@ -12037,13 +13005,16 @@ function mount(host, { renderComponent }) {
       host.innerHTML = '<p data-typography-role="body-l">没有可阅读的邮件</p>'
       return
     }
-    host.innerHTML = `<article class="letter">
+    const all = conversation(m)
+    if (all.length === 1) thread.clear()
+    host.innerHTML = all.length > 1 ? thread.draw(m,all) : `<article class="letter">
 
-${header(m, renderComponent, folded.has(m.id))}
+${header(m, renderComponent, expandedFiles.has(m.id))}
 ${m.rank && s.query ? '<p class="reason" data-typography-role="body-m">智慧搜索 · 离线匹配　' + esc(m.reasons?.join(' · ') || '李东 · 上周') + '</p>' : ''}
 <div class="body-copy" data-typography-role="body-l">${messageBody(m)}</div>
-${threadMarkup(m, s, tool)}
+${quoteMarkup(m)}
 ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱', 'navigation/inbox') : ''}</article>`
+    limitRecipients()
     if (host.dataset.reading !== m.id) {
       host.dataset.reading = m.id
       host.closest('[data-pattern-region]')?.scrollTo(0, 0)
@@ -12051,6 +13022,14 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
   })
   host.onclick = (e) => {
     if (e.target.closest('#compose-layer')) return
+    const post = e.target.closest('[data-post]')
+    const scope = post || host
+    const m = post ? state.rows.find(item => item.id === post.dataset.post) : current()
+    if (e.target.closest('.people-tools button')) {
+      handlePeople(e.target,scope)
+      return
+    }
+    if (m && thread.click(e,m,post)) return
     const addBtn = e.target.closest('[data-add-contact]')
     if (addBtn) {
       e.stopPropagation()
@@ -12071,7 +13050,7 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
         addBtn.setAttribute('title', '已在通讯录')
         const iconSlot = addBtn.querySelector('[data-slot="icon"]')
         if (iconSlot) iconSlot.innerHTML = hmIcon('action/check', '', { size: 20 })
-        const notice = host.querySelector('.notice')
+        const notice = scope.querySelector('.notice')
         if (notice) notice.textContent = '已添加「' + addBtn.dataset.personName + '」到通讯录'
       }
       return
@@ -12082,7 +13061,7 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
       const kind = hoverAct.dataset.hoverAction
       const name = hoverAct.dataset.personName || ''
       const email = hoverAct.dataset.personEmail || ''
-      const notice = host.querySelector('.notice')
+      const notice = scope.querySelector('.notice')
       if (kind === 'mail') {
         update({ editor: { mode: 'new', to: email, subject: '', body: '', source: '' } })
       } else if (kind === 'message') {
@@ -12093,15 +13072,14 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
       return
     }
     const id = e.target.closest('[data-op]')?.dataset.op
-    const m = current(),
-      quick = e.target.closest('[data-quick]')?.dataset.quick
-    const menu = host.querySelector('.recipient-menu')
+    const quick = e.target.closest('[data-quick]')?.dataset.quick
+    const menu = scope.querySelector('.recipient-menu')
     const fileTrigger = e.target.closest('.file-grid [data-slot="menu-trigger"]')
     if (fileTrigger) fitMenu(fileTrigger.closest('article').querySelector('[role=menu]'), host)
     const entry = e.target.closest('.file-grid [role="menuitem"]')
     if (entry) {
-      const index = [...host.querySelectorAll('.file-grid article')].indexOf(entry.closest('article'))
-      fileAction(m, index, entry.dataset.action, host.querySelector('.notice'), state.rows)
+      const index = [...scope.querySelectorAll('.file-grid article')].indexOf(entry.closest('article'))
+      fileAction(m, index, entry.dataset.action, scope.querySelector('.notice'), state.rows)
       return
     }
     if (quick === 'more') {
@@ -12117,21 +13095,24 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
         const panel = button.closest('[data-quick]').querySelector('[role=menu]')
         fitMenu(panel, host)
       }
-      if (button && !button.hasAttribute('aria-haspopup')) act(quick, button.textContent.trim())
+      if (button && !button.hasAttribute('aria-haspopup')) act(quick, button.textContent.trim(), m)
       return
     }
     if (id === 'fold') {
-      if (folded.has(m.id)) folded.delete(m.id)
-      else folded.add(m.id)
+      if (expandedFiles.has(m.id)) expandedFiles.delete(m.id)
+      else expandedFiles.add(m.id)
       update({})
     }
     if (id === 'save-all') {
-      host.querySelector('.notice').textContent = saveFiles(m)
+      scope.querySelector('.notice').textContent = saveFiles(m)
     }
     if (e.target.closest('.recipient-menu')) {
       const label = e.target.closest('[role=menuitem], [data-value], button')?.textContent.trim()
-      const notice = host.querySelector('.notice'),
+      const notice = scope.querySelector('.notice'),
         people = names(m.recipients).split('　')
+      const single = {'标记已读':'read','标记未读':'mark-unread','标记旗标':'mark-important',
+        '取消旗标':'mark-important','删除':'delete','恢复':'restore','存档':'archive','移回收件箱':'restore'}
+      if (single[label]) return act(single[label], '', m)
       if (label === '复制收件人')
         navigator.clipboard.writeText(people.join('；')).then(
           () => (notice.textContent = '已复制收件人'),
@@ -12144,8 +13125,7 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
       if (label === '按群组呼叫') notice.textContent = '离线演示，无法发起群组呼叫'
       menu.hidden = true
     }
-    if (id === 'thread') update({ threadOpen: !state.threadOpen })
-    if (id === 'read' || id === 'delete' || id === 'restore' || id === 'archive') act(id)
+    if (id === 'read' || id === 'delete' || id === 'restore' || id === 'archive') act(id,'',m)
   }
   function command(e) {
     const m = current(),
@@ -12188,12 +13168,15 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
   }
   host.ownerDocument.addEventListener('mail-command', command)
   function close(e) {
-    const menu = host.querySelector('.recipient-menu')
-    if (menu && (e.key === 'Escape' || !e.target.closest('.quick'))) menu.hidden = true
+    for (const menu of host.querySelectorAll('.recipient-menu')) {
+      if (e.key === 'Escape' || !menu.parentElement.contains(e.target)) menu.hidden = true
+    }
   }
   host.ownerDocument.addEventListener('pointerdown', close, true)
   host.ownerDocument.addEventListener('keydown', close)
   return () => {
+    removeScroll()
+    sizing.disconnect()
     stop()
     host.ownerDocument.removeEventListener('mail-command', command)
     host.ownerDocument.removeEventListener('pointerdown', close, true)
@@ -12201,19 +13184,395 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
   }
 }
 
-
 Object.defineProperty(__exports,"mount",{enumerable:true,get:()=>mount});
 },
-88:(__exports,__require)=>{
-const sentAt=__require(59)["sentAt"];
-const filesFor=__require(59)["filesFor"];
-const names=__require(59)["names"];
-const readDirectory=__require(67)["readDirectory"];
+99:(__exports,__require)=>{
+
+// One draggable thumb follows the innermost scrollable pane under the pointer.
+function bindFloatingScroll(doc) {
+  const thumb = doc.createElement('div')
+  thumb.className = 'mail-floating-thumb'
+  thumb.hidden = true
+  doc.body.append(thumb)
+  const controller = new AbortController()
+  const options = {signal: controller.signal, capture:true}
+  let pane, drag, x, y, ratio
+  function paint() {
+    if (!pane || !pane.isConnected || pane.scrollHeight <= pane.clientHeight) {
+      thumb.hidden = true
+      return
+    }
+    const rect = pane.getBoundingClientRect()
+    const height = pane.clientHeight
+    const size = Math.min(height, Math.max(28,height * height / pane.scrollHeight))
+    ratio = (height - size) / (pane.scrollHeight - height)
+    thumb.hidden = false
+    thumb.style.height = size + 'px'
+    thumb.style.top = (rect.top + pane.clientTop + pane.scrollTop * ratio) + 'px'
+    thumb.style.right = (doc.documentElement.clientWidth - rect.right) + 'px'
+  }
+  const observer = new ResizeObserver(paint)
+  function follow(element) {
+    if (drag || element === thumb) return
+    let next = element?.closest('.mail-overlay-scroll')
+    while (next && next.scrollHeight <= next.clientHeight) {
+      next = next.parentElement?.closest('.mail-overlay-scroll')
+    }
+    if (pane !== next) {
+      observer.disconnect()
+      pane = next
+      if (pane) observer.observe(pane)
+    }
+    paint()
+  }
+  function refresh() {
+    for (const el of doc.querySelectorAll('.tui-block-primary-nav__nav,.mail-scroll,.tui-pattern-runtime__scroll-body,.settings-col,.compose-body,.cm-scroll,#ar-text')) {
+      if (!el.classList.contains('mail-overlay-scroll')) el.classList.add('mail-overlay-scroll')
+    }
+    if (x != null) follow(doc.elementFromPoint(x,y))
+  }
+  const changes = new MutationObserver(refresh)
+  changes.observe(doc.body,{childList:true,subtree:true})
+  refresh()
+  doc.addEventListener('pointermove', e => {
+    x = e.clientX
+    y = e.clientY
+    if (drag) {
+      if (ratio) pane.scrollTop = drag.start + (y-drag.y)/ratio
+    } else follow(e.target)
+  },options)
+  doc.addEventListener('pointerout', e => {
+    if (!e.relatedTarget && !drag) { x = null; follow(null) }
+  },options)
+  doc.addEventListener('scroll',paint,options)
+  window.addEventListener('resize',paint,options)
+  window.addEventListener('blur',() => { x = null; follow(null) },options)
+  thumb.onpointerdown = e => {
+    if (!pane || e.button !== 0) return
+    e.preventDefault()
+    drag = {start:pane.scrollTop,y:e.clientY}
+    thumb.setPointerCapture(e.pointerId)
+  }
+  thumb.onlostpointercapture = () => {
+    drag = null
+    follow(doc.elementFromPoint(x,y))
+  }
+  return () => {
+    changes.disconnect()
+    observer.disconnect()
+    controller.abort()
+    thumb.remove()
+  }
+}
+
+Object.defineProperty(__exports,"bindFloatingScroll",{enumerable:true,get:()=>bindFloatingScroll});
+},
+100:(__exports,__require)=>{
+const icon=__require(7)["icon"];
+const esc=__require(66)["escape"];
+
+
+
+const copyIcon = icon('action/copy','',{size:16})
+function peopleTools(title) {
+  return '<span class="people-tools"><button type="button" class="more-recipients" hidden></button>' +
+    '<button type="button" class="copy-people" title="复制全部'+title+'" aria-label="复制全部'+title+'">'+copyIcon+'</button></span>'
+}
+
+function layoutReader(host) {
+  for (const row of host.querySelectorAll('.people:has(.people-tools)')) {
+    const members = [...row.querySelectorAll('.person-item')]
+    const more = row.querySelector('.more-recipients')
+    more.hidden = true
+    members.forEach(el => el.hidden = false)
+    const lines = row.closest('.summary-address') ? 1 : 2
+    const top = row.getBoundingClientRect().top
+    const tools = row.querySelector('.people-tools')
+    const limit = top + (lines - 0.5) * Math.max(tools.offsetHeight,members[0].offsetHeight)
+    let count = 0
+    while (members.length && (tools.getBoundingClientRect().top > limit ||
+      tools.getBoundingClientRect().right > row.getBoundingClientRect().right + 0.5)) {
+      members.pop().hidden = true
+      more.hidden = false
+      more.textContent = '+其他' + (++count) + '人'
+    }
+  }
+  // Keep contact actions reachable even when the reader pane is narrow.
+  const bounds = host.getBoundingClientRect()
+  for (const panel of host.querySelectorAll('.recipient-hover-card__panel')) {
+    const anchor = panel.parentElement.getBoundingClientRect()
+    if (!anchor.width) continue
+    const maxLeft = Math.max(bounds.left, bounds.right - panel.offsetWidth)
+    panel.style.left = Math.min(0, maxLeft - anchor.left) + 'px'
+  }
+  for (const grid of host.querySelectorAll('.file-grid')) {
+    const fold = grid.closest('.files').querySelector('[data-op=fold]')
+    const files = [...grid.children]
+    files.forEach(file => file.hidden = false)
+    const extra = files.filter(file => file.offsetTop > files[0].offsetTop)
+    fold.hidden = !extra.length
+    if (!grid.classList.contains('files-open')) extra.forEach(file => file.hidden = true)
+  }
+}
+
+async function copyContacts(entries, notice) {
+  const value = entries.map(p => p.address ? p.name+' <'+p.address+'>' : p.name).join('; ')
+  try {
+    await navigator.clipboard.writeText(value)
+    notice.textContent = '已复制'
+    setTimeout(() => { if (notice.textContent === '已复制') notice.textContent = '' },1600)
+  } catch {
+    const input = document.createElement('textarea')
+    input.readOnly = true
+    input.value = value
+    input.setAttribute('aria-label','复制联系人')
+    notice.replaceChildren('请按 Ctrl+C 或 ⌘C 复制',input)
+    input.select()
+    input.onblur = () => notice.replaceChildren()
+  }
+}
+
+function handlePeople(target,scope) {
+  const row = target.closest('.people')
+  const entries = [...row.querySelectorAll('.person-item')].map(el => ({
+    name:el.dataset.name,address:el.dataset.address, tone:el.dataset.presence
+  }))
+  if (target.closest('.copy-people')) return copyContacts(entries,scope.querySelector('.notice'))
+  const dialog = document.createElement('dialog')
+  dialog.className = 'reader-roster'
+  const title = row.previousElementSibling.textContent.replace(/[：　]/g,'') + '（' + entries.length + ' 人）'
+  dialog.setAttribute('aria-label',title)
+  dialog.innerHTML = '<header><strong>'+esc(title)+'</strong><button data-all>复制全部</button>'+
+    '<button aria-label="关闭" data-close>'+icon('action/close','',{size:20})+'</button></header>'+
+    '<div class="notice" role="status"></div><section>'+entries.map((p,i) =>
+      '<div><i data-presence="'+esc(p.tone)+'"></i><span>'+esc(p.name)+'<small>'+esc(p.address)+'</small></span>'+
+      '<button data-index="'+i+'" aria-label="复制'+esc(p.name)+'">'+copyIcon+'</button></div>').join('')+'</section>'
+  dialog.onclick = e => {
+    const button = e.target.closest('button')
+    if (!button) return
+    if (button.hasAttribute('data-close')) return dialog.close()
+    copyContacts(button.hasAttribute('data-all') ? entries : [entries[button.dataset.index]],dialog.querySelector('.notice'))
+  }
+  dialog.onclose = () => dialog.remove()
+  document.body.append(dialog)
+  dialog.showModal()
+}
+
+Object.defineProperty(__exports,"peopleTools",{enumerable:true,get:()=>peopleTools});
+Object.defineProperty(__exports,"layoutReader",{enumerable:true,get:()=>layoutReader});
+Object.defineProperty(__exports,"handlePeople",{enumerable:true,get:()=>handlePeople});
+},
+101:(__exports,__require)=>{
+const LOCK_ICON_SVG=__require(65)["LOCK_ICON_SVG"];
+const displayName=__require(78)["displayName"];
+const FLAG_FILL_ICON_SVG=__require(65)["FLAG_FILL_ICON_SVG"];
+const render=__require(4)["renderHtmlComponent"];
+const icon=__require(7)["icon"];
+const quotedMessages=__require(69)["quotedMessages"];
+const names=__require(69)["names"];
+const sentAt=__require(69)["sentAt"];
+const state=__require(66)["state"];
+const conversation=__require(66)["conversation"];
+const esc=__require(66)["escape"];
+const update=__require(66)["update"];
+const act=__require(66)["act"];
+const header=__require(102)["header"];
+const togglePanel=__require(91)["togglePanel"];
+
+
+
+const displayPeople = value => names(value).split('　').map(displayName).join('、')
+function statusIcons(mail) {
+  const icons = [
+    [mail.encrypted,'加密邮件',null],
+    [mail.hasAttachment || mail.files?.length,'包含附件','object/attachment'],
+    [mail.forwarded,'已转发','action/forward'],
+    [['重要','紧急'].includes(mail.priority) || mail.highPriority,'重要','status/error'],
+    [mail.important || mail.starred,'旗标',null]
+  ]
+  const content = icons.filter(([on]) => on).map(([,label,key]) =>
+    '<span role="img" title="'+label+'" aria-label="'+label+'">'+
+    (key ? icon(key,'',{size:16}) : label==='加密邮件' ? LOCK_ICON_SVG : FLAG_FILL_ICON_SVG)+'</span>').join('')
+  return content ? '<span class="post-states">'+content+'</span>' : ''
+}
+
+
+
+
+
+
+
+function small(op, label) {
+  return '<span data-op="' + op + '">' + render('button',{
+    mode:'text', variant:'ghost', size:'small', label
+  }) + '</span>'
+}
+
+function original(mail) {
+  const fields = [
+    ['发件人', displayName(mail.author)], ['发送时间', sentAt(mail)],
+    ['收件人', displayPeople(mail.recipients)], ['抄送', mail.cc?.length && displayPeople(mail.cc)],
+    ['主题', mail.subject]
+  ]
+  return '<strong data-typography-role="subtitle-m">原始邮件</strong><dl class="original-meta">' +
+    fields.filter(([,value]) => value).map(([label,value]) =>
+      '<dt>' + label + '</dt><dd>' + esc(value) + '</dd>').join('') +
+    '</dl><div class="plain">' + esc(mail.body) + '</div>'
+}
+
+function attribution(mail) {
+  const [day, time] = sentAt(mail).split(' ')
+  const date = day.replace('-', '年').replace('-', '月') + '日周' +
+    '日一二三四五六'[new Date(day + 'T12:00').getDay()]
+  return '<div class="quote-attribution" data-typography-role="body-m">' +
+    esc(displayName(mail.author)) + '于' + date + ' ' + time + ' 写道：</div><div class="plain">' +
+    esc(mail.body) + '</div>'
+}
+
+function quoteMarkup(mail, editing = false, toggled = false) {
+  const history = quotedMessages(state, mail)
+  if (!history.length) return ''
+  const direct = state.threaded && !mail.isForward && mail.mode !== 'forward'
+  const parts = direct && history.length > 1 ? [history[0],history.at(-1)] : history
+  const content = parts.map((m,index) => index === parts.length - 1 ? original(m) : attribution(m)).join('')
+  if (!state.threaded && !editing) return '<div class="quote-chain">' + content + '</div>'
+  const visible = toggled !== Boolean(mail.isForward || mail.mode === 'forward' || (!editing && !mail.body))
+  const label = direct ? '引用原文' : '引用全文'
+  return '<section class="quote-area" data-quote-label="' + label + '">' +
+    small('toggle-quote', (visible ? '收起' : '显示') + label) +
+    '<div class="quote-chain"' + (visible ? '' : ' hidden') + '>' + content + '</div></section>'
+}
+
+function toggleQuote(target) {
+  const area = target.closest('.quote-area')
+  const body = area.querySelector('.quote-chain')
+  body.hidden = !body.hidden
+  const trigger = area.querySelector('[data-op]')
+  trigger.outerHTML = small('toggle-quote',(body.hidden ? '显示' : '收起') + area.dataset.quoteLabel)
+  area.querySelector('button').setAttribute('aria-expanded', String(!body.hidden))
+}
+
+function createThreadReader(host, body, folded) {
+  let selected, opened, details
+  const quotes = new Set()
+  const reset = m => {
+    quotes.clear()
+    selected = m.id
+    opened = new Set([selected])
+    details = new Set()
+  }
+  const styles = ['列表', '灰底白卡', '原版灰卡']
+  let styleIndex = 0
+  const styleLabel = () => '切换样式 · ' + styles[styleIndex]
+
+  function card(mail) {
+    const open = opened.has(mail.id)
+    const info = details.has(mail.id)
+    const chevron = '<button type="button" class="thread-disclosure" data-op="toggle-card" aria-label="' +
+      (open ? '收起' : '展开') + esc(displayName(mail.author)) + '的邮件" aria-expanded="' + open + '">' +
+      icon(open ? 'navigation/chevron-down' : 'navigation/chevron-right','',{size:20}) + '</button>'
+    const own = mail.author === '我' ? '<span class="thread-own" data-typography-role="body-s">发件箱</span>' : ''
+    const closed = '<div class="sender-line">' + chevron + '<div class="byline">' +
+      (mail.unread ? '<i class="thread-unread"></i>' : '') +
+      '<strong data-typography-role="subtitle-l">' + esc(displayName(mail.author)) + '</strong>' + own +
+      '</div><time data-typography-role="body-s">' + sentAt(mail) + '</time>' + statusIcons(mail) + '</div>' +
+      '<div class="thread-excerpt" data-typography-role="body-m">' + esc(mail.preview || mail.body) + '</div>'
+    const html = open ? header(mail, render, folded.has(mail.id), {chevron,own,info,states:statusIcons(mail)}) +
+      '<div class="body-copy" data-typography-role="body-l">' + body(mail) + '</div>' + quoteMarkup(mail, false, quotes.has(mail.id)) : closed
+    return '<article class="thread-post ' + (open ? 'is-open' : 'is-closed') +
+      '" data-post="' + esc(mail.id) + '">' + html + '</article>'
+  }
+  function draw(mail, all) {
+    if (selected !== mail.id) reset(mail)
+    const history = all.slice(all.indexOf(mail))
+    const actions = small('cycle-style', styleLabel())
+    const title = (all.find(m => m.sender !== '我') || mail).subject.replace(/^(?:(?:回复|re)[:：]\s*)+/i,'')
+    const reason = mail.rank && state.query && mail.reasons?.length ?
+      '<p class="reason" data-typography-role="body-m">智慧搜索 · ' + esc(mail.reasons.join(' · ')) + '</p>' : ''
+    return '<article class="letter" data-reader-view="' + styleIndex + '"><div class="subject"><strong data-typography-role="title-s">' +
+      esc(title) + '</strong>' + actions + '</div>' + reason + history.map(card).join('') + '</article>'
+  }
+  function click(event, mail, post) {
+    const target = event.target
+    const op = target.closest('[data-op]')?.dataset.op
+    if (op === 'cycle-style') {
+      styleIndex = (styleIndex + 1) % styles.length
+      target.closest('.letter').dataset.readerView = String(styleIndex)
+      target.closest('[data-op]').querySelector('[data-slot="label"]').textContent = styleLabel()
+      return true
+    }
+    if (op === 'toggle-quote') {
+      if (post) {
+        if (quotes.has(mail.id)) quotes.delete(mail.id)
+        else quotes.add(mail.id)
+      }
+      toggleQuote(target)
+      return true
+    }
+    if (op === 'thread-options') {
+      event.stopPropagation()
+      togglePanel(target.closest('button'),host.querySelector('.thread-menu'))
+      return true
+    }
+    const command = target.closest('.thread-menu [role=menuitem]')
+    if (command) {
+      const commands = {'全部标为已读':'read','全部标为未读':'mark-unread',
+        '整组存档':'archive','删除会话':'delete','恢复会话':'restore'}
+      act(commands[command.textContent.trim()],'',mail,conversation(mail))
+      return true
+    }
+    if (op === 'all-cards') {
+      const all = conversation(mail)
+      const list = all.slice(all.indexOf(mail))
+      const full = list.every(m => opened.has(m.id))
+      opened = new Set(full ? [mail.id] : list.map(m => m.id))
+      if (!full) list.forEach(m => m.unread = false)
+      update({})
+      return true
+    }
+    if (!post) return false
+    const top = post.getBoundingClientRect().top
+    if (op === 'show-info') {
+      if (details.has(mail.id)) details.delete(mail.id)
+      else details.add(mail.id)
+    } else if (op === 'toggle-card' || post.classList.contains('is-closed') ||
+        (target.closest('.sender-line') && !target.closest('.quick,button'))) {
+      if (opened.has(mail.id)) {
+        opened.delete(mail.id)
+        quotes.delete(mail.id)
+      }
+      else {
+        opened.add(mail.id)
+        mail.unread = false
+      }
+    } else return false
+    update({})
+    const next = [...host.querySelectorAll('[data-post]')].find(p => p.dataset.post === mail.id)
+    const pane = host.closest('[data-pattern-region]')
+    if (next && pane) pane.scrollTop += next.getBoundingClientRect().top - top
+    return true
+  }
+  return {draw, click, clear:() => {selected = null}}
+}
+
+Object.defineProperty(__exports,"quoteMarkup",{enumerable:true,get:()=>quoteMarkup});
+Object.defineProperty(__exports,"toggleQuote",{enumerable:true,get:()=>toggleQuote});
+Object.defineProperty(__exports,"createThreadReader",{enumerable:true,get:()=>createThreadReader});
+},
+102:(__exports,__require)=>{
+const recipientCardAssetAttrs=__require(103)["customAssetAttrs"];
+const peopleTools=__require(100)["peopleTools"];
+const sentAt=__require(69)["sentAt"];
+const filesFor=__require(69)["filesFor"];
+const names=__require(69)["names"];
+const recipientPresence=__require(78)["recipientPresence"];
+const displayName=__require(78)["displayName"];
+const readDirectory=__require(78)["readDirectory"];
 const icon=__require(7)["icon"];
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const recipientCardAssetAttrs=__require(89)["customAssetAttrs"];
-const esc=__require(58)["escape"];
-const reportArchive=__require(59)["reportArchive"];
+const esc=__require(66)["escape"];
+const reportArchive=__require(69)["reportArchive"];
+
 
 
 
@@ -12222,46 +13581,63 @@ const reportArchive=__require(59)["reportArchive"];
 
 
 const actions=[
- ['reply',['回复','回复带附件']],
- ['reply-all',['回复全部','回复全部带附件']],
- ['forward',['转发','不带附件转发','作为附件转发']]
+ ['reply',['回复','回复带附件','引用原文','不引用原文']],
+ ['reply-all',['回复全部','回复全部带附件','引用原文','不引用原文']],
+ ['forward',['转发','不带附件转发','作为附件转发','引用原文','不引用原文']]
 ].map(([id,menuItems])=>'<div data-quick="'+id+'">'+renderHtmlComponent('button',{mode:'split-dropdown',iconOnly:true,label:menuItems[0],iconName:'action/'+id,menuItems})+'</div>').join('')+
  '<div data-quick="more">'+renderHtmlComponent('button',{mode:'icon',variant:'ghost',label:'更多',icon:'action/more'})+'</div>'
-const menu=renderHtmlComponent('dropdown-menu',{panelOnly:true,items:[
+const menu=m=>renderHtmlComponent('dropdown-menu',{panelOnly:true,items:[
+ {label:m.unread?'标记已读':'标记未读',icon:'action/mark-unread'},
+ {label:m.important?'取消旗标':'标记旗标',icon:'action/mark-important'},
+ {label:m.folder==='存档'?'移回收件箱':'存档',icon:'action/archive'},
+ {label:m.folder==='已删除'?'恢复':'删除',icon:'action/delete'},
  {label:'复制收件人',icon:'action/copy'},
  {label:'新建群组',icon:'navigation/contacts'},
  {label:'按群组呼叫',icon:'action/headset'}
 ]})
 const small=(id,label)=>'<span data-op="'+id+'">'+renderHtmlComponent('button',{label,variant:'ghost',mode:'text',size:'small'})+'</span>'
 
-function header(m,render,folded){
+function header(m,render,folded,thread=null){
  const files=filesFor(m),total=Number(files.reduce((n,f)=>n+f.size,0).toFixed(2))
- function people(value){
+ function people(value,title){
   if(!value?.length)return '—'
   const list=Array.isArray(value)?value:names(value).split('　').map(name=>({name}))
-  const directory=(readDirectory().contacts||[])
+  const directory=(readDirectory().rows||[])
   return list.map((p,idx)=>{
-   const tone=p.busy?'danger':p.online?'success':'neutral'
+   const tone=recipientPresence(p)
    const status={danger:'忙',success:'空闲',neutral:'离线'}[tone]
-   const matched=directory.find(c=>c.name===p.name||c.email===p.email)
+   const matched=directory.find(c=>c.name===p.name||(p.email && c.email===p.email))
    const empNo=p.employeeId||matched?.employeeId||String(518231+idx*107).padStart(8,'0')
-   const email=p.email||matched?.email||(p.id?p.id+'@huawei.com':(p.name==='我'?'zhaobohai@huawei.com':'member'+(idx+1)+'@huawei.com'))
+   const contactAddress=p.email||matched?.email||(p.name.includes('@')?p.name:
+     ['我','赵博海'].includes(p.name)?m.account:p.id?p.id+'@huawei.com':'')
+   const email=contactAddress||(p.id?p.id+'@huawei.com':(p.name==='我'?'zhaobohai@huawei.com':'member'+(idx+1)+'@huawei.com'))
    const dept=p.department||matched?.department||'陕西代表处'
    const inDir=Boolean(matched)
    const personAttr=`data-person-name="${esc(p.name)}" data-person-emp="${esc(empNo)}" data-person-email="${esc(email)}" data-person-dept="${esc(dept)}"`
-   const readonlyField=(label,val)=>`<section class="tui-component tui-form-field" data-component="form-field" data-logical-component="Form Field/Readonly" data-variant="readonly" data-state="default" data-framework="html" data-layout="readonly" data-readonly="true"><span data-slot="label" data-typography-role="body-m">${esc(label)}</span><span class="tui-form-field__readonly-value" data-slot="value" data-typography-role="body-m">${esc(val)}</span></section>`
+   const readonlyField = (label, value) => renderHtmlComponent('form-field', { readonly: true, label, value })
+   const addLabel = inDir ? '已在通讯录' : '添加到通讯录'
+   const addButton = renderHtmlComponent('button', {
+     label: addLabel, mode: 'icon', variant: 'ghost', disabled: inDir,
+     iconName: inDir ? 'action/check' : 'action/add', iconSize: 20,
+     extraAttrs: ` data-add-contact ${personAttr} title="${addLabel}"`
+   })
+   const contactAction = (action, label, iconName) => renderHtmlComponent('button', {
+     label, iconName, mode: 'icon-text', variant: 'secondary', iconSize: 20,
+     className: 'recipient-hover-card__action',
+     extraAttrs: ` data-hover-action="${action}" ${personAttr}`
+   })
    const hoverPanel=`<div class="tui-advanced-hover-card__panel recipient-hover-card__panel" role="tooltip">
     <div class="recipient-hover-card__head">
      <div class="recipient-hover-card__identity">
-      <strong data-typography-role="title-s">${esc(p.name)} ${esc(empNo)}</strong>
+      <strong data-typography-role="title-s">${esc(displayName(p.name))} ${esc(empNo)}</strong>
       <span data-typography-role="body-m">${esc(email)}</span>
      </div>
-     <button type="button" class="tui-component tui-button tui-button--icon" data-component="button" data-variant="ghost" data-mode="icon" data-size="standard" data-add-contact ${personAttr} aria-label="${inDir?'已在通讯录':'添加到通讯录'}" title="${inDir?'已在通讯录':'添加到通讯录'}"${inDir?' disabled':''}><span data-slot="icon">${icon(inDir?'action/check':'action/add','',{size:20})}</span></button>
+     ${addButton}
     </div>
     <div class="recipient-hover-card__actions">
-     <button type="button" class="tui-component tui-button recipient-hover-card__action" data-component="button" data-variant="secondary" data-mode="icon-text" data-size="standard" data-hover-action="mail" ${personAttr}><span data-slot="icon">${icon('navigation/mail-unread','',{size:20})}</span><span data-slot="label" data-typography-role="body-l">发邮件</span></button>
-     <button type="button" class="tui-component tui-button recipient-hover-card__action" data-component="button" data-variant="secondary" data-mode="icon-text" data-size="standard" data-hover-action="message" ${personAttr}><span data-slot="icon">${icon('navigation/contacts','',{size:20})}</span><span data-slot="label" data-typography-role="body-l">消息</span></button>
-     <button type="button" class="tui-component tui-button recipient-hover-card__action" data-component="button" data-variant="secondary" data-mode="icon-text" data-size="standard" data-hover-action="call" ${personAttr}><span data-slot="icon">${icon('action/headset','',{size:20})}</span><span data-slot="label" data-typography-role="body-l">呼叫</span></button>
+     ${contactAction('mail', '发邮件', 'navigation/mail-unread')}
+     ${contactAction('message', '消息', 'navigation/contacts')}
+     ${contactAction('call', '呼叫', 'action/headset')}
     </div>
     <div class="recipient-hover-card__divider" role="separator"></div>
     <div class="recipient-hover-card__fields">
@@ -12269,21 +13645,24 @@ function header(m,render,folded){
      ${readonlyField('部门',dept)}
     </div>
    </div>`
-   return `<span class="person-item tui-advanced-hover-card" ${recipientCardAssetAttrs()}>`+render('status-tag',{label:p.name,tone})+hoverPanel+'<span class="person-sep" aria-hidden="true">；</span></span>'
-  }).join('')
+   return '<span class="person-item tui-advanced-hover-card" '+recipientCardAssetAttrs()+' data-name="'+esc(displayName(p.name))+'" data-address="'+esc(contactAddress)+'" data-presence="'+tone+'">'+render('status-tag',{label:displayName(p.name),tone})+hoverPanel+'<span class="person-sep" aria-hidden="true">；</span></span>'
+  }).join('')+peopleTools(title)
  }
  const address=m.email||(/^[a-z0-9._-]+$/i.test(m.author)?m.author.toLowerCase()+'@huawei.com':'')
- return `<div class="subject"><strong data-typography-role="title-s">${esc(m.subject)}</strong></div>
- <div class="sender-line"><div class="byline"><strong data-typography-role="subtitle-l">${esc(m.author)}</strong>
- ${[m.encrypted&&'加密',m.starred&&'旗标',m.status].filter(Boolean).map(label=>render('status-tag',{label})).join('')}</div>
- <time data-typography-role="body-s">${sentAt(m)}</time>
- <div class="quick">${actions}<div class="recipient-menu" hidden>${menu}</div></div></div>
- <div class="address" data-typography-role="body-m"><span>发送给：</span><div class="people">${people(m.recipients||'我')}</div>
- <span>抄　送：</span><div class="people">${people(m.cc)}</div><span>大　小：</span><div>${total?total+' MB':Math.max(1,Math.ceil(new Blob([m.body||'']).size/1024))+' KB'}</div></div>
+ const subject=thread?'':'<div class="subject"><strong data-typography-role="title-s">'+esc(m.subject)+'</strong></div>'
+ const summary=thread&&!thread.info
+ const info=thread?small('show-info',summary?'完整信息':'收起信息'):''
+ return `${subject}
+ <div class="sender-line">${thread?.chevron||''}<div class="byline"><strong data-typography-role="subtitle-l">${esc(displayName(m.author))}</strong>${thread?.own||''}
+ ${[!thread&&m.encrypted&&'加密',!thread&&m.starred&&'旗标',m.status].filter(Boolean).map(label=>render('status-tag',{label})).join('')}</div>
+ <time data-typography-role="body-s">${sentAt(m)}</time>${thread?.states||''}
+ <div class="quick">${actions}<div class="recipient-menu" hidden>${menu(m)}</div></div></div>
+ <div class="thread-address"><div class="address${summary?' summary-address':''}" data-typography-role="body-m"><span>发送给：</span><div class="people">${people(m.recipients||'我','收件人')}</div>
+ ${summary?'':`<span>抄　送：</span><div class="people">${people(m.cc,'抄送人')}</div><span>大　小：</span><div>${total?total+' MB':Math.max(1,Math.ceil(new Blob([m.body||'']).size/1024))+' KB'}</div>`}</div>${info}</div>
  <div role="status" class="notice"></div>
- ${files.length?`<section class="files"><div class="file-head" data-typography-role="subtitle-s"><span class="file-count">${icon('object/attachment','',{size:16})}${files.length} 个附件 · ${total} MB</span><span class="file-divider" aria-hidden="true"></span><div class="file-tools">
- ${small('fold',folded?'展开附件':'收起附件')}${small('save-all','保存全部')}</div></div>
- ${folded?'':'<div class="file-grid">'+files.map(f=>render('attachment',{name:f.name,type:f.name.split('.').pop().toUpperCase(),meta:f.size+' MB',content:'<div data-slot="content"><strong data-slot="title" data-typography-role="subtitle-s" title="'+esc(f.name)+'">'+esc(f.name)+'</strong><small data-slot="description" data-typography-role="body-s">'+esc(f.size)+' MB</small></div>'})).join('')+'</div>'}</section>`:''}`
+ ${!summary&&files.length?`<section class="files"><div class="file-head" data-typography-role="subtitle-s"><span class="file-count">${icon('object/attachment','',{size:16})}${files.length} 个附件 · ${total} MB</span><span class="file-divider" aria-hidden="true"></span><div class="file-tools">
+ ${small('fold',folded?'收起附件':'展开附件')}${small('save-all','保存全部')}</div></div>
+ ${'<div class="file-grid'+(folded?' files-open':'')+'">'+files.map(f=>render('attachment',{name:f.name,type:f.name.split('.').pop().toUpperCase(),meta:f.size+' MB',content:'<div data-slot="content"><strong data-slot="title" data-typography-role="subtitle-s" title="'+esc(f.name)+'">'+esc(f.name)+'</strong><small data-slot="description" data-typography-role="body-s">'+esc(f.size)+' MB</small></div>'})).join('')+'</div>'}</section>`:''}`
 }
 function download(name,text){
  const a=document.createElement('a')
@@ -12347,7 +13726,7 @@ Object.defineProperty(__exports,"download",{enumerable:true,get:()=>download});
 Object.defineProperty(__exports,"saveFiles",{enumerable:true,get:()=>saveFiles});
 Object.defineProperty(__exports,"fileAction",{enumerable:true,get:()=>fileAction});
 },
-89:(__exports,__require)=>{
+103:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
 
 
@@ -12368,17 +13747,21 @@ Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>custo
 Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
 Object.defineProperty(__exports,"renderRecipientHoverCard",{enumerable:true,get:()=>renderRecipientHoverCard});
 },
-90:(__exports,__require)=>{
+104:(__exports,__require)=>{
+const quoteMarkup=__require(101)["quoteMarkup"];
+const toggleQuote=__require(101)["toggleQuote"];
 const render=__require(4)["renderHtmlComponent"];
-const composeActionIcons=__require(57)["composeActionIcons"];
-const accounts=__require(58)["accounts"];
-const state=__require(58)["state"];
-const choose=__require(58)["choose"];
-const reset=__require(58)["reset"];
-const update=__require(58)["update"];
-const esc=__require(58)["escape"];
-const toolbar=__require(91)["toolbar"];
-const bindFormatting=__require(91)["bindFormatting"];
+const composeActionIcons=__require(65)["composeActionIcons"];
+const accounts=__require(66)["accounts"];
+const state=__require(66)["state"];
+const choose=__require(66)["choose"];
+const grouped=__require(66)["grouped"];
+const reset=__require(66)["reset"];
+const update=__require(66)["update"];
+const esc=__require(66)["escape"];
+const toolbar=__require(105)["toolbar"];
+const bindFormatting=__require(105)["bindFormatting"];
+
 
 
 
@@ -12460,7 +13843,7 @@ function drawEditor(host, d, contacts, editor) {
   const title = render('titlebar', {
     layout: 'standalone',
     size: 'small',
-    label: '新建邮件',
+    label: ({reply:'回复','reply-all':'回复全部',forward:'转发'})[d.mode] || '新建邮件',
     leadingSelect
   })
   const content =
@@ -12590,6 +13973,15 @@ function drawEditor(host, d, contacts, editor) {
   const notify = (text) => (notice.textContent = text)
   if (d.html) body.innerHTML = d.html
   else body.textContent = d.body || ''
+  if (d.quoteId) {
+    body.insertAdjacentHTML('afterend',quoteMarkup(d,true))
+    const quote = find('.quote-area')
+    if (quote) quote.onclick = event => {
+      if (!event.target.closest('[data-op]')) return
+      event.stopPropagation()
+      toggleQuote(event.target)
+    }
+  }
   const files = [...(d.files || [])]
   function listFiles() {
     find('.compose-files').innerHTML = files
@@ -12996,7 +14388,19 @@ function save(host, values, send) {
     draft: send ? null : { ...values, mailId }
   }
   const source = state.rows.find((m) => m.id === values.source)
-  if (send && source && values.mode === 'forward') source.forwarded = true
+  const reply = send && source && source.account === message.account &&
+    ['reply','reply-all'].includes(values.mode)
+  message.quoteId = source?.account === message.account ? values.quoteId : null
+  message.isForward = values.mode === 'forward'
+  if (send && source && message.isForward) source.forwarded = true
+  if (reply) {
+    source.conversationId ||= source.id
+    message.conversationId = source.conversationId
+    message.replyTo = source.id
+  }
+  const inbox = reply && state.threaded && state.rows.find(item =>
+    item.account === message.account && item.conversationId === message.conversationId &&
+    item.folder === '收件箱' && !item.extra)
   const doc = host.ownerDocument,
     bar = doc.querySelector('[type=search]')
   doc.querySelector('[data-scope-option]')?.click()
@@ -13007,19 +14411,26 @@ function save(host, values, send) {
     editor: null,
     account: message.account,
     rows: [message, ...state.rows.filter((m) => m.id !== mailId)],
-    folder,
+    folder: inbox ? '收件箱' : folder,
     id: mailId
   })
+  if (inbox) {
+    const lead = grouped().find(g => g.all.includes(message))?.lead
+    if (lead) {
+      update({expandedThread:lead.id})
+      doc.querySelector('.mail-thread-stack [aria-selected="true"]')?.scrollIntoView({block:'nearest'})
+    }
+  }
 }
 
 Object.defineProperty(__exports,"drawEditor",{enumerable:true,get:()=>drawEditor});
 },
-91:(__exports,__require)=>{
-const splitButton=__require(92)["splitButton"];
-const bindSplits=__require(92)["bindSplits"];
-const formatFields=__require(93)["formatFields"];
-const bindFields=__require(93)["bindFields"];
-const place=__require(93)["place"];
+105:(__exports,__require)=>{
+const splitButton=__require(106)["splitButton"];
+const bindSplits=__require(106)["bindSplits"];
+const formatFields=__require(107)["formatFields"];
+const bindFields=__require(107)["bindFields"];
+const place=__require(107)["place"];
 const render=__require(4)["renderHtmlComponent"];
 
 
@@ -13261,10 +14672,10 @@ function bindFormatting(root,body,notify){
 Object.defineProperty(__exports,"toolbar",{enumerable:true,get:()=>toolbar});
 Object.defineProperty(__exports,"bindFormatting",{enumerable:true,get:()=>bindFormatting});
 },
-92:(__exports,__require)=>{
+106:(__exports,__require)=>{
 const render=__require(4)["renderHtmlComponent"];
-const place=__require(93)["place"];
-const createColorPicker=__require(96)["createColorPicker"];
+const place=__require(107)["place"];
+const createColorPicker=__require(110)["createColorPicker"];
 
 
 
@@ -13418,9 +14829,9 @@ function bindSplits(bar, body, exec, restore, notify) {
 Object.defineProperty(__exports,"splitButton",{enumerable:true,get:()=>splitButton});
 Object.defineProperty(__exports,"bindSplits",{enumerable:true,get:()=>bindSplits});
 },
-93:(__exports,__require)=>{
+107:(__exports,__require)=>{
 const render=__require(4)["renderHtmlComponent"];
-const getComposeFonts=__require(94)["getComposeFonts"];
+const getComposeFonts=__require(108)["getComposeFonts"];
 
 
 
@@ -13742,13 +15153,13 @@ Object.defineProperty(__exports,"formatFields",{enumerable:true,get:()=>formatFi
 Object.defineProperty(__exports,"place",{enumerable:true,get:()=>place});
 Object.defineProperty(__exports,"bindFields",{enumerable:true,get:()=>bindFields});
 },
-94:(__exports,__require)=>{
-const norm=__require(95)["norm"];
-const themes=__require(95)["themes"];
-const local=__require(95)["local"];
-const css=__require(95)["css"];
-const weights=__require(95)["weights"];
-const familyKey=__require(95)["familyKey"];
+108:(__exports,__require)=>{
+const norm=__require(109)["norm"];
+const themes=__require(109)["themes"];
+const local=__require(109)["local"];
+const css=__require(109)["css"];
+const weights=__require(109)["weights"];
+const familyKey=__require(109)["familyKey"];
 
 
 function getComposeFonts() {
@@ -13757,7 +15168,7 @@ function getComposeFonts() {
 
 Object.defineProperty(__exports,"getComposeFonts",{enumerable:true,get:()=>getComposeFonts});
 },
-95:(__exports,__require)=>{
+109:(__exports,__require)=>{
 
 // Offline snapshot from 字体选择器/index.html. Family, label, PostScript name and style.
 const snapshot=[
@@ -14397,7 +15808,7 @@ Object.defineProperty(__exports,"css",{enumerable:true,get:()=>css});
 Object.defineProperty(__exports,"weights",{enumerable:true,get:()=>weights});
 Object.defineProperty(__exports,"familyKey",{enumerable:true,get:()=>familyKey});
 },
-96:(__exports,__require)=>{
+110:(__exports,__require)=>{
 
 // V48 mail picker shared by the two compose color commands.
 const markup = `<section hidden popover="auto" id="mailPicker" role="dialog" class="tui-component tui-color-picker" data-component="color-picker" data-renderer-key="color-picker" data-logical-component="ColorPicker/Tablet" data-variant="default" data-state="default" data-framework="html" data-color-value="FA2A2F" aria-label="颜色编辑器">

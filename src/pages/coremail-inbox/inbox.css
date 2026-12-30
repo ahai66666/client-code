@@ -260,3 +260,60 @@
 .contact-dialog {--rule:var(--layout-navigation-divider-width) solid var(--color-border)}
 .contact-dialog form {grid-template-columns:repeat(2,minmax(0,1fr))}
 .contact-dialog strong,.contact-dialog footer,.contact-dialog label:only-of-type {grid-column:1/-1}
+.mail-thread-stack {
+  background:var(--color-neutral-dark-05);
+  border-radius:var(--radius-card);
+  display:grid;
+  min-width:0;
+  gap:var(--space-1);
+}
+.mail-thread-stack [data-message-id]:not([data-state=selected]) {background:transparent}
+.thread-count {
+  flex:none;
+  display:flex;
+  align-items:center;
+  border:0;
+  margin:0;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
+  border-radius:var(--radius-1);
+}
+.thread-count .tui-badge,.thread-own {
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  justify-content:center;
+  height:var(--size-6);
+  padding-inline:var(--space-2);
+  border-radius:var(--radius-1);
+  white-space:nowrap;
+}
+.thread-count .tui-badge {padding-inline-end:var(--space-1);color:var(--color-text-brand);background:var(--color-brand-10)}
+.thread-count:hover .tui-badge {background:var(--color-brand-20)}
+.thread-own {background:var(--color-surface-muted);color:var(--color-text-muted)}
+[data-composition-id="mail-list"] .tui-block-mail-card__status-icon:is([aria-label="加密邮件"],[aria-label="重要"]) {
+  color:var(--color-danger);
+}
+[data-message-id] > .thread-count {align-self:flex-start;margin-top:var(--space-3)}
+.mail-count-mode {
+  position:fixed;right:var(--space-6);bottom:var(--size-15);z-index:8;
+  display:flex;padding:var(--space-1);background:var(--color-white);
+  border:var(--layout-navigation-divider-width) solid var(--color-border);
+  border-radius:var(--radius-card);box-shadow:var(--shadow-1);
+}
+.thread-count .thread-detail-link,
+[data-message-id] > .thread-count .tui-badge {display:none}
+[data-message-id] > .thread-count .thread-detail-link {
+  display:inline-flex;align-items:center;gap:var(--space-1);color:var(--color-text-brand);
+}
+.thread-detail-link svg {color:inherit}
+
+
+@media (hover:hover) {
+  #app:not([data-mail-modes]) .mail-count-mode,
+  #app:not([data-mail-modes]) .letter [data-op="cycle-style"] {
+    visibility:hidden;
+    pointer-events:none;
+  }
+}

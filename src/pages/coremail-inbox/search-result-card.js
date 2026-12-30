@@ -30,6 +30,7 @@ export function SearchResultCard({ groups, terms, selected, checked, multi, clos
       time: mail.time || mail.stamp,
       unread: Boolean(mail.unread),
       important: Boolean(mail.important),
+      forwarded: Boolean(mail.forwarded),
       starred: false,
       encrypted: Boolean(mail.encrypted),
       hasAttachment: Boolean(mail.hasAttachment)

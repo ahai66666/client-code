@@ -1,5 +1,6 @@
+import { readPreferences, savePreferences } from '../../api/settings.js'
 import {
-  loadMail,
+  loadMail, collectThreads, conversationFor, sentAt,
   filesFor,
   names,
   visibleMessages,
@@ -33,7 +34,8 @@ export const state = {
   ...reset,
   account: accounts[0],
   rows: [],
-  thread: [],
+  threaded: readPreferences(accounts[0]).threaded !== false,
+  expandedThread: null,
   id: inboxId,
   folder: '收件箱',
   histories: new Map(),
@@ -61,22 +63,40 @@ export function visible() {
   return visibleMessages(state)
 }
 
+export function grouped(rows = visible()) {
+  return collectThreads(state, rows, sentAt)
+}
+
+export function conversation(mail) {
+  return conversationFor(state, mail, sentAt)
+}
+
 export function selectable(rows = visible()) {
-  if (!state.searchSession) return rows
-  return rows.concat(state.thread.filter(child => child.account === state.account &&
-    child.folder !== '已删除' && rows.some(mail => mail.id === child.parentId)))
+  return state.multi ? rows : grouped(rows).flatMap(group => group.all)
+}
+
+export function toggleConversations(enabled) {
+  savePreferences(state.account, {threaded:enabled})
+  const selected = current()
+  const patch = { threaded: enabled, expandedThread: null, multi: false, checked: new Set() }
+  if (!enabled && selected && !visible().includes(selected)) {
+    Object.assign(patch, reset, {folder:selected.folder})
+  }
+  choose(patch)
 }
 
 export function choose(patch = {}) {
+  if (patch.account) state.threaded = readPreferences(patch.account).threaded !== false
   Object.assign(state, patch)
+  if ('folder' in patch || 'filter' in patch || 'searchSession' in patch) state.expandedThread = null
   const rows = selectable()
   if (state.multi)
     state.checked = new Set(rows.filter((m) => state.checked.has(m.id)).map((m) => m.id))
-  if (!rows.some((m) => m.id === state.id)) state.id = rows[0]?.id || null
+  if (!rows.some((m) => m.id === state.id)) state.id = grouped()[0]?.lead.id || null
   update({})
 }
 export function current() {
-  return [...state.rows, ...state.thread].find(m => m.account === state.account && m.id === state.id)
+  return state.rows.find(m => m.account === state.account && m.id === state.id)
 }
 function composeAttachments(message, variant, forward, asFile) {
   if (asFile)
@@ -93,31 +113,34 @@ function composeAttachments(message, variant, forward, asFile) {
   return include ? filesFor(message) : []
 }
 
-export function act(id, variant = '') {
+export function act(id, variant = '', target = current(), selection = null) {
   const s = state,
-    rows = s.multi ? selectable().filter((m) => s.checked.has(m.id)) : [current()].filter(Boolean)
+    rows = selection || (s.multi ? selectable().filter((m) => s.checked.has(m.id)) : [target].filter(Boolean))
   if (['reply', 'reply-all', 'forward', 'do-compose'].includes(id)) {
-    const m = id === 'do-compose' ? null : current()
+    const m = id === 'do-compose' ? null : target
     if (id !== 'do-compose' && !m) return
     const forward = id === 'forward'
     const asFile = variant === '作为附件转发'
+    const include = m && !asFile && variant !== '不引用原文'
     const files = composeAttachments(m, variant, forward, asFile)
+    const recipients = m && !forward ?
+      (m.author === '我' ? names(m.recipients).split('　') : [m.author]) : []
+    const excluded = new Set([...recipients, '我', s.account, '赵博海', ''])
     update({
       editor: {
         mode: id,
         files,
-        to: id === 'do-compose' && variant ? [variant] : m && !forward ? [m.author] : [],
+        to: id === 'do-compose' && variant ? [variant] : recipients,
         cc:
           id === 'reply-all'
             ? [...new Set([names(m.recipients), names(m.cc)].join('　').split('　'))].filter(
-                (x) => x !== '我' && x !== m.author
+                (x) => !excluded.has(x)
               )
             : [],
-        subject: m ? (forward ? '转发：' : '回复：') + m.subject : '',
-        body:
-          m && !asFile
-            ? '\n\n—— 原始邮件 ——\n' + m.author + '　' + m.stamp + '\n' + (m.body || m.preview)
-            : '',
+        subject: m ? (forward ? '转发：' : '回复：') + m.subject.replace(/^(?:回复：)+/, '') : '',
+        body: '',
+        account: s.account,
+        quoteId: include ? m.id : null,
         source: m?.id
       }
     })
@@ -132,7 +155,9 @@ export function act(id, variant = '') {
       m.starred = false
     }
     if (id === 'archive' || id === 'delete' || id === 'restore') {
-      m.folder = id === 'delete' ? '已删除' : id === 'archive' ? '存档' : '收件箱'
+      if (id === 'delete') m.previous = m.folder
+      m.folder = id === 'delete' ? '已删除' : id === 'archive' ? '存档' :
+        (m.folder === '已删除' && m.previous) || '收件箱'
       m.extra = false
     }
   }

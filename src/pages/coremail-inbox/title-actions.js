@@ -3,9 +3,9 @@ import {UNDO_ICON_SVG} from './mail-icons.js'
 import {act,current,state,watch} from './state.js'
 
 const choices={
- reply:['回复','回复（带附件）'],
- 'reply-all':['回复全部','回复全部（带附件）'],
- forward:['转发','不带附件转发','作为附件转发']
+ reply:['回复','回复（带附件）','引用原文','不引用原文'],
+ 'reply-all':['回复全部','回复全部（带附件）','引用原文','不引用原文'],
+ forward:['转发','不带附件转发','作为附件转发','引用原文','不引用原文']
 }
 
 export function bindMailActions(doc){

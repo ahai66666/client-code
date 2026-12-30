@@ -16,7 +16,7 @@ export function mount(host) {
       input.value = ''
       input.dispatchEvent(new Event('input', { bubbles: true }))
     }
-    choose({ ...reset, account, folder, id: null, threadOpen: false })
+    choose({ ...reset, account, folder, id: null })
   }
   host.addEventListener('openfolder', (e) => open(e.detail))
   const iconController = new AbortController()

@@ -26,7 +26,9 @@ export const settingsTree = [
     items: [
       { id: 'send-receive', label: '收发邮件设置', desc: '同步频率、自动标为已读与正文摘要预览' },
       { id: 'rules', label: '来信分类', desc: '管理自动归类、标记与移动规则' },
-      { id: 'font', label: '默认写信字体与格式', desc: '新建邮件时默认使用的字体、字号与段落样式' }
+      { id: 'font', label: '默认写信字体与格式', desc: '新建邮件时默认使用的字体、字号与段落样式' },
+      { id: 'conversation', label: '会话模式', desc: '将同一主题的邮件归为一组' },
+      { id: 'auto-reply', label: '自动回复', desc: '收到来信，系统将自动回复你设置的内容' }
     ]
   },
   {
@@ -61,8 +63,8 @@ export const settingsTree = [
 ]
 
 export const defaultPreferences = {
-  primary: 'account',
-  secondary: 'email-account',
+  primary: 'mail',
+  secondary: 'conversation',
   autoMarkRead: true,
   showPreview: true,
   autoSaveDraft: true,
@@ -84,3 +86,22 @@ export const assistantAccounts = [
   { employeeId: '00824519', email: 'zhaobohai@huawei.com' },
   { employeeId: '00918234', email: 'zhaobohai@coremail.cn' }
 ]
+
+const accountPreferences = new Map()
+export function readPreferences(account) {
+  if (!accountPreferences.has(account)) {
+    let preferences = {}
+    try {
+      preferences = JSON.parse(localStorage.getItem('coremail.prefs.' + account)) || {}
+    } catch {}
+    accountPreferences.set(account, preferences)
+  }
+  return accountPreferences.get(account)
+}
+
+export function savePreferences(account, patch) {
+  const preferences = Object.assign(readPreferences(account), patch)
+  try {
+    localStorage.setItem('coremail.prefs.' + account, JSON.stringify(preferences))
+  } catch {} // Previews with storage disabled keep settings in memory.
+}
