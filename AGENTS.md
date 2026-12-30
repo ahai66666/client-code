@@ -26,3 +26,9 @@ node "$SKILL_DIR/scripts/check-project.mjs" --project .
 ```
 
 要求：`entryStatus` 为 `ready`，零错误、零警告。
+
+## 4. 分支与多人协作规范
+
+- **`main` 为受保护分支**：禁止直接向 `main` 推送或强推；所有合入 `main` 的变更须由 `@ahai66666` 审核确认。
+- **每人独立分支开发**：所有协作者与 AI 会话（含 Codex 网页版）均须在独立分支工作（如 `dev/zhaobohai`、`feat/<页面或姓名>`），完成后推送到自己的分支并创建 Pull Request 等待合并。
+- **合并前必跑校验**：提 PR 前在自己分支跑通 `page.mjs build` 与 `page.mjs check`（零错误），确保不提交 `.text-to-ui/` 等构建中间产物。
