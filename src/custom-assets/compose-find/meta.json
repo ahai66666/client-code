@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "compose-find",
+  "name": "正文查找替换",
+  "category": "variant-gap",
+  "reason": "在保留正文焦点及检索范围时支持拖动和逐项替换。",
+  "query": "查找替换 浮窗",
+  "reviewedCandidates": [
+    "popover",
+    "search"
+  ],
+  "basedOn": [],
+  "page": "coremail-inbox",
+  "reusable": true,
+  "status": "candidate",
+  "createdAt": "2026-12-30"
+}

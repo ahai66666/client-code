@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "compose-image",
+  "name": "图片悬浮工具栏",
+  "category": "block-candidate",
+  "reason": "跟随图片缩放和裁切区域定位，关联旋转及还原状态。",
+  "query": "图片悬浮编辑 裁切",
+  "reviewedCandidates": [
+    "hover-card"
+  ],
+  "basedOn": [],
+  "page": "coremail-inbox",
+  "reusable": true,
+  "status": "candidate",
+  "createdAt": "2026-12-30"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "compose-quick",
+  "name": "正文快捷插入菜单",
+  "category": "block-candidate",
+  "reason": "跟随光标响应 / 和 @ 检索，支持模板预览、提及联系人和插入邮件附件。",
+  "query": "光标快捷指令菜单",
+  "reviewedCandidates": [
+    "context-menu",
+    "dropdown-menu",
+    "sidebar"
+  ],
+  "basedOn": [],
+  "page": "coremail-inbox",
+  "reusable": true,
+  "status": "candidate",
+  "createdAt": "2026-12-30"
+}

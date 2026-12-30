@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "compose-table",
+  "name": "表格悬浮工具栏",
+  "category": "block-candidate",
+  "reason": "需区分单元格、行列及全表选择，联动合并拆分与表格样式。",
+  "query": "表格悬浮工具栏 合并单元格",
+  "reviewedCandidates": [
+    "table",
+    "button",
+    "hover-card",
+    "tooltip"
+  ],
+  "basedOn": [
+    "color-picker"
+  ],
+  "page": "coremail-inbox",
+  "reusable": true,
+  "status": "candidate",
+  "createdAt": "2026-12-30"
+}

@@ -1,3 +1,4 @@
+import { readMailCopy, previewMailCopy } from './writer/mail-attachment.js'
 import { readDirectory, addContact } from '../../api/contacts.js'
 import { icon as hmIcon } from '../../../components/_runtime/packages/components-html/src/shared/core-icon.js'
 import { contactDetail } from './contacts.js'
@@ -9,6 +10,7 @@ import { drawEditor } from './compose.js'
 import { createSecondaryPageRuntime } from '@text-to-ui/pattern-runtime'
 const editor = createSecondaryPageRuntime({ layout: 'new-page', mode: 'runtime' })
 function messageBody(m) {
+  if (m.html) return '<div class="writer-copy">'+m.html+'</div>'
   if (!m.content) return '<div class="plain">' + esc(m.body) + '</div>'
   const { lead, metrics, heading, items, note, signature } = m.content
   const cards = metrics
@@ -166,7 +168,7 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
       const email = hoverAct.dataset.personEmail || ''
       const notice = host.querySelector('.notice')
       if (kind === 'mail') {
-        update({ editor: { mode: 'new', to: email, subject: '', body: '', source: '' } })
+        update({ editor: { mode: 'new', to: [{ name, email }], subject: '', body: '', source: '' } })
       } else if (kind === 'message') {
         if (notice) notice.textContent = '已发起消息沟通：' + name
       } else if (kind === 'call') {
@@ -178,6 +180,8 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
     const m = current(),
       quick = e.target.closest('[data-quick]')?.dataset.quick
     const menu = host.querySelector('.recipient-menu')
+    const copy = e.target.closest('.writer-copy [data-mail-copy]')
+    if (copy) return previewMailCopy(host.ownerDocument, readMailCopy(copy))
     const fileTrigger = e.target.closest('.file-grid [data-slot="menu-trigger"]')
     if (fileTrigger) fitMenu(fileTrigger.closest('article').querySelector('[role=menu]'), host)
     const entry = e.target.closest('.file-grid [role="menuitem"]')
@@ -246,11 +250,12 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
       if (q && !window.find(q, false, false, true)) notice.textContent = '未找到匹配内容'
     }
     const draft = {
-      mode: op,
       to: names(m.recipients).split('　'),
       cc: m.cc?.length ? names(m.cc).split('　') : [],
       subject: m.subject,
-      body: m.body
+      body: m.body,
+      ...m.editable,
+      mode: op
     }
     if (op === 'reedit') update({ editor: draft })
     if (op === 'translate') notice.textContent = '离线演示未连接翻译服务'

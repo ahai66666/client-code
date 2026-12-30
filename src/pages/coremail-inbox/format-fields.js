@@ -51,6 +51,7 @@ export function formatFields() {
 }
 
 export function place(panel, anchor) {
+  const { innerHeight, innerWidth } = anchor.ownerDocument.defaultView
   const r = anchor.getBoundingClientRect()
   const below = innerHeight - r.bottom - 12,
     above = r.top - 12
@@ -61,8 +62,9 @@ export function place(panel, anchor) {
   panel.style.top = (up ? r.top - panel.offsetHeight - 4 : r.bottom + 4) + 'px'
 }
 
-export function bindFields(bar, body, exec) {
+export function bindFields(bar, body, exec, applySize) {
   const doc = body.ownerDocument
+  const view = doc.defaultView
   const selection = doc.getSelection()
   let saved
   function remember() {
@@ -102,8 +104,8 @@ export function bindFields(bar, body, exec) {
   })
   const defaults = [
     '正文',
-    getComputedStyle(body).fontFamily.split(',')[0].replace(/["']/g, ''),
-    getComputedStyle(body).fontSize
+    view.getComputedStyle(body).fontFamily.split(',')[0].replace(/["']/g, ''),
+    view.getComputedStyle(body).fontSize
   ]
   const pickers = []
   const closeAll = (except = null) => {
@@ -144,14 +146,19 @@ export function bindFields(bar, body, exec) {
       control.removeAttribute('aria-activedescendant')
       if (input) input.value = value
     }
+    function display(text) {
+      if (value === text) return
+      value = text
+      if (input) input.value = text
+      else trigger.querySelector('[data-slot=value]').textContent = text
+    }
     const picker = { field, panel, close, opened }
     pickers.push(picker)
     function apply(text, font, weight = 'Regular') {
-      value = text
+      display(text)
       close()
       field.closest('.format-overflow:popover-open')?.hidePopover()
       restore()
-      if (!input) trigger.querySelector('[data-slot=value]').textContent = text
       if (index === 0) {
         exec('formatBlock', blocks[text])
       } else if (index === 1) {
@@ -171,6 +178,8 @@ export function bindFields(bar, body, exec) {
         try {
           localStorage.setItem('coremail.fonts', JSON.stringify(recent.map(([f, w]) => [f.id, w])))
         } catch {}
+      } else if (applySize) {
+        applySize(parseFloat(value))
       } else {
         pendingSize = { value, previous: new Set(body.querySelectorAll('font[size="7"]')) }
         exec('fontSize', '7')
@@ -285,7 +294,7 @@ export function bindFields(bar, body, exec) {
       }
       const options = panel.querySelectorAll('[role=option]')
       if (e.key === 'Enter') {
-        if (index === 2 && active < 0) {
+        if (input && index === 2 && active < 0) {
           const n = Number(input.value.trim().replace(/px$/i, ''))
           if (n >= 1 && n <= 512) apply(n + 'px')
           else input.select()
@@ -306,10 +315,13 @@ export function bindFields(bar, body, exec) {
     field.onfocusout = (e) => {
       if (!field.contains(e.relatedTarget)) close()
     }
+    if (index === 2) {
+      bar.addEventListener('format-size', e => display(e.detail + 'px'))
+    }
     bar.addEventListener('format-resize', close)
     panel.addEventListener('beforetoggle', (e) => {
-      if (e.newState === 'open') window.addEventListener('resize', close)
-      else window.removeEventListener('resize', close)
+      if (e.newState === 'open') view.addEventListener('resize', close)
+      else view.removeEventListener('resize', close)
     })
   })
   return restore

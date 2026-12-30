@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "compose-layout",
+  "name": "排版预览操作栏",
+  "category": "business-only",
+  "reason": "联动原文对比、保留表格结构与应用撤销。",
+  "query": "智能排版 原文对比",
+  "reviewedCandidates": [],
+  "basedOn": [],
+  "page": "coremail-inbox",
+  "reusable": false,
+  "status": "page-only",
+  "createdAt": "2026-12-30"
+}

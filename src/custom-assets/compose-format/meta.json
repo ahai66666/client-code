@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "compose-format",
+  "name": "正文格式工具栏",
+  "category": "variant-gap",
+  "reason": "正文选区需在双热区操作及工具溢出时保持，字体和字号另有专用菜单。",
+  "query": "富文本工具栏 分裂下拉",
+  "reviewedCandidates": [
+    "button",
+    "combobox",
+    "dropdown-menu",
+    "input",
+    "label"
+  ],
+  "basedOn": [
+    "button",
+    "select",
+    "color-picker"
+  ],
+  "page": "coremail-inbox",
+  "reusable": true,
+  "status": "candidate",
+  "createdAt": "2026-12-30"
+}

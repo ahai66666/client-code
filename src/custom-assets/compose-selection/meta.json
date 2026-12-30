@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "compose-selection",
+  "name": "文本悬浮工具栏",
+  "category": "block-candidate",
+  "reason": "跟随跨行选区定位，支持智能编辑和双热区格式操作。",
+  "query": "文本选区悬浮操作",
+  "reviewedCandidates": [
+    "alert-dialog",
+    "button",
+    "hover-card",
+    "input",
+    "label"
+  ],
+  "basedOn": [
+    "button",
+    "color-picker"
+  ],
+  "page": "coremail-inbox",
+  "reusable": true,
+  "status": "candidate",
+  "createdAt": "2026-12-30"
+}

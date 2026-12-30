@@ -345,6 +345,30 @@
           }
         },
         {
+          "id": "compose-palette",
+          "use": "color-picker",
+          "options": {}
+        },
+        {
+          "id": "compose-draft-dialog",
+          "use": "dialog",
+          "options": {
+            "title": "关闭前保存草稿吗？",
+            "description": "邮件有未保存的修改，直接关闭将丢失这些修改。",
+            "actionLayout": "triple",
+            "confirmLabel": "保存为草稿",
+            "thirdActionLabel": "不保存并关闭",
+            "cancelLabel": "继续写邮件"
+          }
+        },
+        {
+          "id": "compose-recipient-alert",
+          "use": "alert",
+          "options": {
+            "title": "检查收件人"
+          }
+        },
+        {
           "id": "compose-field",
           "use": "form-field",
           "context": "form-field",

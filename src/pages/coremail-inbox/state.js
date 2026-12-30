@@ -109,8 +109,8 @@ export function act(id, variant = '') {
         to: id === 'do-compose' && variant ? [variant] : m && !forward ? [m.author] : [],
         cc:
           id === 'reply-all'
-            ? [...new Set([names(m.recipients), names(m.cc)].join('　').split('　'))].filter(
-                (x) => x !== '我' && x !== m.author
+            ? [...new Set([names(m.recipients), m.cc ? names(m.cc) : ''].join('　').split('　'))].filter(
+                (x) => x && x !== '我' && x !== m.author
               )
             : [],
         subject: m ? (forward ? '转发：' : '回复：') + m.subject : '',

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "compose-smart",
+  "name": "智能写信与编辑",
+  "category": "business-only",
+  "reason": "关联正文选区、原邮件上下文和生成过程，支持替换与插入。",
+  "query": "智能写信 结果预览",
+  "reviewedCandidates": [
+    "attachment",
+    "hover-card"
+  ],
+  "basedOn": [],
+  "page": "coremail-inbox",
+  "reusable": false,
+  "status": "page-only",
+  "createdAt": "2026-12-30"
+}

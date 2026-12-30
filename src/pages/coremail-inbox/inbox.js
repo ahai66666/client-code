@@ -155,7 +155,7 @@ export function mount(host, { renderComponent }) {
       } else {
         const m = selectable().find((m) => m.id === id)
         if (!m) return
-        if (m.folder === '草稿箱') {
+        if (m.draft && (m.folder === '草稿箱' || m.folder === '发件箱')) {
           update({ id, editor: m.draft })
           return
         }

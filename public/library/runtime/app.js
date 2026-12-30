@@ -30,9 +30,9 @@ const toggleDisclosure=__require(4)["toggleDisclosure"];
 const selectSidebarItem=__require(4)["selectSidebarItem"];
 const bindColorReferences=__require(4)["bindColorReferences"];
 const createModuleRenderer=__require(4)["createModuleRenderer"];
-const mountComposite0=__require(55)["mount"];
-const mountComposite1=__require(79)["mount"];
-const mountComposite2=__require(87)["mount"];
+const mountComposite0=__require(59)["mount"];
+const mountComposite1=__require(83)["mount"];
+const mountComposite2=__require(91)["mount"];
 
 
 
@@ -80,7 +80,7 @@ function mountGeneratedPage(root = document.querySelector("#app")) {
   for (const type of ["click", "input", "change"]) root.addEventListener(type, execute);
   { const host = root.querySelector("[data-composition-id=\"folders\"]"); if (!host) throw new Error("Missing composite host: folders"); const cleanup = mountComposite0(host, { renderComponent: createModuleRenderer(renderHtmlComponent, [{"id":"sidebar","context":"secondary-navigation","inputs":{"label":{},"icon":{},"selected":{},"collapsed":{"type":"boolean","default":false},"count":{},"items":{"type":"array","default":[],"items":{"type":"object","required":["label"],"properties":{"label":{"type":"string","nonEmpty":true},"icon":{"type":"string","nonEmpty":true},"selected":{"type":"boolean"},"collapsed":{"type":"boolean"},"disabled":{"type":"boolean"},"count":{"type":["number","string"]}}}},"groups":{"type":"array","default":[],"items":{"type":"object","required":["label","items"],"properties":{"label":{"type":"string","nonEmpty":true},"ariaLabel":{"type":"string","nonEmpty":true},"expanded":{"type":"boolean"},"items":{"type":"array","items":{"type":"object","required":["label"],"properties":{"label":{"type":"string","nonEmpty":true},"icon":{"type":"string","nonEmpty":true},"selected":{"type":"boolean"},"collapsed":{"type":"boolean"},"disabled":{"type":"boolean"},"count":{"type":["number","string"]}}}}}}},"ariaLabel":{"type":"string","default":"主导航"},"disabled":{},"state":{"enum":["default","hover","pressed","focus","selected","disabled"]},"leading":{},"trailing":{}},"slots":["leading","label","trailing"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null}], {secondaryTitlebar:false}) }); if (typeof cleanup === "function") cleanups.push(cleanup); }
   { const host = root.querySelector("[data-composition-id=\"mail-list\"]"); if (!host) throw new Error("Missing composite host: mail-list"); const cleanup = mountComposite1(host, { renderComponent: createModuleRenderer(renderHtmlComponent, [{"id":"accordion","context":null,"inputs":{"title":{},"label":{},"detail":{"type":"string","default":"基础信息、成员与通知方式"},"expanded":{"type":"boolean","default":false},"contentId":{"type":"string","default":"accordion-content"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","pressed","focus","disabled","open"],"type":"string","default":"default"},"filled":{"type":"boolean","default":false}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"checkbox","context":"selection-control","inputs":{"label":{"type":"string","default":"同步到云端"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","selected"]},"checkedColor":{}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"button","context":"toolbar-action","inputs":{"label":{"type":"string"},"variant":{"enum":["primary","secondary","ghost","danger","secondary-neutral","secondary-brand"],"type":"string"},"size":{"enum":["standard","small"],"type":"string","default":"standard"},"mode":{"enum":["text","icon-text","icon","split-dropdown","icon-text-dropdown"],"type":"string","default":"text"},"iconOnly":{"type":"boolean","default":false},"icon":{},"iconSize":{},"disabled":{"type":"boolean","default":false},"menuItems":{}},"slots":["icon","label","trigger","menu"],"slotSchemas":{},"fixed":{"variant":"ghost","size":"standard","mode":"icon-text"},"requiredProps":[],"allowedModes":null},{"id":"input","context":null,"inputs":{"value":{"type":"string","default":""},"placeholder":{"type":"string"},"disabled":{"type":"boolean","default":false},"error":{},"variant":{"enum":["default","error","disabled","tag-entry","underline-text","underline-people"],"type":"string","default":"default"},"label":{"type":"string"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]},"defaultTags":{},"surface":{"type":"string","default":"white"}},"slots":["label","leading","value","trailing","help","tags","suggestions"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"chips","context":null,"inputs":{"label":{"type":"string","default":"操作块"},"icon":{},"closable":{"type":"boolean","default":true},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","pressed","disabled"],"type":"string","default":"default"}},"slots":["leading","label","close"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"select","context":null,"inputs":{"label":{"type":"string","default":"状态"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","open","error"]}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"status-tag","context":null,"inputs":{"label":{},"tone":{"type":"string","default":"success"}},"slots":["label"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"calendar","context":null,"inputs":{"label":{},"value":{},"disabled":{},"state":{"enum":["default","hover","focus","disabled"]},"size":{"enum":["default","small"],"type":"string","default":"default"},"eventDays":{"type":"array"},"selectedDay":{"type":"string","default":"7"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"tabs","context":null,"inputs":{"label":{"type":"string","default":"项目视图"},"value":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","selected"],"type":"string","default":"default"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"progress","context":null,"inputs":{"label":{},"value":{"type":"number","default":68},"disabled":{},"state":{"enum":["default","hover","focus","disabled","loading"]}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null}], {secondaryTitlebar:false}) }); if (typeof cleanup === "function") cleanups.push(cleanup); }
-  { const host = root.querySelector("[data-composition-id=\"mail-reader\"]"); if (!host) throw new Error("Missing composite host: mail-reader"); const cleanup = mountComposite2(host, { renderComponent: createModuleRenderer(renderHtmlComponent, [{"id":"input","context":null,"inputs":{"value":{"type":"string","default":""},"placeholder":{"type":"string"},"disabled":{"type":"boolean","default":false},"error":{},"variant":{"enum":["default","error","disabled","tag-entry","underline-text","underline-people"],"type":"string","default":"default"},"label":{"type":"string"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]},"defaultTags":{},"surface":{"type":"string","default":"white"}},"slots":["label","leading","value","trailing","help","tags","suggestions"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"combobox","context":null,"inputs":{"label":{"type":"string","default":"字体"},"value":{"type":"string","default":"思源黑体"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","open","error"]}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"textarea","context":null,"inputs":{"label":{"type":"string","default":"项目说明"},"value":{"type":"string","default":"统一 HarmonyOS PC 客户端中的布局、组件与交互规则。"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","error"],"type":"string","default":"default"}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"button","context":"toolbar-action","inputs":{"label":{"type":"string"},"variant":{"enum":["primary","secondary","ghost","danger","secondary-neutral","secondary-brand"],"type":"string"},"size":{"enum":["standard","small"],"type":"string","default":"standard"},"mode":{"enum":["text","icon-text","icon","split-dropdown","icon-text-dropdown"],"type":"string","default":"text"},"iconOnly":{"type":"boolean","default":false},"icon":{},"iconSize":{},"disabled":{"type":"boolean","default":false},"menuItems":{}},"slots":["icon","label","trigger","menu"],"slotSchemas":{},"fixed":{"variant":"ghost","size":"standard","mode":"icon-text"},"requiredProps":[],"allowedModes":null},{"id":"status-tag","context":null,"inputs":{"label":{},"tone":{"type":"string","default":"success"}},"slots":["label"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"dropdown-menu","context":null,"inputs":{"label":{"type":"string","default":"操作菜单"},"value":{"type":"string","default":"新建、导入、导出"},"disabled":{},"state":{"enum":["default","hover","focus","disabled","open"]},"variant":{"enum":["default","contact"],"type":"string","default":"default"},"showTitle":{"type":"boolean","default":true},"items":{"type":"array"},"panelOnly":{"type":"boolean","default":false},"contacts":{"type":"array"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"attachment","context":"message-attachment","inputs":{"type":{},"name":{},"meta":{},"leading":{},"content":{},"actions":{},"disabled":{"type":"boolean","default":false}},"slots":["leading","title","content","description","actions","menu-trigger","menu"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"semi-modal","context":null,"inputs":{"open":{"type":"boolean","default":false},"size":{"type":"string","default":"m"},"surface":{"type":"string","default":"white"},"mode":{"type":"string","default":"non-modal"},"title":{"type":"string","default":"编辑项目设置"}},"slots":["title","description","content","actions","close"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"form-field","context":"form-field","inputs":{"label":{},"required":{"type":"boolean","default":false},"error":{"type":"string","default":""},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","error","disabled"]},"surface":{"type":"string","default":"white"},"control":{"type":"string","default":"input","enum":["input","select","readonly","tag-entry"]},"readonly":{"type":"boolean","default":false},"value":{"type":"string","default":"客户端设计系统"},"layout":{"type":"string","enum":["inline","stacked"]},"placeholder":{"type":"string","default":"输入姓名后按 Enter"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]}},"slots":["label","control","error"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null}], {secondaryTitlebar:true}) }); if (typeof cleanup === "function") cleanups.push(cleanup); }
+  { const host = root.querySelector("[data-composition-id=\"mail-reader\"]"); if (!host) throw new Error("Missing composite host: mail-reader"); const cleanup = mountComposite2(host, { renderComponent: createModuleRenderer(renderHtmlComponent, [{"id":"input","context":null,"inputs":{"value":{"type":"string","default":""},"placeholder":{"type":"string"},"disabled":{"type":"boolean","default":false},"error":{},"variant":{"enum":["default","error","disabled","tag-entry","underline-text","underline-people"],"type":"string","default":"default"},"label":{"type":"string"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]},"defaultTags":{},"surface":{"type":"string","default":"white"}},"slots":["label","leading","value","trailing","help","tags","suggestions"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"combobox","context":null,"inputs":{"label":{"type":"string","default":"字体"},"value":{"type":"string","default":"思源黑体"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","open","error"]}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"textarea","context":null,"inputs":{"label":{"type":"string","default":"项目说明"},"value":{"type":"string","default":"统一 HarmonyOS PC 客户端中的布局、组件与交互规则。"},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled","error"],"type":"string","default":"default"}},"slots":["label","leading","value","trailing","help"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"button","context":"toolbar-action","inputs":{"label":{"type":"string"},"variant":{"enum":["primary","secondary","ghost","danger","secondary-neutral","secondary-brand"],"type":"string"},"size":{"enum":["standard","small"],"type":"string","default":"standard"},"mode":{"enum":["text","icon-text","icon","split-dropdown","icon-text-dropdown"],"type":"string","default":"text"},"iconOnly":{"type":"boolean","default":false},"icon":{},"iconSize":{},"disabled":{"type":"boolean","default":false},"menuItems":{}},"slots":["icon","label","trigger","menu"],"slotSchemas":{},"fixed":{"variant":"ghost","size":"standard","mode":"icon-text"},"requiredProps":[],"allowedModes":null},{"id":"status-tag","context":null,"inputs":{"label":{},"tone":{"type":"string","default":"success"}},"slots":["label"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"dropdown-menu","context":null,"inputs":{"label":{"type":"string","default":"操作菜单"},"value":{"type":"string","default":"新建、导入、导出"},"disabled":{},"state":{"enum":["default","hover","focus","disabled","open"]},"variant":{"enum":["default","contact"],"type":"string","default":"default"},"showTitle":{"type":"boolean","default":true},"items":{"type":"array"},"panelOnly":{"type":"boolean","default":false},"contacts":{"type":"array"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"attachment","context":"message-attachment","inputs":{"type":{},"name":{},"meta":{},"leading":{},"content":{},"actions":{},"disabled":{"type":"boolean","default":false}},"slots":["leading","title","content","description","actions","menu-trigger","menu"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"semi-modal","context":null,"inputs":{"open":{"type":"boolean","default":false},"size":{"type":"string","default":"m"},"surface":{"type":"string","default":"white"},"mode":{"type":"string","default":"non-modal"},"title":{"type":"string","default":"编辑项目设置"}},"slots":["title","description","content","actions","close"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"color-picker","context":null,"inputs":{"value":{},"defaultValue":{},"disabled":{},"state":{"enum":["default","hover","focus","disabled"]}},"slots":["title","tabs","mode","hue","saturation","brightness","alpha","preview","eyedropper","hex","favorites"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"dialog","context":null,"inputs":{"open":{},"title":{},"description":{},"intent":{},"actionLayout":{},"confirmLabel":{},"cancelLabel":{},"thirdActionLabel":{}},"slots":["titlebar","description","content","actions"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"alert","context":null,"inputs":{"title":{"type":"string","default":"查看详情"},"detail":{},"expanded":{},"contentId":{},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","hover","focus","disabled"],"type":"string","default":"default"}},"slots":["label","content","description"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null},{"id":"form-field","context":"form-field","inputs":{"label":{},"required":{"type":"boolean","default":false},"error":{"type":"string","default":""},"disabled":{"type":"boolean","default":false},"state":{"enum":["default","error","disabled"]},"surface":{"type":"string","default":"white"},"control":{"type":"string","default":"input","enum":["input","select","readonly","tag-entry"]},"readonly":{"type":"boolean","default":false},"value":{"type":"string","default":"客户端设计系统"},"layout":{"type":"string","enum":["inline","stacked"]},"placeholder":{"type":"string","default":"输入姓名后按 Enter"},"options":{"type":"array","default":[]},"tags":{"type":"array","default":[]}},"slots":["label","control","error"],"slotSchemas":{},"fixed":{},"requiredProps":[],"allowedModes":null}], {secondaryTitlebar:true}) }); if (typeof cleanup === "function") cleanups.push(cleanup); }
   const colorReferences = bindColorReferences(root);
   root.__tuiColorReferences = colorReferences;
   cleanups.push(() => { colorReferences.dispose(); delete root.__tuiColorReferences; });
@@ -107,7 +107,7 @@ Object.defineProperty(__exports,"mountGeneratedPage",{enumerable:true,get:()=>mo
 },
 3:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const renderPatternHtml=__require(54)["renderPatternHtml"];
+const renderPatternHtml=__require(58)["renderPatternHtml"];
 
 
 
@@ -116,7 +116,7 @@ const patternContract = {
   "source": "assets/design-system/pattern-contracts.json",
   "schemaVersion": 1,
   "patternDigest": "d6214cd479aa006ea260d7cd8fd68c1b85fac4f1f13b0bd2f2f9ea764810b2eb",
-  "structureDigest": "5dbb1e1ac84384131cec98e912071840f8810769ab43aba1d809f20d520ed935"
+  "structureDigest": "baca061f8c8bd2b8f2389011d9c7279055747b5c74a475e1a4d0471fada3c0bc"
 };
 const titlebarScene = {
   "schemaVersion": 1,
@@ -998,6 +998,9 @@ const pageContentRecipes = {
         "mail-reader-dropdown-menu",
         "enclosure",
         "compose-window",
+        "compose-palette",
+        "compose-draft-dialog",
+        "compose-recipient-alert",
         "compose-field"
       ],
       "fields": [
@@ -1392,7 +1395,7 @@ function renderGeneratedPage() {
     contract: runtimePatternContract,
     mode: "runtime",
     framework: "html",
-    structureDigest: "5dbb1e1ac84384131cec98e912071840f8810769ab43aba1d809f20d520ed935",
+    structureDigest: "baca061f8c8bd2b8f2389011d9c7279055747b5c74a475e1a4d0471fada3c0bc",
     slots: {
     "global-title-layer": renderHtmlComponent("titlebar", {"label":"Coremail","layout":"three-column","segmentRole":"primary-navigation","size":"large"}),
     "global-primary-action": "<div data-composition-id=\"write\" data-content-recipe=\"write-recipe\" class=\"tui-business-stack\">" + "<span data-tui-behavior=\"do-compose\">" + renderHtmlComponent("button", {"label":"写邮件","icon":"action/add","variant":"primary","size":"standard","mode":"text"}) + "</span>" + "</div>",
@@ -1404,7 +1407,7 @@ function renderGeneratedPage() {
     regionContent: {
     "primary-navigation": "",
     "secondary-list": "<div data-composition-id=\"lookup\" data-content-recipe=\"lookup-recipe\" class=\"tui-business-stack\">" + "" + "</div>" + "<div data-composition-id=\"mail-list\" data-content-recipe=\"mail-list-recipe\" class=\"tui-business-stack\">" + "<span data-tui-behavior=\"mail-list-accordion\">" + renderHtmlComponent("accordion", {"title":"今天"}) + "</span>" + "<span data-tui-behavior=\"mail-list-checkbox\">" + renderHtmlComponent("checkbox", {"label":"选择邮件"}) + "</span>" + "<span data-tui-behavior=\"mail-list-toolbar-icon-text-action\">" + renderHtmlComponent("button", {"label":"多选","icon":"action/multi-select","variant":"ghost","size":"standard","mode":"icon-text"}) + "</span>" + "<span data-tui-behavior=\"mail-list-input\">" + renderHtmlComponent("input", {"label":"发件人"}) + "</span>" + "<span data-tui-behavior=\"mail-list-chips\">" + renderHtmlComponent("chips", {"label":"有附件"}) + "</span>" + "<span data-tui-behavior=\"mail-list-select\">" + renderHtmlComponent("select", {"label":"时间"}) + "</span>" + "<span data-tui-behavior=\"mail-list-status-tag\">" + renderHtmlComponent("status-tag", {"label":"智慧搜索"}) + "</span>" + renderHtmlComponent("calendar", {}) + "<span data-tui-behavior=\"schedule-tabs\">" + renderHtmlComponent("tabs", {}) + "</span>" + renderHtmlComponent("progress", {"value":0}) + "</div>",
-    "main-detail": "<div data-composition-id=\"system-detail-header\" data-content-recipe=\"system-detail-header-recipe\">" + "" + "</div>" + "<div data-composition-id=\"mail-reader\" data-content-recipe=\"mail-reader-recipe\" class=\"tui-business-stack\">" + "<span data-tui-behavior=\"mail-reader-input\">" + renderHtmlComponent("input", {"label":"收件人"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-combobox\">" + renderHtmlComponent("combobox", {"label":"字体和字号"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-textarea\">" + renderHtmlComponent("textarea", {"label":"正文"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-toolbar-icon-text-action\">" + renderHtmlComponent("button", {"label":"发送","icon":"navigation/sent","variant":"ghost","size":"standard","mode":"icon-text"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-status-tag\">" + renderHtmlComponent("status-tag", {"label":"离线演示"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-dropdown-menu\">" + renderHtmlComponent("dropdown-menu", {"label":"联系人"}) + "</span>" + renderHtmlComponent("attachment", {"name":"邮件附件","meta":"附件大小"}) + renderHtmlComponent("semi-modal", {"title":"写邮件","size":"xl"}) + renderHtmlComponent("form-field", {"label":"收件人"}) + "</div>"
+    "main-detail": "<div data-composition-id=\"system-detail-header\" data-content-recipe=\"system-detail-header-recipe\">" + "" + "</div>" + "<div data-composition-id=\"mail-reader\" data-content-recipe=\"mail-reader-recipe\" class=\"tui-business-stack\">" + "<span data-tui-behavior=\"mail-reader-input\">" + renderHtmlComponent("input", {"label":"收件人"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-combobox\">" + renderHtmlComponent("combobox", {"label":"字体和字号"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-textarea\">" + renderHtmlComponent("textarea", {"label":"正文"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-toolbar-icon-text-action\">" + renderHtmlComponent("button", {"label":"发送","icon":"navigation/sent","variant":"ghost","size":"standard","mode":"icon-text"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-status-tag\">" + renderHtmlComponent("status-tag", {"label":"离线演示"}) + "</span>" + "<span data-tui-behavior=\"mail-reader-dropdown-menu\">" + renderHtmlComponent("dropdown-menu", {"label":"联系人"}) + "</span>" + renderHtmlComponent("attachment", {"name":"邮件附件","meta":"附件大小"}) + renderHtmlComponent("semi-modal", {"title":"写邮件","size":"xl"}) + renderHtmlComponent("color-picker", {}) + renderHtmlComponent("dialog", {"title":"关闭前保存草稿吗？","description":"邮件有未保存的修改，直接关闭将丢失这些修改。","actionLayout":"triple","confirmLabel":"保存为草稿","thirdActionLabel":"不保存并关闭","cancelLabel":"继续写邮件"}) + renderHtmlComponent("alert", {"title":"检查收件人"}) + renderHtmlComponent("form-field", {"label":"收件人"}) + "</div>"
     }
   });
 }
@@ -1421,24 +1424,27 @@ Object.defineProperty(__exports,"renderGeneratedPage",{enumerable:true,get:()=>r
 4:(__exports,__require)=>{
 const render0=__require(5)["render"];
 const render1=__require(13)["render"];
-const render2=__require(15)["render"];
+const render2=__require(14)["render"];
 const render3=__require(16)["render"];
-const render4=__require(18)["render"];
+const render4=__require(17)["render"];
 const render5=__require(19)["render"];
 const render6=__require(20)["render"];
-const render7=__require(23)["render"];
-const render8=__require(25)["render"];
-const render9=__require(26)["render"];
-const render10=__require(29)["render"];
+const render7=__require(21)["render"];
+const render8=__require(22)["render"];
+const render9=__require(25)["render"];
+const render10=__require(28)["render"];
 const render11=__require(30)["render"];
 const render12=__require(31)["render"];
-const render13=__require(28)["render"];
-const render14=__require(32)["render"];
-const render15=__require(34)["render"];
-const render16=__require(35)["render"];
-const render17=__require(36)["render"];
-const render18=__require(37)["render"];
-const render19=__require(38)["render"];
+const render13=__require(34)["render"];
+const render14=__require(35)["render"];
+const render15=__require(36)["render"];
+const render16=__require(33)["render"];
+const render17=__require(37)["render"];
+const render18=__require(38)["render"];
+const render19=__require(39)["render"];
+const render20=__require(40)["render"];
+const render21=__require(41)["render"];
+const render22=__require(42)["render"];
 
 
 
@@ -1467,21 +1473,24 @@ const render19=__require(38)["render"];
 
 
 
-const components = Object.freeze({ "accordion": render0, "attachment": render1, "button": render2, "calendar": render3, "checkbox": render4, "chips": render5, "combobox": render6, "dropdown-menu": render7, "form-field": render8, "input": render9, "primary-navigation-item": render10, "progress": render11, "search": render12, "select": render13, "semi-modal": render14, "sidebar": render15, "status-tag": render16, "tabs": render17, "textarea": render18, "titlebar": render19 });
+
+
+
+const components = Object.freeze({ "accordion": render0, "alert": render1, "attachment": render2, "button": render3, "calendar": render4, "checkbox": render5, "chips": render6, "color-picker": render7, "combobox": render8, "dialog": render9, "dropdown-menu": render10, "form-field": render11, "input": render12, "primary-navigation-item": render13, "progress": render14, "search": render15, "select": render16, "semi-modal": render17, "sidebar": render18, "status-tag": render19, "tabs": render20, "textarea": render21, "titlebar": render22 });
 const selectedComponentIds = Object.freeze(Object.keys(components));
 function renderHtmlComponent(id, options = {}) {
   if (!Object.hasOwn(components, id)) throw new Error("Component is not prepared for this page: " + id);
   return components[id](options);
 }
 
-Object.defineProperty(__exports,"bindColorReferences",{enumerable:true,get:()=>__require(41)["bindColorReferences"]});
-Object.defineProperty(__exports,"selectSidebarItem",{enumerable:true,get:()=>__require(44)["selectSidebarItem"]});
-Object.defineProperty(__exports,"toggleDisclosure",{enumerable:true,get:()=>__require(45)["toggleDisclosure"]});
-Object.defineProperty(__exports,"collectHtmlComponentEvidence",{enumerable:true,get:()=>__require(46)["collectHtmlComponentEvidence"]});
-Object.defineProperty(__exports,"bindInputTagEntry",{enumerable:true,get:()=>__require(49)["bindInputTagEntry"]});
-Object.defineProperty(__exports,"bindTitlebarOverflow",{enumerable:true,get:()=>__require(50)["bindTitlebarOverflow"]});
-Object.defineProperty(__exports,"bindComponentInteractions",{enumerable:true,get:()=>__require(51)["bindComponentInteractions"]});
-Object.defineProperty(__exports,"createModuleRenderer",{enumerable:true,get:()=>__require(53)["createModuleRenderer"]});
+Object.defineProperty(__exports,"bindColorReferences",{enumerable:true,get:()=>__require(45)["bindColorReferences"]});
+Object.defineProperty(__exports,"selectSidebarItem",{enumerable:true,get:()=>__require(48)["selectSidebarItem"]});
+Object.defineProperty(__exports,"toggleDisclosure",{enumerable:true,get:()=>__require(49)["toggleDisclosure"]});
+Object.defineProperty(__exports,"collectHtmlComponentEvidence",{enumerable:true,get:()=>__require(50)["collectHtmlComponentEvidence"]});
+Object.defineProperty(__exports,"bindInputTagEntry",{enumerable:true,get:()=>__require(53)["bindInputTagEntry"]});
+Object.defineProperty(__exports,"bindTitlebarOverflow",{enumerable:true,get:()=>__require(54)["bindTitlebarOverflow"]});
+Object.defineProperty(__exports,"bindComponentInteractions",{enumerable:true,get:()=>__require(55)["bindComponentInteractions"]});
+Object.defineProperty(__exports,"createModuleRenderer",{enumerable:true,get:()=>__require(57)["createModuleRenderer"]});
 Object.defineProperty(__exports,"selectedComponentIds",{enumerable:true,get:()=>selectedComponentIds});
 Object.defineProperty(__exports,"renderHtmlComponent",{enumerable:true,get:()=>renderHtmlComponent});
 },
@@ -2017,7 +2026,39 @@ Object.defineProperty(__exports,"renderMarkup",{enumerable:true,get:()=>renderMa
 },
 13:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
-const icon=__require(14)["icon"];
+const attrs=__require(11)["attrs"];
+const icon=__require(7)["icon"];
+const escapeHtml=__require(9)["escapeHtml"];
+
+
+
+
+
+const feedbackIcon = (id, tone) => ({ info: "status/info", success: "status/success", warning: "status/warning", danger: "status/danger", neutral: "status/neutral" }[tone] ?? "status/info");
+
+const feedbackRole = (id, tone) => id === "alert" && (tone === "warning" || tone === "danger") ? "alert" : "status";
+
+const feedbackState = (id, tone, title, message, { disabled = false, state = "default" } = {}) => `<div class="tui-component tui-${id} tui-${id}--${escapeHtml(tone)}" ${attrs(id, `${id[0].toUpperCase()}${id.slice(1)}/Default`, tone, disabled ? "disabled" : state)} role="${feedbackRole(id, tone)}"><span class="tui-${id}__icon">${icon(feedbackIcon(id, tone), "", { size: 20 })}</span><span class="tui-${id}__message" data-slot="content" data-typography-role="${id === "toast" ? "body-m" : "subtitle-s"}">${escapeHtml(message ?? title)}</span>${id === "alert" ? `<span class="tui-alert__actions" data-slot="actions"><button class="tui-button tui-button--ghost tui-alert__action" type="button" data-slot="action" data-variant="ghost" data-mode="text" data-size="small" data-button-type="small-ghost" data-typography-role="body-m"${disabled ? " disabled" : ""}>${escapeHtml(title)}</button><button class="tui-icon-button" data-slot="close" type="button" aria-label="关闭"${disabled ? " disabled" : ""}>${icon("action/close", "", { size: 20 })}</button></span>` : `<button class="tui-icon-button" data-slot="close" type="button" aria-label="关闭"${disabled ? " disabled" : ""}>${icon("action/close", "", { size: 20 })}</button>`}</div>`;
+
+const alertState = ({ tone, variant, title = "查看详情", message, detail, disabled = false, state = "default" } = {}) =>
+  feedbackState("alert", tone ?? variant ?? "info", title, message ?? detail ?? "系统将在今晚自动完成更新。", { disabled, state });
+
+const componentId = "alert";
+const renderer = (options = {}) => alertState(options);
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"feedbackIcon",{enumerable:true,get:()=>feedbackIcon});
+Object.defineProperty(__exports,"feedbackRole",{enumerable:true,get:()=>feedbackRole});
+Object.defineProperty(__exports,"feedbackState",{enumerable:true,get:()=>feedbackState});
+Object.defineProperty(__exports,"alertState",{enumerable:true,get:()=>alertState});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+14:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const icon=__require(15)["icon"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
 
@@ -2050,7 +2091,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-14:(__exports,__require)=>{
+15:(__exports,__require)=>{
 const iconMarkup=__require(8)["iconMarkup"];
 
 
@@ -2058,7 +2099,7 @@ const icon = (name, size = 20, kind = "auto") => iconMarkup(name, { size, kind }
 
 Object.defineProperty(__exports,"icon",{enumerable:true,get:()=>icon});
 },
-15:(__exports,__require)=>{
+16:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const icon=__require(7)["icon"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -2157,12 +2198,12 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-16:(__exports,__require)=>{
+17:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
-const icon=__require(14)["icon"];
-const calendarWeekMarkup=__require(17)["calendarWeekMarkup"];
-const calendarDayMarkup=__require(17)["calendarDayMarkup"];
+const icon=__require(15)["icon"];
+const calendarWeekMarkup=__require(18)["calendarWeekMarkup"];
+const calendarDayMarkup=__require(18)["calendarDayMarkup"];
 
 
 
@@ -2188,7 +2229,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-17:(__exports,__require)=>{
+18:(__exports,__require)=>{
 
 const calendarDays = [
   "27", "28", "29", "30", "31", "1", "2",
@@ -2234,7 +2275,7 @@ Object.defineProperty(__exports,"calendarWeekMarkup",{enumerable:true,get:()=>ca
 Object.defineProperty(__exports,"DEFAULT_CALENDAR_EVENT_DAYS",{enumerable:true,get:()=>DEFAULT_CALENDAR_EVENT_DAYS});
 Object.defineProperty(__exports,"calendarDayMarkup",{enumerable:true,get:()=>calendarDayMarkup});
 },
-18:(__exports,__require)=>{
+19:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const icon=__require(7)["icon"];
 const attrs=__require(11)["attrs"];
@@ -2262,7 +2303,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-19:(__exports,__require)=>{
+20:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const icon=__require(7)["icon"];
@@ -2288,12 +2329,42 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-20:(__exports,__require)=>{
+21:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const attrs=__require(11)["attrs"];
+
+
+
+const colorPickerEyedropper = `<svg class="tui-color-picker__eyedropper-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon-manual-fallback="color-picker/eyedropper" data-source="pixso"><path d="M12.7092 5.73192C12.187 5.20968 11.3402 5.20968 10.818 5.73192C10.2958 6.25416 10.2958 7.10088 10.818 7.62312L12.1787 8.98384L3.66864 17.4946C3.0485 18.1147 2.91928 19.0399 3.28102 19.7871L3.19584 19.8586C2.93472 20.1197 2.93472 20.543 3.19584 20.8042C3.45696 21.0653 3.88032 21.0653 4.14144 20.8042L4.21286 20.719C4.96012 21.0807 5.8853 20.9515 6.50544 20.3314L15.0155 11.8206L16.4916 13.2967C17.0138 13.819 17.8606 13.819 18.3828 13.2967C18.905 12.7745 18.905 11.9278 18.3828 11.4055L17.3798 10.4026L20.2166 7.56576C21.2611 6.52128 21.2611 4.82784 20.2166 3.78336C19.1722 2.73888 17.4787 2.73888 16.4342 3.78336L13.5974 6.62016L12.7092 5.73192ZM4.61398 18.4405L13.1241 9.92978L14.0697 10.8754L5.55958 19.3861C5.29846 19.6472 4.8751 19.6472 4.61398 19.3861C4.35286 19.125 4.35286 19.6472 4.61398 18.4405Z" fill="currentColor" /></svg>`;
+
+const colorPickerTrack = (axis, label, value, max) => `<label class="tui-color-picker__field" data-axis="${axis}"><span class="tui-color-picker__field-label" data-typography-role="body-m">${label}</span><span class="tui-color-picker__track-row"><input class="tui-color-picker__track" type="range" min="0" max="${max}" value="${value}" aria-label="${label}" data-color-picker-axis="${axis}" /><output class="tui-color-picker__value" data-color-picker-value data-typography-role="body-s">${value}</output></span></label>`;
+
+const colorPicker = (options = {}) => {
+  const disabled = Boolean(options.disabled);
+  const hex = String(options.value ?? options.defaultValue ?? "FA2A2F").replace(/^#/, "").toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 6).padEnd(6, "0");
+  const disabledAttr = disabled ? " disabled aria-disabled=\"true\"" : "";
+  const favorites = ["E56224", "0000000C", "00000014", "0000001F", "00000029", "00000033", "0000003D", "00000047", "00000052", "0000005C", "00000066", "00000070", "0000007A", "00000085", "0000008F", "00000099", "000000A3"];
+  return `<section class="tui-component tui-color-picker" ${attrs("color-picker", "ColorPicker/Tablet", "default", disabled ? "disabled" : "default", ` data-color-value="${hex}"${disabled ? " aria-disabled=\"true\"" : ""}`)} aria-label="颜色编辑器"><h3 class="tui-color-picker__title" data-slot="title" data-typography-role="title-s">Color Editor</h3><div class="tui-color-picker__tabs" role="tablist" aria-label="颜色模式"><button type="button" class="tui-color-picker__tab is-selected" role="tab" aria-selected="true" data-color-picker-tab="color-card"${disabledAttr}>Color card</button><button type="button" class="tui-color-picker__tab" role="tab" aria-selected="false" data-color-picker-tab="slider"${disabledAttr}>Slider</button><button type="button" class="tui-color-picker__tab" role="tab" aria-selected="false" data-color-picker-tab="color-disc"${disabledAttr}>Color disc</button></div><button type="button" class="tui-color-picker__mode" data-color-picker-mode aria-label="颜色模式：HSB"${disabledAttr}><span data-slot="mode" data-typography-role="body-l">HSB</span><span class="tui-color-picker__mode-icon" aria-hidden="true"></span></button><div class="tui-color-picker__controls">${colorPickerTrack("hue", "Hue", 360, 360)}${colorPickerTrack("saturation", "Saturation", 360, 360)}${colorPickerTrack("brightness", "Brightness", 360, 360)}${colorPickerTrack("alpha", "Alpha", 100, 100)}</div><div class="tui-color-picker__divider" role="separator"></div><div class="tui-color-picker__summary"><span class="tui-color-picker__summary-main"><span class="tui-color-picker__swatch" data-slot="preview" aria-label="当前颜色"></span><button type="button" class="tui-color-picker__eyedropper" data-slot="eyedropper" aria-label="吸取颜色"${disabledAttr}>${colorPickerEyedropper}</button></span><label class="tui-color-picker__hex" data-slot="hex"><span data-typography-role="body-s">Hex: #</span><input class="tui-color-picker__hex-input" type="text" value="${hex}" maxlength="6" inputmode="text" aria-label="Hex color" data-color-picker-hex${disabledAttr} /></label></div><div class="tui-color-picker__favorites" data-slot="favorites"><span class="tui-color-picker__favorites-label" data-typography-role="body-s">collect</span><div class="tui-color-picker__favorites-grid">${favorites.map((color, index) => index === 0 ? `<button type="button" class="tui-color-picker__favorite" data-color-value="${color}" aria-label="收藏色 ${color}" style="--tui-color-picker-swatch:var(--color-function-warning-100)"${disabledAttr}></button>` : index === 1 ? `<button type="button" class="tui-color-picker__favorite tui-color-picker__favorite--add" data-color-picker-add aria-label="添加收藏色"${disabledAttr}>+</button>` : `<button type="button" class="tui-color-picker__favorite" data-color-value="${color}" aria-label="收藏色 ${color}"${disabledAttr}></button>`).join("")}</div></div></section>`;
+};
+
+const componentId = "color-picker";
+const renderer = colorPicker;
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"colorPickerEyedropper",{enumerable:true,get:()=>colorPickerEyedropper});
+Object.defineProperty(__exports,"colorPickerTrack",{enumerable:true,get:()=>colorPickerTrack});
+Object.defineProperty(__exports,"colorPicker",{enumerable:true,get:()=>colorPicker});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+22:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
 const icon=__require(7)["icon"];
-const menu=__require(21)["menu"];
+const menu=__require(23)["menu"];
 
 
 
@@ -2315,10 +2386,10 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-21:(__exports,__require)=>{
-const icon=__require(14)["icon"];
+23:(__exports,__require)=>{
+const icon=__require(15)["icon"];
 const escapeHtml=__require(9)["escapeHtml"];
-const avatarState=__require(22)["avatarState"];
+const avatarState=__require(24)["avatarState"];
 
 
 
@@ -2424,7 +2495,7 @@ Object.defineProperty(__exports,"DEFAULT_CONTACT_FOOTER_ITEMS",{enumerable:true,
 Object.defineProperty(__exports,"renderContactMenuContent",{enumerable:true,get:()=>renderContactMenuContent});
 Object.defineProperty(__exports,"menu",{enumerable:true,get:()=>menu});
 },
-22:(__exports,__require)=>{
+24:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -2464,13 +2535,115 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-23:(__exports,__require)=>{
+25:(__exports,__require)=>{
+const renderMarkup=__require(12)["renderMarkup"];
+const overlayLayer=__require(26)["overlayLayer"];
+
+
+
+const dialog = (options = {}) => {
+  const hasCustom = Object.keys(options).some(k => options[k] !== undefined);
+  if (!hasCustom) {
+    return `<div class="tui-overlay-specimens" data-component="dialog">${overlayLayer({ id: "dialog-single", componentId: "dialog", triggerLabel: "打开单按钮对话弹窗", title: "更新完成", description: "应用已经更新到最新版本。", actions: [{ action: "confirm", variant: "primary", label: "知道了" }] })}${overlayLayer({ id: "dialog-double", componentId: "dialog", triggerLabel: "打开双按钮对话弹窗", title: "确认更新？", description: "更新期间应用需要重新启动。", actions: [{ action: "cancel", variant: "secondary", label: "取消" }, { action: "confirm", variant: "primary", label: "确认" }] })}${overlayLayer({ id: "dialog-triple", componentId: "dialog", triggerLabel: "打开三按钮对话弹窗", title: "保存更改？", description: "你可以先保存草稿，稍后再继续编辑。", actions: [{ action: "confirm", variant: "primary", label: "确认" }, { action: "third", variant: "secondary", label: "保存草稿" }, { action: "cancel", variant: "secondary", label: "取消" }] })}</div>`;
+  }
+  const {
+    id = "dialog-custom",
+    title = "确认操作",
+    description = "请确认是否继续。",
+    variant,
+    actionLayout = variant ?? "double",
+    confirmLabel = "确认",
+    cancelLabel = "取消",
+    thirdActionLabel = "保存草稿",
+    intent = "primary",
+    triggerLabel,
+    open = false
+  } = options;
+  const confirmVariant = intent === "danger" ? "danger" : "primary";
+  const actions = actionLayout === "single"
+    ? [{ action: "confirm", variant: confirmVariant, label: confirmLabel }]
+    : actionLayout === "triple"
+      ? [
+          { action: "confirm", variant: confirmVariant, label: confirmLabel },
+          { action: "third", variant: "secondary", label: thirdActionLabel },
+          { action: "cancel", variant: "secondary", label: cancelLabel }
+        ]
+      : [
+          { action: "cancel", variant: "secondary", label: cancelLabel },
+          { action: "confirm", variant: confirmVariant, label: confirmLabel }
+        ];
+  const markup = overlayLayer({
+    id,
+    componentId: "dialog",
+    triggerLabel: triggerLabel ?? title,
+    title,
+    description,
+    actions
+  });
+  return open ? markup.replace(' hidden>', '>') : markup;
+};
+
+const componentId = "dialog";
+const renderer = (options = {}) => dialog(options);
+const render = (options) => renderMarkup(componentId, options, renderer);
+const __default=render;
+
+Object.defineProperty(__exports,"dialog",{enumerable:true,get:()=>dialog});
+Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>componentId});
+Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
+__exports.default=__default;
+},
+26:(__exports,__require)=>{
+const escapeHtml=__require(9)["escapeHtml"];
+const openOverlayHandler=__require(27)["openOverlayHandler"];
+const closeOverlayHandler=__require(27)["closeOverlayHandler"];
+const escapeOverlayHandler=__require(27)["escapeOverlayHandler"];
+const attrs=__require(11)["attrs"];
+const icon=__require(15)["icon"];
+
+
+
+
+
+const overlayLayer = ({ id, componentId = id, triggerLabel, role = "dialog", title, subtitle = "", description, modifier = "", actions, actionSlot = "", titlebarSlot = "", content = "", extra = "" }) => {
+  const titleId = `${id}-title`;
+  const descriptionId = `${id}-description`;
+  const titlebar = titlebarSlot || `<h4 id="${titleId}" data-slot="title" data-typography-role="title-s">${escapeHtml(title)}</h4>${subtitle ? `<p data-slot="subtitle" data-typography-role="body-m">${escapeHtml(subtitle)}</p>` : ""}`;
+  const defaultActions = actions.map((action) => `<button class="tui-button" type="button" data-variant="${action.variant}" data-overlay-action="${action.action}" data-typography-role="body-l" onclick="${closeOverlayHandler}">${escapeHtml(action.label)}</button>`).join("");
+  return `<div class="tui-overlay-example" data-overlay-example="${id}">
+    <button class="tui-button" type="button" data-variant="secondary" data-overlay-trigger="${id}" data-typography-role="body-l" onclick="${openOverlayHandler}">${escapeHtml(triggerLabel)}</button>
+    <div class="tui-overlay-layer" id="${id}" data-overlay-id="${id}" hidden${extra}>
+      <div class="tui-overlay-backdrop" aria-hidden="true"></div>
+      <section class="tui-component tui-dialog ${modifier}" ${attrs(componentId, `${componentId === "alert-dialog" ? "Alert Dialog" : componentId === "semi-modal" ? "Semi-modal" : "Dialog"}/Default`, componentId === "dialog" ? actions.length === 1 ? "single" : actions.length === 3 ? "triple" : "double" : "white", "open")} role="${role}" aria-modal="true" aria-labelledby="${titleId}" aria-describedby="${descriptionId}" tabindex="-1" onkeydown="${escapeOverlayHandler}">
+        <header class="tui-dialog__header" data-slot="titlebar">${titlebar}${componentId === "semi-modal" ? `<button class="tui-icon-button tui-dialog__close" type="button" data-overlay-close aria-label="关闭">${icon("action/close", 20)}</button>` : ""}</header>
+        <div class="tui-dialog__content"><p id="${descriptionId}" data-slot="description" data-typography-role="body-m">${escapeHtml(description)}</p>${content}</div>
+        <footer class="tui-dialog__actions" data-slot="actions" data-action-layout="${actions.length === 1 ? "single" : actions.length === 3 ? "triple" : "double"}">${actionSlot || defaultActions}</footer>
+      </section>
+    </div>
+  </div>`;
+};
+
+Object.defineProperty(__exports,"overlayLayer",{enumerable:true,get:()=>overlayLayer});
+},
+27:(__exports,__require)=>{
+
+const openOverlayHandler = `const l=this.nextElementSibling;l.hidden=false;const d=l.querySelector('.tui-dialog');d.dataset.state='open';d.focus()`;
+
+const closeOverlayHandler = `const e=this.closest('[data-overlay-example]');this.closest('.tui-overlay-layer').hidden=true;e.querySelector('[data-overlay-trigger]').focus()`;
+
+const escapeOverlayHandler = `if(event.key==='Escape'){event.preventDefault();const e=this.closest('[data-overlay-example]');this.closest('.tui-overlay-layer').hidden=true;e.querySelector('[data-overlay-trigger]').focus()}`;
+
+Object.defineProperty(__exports,"openOverlayHandler",{enumerable:true,get:()=>openOverlayHandler});
+Object.defineProperty(__exports,"closeOverlayHandler",{enumerable:true,get:()=>closeOverlayHandler});
+Object.defineProperty(__exports,"escapeOverlayHandler",{enumerable:true,get:()=>escapeOverlayHandler});
+},
+28:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
-const menu=__require(21)["menu"];
-const renderContactMenuContent=__require(21)["renderContactMenuContent"];
-const menuComponent=__require(24)["menuComponent"];
+const menu=__require(23)["menu"];
+const renderContactMenuContent=__require(23)["renderContactMenuContent"];
+const menuComponent=__require(29)["menuComponent"];
 
 
 
@@ -2534,11 +2707,11 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-24:(__exports,__require)=>{
+29:(__exports,__require)=>{
 const escapeHtml=__require(9)["escapeHtml"];
 const attrs=__require(11)["attrs"];
-const icon=__require(14)["icon"];
-const menu=__require(21)["menu"];
+const icon=__require(15)["icon"];
+const menu=__require(23)["menu"];
 
 
 
@@ -2548,12 +2721,12 @@ const menuComponent = (id, logicalName, label, value, items, { className = "", s
 
 Object.defineProperty(__exports,"menuComponent",{enumerable:true,get:()=>menuComponent});
 },
-25:(__exports,__require)=>{
+30:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
-const inputState=__require(26)["inputState"];
-const selectState=__require(28)["selectState"];
+const inputState=__require(31)["inputState"];
+const selectState=__require(33)["selectState"];
 
 
 
@@ -2616,17 +2789,17 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-26:(__exports,__require)=>{
+31:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
-const renderInputTagChip=__require(27)["renderInputTagChip"];
+const renderInputTagChip=__require(32)["renderInputTagChip"];
 const escapeHtml=__require(9)["escapeHtml"];
 const attrs=__require(11)["attrs"];
 const icon=__require(7)["icon"];
-const renderButton=__require(15)["renderButton"];
-const selectState=__require(28)["selectState"];
-const DEFAULT_CONTACT_MENU_ITEMS=__require(21)["DEFAULT_CONTACT_MENU_ITEMS"];
-const DEFAULT_CONTACT_FOOTER_ITEMS=__require(21)["DEFAULT_CONTACT_FOOTER_ITEMS"];
-const renderContactMenuContent=__require(21)["renderContactMenuContent"];
+const renderButton=__require(16)["renderButton"];
+const selectState=__require(33)["selectState"];
+const DEFAULT_CONTACT_MENU_ITEMS=__require(23)["DEFAULT_CONTACT_MENU_ITEMS"];
+const DEFAULT_CONTACT_FOOTER_ITEMS=__require(23)["DEFAULT_CONTACT_FOOTER_ITEMS"];
+const renderContactMenuContent=__require(23)["renderContactMenuContent"];
 
 
 
@@ -2784,7 +2957,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-27:(__exports,__require)=>{
+32:(__exports,__require)=>{
 const escapeHtml=__require(9)["escapeHtml"];
 const icon=__require(7)["icon"];
 
@@ -2794,12 +2967,12 @@ const renderInputTagChip = (label) => `<span class="tui-component tui-chip tui-i
 
 Object.defineProperty(__exports,"renderInputTagChip",{enumerable:true,get:()=>renderInputTagChip});
 },
-28:(__exports,__require)=>{
+33:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
 const icon=__require(7)["icon"];
-const menu=__require(21)["menu"];
+const menu=__require(23)["menu"];
 
 
 
@@ -2834,7 +3007,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-29:(__exports,__require)=>{
+34:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const escapeHtml=__require(9)["escapeHtml"];
 const attrs=__require(11)["attrs"];
@@ -2897,7 +3070,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-30:(__exports,__require)=>{
+35:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -2917,10 +3090,10 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-31:(__exports,__require)=>{
+36:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const escapeHtml=__require(9)["escapeHtml"];
-const dropdownMenu=__require(23)["dropdownMenu"];
+const dropdownMenu=__require(28)["dropdownMenu"];
 const attrs=__require(11)["attrs"];
 const icon=__require(7)["icon"];
 
@@ -2956,13 +3129,13 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-32:(__exports,__require)=>{
+37:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
-const icon=__require(14)["icon"];
+const icon=__require(15)["icon"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
-const closeOverlayHandler=__require(33)["closeOverlayHandler"];
-const escapeOverlayHandler=__require(33)["escapeOverlayHandler"];
+const closeOverlayHandler=__require(27)["closeOverlayHandler"];
+const escapeOverlayHandler=__require(27)["escapeOverlayHandler"];
 
 
 
@@ -3001,19 +3174,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-33:(__exports,__require)=>{
-
-const openOverlayHandler = `const l=this.nextElementSibling;l.hidden=false;const d=l.querySelector('.tui-dialog');d.dataset.state='open';d.focus()`;
-
-const closeOverlayHandler = `const e=this.closest('[data-overlay-example]');this.closest('.tui-overlay-layer').hidden=true;e.querySelector('[data-overlay-trigger]').focus()`;
-
-const escapeOverlayHandler = `if(event.key==='Escape'){event.preventDefault();const e=this.closest('[data-overlay-example]');this.closest('.tui-overlay-layer').hidden=true;e.querySelector('[data-overlay-trigger]').focus()}`;
-
-Object.defineProperty(__exports,"openOverlayHandler",{enumerable:true,get:()=>openOverlayHandler});
-Object.defineProperty(__exports,"closeOverlayHandler",{enumerable:true,get:()=>closeOverlayHandler});
-Object.defineProperty(__exports,"escapeOverlayHandler",{enumerable:true,get:()=>escapeOverlayHandler});
-},
-34:(__exports,__require)=>{
+38:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const slot=__require(10)["slot"];
 const icon=__require(7)["icon"];
@@ -3099,7 +3260,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-35:(__exports,__require)=>{
+39:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const escapeHtml=__require(9)["escapeHtml"];
 const attrs=__require(11)["attrs"];
@@ -3132,7 +3293,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-36:(__exports,__require)=>{
+40:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -3175,7 +3336,7 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-37:(__exports,__require)=>{
+41:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
@@ -3195,19 +3356,19 @@ Object.defineProperty(__exports,"componentId",{enumerable:true,get:()=>component
 Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 __exports.default=__default;
 },
-38:(__exports,__require)=>{
+42:(__exports,__require)=>{
 const renderMarkup=__require(12)["renderMarkup"];
-const resolveTitlebarSegment=__require(39)["resolveTitlebarSegment"];
+const resolveTitlebarSegment=__require(43)["resolveTitlebarSegment"];
 const escapeHtml=__require(9)["escapeHtml"];
-const renderButton=__require(15)["renderButton"];
+const renderButton=__require(16)["renderButton"];
 const attrs=__require(11)["attrs"];
 const icon=__require(7)["icon"];
-const searchState=__require(31)["searchState"];
-const selectState=__require(28)["selectState"];
-const titlebarActionType=__require(40)["titlebarActionType"];
-const isTitlebarOverflowTrigger=__require(40)["isTitlebarOverflowTrigger"];
-const normalizeTitlebarActions=__require(40)["normalizeTitlebarActions"];
-const renderTitlebarActionOverflow=__require(40)["renderTitlebarActionOverflow"];
+const searchState=__require(36)["searchState"];
+const selectState=__require(33)["selectState"];
+const titlebarActionType=__require(44)["titlebarActionType"];
+const isTitlebarOverflowTrigger=__require(44)["isTitlebarOverflowTrigger"];
+const normalizeTitlebarActions=__require(44)["normalizeTitlebarActions"];
+const renderTitlebarActionOverflow=__require(44)["renderTitlebarActionOverflow"];
 
 
 
@@ -3278,7 +3439,7 @@ Object.defineProperty(__exports,"render",{enumerable:true,get:()=>render});
 Object.defineProperty(__exports,"renderTitlebarSegment",{enumerable:true,get:()=>renderTitlebarSegment});
 __exports.default=__default;
 },
-39:(__exports,__require)=>{
+43:(__exports,__require)=>{
 
 const TITLEBAR_SEGMENT_PRESETS = Object.freeze({
   standalone: { layout: 'standalone', segmentRole: 'global' },
@@ -3385,9 +3546,9 @@ Object.defineProperty(__exports,"resolveTitlebarSegment",{enumerable:true,get:()
 Object.defineProperty(__exports,"createTitlebarSegments",{enumerable:true,get:()=>createTitlebarSegments});
 Object.defineProperty(__exports,"createTitlebarPreviewScenes",{enumerable:true,get:()=>createTitlebarPreviewScenes});
 },
-40:(__exports,__require)=>{
-const renderButton=__require(15)["renderButton"];
-const buttonContent=__require(15)["buttonContent"];
+44:(__exports,__require)=>{
+const renderButton=__require(16)["renderButton"];
+const buttonContent=__require(16)["buttonContent"];
 const attrs=__require(11)["attrs"];
 const escapeHtml=__require(9)["escapeHtml"];
 const icon=__require(7)["icon"];
@@ -3468,11 +3629,11 @@ Object.defineProperty(__exports,"isTitlebarOverflowTrigger",{enumerable:true,get
 Object.defineProperty(__exports,"normalizeTitlebarActions",{enumerable:true,get:()=>normalizeTitlebarActions});
 Object.defineProperty(__exports,"renderTitlebarActionOverflow",{enumerable:true,get:()=>renderTitlebarActionOverflow});
 },
-41:(__exports,__require)=>{
-const variableReferences=__require(42)["variableReferences"];
-const colorReferenceClass=__require(42)["colorReferenceClass"];
-const projectColorSelectors=__require(42)["projectColorSelectors"];
-const canonicalColorVariables=__require(43)["canonicalColorVariables"];
+45:(__exports,__require)=>{
+const variableReferences=__require(46)["variableReferences"];
+const colorReferenceClass=__require(46)["colorReferenceClass"];
+const projectColorSelectors=__require(46)["projectColorSelectors"];
+const canonicalColorVariables=__require(47)["canonicalColorVariables"];
 
 
 
@@ -3629,12 +3790,12 @@ function bindColorReferences(root, { colorVariables = [] } = {}) {
   return controller;
 }
 
-Object.defineProperty(__exports,"variableReferences",{enumerable:true,get:()=>__require(42)["variableReferences"]});
-Object.defineProperty(__exports,"colorReferenceClass",{enumerable:true,get:()=>__require(42)["colorReferenceClass"]});
-Object.defineProperty(__exports,"projectColorSelectors",{enumerable:true,get:()=>__require(42)["projectColorSelectors"]});
+Object.defineProperty(__exports,"variableReferences",{enumerable:true,get:()=>__require(46)["variableReferences"]});
+Object.defineProperty(__exports,"colorReferenceClass",{enumerable:true,get:()=>__require(46)["colorReferenceClass"]});
+Object.defineProperty(__exports,"projectColorSelectors",{enumerable:true,get:()=>__require(46)["projectColorSelectors"]});
 Object.defineProperty(__exports,"bindColorReferences",{enumerable:true,get:()=>bindColorReferences});
 },
-42:(__exports,__require)=>{
+46:(__exports,__require)=>{
 
 // Balanced CSS component values: strings, comments, escapes, functions and blocks.
 // Shared by the value reader and selector projection; no DOM or dependencies.
@@ -3771,7 +3932,7 @@ Object.defineProperty(__exports,"variableReferences",{enumerable:true,get:()=>va
 Object.defineProperty(__exports,"colorReferenceClass",{enumerable:true,get:()=>colorReferenceClass});
 Object.defineProperty(__exports,"projectColorSelectors",{enumerable:true,get:()=>projectColorSelectors});
 },
-43:(__exports,__require)=>{
+47:(__exports,__require)=>{
 
 // Generated from packages/tokens/src/tokens.colors.css. Do not edit.
 const canonicalColorVariables = Object.freeze([
@@ -3977,7 +4138,7 @@ const canonicalColorVariables = Object.freeze([
 
 Object.defineProperty(__exports,"canonicalColorVariables",{enumerable:true,get:()=>canonicalColorVariables});
 },
-44:(__exports,__require)=>{
+48:(__exports,__require)=>{
 
 function selectSidebarItem(target) {
   if (!target?.matches?.('button.tui-sidebar-item[data-component="sidebar"]') || target.disabled) return false;
@@ -3994,7 +4155,7 @@ function selectSidebarItem(target) {
 
 Object.defineProperty(__exports,"selectSidebarItem",{enumerable:true,get:()=>selectSidebarItem});
 },
-45:(__exports,__require)=>{
+49:(__exports,__require)=>{
 
 // The trigger owns identity and state; the surrounding scope only relates content.
 function toggleDisclosure(trigger) {
@@ -4011,9 +4172,9 @@ function toggleDisclosure(trigger) {
 
 Object.defineProperty(__exports,"toggleDisclosure",{enumerable:true,get:()=>toggleDisclosure});
 },
-46:(__exports,__require)=>{
-const componentIdentityEvidence=__require(47)["componentIdentityEvidence"];
-const collectComponentIdentityViolations=__require(47)["collectComponentIdentityViolations"];
+50:(__exports,__require)=>{
+const componentIdentityEvidence=__require(51)["componentIdentityEvidence"];
+const collectComponentIdentityViolations=__require(51)["collectComponentIdentityViolations"];
 
 
 function collectHtmlComponentEvidence(root = document) {
@@ -4173,8 +4334,8 @@ Object.defineProperty(__exports,"collectHtmlComponentEvidence",{enumerable:true,
 Object.defineProperty(__exports,"visualNodeState",{enumerable:true,get:()=>visualNodeState});
 Object.defineProperty(__exports,"collectHtmlVisualSnapshot",{enumerable:true,get:()=>collectHtmlVisualSnapshot});
 },
-47:(__exports,__require)=>{
-const componentIdentityContracts=__require(48)["componentIdentityContracts"];
+51:(__exports,__require)=>{
+const componentIdentityContracts=__require(52)["componentIdentityContracts"];
 
 
 function componentIdentityEvidence(node) {
@@ -4253,7 +4414,7 @@ Object.defineProperty(__exports,"componentIdentityEvidence",{enumerable:true,get
 Object.defineProperty(__exports,"validateComponentIdentityEvidence",{enumerable:true,get:()=>validateComponentIdentityEvidence});
 Object.defineProperty(__exports,"collectComponentIdentityViolations",{enumerable:true,get:()=>collectComponentIdentityViolations});
 },
-48:(__exports,__require)=>{
+52:(__exports,__require)=>{
 
 // Generated from component-contracts/src/components/*.json. Do not edit.
 const componentIdentityContracts = Object.freeze({
@@ -4284,8 +4445,8 @@ const componentIdentityContracts = Object.freeze({
 
 Object.defineProperty(__exports,"componentIdentityContracts",{enumerable:true,get:()=>componentIdentityContracts});
 },
-49:(__exports,__require)=>{
-const renderInputTagChip=__require(27)["renderInputTagChip"];
+53:(__exports,__require)=>{
+const renderInputTagChip=__require(32)["renderInputTagChip"];
 
 
 function bindInputTagEntry(root = document) {
@@ -4496,7 +4657,7 @@ function bindInputTagEntry(root = document) {
 
 Object.defineProperty(__exports,"bindInputTagEntry",{enumerable:true,get:()=>bindInputTagEntry});
 },
-50:(__exports,__require)=>{
+54:(__exports,__require)=>{
 
 /**
  * Shared browser behavior for Titlebar main-detail action groups.
@@ -4639,12 +4800,12 @@ function bindTitlebarOverflow(root, { onAction = () => {} } = {}) {
 
 Object.defineProperty(__exports,"bindTitlebarOverflow",{enumerable:true,get:()=>bindTitlebarOverflow});
 },
-51:(__exports,__require)=>{
-const selectSidebarItem=__require(44)["selectSidebarItem"];
-const toggleDisclosure=__require(45)["toggleDisclosure"];
-const bindInputTagEntry=__require(49)["bindInputTagEntry"];
-const bindTitlebarOverflow=__require(50)["bindTitlebarOverflow"];
-const bindCustomAssetInspector=__require(52)["bindCustomAssetInspector"];
+55:(__exports,__require)=>{
+const selectSidebarItem=__require(48)["selectSidebarItem"];
+const toggleDisclosure=__require(49)["toggleDisclosure"];
+const bindInputTagEntry=__require(53)["bindInputTagEntry"];
+const bindTitlebarOverflow=__require(54)["bindTitlebarOverflow"];
+const bindCustomAssetInspector=__require(56)["bindCustomAssetInspector"];
 
 
 
@@ -5765,7 +5926,7 @@ const bindComponentInteractions = (root, options = {}) => {
 
 Object.defineProperty(__exports,"bindComponentInteractions",{enumerable:true,get:()=>bindComponentInteractions});
 },
-52:(__exports,__require)=>{
+56:(__exports,__require)=>{
 
 const STYLE_ATTR = "data-tui-asset-inspector-style";
 const PANEL_ATTR = "data-tui-asset-inspector-panel";
@@ -6213,7 +6374,7 @@ function bindCustomAssetInspector(root) {
 
 Object.defineProperty(__exports,"bindCustomAssetInspector",{enumerable:true,get:()=>bindCustomAssetInspector});
 },
-53:(__exports,__require)=>{
+57:(__exports,__require)=>{
 
 function validateValue(value,schema,location){
  if(!schema)return;
@@ -6286,7 +6447,7 @@ Object.defineProperty(__exports,"optionsFor",{enumerable:true,get:()=>optionsFor
 Object.defineProperty(__exports,"checkSlots",{enumerable:true,get:()=>checkSlots});
 Object.defineProperty(__exports,"createModuleRenderer",{enumerable:true,get:()=>createModuleRenderer});
 },
-54:(__exports,__require)=>{
+58:(__exports,__require)=>{
 
 const SLOT_CARDINALITY_RE = /^(\d+)(?:\.\.(\d+|n))?$/;
 
@@ -6651,19 +6812,19 @@ Object.defineProperty(__exports,"renderSecondaryPageHtml",{enumerable:true,get:(
 Object.defineProperty(__exports,"createSecondaryPageRuntime",{enumerable:true,get:()=>createSecondaryPageRuntime});
 Object.defineProperty(__exports,"tokenCssVariable",{enumerable:true,get:()=>tokenCssVariable});
 },
-55:(__exports,__require)=>{
-const bindMailActions=__require(56)["bindMailActions"];
-const bindNavigation=__require(64)["bindNavigation"];
-const createPrimaryNavigationBlockSlots=__require(70)["createPrimaryNavigationBlockSlots"];
-const folderGlyphs=__require(57)["folderGlyphs"];
-const setupMailIcons=__require(57)["setupMailIcons"];
-const folderBadge=__require(59)["folderBadge"];
-const watch=__require(58)["watch"];
-const choose=__require(58)["choose"];
-const reset=__require(58)["reset"];
-const act=__require(58)["act"];
-const state=__require(58)["state"];
-const accounts=__require(58)["accounts"];
+59:(__exports,__require)=>{
+const bindMailActions=__require(60)["bindMailActions"];
+const bindNavigation=__require(68)["bindNavigation"];
+const createPrimaryNavigationBlockSlots=__require(74)["createPrimaryNavigationBlockSlots"];
+const folderGlyphs=__require(61)["folderGlyphs"];
+const setupMailIcons=__require(61)["setupMailIcons"];
+const folderBadge=__require(63)["folderBadge"];
+const watch=__require(62)["watch"];
+const choose=__require(62)["choose"];
+const reset=__require(62)["reset"];
+const act=__require(62)["act"];
+const state=__require(62)["state"];
+const accounts=__require(62)["accounts"];
 
 
 
@@ -6769,14 +6930,14 @@ function mount(host) {
 
 Object.defineProperty(__exports,"mount",{enumerable:true,get:()=>mount});
 },
-56:(__exports,__require)=>{
+60:(__exports,__require)=>{
 const bindTitlebarOverflow=__require(4)["bindTitlebarOverflow"];
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const UNDO_ICON_SVG=__require(57)["UNDO_ICON_SVG"];
-const act=__require(58)["act"];
-const current=__require(58)["current"];
-const state=__require(58)["state"];
-const watch=__require(58)["watch"];
+const UNDO_ICON_SVG=__require(61)["UNDO_ICON_SVG"];
+const act=__require(62)["act"];
+const current=__require(62)["current"];
+const state=__require(62)["state"];
+const watch=__require(62)["watch"];
 
 
 
@@ -6829,7 +6990,7 @@ function bindMailActions(doc){
 
 Object.defineProperty(__exports,"bindMailActions",{enumerable:true,get:()=>bindMailActions});
 },
-57:(__exports,__require)=>{
+61:(__exports,__require)=>{
 
 
 // Generated from packages/components-html/src/component-icons.svg. Do not edit by hand.
@@ -7412,12 +7573,12 @@ Object.defineProperty(__exports,"applyRailIcons",{enumerable:true,get:()=>applyR
 Object.defineProperty(__exports,"applyIcons",{enumerable:true,get:()=>applyIcons});
 Object.defineProperty(__exports,"setupMailIcons",{enumerable:true,get:()=>setupMailIcons});
 },
-58:(__exports,__require)=>{
-const loadMail=__require(59)["loadMail"];
-const filesFor=__require(59)["filesFor"];
-const names=__require(59)["names"];
-const visibleMessages=__require(59)["visibleMessages"];
-const getMailboxDefaults=__require(59)["getMailboxDefaults"];
+62:(__exports,__require)=>{
+const loadMail=__require(63)["loadMail"];
+const filesFor=__require(63)["filesFor"];
+const names=__require(63)["names"];
+const visibleMessages=__require(63)["visibleMessages"];
+const getMailboxDefaults=__require(63)["getMailboxDefaults"];
 
 
 const filters = ['全部', '未读', '已标记', '带附件', '高重要性', '提及我']
@@ -7523,8 +7684,8 @@ function act(id, variant = '') {
         to: id === 'do-compose' && variant ? [variant] : m && !forward ? [m.author] : [],
         cc:
           id === 'reply-all'
-            ? [...new Set([names(m.recipients), names(m.cc)].join('　').split('　'))].filter(
-                (x) => x !== '我' && x !== m.author
+            ? [...new Set([names(m.recipients), m.cc ? names(m.cc) : ''].join('　').split('　'))].filter(
+                (x) => x && x !== '我' && x !== m.author
               )
             : [],
         subject: m ? (forward ? '转发：' : '回复：') + m.subject : '',
@@ -7568,33 +7729,33 @@ Object.defineProperty(__exports,"choose",{enumerable:true,get:()=>choose});
 Object.defineProperty(__exports,"current",{enumerable:true,get:()=>current});
 Object.defineProperty(__exports,"act",{enumerable:true,get:()=>act});
 },
-59:(__exports,__require)=>{
+63:(__exports,__require)=>{
 
 
 
 
 
-Object.defineProperty(__exports,"loadMail",{enumerable:true,get:()=>__require(60)["loadMail"]});
-Object.defineProperty(__exports,"groupMessages",{enumerable:true,get:()=>__require(60)["groupMessages"]});
-Object.defineProperty(__exports,"messageCounts",{enumerable:true,get:()=>__require(60)["messageCounts"]});
-Object.defineProperty(__exports,"visibleMessages",{enumerable:true,get:()=>__require(60)["visibleMessages"]});
-Object.defineProperty(__exports,"isSearching",{enumerable:true,get:()=>__require(60)["isSearching"]});
-Object.defineProperty(__exports,"searchExamples",{enumerable:true,get:()=>__require(60)["searchExamples"]});
-Object.defineProperty(__exports,"getMailboxDefaults",{enumerable:true,get:()=>__require(60)["getMailboxDefaults"]});
-Object.defineProperty(__exports,"folderBadge",{enumerable:true,get:()=>__require(60)["folderBadge"]});
-Object.defineProperty(__exports,"names",{enumerable:true,get:()=>__require(60)["names"]});
-Object.defineProperty(__exports,"filesFor",{enumerable:true,get:()=>__require(60)["filesFor"]});
-Object.defineProperty(__exports,"sentAt",{enumerable:true,get:()=>__require(60)["sentAt"]});
-Object.defineProperty(__exports,"reportArchive",{enumerable:true,get:()=>__require(62)["reportArchive"]});
-Object.defineProperty(__exports,"searchConfig",{enumerable:true,get:()=>__require(63)["searchConfig"]});
-Object.defineProperty(__exports,"suggestSearch",{enumerable:true,get:()=>__require(63)["suggestSearch"]});
-Object.defineProperty(__exports,"parseSearch",{enumerable:true,get:()=>__require(63)["parseSearch"]});
-Object.defineProperty(__exports,"groupSearch",{enumerable:true,get:()=>__require(63)["groupSearch"]});
-Object.defineProperty(__exports,"summarizeSearch",{enumerable:true,get:()=>__require(63)["summarizeSearch"]});
+Object.defineProperty(__exports,"loadMail",{enumerable:true,get:()=>__require(64)["loadMail"]});
+Object.defineProperty(__exports,"groupMessages",{enumerable:true,get:()=>__require(64)["groupMessages"]});
+Object.defineProperty(__exports,"messageCounts",{enumerable:true,get:()=>__require(64)["messageCounts"]});
+Object.defineProperty(__exports,"visibleMessages",{enumerable:true,get:()=>__require(64)["visibleMessages"]});
+Object.defineProperty(__exports,"isSearching",{enumerable:true,get:()=>__require(64)["isSearching"]});
+Object.defineProperty(__exports,"searchExamples",{enumerable:true,get:()=>__require(64)["searchExamples"]});
+Object.defineProperty(__exports,"getMailboxDefaults",{enumerable:true,get:()=>__require(64)["getMailboxDefaults"]});
+Object.defineProperty(__exports,"folderBadge",{enumerable:true,get:()=>__require(64)["folderBadge"]});
+Object.defineProperty(__exports,"names",{enumerable:true,get:()=>__require(64)["names"]});
+Object.defineProperty(__exports,"filesFor",{enumerable:true,get:()=>__require(64)["filesFor"]});
+Object.defineProperty(__exports,"sentAt",{enumerable:true,get:()=>__require(64)["sentAt"]});
+Object.defineProperty(__exports,"reportArchive",{enumerable:true,get:()=>__require(66)["reportArchive"]});
+Object.defineProperty(__exports,"searchConfig",{enumerable:true,get:()=>__require(67)["searchConfig"]});
+Object.defineProperty(__exports,"suggestSearch",{enumerable:true,get:()=>__require(67)["suggestSearch"]});
+Object.defineProperty(__exports,"parseSearch",{enumerable:true,get:()=>__require(67)["parseSearch"]});
+Object.defineProperty(__exports,"groupSearch",{enumerable:true,get:()=>__require(67)["groupSearch"]});
+Object.defineProperty(__exports,"summarizeSearch",{enumerable:true,get:()=>__require(67)["summarizeSearch"]});
 },
-60:(__exports,__require)=>{
-const data=__require(61)["data"];
-const coremailMessages=__require(61)["coremailMessages"];
+64:(__exports,__require)=>{
+const data=__require(65)["data"];
+const coremailMessages=__require(65)["coremailMessages"];
 
 async function loadMail() {
   const [primary, secondary] = getMailboxDefaults().accounts
@@ -7795,7 +7956,7 @@ Object.defineProperty(__exports,"visibleMessages",{enumerable:true,get:()=>visib
 Object.defineProperty(__exports,"groupMessages",{enumerable:true,get:()=>groupMessages});
 Object.defineProperty(__exports,"messageCounts",{enumerable:true,get:()=>messageCounts});
 },
-61:(__exports,__require)=>{
+65:(__exports,__require)=>{
 
 const data = {
   "inbox": [
@@ -8455,13 +8616,13 @@ const coremailMessages = [
 Object.defineProperty(__exports,"data",{enumerable:true,get:()=>data});
 Object.defineProperty(__exports,"coremailMessages",{enumerable:true,get:()=>coremailMessages});
 },
-62:(__exports,__require)=>{
+66:(__exports,__require)=>{
 
 const reportArchive='UEsDBBQAAAgIAHZzml3zcOytiwUAAPIJAAAQAAAA6ZSA5ZSu5ZGo5oqlLnBkZoVW23riNhC+5ynUzZJAdsGybPmwJCScQxKyBMiSbQLU2ALMgkxt0ya96Au0d73vs3Yks4mbbLvJZyTNjP6Z+aUZO9utNwtqUctk//rzj79Rj22CML50pqjFOAudmHkILJAXuNs14zHKBRvGo2AbuiyfURFGwXSZOTrKKE0VEVj2kNIkSBOzTLmcYdwTBiRlWHUi1gwASjljq19Y7LsOUhrcDTyfz5Ey9HmFR/6z4MpZMyTglf52Gj9uYDGAXzUZQANYKVfaN131B/2AzwuX/nwBqzqLXDB3eCy0EbpD/2dda9f7j1HM1m0+C6Tlx9BjoQgu16qqeaT02NyP4vAR5SoQA8uLUDebFZOMYQgOXA6RijFOwhX+Q38TB6GEq4hoYmRSAs6czRmTfk3N/BppjArEhISbK2ceISMBqVaDB4i8QKh49ATesjAaJfqEtySVfuztsskgpLRjZ+W7FT5fMSBLuWSOZFrVLaR0nIeh78WLXbQdP4pAl4iokPSBiDNkq8nsE6KWxHw+i1Ryyu0uF0o1ycLTCQKnwlbswunNEmsIaanwEGwiYmKk6QTphgkPQaZtIlPFiGg20kwdkoXFnZzqREMGpqCyYL0bNV1uAzMLEUPOCaBaUgvOCMCocptGBI6uIxN4MCwdUQMjw6ZwEDbMNURVFZlgb9qa2KkBoqYSZBgGogBt2QYcoYVMkyAqYGA0iHSiGxRcQOBUg+BVZAuVboIaS7mIXtMSVJga2JBcixx11YS5BsnBSMQaEjN0iQpOqEhLh9LTMNIhVgIORXxUmgt6LMGkmFIsnAhKDKAA1ICsUwiACnaBGhgFqowHnFNLjoKaERqJ4xul6/SG+61q4abWJ4WzpyIlL4oU/0eR6qkirYGKiSq0kvbRYZ7vJHcbwz+1aZGYFPjV1aJl2ZYIo+uEsmKSHT2WNKRIVpO8Rmqi6YaB22cxQCmiiykD9gAF3V47c1bdjbXd2E5yVHpBDF1P1MUgdLiEFPLnO94F41QqNJWKUHUCD4xuInYV8J119DXQBKDmQP0F8xSGkcKobOMFlE7O4QF/XAfbCLpJLWRO7Ae8LiLL1T8QTAyVwAO3QqfvsHWA8cFXu5ebL9jjr0HoRSgHC4jueyDAmbd1GaA8vwwEeZf+NHSgxxXQfeolcJ/PS27g2JfMhffDlkcb5vozn3kANvBjaDIgjMVESkJns4G3itJ0VlGaSPNfd2IrD1G58D3RnnXJ3yh9BFFqq5V+D/mrGIKHE6/0a+22RevMlUcCzTNmu8VIdD0+h56maUQAQfdmzjrTckJ+bS+6vdp+5XRenno/ZEm1wCf3tn9YGd+s1Ab23ah4vYYiet/i3U/H3cp+42pYnMyGh/fDyf5VeLsXTMq3zd717BCPaG9yoi1L/WGwtylehbywbOyf5Uubu9aXrTrbH1X8Xp+2e7Zp3rZZ0VrWc+vSQLmivP9ufdw62at86hbC8QW/YCfeMsidlZVxUJzSt6d3b7fbGj3sOQfZyb6x+nmvlrNqJZsHper6qF82frrTx+/v7PP4zZuLDm3mW5vrSWdUyruHtHoxPo7fNbMn51aDx6vFuuu37xe3vj6lqnHr1prVpnt/0mgOfrzMrk9O2dIN8SB/UL48HEz3z+zTxdbG5vF0OPmwijvhZzYt7QVW9svReO/k7Vj/nL+c11uN89/LcDY7Vnen9BCyWQYjO4Of/qD5UI2iGXqSGVC5UsOfZComr2QE2y9lKlzkVzJNp69kuqq9khnQdl/KTC1lF4eOv2KhvGLtOsrcHenEmE1nU2NmMsZsZtrYns5mM9twtalt01n5+xajTDb1xTX/9hdXoYA8H+77i28vCEN8jhjySwu6VgBv2WTe939jwLK81U4YS9qJSmkmm218bGb+AVBLAwQUAAAICAB2c5pdLZgGF+oQAAAZEwAAEQAAAOe7j+iQpeaMh+aghy54bHN4fVgFVFTdtx9aukGGkhBQhgbpdogBBpBwZBQRGIehY6RDkJJQGqU7pJWQLukYShppAREpHaQffq73/Mv73rt33XPWvuv89jq7z9l6Wnj4dAAA4ArA1SXpgVqXjkb8BTVw8VFdfJYOFnrODo4uQo8cHQXd7Wx1MDqkbcJkhAvNd1xrXoex5VDclg9La8AIPgmqvmEXeLS9ha9o7+HRzZwl+JyTp/oVeFdwxU5MtItcaZzrSKGvNzMsc8WrVGTOP6ICSJnDzobXnmU38TRIhEyqf6mmfGNMUA35BJOg4vZWRp+nfQkmLlPBy140y0JCteZ5XSGcVks6kZ/gPNygj94g7XOvw4klQTNRHaPeXyJkT8svb19Q/LgAAPV/imDh4Iz4JcNAjL5WuzBVV3PYSmPjrWR6lUTGjnziALyOmqjZarPY4JWcuRrJEnjIOtGOiNv5yTc3xxIKlQPqdAt24ZgOtFjdIG9mezDr8wCAxlEoNFeU19v+2/E63SpSTknvSJWVyt1IYiEqTj/HDJfhEYfoFFAAfRvsI7ccabqzKOYq1m/VQsHqCdFLlBCW1iHLr7BZJHllFjicu42bFCR19/zDIKvZ2sqrrzHA4EwWYxfBbb32mVEswrSmXCF6D7hfZkmQims/idjb/HL26KCbu8zdYKxhYaDUGr+ZdnPmoOdHyLzR5I/Ob1uKt5qu9DL4zgWd4P6tndf3U7ioCAGAFF4AgPbir7utENoKYYf4PYr80s+WCdxlWorOd7tsyB2JtSPtvOVfXUnrgnKdqXwduAVlD6KGRdp6WEYH+jWr36LqSyDfitGpS5bDB20cD4LV19alPPa/CZqvB4fG7bmbTQnNjNfXCH1auCvKTa0szJRfttNCkqttWmWCArRL+fTQ0rTPBoRf0XKn6xu/vwAHCnGNf6mcmTMORNlmXlW3NPMxBVkpDRnqmzg8vFa5yi72k77PMBKRjUN7V5mnNrRy79C242T6kwICsyHDKupvL8wMu+Y36JC/AjUJXTRs+9BijVQ0tukaHtF4GtDjE0dQp4nNHqW/IkouK5MKG3T1xn7YSo/onUaL2wEXlnfdpar7RsIdWfAX9OvT2lK/2zbnKBNXZqOGLCex06XReW8iDXRHD3zmN5OtUkgi4bqjNm5zoy+ed5YMuZM37eqGtJc+7ywaQm+ieHhPS21yNhisVNSWNz1p6KtWlUavAWCOruP9I3gJpjeOnsQBp1jr55Tv78C+ST+nPuvswB9HjTAliKs5p0YRUAAkPwxr63mXKVeHLbTFjNyPGsfcqNIDXknq9v+hHsDRMVt2+iOxvidHzDPVR2bQJs4PVYSTv1WfjIk9cVlfSc+PndBRGXRsABHvHnPBH4Xw2svSOsuwIFW8MVhsdO51Ucz2IckmVA7JbpxQ/gCDWUmLcOaqn8PCfLC66vZcE4Ut7zgn4tS4wendAnUr1FJVmuSitIpXUoNfWeux4OYQiyRkBv+s7CymXqD1qWm60j0fGXpQ5JAkfzcTpjkd+JNKDbiU4vLZZdj2mChXbRhr1DCbnQijx0m8Oi/+RgLUMe4e37JbkiLHSkszEEdKqBycyM1DUyjtq6NBe8afO32WMqq0EyfEfQSJfol6x5WP5hlYFwO2qpUxPwmxGpHzPCM4TJEgYYlmZsVFMr9T4whE1e+wlXG/SCppo+ZXUTBnugV0rmLwr3YqDDQzoekcdoeOVFKf3CuWiFUw6/46EP1kcDyagjrGVPJi7WB4FHUzW7AUJGkrywmGf5pm2q7Zuh7Q9/j0vW/wRzFb0IsD9TFGyAolT77ihqg4UXbSPeLGQGPr9Dch4goFbKIkBLu1bAqrnu4kkgmdDXqlAV4458PTkm1FPwNapP0EfTC527Xf5TNHaiS5fJCto+HwT2r28A/HpSLTE+KCfBZ3nQe6uwzLYm9MSqe3fD21Ukjb3Tqa4g4sS7onwMUQpeX/Tpn7/Ul4787ND8TrlvDrxH2GowjJMJo0FWb7DYMfkPiJ1bJavvdy8JWNsky0AghzKPdwrXKAVEy1xlnrS3VcUxWPFOR7Rb8jlK2PTBYpF8Na7ZbBKnGMfeC6wpUrbJCo+h6o0oRnV5c6KyOV9iq6lmT0TpRD++FGhztwSXoKv9bn1V27tcnh4eO1Vv3y7G25BNau0L0sjm+Zwa8w7aohHl4PXyHjO/XE6exsi7lBajVm7yd2QXQLlmYCGUTPyvRx9+4YmYnAO/H4o7K8tSPA645rifcfLg/HLM/kIarsy264Mdlx3pFuQ72iRRb1fkJUtBqxYozge+VN1vKV9FDM2b2S7nQyaigDKY2GRRxjHiRrn8mgaY1f84ORVDNYrJom8WrD8ucuJ6jBexrXakpc0dp66UJPhAgyb29egIwYBA+9R7Ok82Dr41pySqknp+tRolur2d6pY4865ars2sPvD1RLfbFzy0f2sbIa2ikeHdQ4aDAuVzwLIQOj6Iret5goQlqcgbie2zu4AZZ5LE9fHZE27pHV3qAfLFGQ9gODngVDTUeu09CFlZMRcDA6L29vx1q7RUwcgfztAg1FLT8y9qo+b5UXc1adNLy+XzrNQxo0s2Q4UA9s4jHTave0TxXgPZ8xHZOvZJRX289+vcD2LsQl2fN9G7j4HDbOdig6L+04I/MJz/QzLUg1x7fVJyzsKXWReVNdme7h9RTZSq9d/2vJJ+MzOdi5BTLvsSKTXEt+akUtIm/2GEKLCPh38Ycv6cxL8ipKOqdFyDyewvbJMh9LzYeAk4BiH8OLpSNJHJQ/Kq0qzoyRW2HJxVmiCUxFXlffyl6BksjNnm2Tl7d9eLG4Fd6M83cB0e5n5vDGAQCGL8rr1d8FxM3B2cbFCoFAuwj9M/1TRXzu6Oi2C5Od8htFScVUwvsI7a4TqjgqJSm1SMPnJDhRkKWSne3n9SVJUQt0fo1ryC4Ph7kQB4DwkWjdDwIbqnr+wdM6HK7ToK0M8tfTMlwi7+3bfdaUjPG6rdKuRDtxGfX1eocKPHg9I2D9sW0E7GsTgZ4nHaoWgvW/8EdWoaJwG/pla/0ZWybsNwK61BMgTFaNb+1WMgQndbyrNAp8+dwNho5pZbM0jcd9o/Zh9NpR14bK1cyjFqdaBax0bit3rvnHRgoQu1uzT22HTLWD+DcWx7+4GT0yKGcKv1mwarz8bot9QVhXhqQhlq9vdkrBWRz5uqwn41MmtKoynRHNUarCBcJgYtAxnROLA281vVNdyMz5uiaIvi452MqlP8wLpBcTOQxaVW7n42YK4j6PHsj3t43RRrp4dqCTTvltMWDecv5l7dCUbajXfmzQEFJRs0a/5KX4GA6PoKABQ+0p7gHFtL1UQjy48rFwsqPLQsG1FRub3fWh88i7988Af1vMez97Vv/CWlhiAID8t8Vc0B62CJdfZpozngmbEaY6pV+kLIh9JeGkuaenapYpQFpP6WNkLk29vtS7F/N9U5ZL2vVd0T0+nyKdnX6W1Fpm5OhxEQ0GySFXb4U4snPFNh2nrJ3ugsS3FaegV5VMNsUPMuoMPrlBd/LUY4wPrSv4XAZye1yZxdYbsfKy060/7aq79+byqh5Xg95ZPc2+T4rt/XirqDaGiLf9Xmlundo+Cbl6UbEF2x1qDUKtc/62voJHCdnsApFPrPotAnfWWwsNrSFm8eB2+1Gn7SAxLz1c3qvzyrZxD0tZLR2dT+ruy1uKcchd626tU3tfL5ONqtHP+qHkuIfuzK958CLjwPjZkIbv2+AQFvsIfUCNeuaY2It1da+145G3k5tdhDP95WPJV4gjzdG09N/P82vWj9Pn3kKbTM4RT621h/woxsN5eU08iI9yG18qBlE8nwWnF5MlWiT7dKUavCN1vZqzNxIxfe9WpPC2Nd5BGrtZ4fZJ+6FapbfeGQK3ZgrkRxvJgpZI9Wx722nw7oQe+R6UPxAIGxFf4kzyNJzboLpNiHubVYi7AYxdhHDR8Zqj8EVuUsTjdDwH3Rw8N8QkFfOaG9pvcr/lkbaJob13I4dCkp53oHABctfECKyfYKi+KfNaWedHCWg3Eau2Gkx2k0LtqN50dDRPcmVZPuPx0XCwXvxIsoYR5AAYjZ6P0jfaQBk4RSnr+E+zRqS/eCYb/5mOABrfG+n5DJXzhg/fTaQxG6GJzv8gK8/+ReBG2BsIV2iuGB8JSWtNtFoBmTARyY2wHVbvffleh/lC77P8mmPyv30vMayepeWCor3wP9KL+aEzwtZFSPDXmBpTa3+RIJT8OobShImGOELFELsM+Ic4xlmUkzQEYeDU5rLpXKcoUiYPeTmaWTaU0pZUTnV44dVTqjsok4/vcTSqr79EDUarlI6B2CRCRpRuz1iolpuAFJQEmR7XNFoy5Lvk3A29P5GaKz8jpKvs8LRMRttJBaWhJUaxMzDiJ3qwTyYBXoVwxcOB7qOrZ64LmsOZnDCGJHDPaBZrrh9rFzZqdKPMgrPSE75+6GRlSPJi1uJ6hJN55ZlEQA/lV99LQSau1xksfJEWOS8EpfyTFs0dHGx+hVmk/jCkXYnqJN6R3ezOcEDuRjhYIJSB36eZO/nxxpzd5EzldJlbLBXo59Lop0FQe//snrY3KPRFT6Ibx+c8ahQjCthH2BApOaail8eDNUavqgLhhPAOQqUGLYd3tmme4a3FCbHjCaObQfgQZRISbAvbIovfoa8O9GqFUsheavLiVgs3G55ng1J8cj93ReY+qYgpX+iT+pie2tl+NXNKEOzM362xRxf+AYca7g2TiEn2yAuQcI5bNB+q+bKL7ylnnzpEK4NjCvdH5pV2OK4jxMGe9Bbrj5IsnpOe6UYaTsDaknoHVaMq1AknmMkqWm8lccMoa5lAWA+07RuR5ILCojx3f8hOHnBLJ+1mgYjSjzxRfaet/FnnkZfKa9hvvtgMefSg/E0sm2mPscGHDS9jxb+Vy82WnFVyQf28UDDwt3J/O9J/qvgfp6qKlqd4JkwWVEazCpDQK1Ql0H4A4xekItjnoqHpKCWpEQrCiZJBP3qbJuC33QNNt6Jzs8+o3udWsyHstez7ug3IgVeGCQ4uC+taMxYv3QsmbBhptKaK4atTnhSzTPv2OitF7kwV/WQO5S11+lZqh1K44cF6IdjyBoQeuKLdZlV9q/XOUp92QlaBKFPYzQRHk2tLPdfsUMY+5brQyjUPRskDcOnAMnHpPJmjO/rsUmFFRHnEMF0IiMH7fTODqzrYoxH26IeGHo4Ilwe/RCyJ1YFe3FwvpEPArwuCYBl5zGakDxxxLHSBRWexSJORGTHoNCSDhj5Ip9j9UwMmLbH400vq8vXUH5NxrPredLhGRFBzVk730koOac2TpGpOSFUsnOqgb/WZXiut+xs+r7jNj2KVzg6F7hsezDo7Oq9bzO/JRbb1W0OYsiUgNBMdrZvscV9uF9S6DJkhOQVhemFFgfcPWR2/eMkqQdRUK6Kfm+ZaxK+XKMmYtHhOL/Uyqc4ACWQKGpcTgBa4hRV415Cbw2gRHZ404QhM/dRJ62OS7l4dEmrpCny/rlSunjkjSy4Ny7wyd463P74eK0Phz5qiB5ZPyVCSK/7msM+Yn16djOfMg7vUbd+aFSsaxqFAv8/hi4qmfheaxMGlw/u/2xj//TzFAfxLU+My+nIH4Q+6/d/6CZfhl6/Yf+CLOP964b7M4PIR638Y+HNe+b8PXJe5XC77f7YxRnzpEHAZejlr/4Hqkf2Vwy8DL2fBP0Bp8v+VEy+DL0f5H3ACxf8X85f5XA6kP3y8KP81rPS0CAh/LSC+eBUudt7xj8v8F1BLAwQUAAAICAB2c5pdAXmT4vBXAADFbgAAEQAAAOWuouaIt+i1sOiuvy5wcHR43LtTlGXdsrabtm3blbbNStu2bVbOZKUrbdu2Km3btn3q+9Y+519rtX3a/lvbd+tijjZ7v5rzjR7PGxFjjO8yoGBoQEBAUEBuzmm6Q9UD5g3AQEBtcEBAqH92tUXs7VxM7Vz0VTwdTJ11GTxsbSZSRuT7mZDCrnjFEmUQShxXMNkOepyMSsF4A6SKKntr6acappvN4xnKlpWSYfRRVljuvrIpFVlPMjoSuXGCJUzlkm0KL8hAEtaEU4WS17d0GxASoKTShK2siWQoAkak3POdORwDkDFxx3eJ43gwQO6IE1GUz3ocCux9qQEpfkQZ49n7QANu7Z2MTtZQcI0ls+HtmSzHY3FFx++hzdY/n4VSObkzD1XVNOky52hSBgy/sQ/iJiRfPKkihE5IkKcUTILedsozsjGiy7xoE+0GG9Lxs/q6MHnslY1GtCH46OwJ7T1JmldKttZN9uY6tYxAZ3OqxE3Bm7lyvEN10hCdSiks1e3T9U4ce559d/B7bZR2FskFocmx4EoGU4DBGNf3Olrsf5o44isrU3dxiRF9mLde0yd82nhjQdULNdBrRggPdaNOsgwSmkhPcTKSCBmLrOym0J79/KbMI1qCxNOITzQnHyDbDsx8Af67gZBoTihA9gcwM/4Hx1ySaFa5g2dtlv2hijd5EfaEF2calCS/RUshIEyAUDi5AJfaA+nHycOTbYlpGt4wTNYSsxd9yBFY3ufDcRfI938J8g08xznQnyDvgAABwf7Z1XcytXFmZPjrWhk/JQ9KjPTjih98BbaYYc0q6pup9zeKTmxlQoOQEwbXQGhZubfHPIC/VZMcIl/f+/MhrkHX8otQh/EoAwR9sSspOARqJWxmMmP58EgmWiqxBpaRIP3Tr4O8zjSBPSCdyf1NRQxwlLoqL7M2dZp0Ar59bpQwJc3h/cAxZteIng6hH1aLrM00H6YqF8DKdJVVs7PytLWrqFn9MWeNLM9IE4vG23EYXyihcKUii+jItNK/xg7V2xj2paNhJyYxufkrbn8bBAo5dj9UA69fWxvne0rXhvhZPYTV8FC4+GoSo6LKl9wPDyDchS+a787Db+jcjjgMY9GtzkkL3tsWIPiZvQH/q1CRaO97nn+EWvsjFPKfXRN74+9O9g7OjMb2TqZ/5UJ0/MRfuRDyJxfmZeRL9zCkAfFEwLtgKEqRgutRnXLwANuVtSJP74wCuZeTQG01ljdL3vR7L/WkXoyKBC1TYvxhQ6AIa2LVuNCpsTcLAgiEVJSKeZi6GmBMvSNzag7oJYysCnYDxSBYXsnWkHSbBnFWaOKY6lwju3P80UhaW9owvwbwb1H+dSC/yWLMC0BMgohJ6ZmYQR0bJGD4iSaGkvEFHUDIVXKmkbmL9o/FapJ4WqeptzKSBoZ6pM6E8NZ5KCGNdZf2vFY1ff2k9QgJMTaUSUtXyzijblWuwciTBdsUmj2/gGI+euiZ5hcRuwYULKxsQ8/IgWO0LacJSRkFA02hSJY5/aN7WFsWaZgh3KlfDmylyJ2fjxGb44ns0nwCa0K3k6kXCvar1+00lkcfL7ku8Pp/XWqfJ7wCfT5IbS0IeaZubtJfSbyQFc1RFc3sO2Hrk9/z5tY3s2/EfpDWrEI+C9yQtP7yJyUA0vW73Altir6KeX8hvGP81zhlTcd4Xv2Jky0YEBDSP8fJ0MHhrzBlqvTGzDEhdZLeICYrOFgkCId+PzAD1630ymFVqh/zrKGMDjWWaDqxe/GigB4p+k4sJH81wduJPbWMzKHQaEh5L8TTfhjpOYqtdZLYNMzWzXhpdsUFi1wBskdX9YIN2j2i14XU6g7/WvKNqa7GcKIcK101HkzTEN5Q3lImdfYFh0TRX1ZH0wrQLO9XPTO0L5fWJXNNnadaYjZh8dt7eIH6s7rUqe6CkRftKOydWbEFqmiazQw2jhf1ZtATvU6FjA+JMG3IAjquKO6i4Z6hhbkOX9I2HxZ9bIP0dR0ZdURFZq9H8IDHbck15eKCTjLWYiXXKfZ8wenhsVGyCkoMgSCGIK3M2rRvoNciVPceEyVb9xyUD0m7Em3VfAMcs31j6LhIBu47HhnW+rRHHYqsYB0BqFHkdBU/5IWUZ0Q56ugxL+wrJL3/yIo61DKC64TCNtvyb29NBW6bNCRftem+3977+BmjRRqMa53329V9m+U8+LQurFifuaJenaLMBAnXB0CvKG/xaijV48bfMiWWQLNdWq8YKNr5w3M37dHdDHbCbY1EcdU5DKbQcGYobbtD34ocmpEcl3dNv+PRXJcca0Zp//lBMvDeIq+x877exzL8szWlPQSK8Bj+FKuQd9NffHWDTlmzS3xRxIubTzua5gL/lsTg7hmIPH8SuOGPpf216+DgwujgZOr8x9UMXSzt7f46IBcpW3arTGhDV09oyfYtvyw+keJZ+1S0KAukMkNgfIGWuARVhgE2P4Sy/dwcJA3S5iF/Z144d11lvNtoTu6eqDi5gJVGSP+Uut5WQIJSOwhdThhZc2OTo5S0pHEapQU2cYJg89Ty057XpBcKnFbBJWdmEDZN3A5edD30jMDPKTjNLRP6tVwVT75gRvOkx3BCuKfnxHj/sUxrSVwzN1Z9XL5RZXBdbyRnOaovS3bdhOhKZbXQuqDviOs3aCsTQWA410E7XS5tIeYQgGzr8qCTpFawCD4XjY10vle4k+vxmU4Df6v+mXe/AUPjFNRPJJ3ngiFBLc5cT0uBYmDfev1J2o2vL3t4I5h5f2p4eYhai9obK4T20hWLzIOKV3zXkHnsDA9GSwEs6pKm+YMbNQniwGRJlvaMd7UCz61hxwuWsnPGHGEMvNH6rNElf6lRNCOtPlhIdovd1r0fzW9fyNZJmkafjlP0RQ9p/Bszl/Zr1wsZZxplbiUDm71yQFc44W3+BlD7RJ+c3LGBdGp9gx3YHDv/sTB2MVEjPyGRHKDHa7WlzCOuGmZyDcCHfT1Ozq2kLJcNsnQrp6bdeNCUP17zphdBvcSeYCZ4BSLICFx0CSL7wKlHj3A12p8L7c2KHxKnsHyX+uDDMOy07xy4+yzKl22QDHYDVZK/CzQBGTDLJCchiI8OSXUJHGqI80aaExMBmggHRD5j05FfrYKX0wBpchKVcp8UAXrPCYQ2lXAT36VkqV/3xf+tc80/+kD/Xw+bUsb3Ebw/JHL8QyLC/zps/7DXfz9y/7DbxN4//gH3j1pKnvUiIHB6VhdpFkEyPBryt1ZztGQCFUJwJx+yrLa2LfoPgo+1z4+RiHoNv+a08578OvEaOilsYOVlpVStmqeJuwdQUqwC6sImCLA10DpTv0YPUHqR815xLrKZgZwcOajLOGc6HAtyisVAQOroq1oY1msaj6bPb5xnOrmjdXc+i807snKl7900LNLs3pBfN02qhTAedYPmsBQZ2L2K5Sh6ZBDXM2qvOEE5+LXqceQz2bd3GvXUtRnqFAg6IlCOFx7CuGRhoZp1qocoOxMNIQHVm20Ea0I42nMXiUg84Pqg4fmsEI4c5KLhnQ4gz/BfAzNPzNmJQnZsFf16Iubo+I5w+3633jg6s0J8dsFPfhHvkP8qrE6GBJroH2EB/2XF/28W/835v/RsjB/7y4rFniTfRfY7rXmk7pQSaCyDQgaCwH0CkjgrC5+J13yJBrpRhWHQ2Ddq0meON7ncWcsfpOA2A7HHksaBNQ22v62UxYzZImRlXxqA8J6VnB/nkI31wtYb6K5vVrgUwdfLcp+Kn+TfiJNasqQFZzpzi/xu4qEo0aWa2Oc8S0Kej65cyZuc3msRhPs9zCkc5ARt1tkqXv2a1VyhdqEXBZRNEQaPCthwtJ2ye8VpzuZi+BnxjYynFfLscHQNNyt4iSKGXQ4nmamvFyKM7N4wiR09ygplAAtV5/Vm7UdaiOawrYycO+NxMhu+O5vrPZxEn4BHULO45kK7WPlABqqlq4k4Lb8YuUfXUiACVw8QOi1rry7zIjC1434Kk3wCSlhgdl9dmbWGqmldFAkhI/SnkQnfBqKdUQXbFyPvva/c/Zt3hPu/Sm7OQhGd/kfyIND/I7mbpan7/yd5tHKv/N4fW60eENDoCk6AEgakOQk5CGkVhHXimqfhcDUdOMqMLV2R2VnC8jmkc+x5+tkPZW3ae/UvIn3n0b57p9mDq3CqbNKd0E8fHoM2xyq0LXTEsOoC33+qjxRQ1q9k8+kAEwfDoNW8M43qQgFZQPECqE8GF672heqJB+Wi2v4kFF3HVTTRpPYqpd96+LF13z4oTOvhYLUQHA0gC4iLG9hT8l6vf9mqeQGSZDV+KiUj/fZJ6s4mMcc+pvplVsguEjb1uwVfUvwZBUKWdwbcItsQGdtvFst+lGRvt2WRUyD5smrMiQ6QzWvhAgtZclgkF56b1OWoINTMVgxP/vx0ga8i2manUuhmvsQ8nsRaM7UHZKasuRMGT8tQxUWaxotr+t3Lm4K+69XnIOiywTQ9Tf+Qw7N3xS2cSvJoXsixmQR0CqvbSLyT1Wg1DDY7w1PCKrJjfYICX2pkxMT/KlAUb4rIkjvzpytyTaAcL87qDGc3NqX5UVR20RTulPjcivvwbkVIzCLrk9KMjHlEmv3JN6TA1cv+gfiuqXOBf41kAoytKzEEENAR/v+xQBcLU1vTf1y//W2BmnL2a+xYXYjL/kQu9qYraqdgrhHLtWuVcrhkdj8ILAHJy9/zBGelfHBX9wKA+9sMU4DbL5hsaKdB2l3+tDA/KkFfMR9P+5lN5wBzZtqBi5DpBVlPb8EFPg+rjgPTxMjxty22XCnWGCS1w744kLZnlzn+pabEpQ7nxkPGs00UolpL7ALv2zSb34kBUCCvGnbbTeg0STbLTfcG2GNjvMTfeHEdkQ3BlZGXu3okejiM3DrVtOtJZY1hBzlBmtzFSU+RWSU1tdKVD/kg9GvjT4KGB7pSpOapmSv8twsEnEjaZXNExlcxft+8zATg0cJ+o0PntdBuPDdeSVe/iA8vJW/A0RV4Q3MBD/T/PnUsykQHnenn/DHqNtKddac/8ODVaTdF/WIKdO5pUFofYPuoLW8+qgx60C+2uZGmba12g/M1BOLXOXfScobuYxxmz7Ct3dh4qNYZZD95fZn3mVlp514Z5G7+3Aju8zX6qlUfMSVInH/TC8IdbY6disK8ex6GvAniYZ0GxJJYaaouT1hu2oqxA6lzD/wTHJMWh5RN6jeUd8CZkfiPoCKQa4je1QSfkQRYmVI6Mj4h1IUmfnkmlQG429OX2OosAbE/Hy7P5/P9HUbKWIJM3vcVQQ/Q4UD559s3xs/PR+X7pbkrPf7P0agU7s+nbP63iyXGCcFCUH2fj/1YcwU9n7uXbAFe9p5mMILTa+DocNHmEeTVPeRlMyTBsF0ftGAk5UwjWgSyGEdpY8EnFQ2hrSyDMPgWhFKv66wABgMQPUKBEqoOwojaPIjtCaYyIHdOc3yGKPYNWdMTPazhQM0WrLMWvihEubp255uLaFRJcyujFXgpsQldCOJhYABA+ITFTzA88Jy/EL378ruCw4gEzEZxSXDpDDkot4pZHi5rUIusLIxwB23XSusP7ozUZfuEfhqUMhAWVJk+GruOmGEYCfFoxwGXffoK4YT4N9QdVTwGdFFuoqj8LIUC1pl15ISINo5c71/9Xf0UiujUaHxMxPaGk6777ALHYZzSUdxznPO1hCOgkopRbq3MNL3l6PGTxAicejiX3okldwuPujghh2BS2VGhpWRQ1Yt7IdFMgEgKfcsl5Oitp8sk76fknKHd1KvlMYc737axUIWtT/bO6OEbhsBRj63CLfcT91oZxvKjyKuJejebsx+XUXIN92D8eVEX5dCkzSaLv8l/HT0Zfks3ET0IFIA21Agv3wYJrP+GouMrrNpCuAs2wJkaIohRAQpAYdhJM6Q/yNxQpV7OqGydg6XIqV3d8etan2bMIk+3wZDU/U5qWlNWM5TEgXq434NeyFWlmeZdxqp9RzEP33diDW5emRUZJtob9Vy65QwxV/MeSexkpRUlfI7aX2eWPfes3nGSJQOIdHSy7R15NGKrbeEWkbC13qhsx7h1mG0Sd7AJMkwEEkh1wxkParH1pOG4PtfKqPfYyFCVn9A1cxATJSlYHWIeL62TmFuiuZH9aluT/XD4BoGVNmKlxao1+VUSykeoxYyDrECvmSoXae5TEb6M+EHKamJc+0PoyixLlz9p+uRsDhCwbocBUKdfz2M/1N9CYwvWRNklWdPWOnf2YGdw/W2W5vWIsqE/lzgEnrbb1V5UkAp7NBeWvZFlgImJVci12tTynfgHQ2LI/Bns8hOLZg5mUJ2kqjCdL3bmqTSCuS/tURxHK5GKN6tgkHCxci6RiTq6W1bveOnZ2l6i4oy5tKtp/BfCCLFhcIPXktIbPZp8u9ROOBwHIeuaim5/zhcGoU5adePNOBjbVP0LW2NRtS34mX1RHw1uDUWVXVPLJcOG52HzKpgdNtVH0JBc6LDZ8BzwVvBxvlO2xM/wFC2xl6RIkenWQuyUutdqeaFK8puu3/X5h+dDKObZDJcPmRc4PhdZl1betaK2FwTxExifibv9kETeuFUcxsnVv8HMXgzUTSAQWwWow2QP6YndBxoK6z1io5AeYosNM+8sbqoVWlOvDkCU1mT6hlZCwP2aAIkDD/UAmYgT/GqySTtHCggbCq7hI0UGbZMTaoxuwJja981zZuPHqtM6dJAHHAbl4eL2iutEW2lepwqwS/mvoaD3RnPq9hfEf7WU5Y/o2MI/qyagfwwK/7YUQyMbU2UXTxvTv8sD+HEphCAmLMGdToC7xacvvYgiGVofEa37KTBNIvGJoEU+yt6G6cttPOOEgHReisa5CSvo1zYwShvbRgEkRKx3sLHgouOGo2WDQQ0MrGfTViGvo4Knczma+tl0kUW6A0S+s7NwuK1EbgvfL83jiwczxXXbVrgC7WfvuSSywCN8wG4CxDwgq5ejLIgor6GneOwg3FISVMeLdchRZXGhtfSDhs5PsO7fjLKIPo/t8o9RzjIAARH/179ytrE0MZUzdHYxdXL+58U/XFPrym6PHeXLT4H4mH+/v5cWQPIwrFEcnulqH+iCy3oCOo1ieyYswx0hn8CHtux+jHtPv/rmFlun4CQi3WAyDECtmKu6gqOjs+LEmRy3N5OUf7zgcIe122BWNBXj57zZbKHEGEsgmbhd2d4fPnNk5K6lkbpLvCUxD07wVsv0cX5NaTbt3j1xb4iX1SAiqX51MZgqpHuLUSZ3bspZSM8z4RqXg63NQdEbHJcC/4AWZWwJ1uFwwGAduzj0vsm4ijxhlVn2jKPDpEtpROrlTMrxY5saHZWkzSatRKsA+fZ6xpYk39u1H1F8ypW60C1QU5pU6A665qyLyGmhL2NGylChPQr5aHK4MnmiXWxoJ366V9aBEVWq6PdWSVU9KpOr/uzgTS1IEd5QmcGw3KMGci/afzhPeBJYf/MyDmf5ZUeDcQp9WSsostR0uVCdb3EuryUlJ6tlxfzlB2vP7N8cuvYNljNTLEm10QlxQmgo40zWyUzXKa3Gs1c5HN3eNHemk4YxYr+o7hbERrmqRE7Xcf6x3Jyred8X2qgQxRo3pUSquFyycYP2V0hADTtmKOd1vuuXKNRg4Nryheey+4brmWU3WtJ7MjqsDDxEkwFgPlDQnpFGsx4Ho1JpgYrsKkzMq5qT8hqMUqiv9+lO2KeB/pO/GsLt3BDOWuYjj62RfiYztWJCkp+mRRxwCP0bexmAppWCt/tmQx1puWihwlha5EFevc9nvnqu9GFRBxTKGerTrLn5djPaVBaK5yh+p6rxew55Kh5XBgNDhsWSzbPaMOAUiGRBWImxWKyOt7Mg6LOGuNUx7jH6BmAMcnLjcKu+U1BzKo66KsFKDbkiZ+Uv9d0Tie+3a3Y4jSwSAPTrLLYME1Kp9GfXQXn4S1+P0uaco2oleLKxmrb2rPdOvDod9e387nnyjXm4BCOaP9/UwF3hG2MiP0Oy8GQ2PUG3ig/7Bo3vFnW0nHS2cmuX0POb5IlKkCshMSZVNntpdBdZI2h2T3f0vHjWVbXSGmL4j99L2SvWb6FzcmZ8XQdZEfij5kjoOrTpdaUguq1zyp/TP9F4ZYaxj7RjhG6r+PFH6FLYyMku1NqMqra0uGI0pRBxxU4dJYTwN5SzToleMbFjJic3wu83xcyFGCOYTuCnbto3LcIl8llSBvaQP1fYvwHHUdSD45rXFxpsMVpTZSWgZQULD9+thfwqS9jpUg76lYiFGUoTtFHQ8yYZQU1UZfh+FA+jkSsF9zUI2PGGEsjEVpT9LGbpx2vq6lpftpeFoKCoFsQ089VgoMCNk3pETnVIAptZC0Lt5uQEFX7/uqr7aAw7LLOJ7bjh5BSI9K7CjfaeQZLoxBICJoQAkx9DRsjf8VBtokX35BIddi5/OFLo/ni4K956+l6ZeTmB3wc5bS++qGRi8NsBC9ICDd5bBDHW+5kXwdt8L+B+aGDYgzVqUvyzPVuVpbf/Q5Rpw9wjOw0h9AfhPRWGJklE2a9RDqlaizR8ec33AVFNk7atnVa5OVGRkJ+4w4aSHS0jqNMTvI1N8mvDki3PMcmLJoe9kwx811f4UbO4WHJmkjM/84jFgpHlUJJlti0gwoLgTAf3cCPsqZa/1+QiiRCHoWDBzP/imrrFdQjzWl5s2PavhjZTWcIqQcG879IYfbIMFv2h9ITPi7f7G9EBrnVOHe2G/4HAp3NIZh2BcbX3zNXjA7+jpD/S/foVX68uGNPdIxi/o6Af93IbnrtjBmGzph/3aju6TaOF59dSAIv2sMj2QSYDfRJBOcMA6lsD+MNJmnwVfxOlV0l5WwmzVxziYPRldymB0WZH3zyetGjyFEOKJ8mCT2c9ucjC0lz+WAF1QjlKa1omnQCapy/XpYoh1RXRUxjgHRx9ZaWi2SBXSQVzmNqmH/TNPtL/vsXmkbPtW6/F3HI5O0V8WVxno1e1d+P82wooJmNJSwA+Wr4GdvLB96JeVT4RJvfwpUcBSZdmQyYGA1LraH5U7INGFoqxmQwY2sDswI+XuepHCpUH4F22nFHCYBp/uLJ3y5J7pEaHkG3f2VBQMTKyH2DDjIjbgjPAPYFanO8YCHMSl9uBeds9c6CdWuRrpAR+kZCX2zP3FohYsfQvOwRABC2DwQ0eRCkhzz9vnqe6EVERZvuQXbaJCBAQsGMqD06RrqG0ePsQCByPxSR4P8F4+zBiLe5qvAf2YodJrW7CeTxEFR22114Cd5HTI42OrDQeYbnMjVwVQxgZrOdxzggeN7SSH7QPyomWbQEEfUlGb/BTnDvH2RfqDBuSAq9HN7Q/Cb2qVUj+wHTtikwvJO/4OIfSDtorlo/7+MbYO/zDONrvFA/+lCDyXhlyLSBkmKTTb/acgCHzcisgY9JfXODj36bu2GM3L/DAQEBDkEBAdP+dWf5j8PXvlvn34GtwQc66nwgL8vqNP9TjZh5rjl1ORo7R+PuypQuh4G4CZnJJCf1Yc7YNEw5VXX9P5PbYnb8fZfbeiTPODHwFbsNuiCmXUA4OPeSC462fp6YqGBdjIlq+Ws8IXEzGafEeblTfD5wlxKFcpDy84c6nQ8FSa69fIWMNwOh2WraUO/2LbvPhhyIugpG8jKWdUz0PJKiZ5MOPdNjiKSs9+nWuawjwvGeH3IG3iFrfORD+uGdFNf8AzFrgEefY5RRmrAaGlsGrhlpBIvq3Fe5CG/wEW6VR9m8r7IU2uAlJ1Kamsk0y1GuDJqrSmugJF8qjj9+wxxL8Gj3nk93gRI+A3paEtkXo6VS2KAXOqoMZhuw/wP9VVhnAd/UeUCCgSjggIJJ/llXW0NPe1cX5nxff/la0UX0mPp0dzfdK3eI4OFsDGCKK78YMTo87c8XE3YryCua3NQWIopTbuQtzwpaVAKX+LC2w3tpZweO85zeiqphJviMY3W6vTmpsLWViWL1o78voOZGGUQ89FYW9zXZPKwk+MvRSpz4PseFO+qTOpebujjKJ+IMnkzF1GGBRcgkTG/qkMgmsMRspGRJ7Dzlaj+btPDIYgkHUSfAXsGny/qy9kBYyMdPGu0GuuxcjRROX0XpVKdqFAKjRcJBXJ835OpHyKaFy8CQgYzNCJaW1tBj6abEJ2MHjgtEjXNhUj9owjipXWBQTluT8iESmawLhyCgmk11kqLBDl3zZXxVHQUq+6pX+qA8Vfmhmj2sP+YJiVTNaaLDNjKtM67LMHM8Wr8ruMuLpoVQP6PNC6bUHGhbl/rUEoChU1hD1RzM2Lw4k7NqbmeFDGyAe9oqZqiKXptxZrlpo7il6EjqLT7xvVIqDxN8qRRKOGPKk9PTPTM8As98xdvOAjnAiK+Tx8SOeuEbmQEJzOe4zKVztt398HH+nnYKGOOxcJAoH4bgOMiY3aQ9ZHeDdOl0h3IaBsRA3jox/omdhNlKamE9WvPt+RigiLchEWjNFp7VyZYYRXyiNRb4wieiaXkPyFo4mwcqI5iVSkAeCDW2gDlJQVAD3DVSq/D0O6nYY2Umkk72Dp6vF+U8KPeq/lqB7mZDly0w65ezq9ivRr8fl13weet6+TL729rwF1ubuIeRnW9pUJunXZwZ/zVlMrD3TIUYNbVhByrRhMnDlY/+YQsu3Hp0MeGIIyWaEdeT3+hK+T6wO0cqCv9KH0aeTz9P3jnzZwEhHEUN0U/vC4aH9kUkm0K8ouZy3pjwZy4HOr/q2VfoIjufPHdkdxJkqm0lVc5UnZSERR7h8M99dn7CsEA9AhZsb+JrNLOMqKIuILxqck57+kcRPNuU8OLgJ1P5hLhHQ88AHza2gNPnAsO4+2B1GC0uOo/2pgwxM6zL5Pnx0iWJeVS65TM1sLCY/s6b6siOZso3TJigBPU1ZeOMnPENhlxY2NzLtlgH1ur4ce54LeYD7I/AIntQfafCkyqJwsgPE7WjxtLna/+v14kxAvUS1Y0uoD+DAqOr9Qy0vQHTXA8tLCm2t9qy4SQAf4VwKB8IN595XAJAvNdv9lsejuERoGpTm9vTUYZ2o+yVWroORuh3POC83NNZ0NMT2Jfrn0M65tcuvUVUDPj1+VB15fvTW1EO3uKr3Y3B01lEjU2z+fDW0jShgPdIxCrN61p9e/O0MtfmW7fj2b1gNMN0Jb/6zYv+DVvr/Lv//Cav/TIG/uRo91YnQR4QEeb1RTEQnK3xmEEV9YSSLpxPF3wNeRV8L3pc705wyQ4EQ8/TwdpR2yaZwDgDoXGvN16HAdUIvvghFrj20bEKLY3eEUnvM70aTtbkt6DgE6dhZuMRpCPFa8h/iPUnHYTtCxBPnMSbwF2A7Uc/lkPzigSthV21UPVnbvugzoSz35F5Jqz/j2RVwO/Y2v0YaNxbP9helSssYZPk+pKIhCWo2Ufh+yZhspUnSYoXb6NH8AfSvCgB9nMPTgAEBgSP/Wxf23xHw70dSNHRj1tiR/K6ooR56FWAeRKQakO0NRsrzeszcke0RepIstKHIy8gulqlB9rUuHJ3ilRJNPP1XuQNAnwfzSlJ3OO4mfuJ1+zbTYi8r/UGgnMQlrjmYRdJNR4na3Mzwj/khUqJ/ILA4ny8p3129u6OSMv6Aw2SKA8YCNSnjZ2mjWlmWIFU9Gz3Ap99a68RehkE6775co1fn59Sqy0jOEScxnZSiZmYXp1g2Y4qY+BHvWmKDUiWyELYiTpcOZuN55UKxxh8GrkbN+MFIXVhzN6rkYjUGIKNq8+1oqa/e2fQ6fY9TUuBlRTHojchIU6jzQ0pkz7d6Sy/BfOhkwmle8waO6KidttSqeZsG9KqNwG2zPKgKkCVsKCVOKEOCnBclGwf63sGmc7UpE1lT1huya291kqRXVuvHhX2AXFvMDJVjrMu4855JEa0Hq/PpaW5dnyeAoS99sl42X+KTaWWnm3de5mVRG1Zo+pKlXV17+L54MQnjGRQ/zDr7Qnr2zrWIKu4TF98ticXtNaAM643ZQTdGenbZNxA+zNUIU8iWha6yWOmdHg73IHFjRR0H1VqY+utoCCbTGCaq/LAoLw9BX6HM4czxzO3xJkFH79lPYWC0rQPOhUMzjld74UPe72cZo19eJbpA7svK9jcfudLUsiFYY+t0RiLniKVX9IrbyHHiNqwibDUc/hXrWAJ7TW2cWwRLiBUJwuiit38iFZV6k9yqhZEouv6rgbFMR70bG6WpTPZQc6jnUM3ebUhQPoWwDchR98Cy95enJTt6GhNwU8hJtNERjpiqSlkmAOQI6IFovQvebduAkODa9XsnMA1MHgUzZvgS7vUr6GZt5LTp7gNkh0WPt2T/GGgURE8vssG5oU9qQDCwAyfQIy8edwo0Jx6QhEQA6b6+xYQYqAEvkN20nsXMDvD1M5QDliimlsteGyFhJoE556Wp/+vnOyrhA+VnBhXMJfbIcVq9TvD1lOPtkbT3h5h+LbT2Y3H33dawwHug9oLSVjUu4yfcrgm7u4OB/p6mhXEUCE9WvjUPQDF+PMMgg+LY2l97qrG8jMpSq4I9aNM20ZVGm+Ge5PgVlBSn54UL2kteaTLdhdMMPDM4qZABT2SMEJfkHoaP5cv52xuy2SRu3LUDoy0OlUM7NWH2IDnnGF/Swep9ee4f2M7+Bdu7leVFd/UNgWGoNWOFYns8iCyOIao+Ry9JrRUPPUuX4sPTJ3v/j9ePtS3z36oe61WnuE/RKhtQNqK5+IA9x2NyziZjzEL2tFhS7+SwwEwIfmGpKHOA/0ejpbcu6wgYm+39ledWQPuxGKze36xdSI9K0WVEtP5MjUjDLMp0z6wC5lhrvgpbBgQBveHL4Wh/sVoYrkWloxnu8pVeNVFISdfvUJiVMZSpppAGQ/G+fu2eEv7/o5bu/w61/1mkBVY/jrT9U2smw/7PpGX+u9RUm3FK50by7dbPzUX0IwGBQ3icP8HCu1xPbRiZP4GkIgrSCnQhX2lcO5H1L//I8JMiB47JLGKZTOwiIlYzd58iKPB9sdJWrukVRlkcl/hM5QBpGdEUSnt7Od6wPfwLs1YwoprBR/n4yfnqmF8d+yxSkbQNxtbgrKKk5haXKtI32CHM1Q7R+9h7LTNb0hRWBfflLT9CBQnZXOQMtz1RNUhnOTf8HEf91JLJhmWSq63XSzBEDSISEfTVQsYIorODhsCTcYYu+RGkLjizeM4vO0Er4paP1bdapz2PaLUCIBa8dpKpIgIpIAsqFHFGcCT9aJnY683uqrdp/UjPuzjScYElDR3aPhDO+V3MajZMKK9nHt/8IszWlObN5k0CLtZv8GpYFCwWr9UCO3THCdXuTl+h1zrafPpwHhG2A5UTVHHXq0/AJpHxP/nL+fVGqjU+hYLCTnxkX229vCPZzVluy4z1sKmKi3t9Qn5Mmiokr1JULGNTuns1RFqIF2qV4g8+hqb/gBc59qCebXNz2OvS5hJcpCnEYvMWnheTlvoEpoJwEELziC7oA1k2uNfPIYbnGXUyIXZUXicK3OQXttPcZz/mF15WfvYmGeaLy0zrgRfjqsKid0HqzZ6RjrgIHgGKckq4DbssfRMJi7ah770NN1z25nE6EZg7gDmS/cpHs2fiA+b3oHi3FRs4Od4zzzO3oVdxZfZ51vFQ4gfwNzT1663JFFzH1QyLZGCGzq74zprz5xXOATZw5S8K+W/lMLLzyXTpOjmdGPcGB6L3mJwSTD1OiqR+FcEypplZPhd288NklpGwTf7+0No+a2wlkC+PQAx2Po4lpMkDxeqiUNRPiPp2h0mgRo6XR1OIYqv5qU+ay3efhH2Nh5McJzX1OyIeJJjj7PUSmXEGqeN4UUpEQEruGlM0/VWTXZOhqOposC1Xpm85E0Kra4QMJsgSL2tYqgmzkjWVg7tNufF176wZU6DLj1Cw/LrGfZajL0llA64CfAZANuKCUuC4S+H3q3XHyeuSoU5q32yGE26OTK9gb4yxCPKuX5Oh5uLsk/Y1ZhrR/wTaOh6WQrN00knNfYJ8/5wUIwN5Tf9VbwnZ7mcrDoUf52M/UUQ788ny64w47NrntHRIxFK4vn2FpJX3VKEb4AyiZe53MDSvRQmjH8j/FlbM/1mwijS40DL+UxZq/F+UhSz/KAvX7P66pb2lDHUaWo2mhOIKc4qWjGcLOktWMgdpQLaKIY0vPlvVmSuob+2dwT8iKV2Hx2G5MQnrRKo07//8Cfpyt3TGkR6PY93noai+F+cLIQFRWsfNWDbocf/J0NgX1wte5SR7FhElod0nYc/g57mR4Zymv2PbiRKGpnjjzMueIsx6BHRtIyU9PnUapnK71mFGjnGbRC84eS1B3VbQEzgNSc5AU79nPny9dOcZF2eZWSmtBFCDIkWDhc5mjAx7mk0zLmCLcqAWdxYIIWuCx07PMOlGzkgPozCxbjVJx5x9tBF3zu8r1PkVJ1uLG/GT6SOJwz0Kia18sbvObHGdecKls8tUPI6WGL8eug0RH9si9R4Mr4bxlZp/a1yzVPwE3piFPdfSZgG1hK0OWXyRwazfqqnDM4RdW49fGN4L3EChtK4M/KmRS95+UpeY6tt5piqf3qbOwgqknUpjg0TqVlpzvoWtmnH9uQ5jIlW9e/Ar1GPS3TAfMmeMdfuqaEgOYS9oMZjQNtEytnV7Fyjo1bTJZilSestkc8SbXsysio7pmJZZqYWpEoOZkQwgq7p0gwqlrWSIgm1BS/7wah/lS9koUPqoE8EnrBCSqTBzNaY+80rKZl4k/XcBUsSBG6uUaWd2KgSjmDB0lZshGiY0fR1iWAl8PGafR2Qr0fg0Q2K6urTKbOhirlg8TfcgXDfPz3USqwZMrzMhwufi/qvLvup1HxlH8WS2pPReB/k46NG3IpUG7N/+NMR/OsjADH9SYl6oC6bnnZAWf25i6fGq+0uaMp0sVqsy8IqqA0sYhNkBRcu8TpU5EgVY6YdI7m5J4dTaIRWzraFF1rwS0XYUD6RHXHeJP5Wjk2D1ieHiSSkLkZjedg/pzuoOS58rRMslEEcdMjdO1VeUwwYwA872ql2OIt4PTD5SPdbth8frMHmsLsmOzYAlwmtu+eN+TMCfLxDeHqD7BN0bWaj2TNvwkB0w5zdvF1w3YaCbFojVV+CMzt1iCos+oXoo5xFv/h2gJcLF1UDvvfjb5qe8p2fvaLC3OZPtxSV3rUyueMm/Jt+8ELt1r3uNTV+E6CF4uicPonU1b1IwKROo4fjOmDOe1bBIpiKKj2eljRLJUI/FLIP4H/AFGeTQxaRmjWqN9s3Ix437DUEpgZp4PHRBOD82xs6M4xcbI578VKap85gxK+DHCGnHC8L4mbdaIz4kTeTPkLuffste8hvpVI++gXZ7FF9HnvsVHkvo7r0jSqUvW54qUMaBG1J532KFqu3/vo/2nXLMQwI3zLiMT6YdowVcLut83L5cqevzfzkH6YC/bVTzele1HJsNRaDP/uSM8aGENqZtUrTKtUTTSJh/qph3RpbedYhvSclWwbTNv4tC3kj7ynqS64zusjobIzFmqz7apSsfu/wCsjiNDWFzzfVHXq6xPn3wxH+Zlshde/DF0RKwqsm5uHQN+/6IwcFhnUlayP8dtXMebSFPJi4Q7PwDpfUZ83+LaJb/LEQrjAbhQf1BtAXK/4xo1r/vn2psOK1yonVtFU+3YOpw1UXbwCnP9lJsrvypJ9FegSLog5rrDpLAAi9diqob3zh945NCoolzwZt0DiFgX+bcP2Mv7h43ynIMpFp+a3Kdt6jLQ/5kNtXU40fgyS4C4LsF/GwZZzIlx3ZbFHXZ1P16bMKBStvYZdOWzKGS/tYjYs1gyhbwvcBZycBxkEapzJtlCJZuQf8TiiUmG81VKPeIE5jOQU/rwdNv1JM9/YAau95F8aeSnSRnrgbNwyBvtWi/WmafmiMJWjRXZ3W8jrqJxQil29N1MThcDONCjLUu7dwc9IQgALbxm68RkVmhCuthcklRBlInTUr3nZXShrPzbv9tVjDvHNyDFOwihxXWOh4z7PP5s3H9QPBCFOZrGS+wmshYbY/Wl3CnhBpKQfpEw4bckTtkzcn7IRAOO8h2zHfbBfHWlEOPaK45HSWQ9UrV6K68NtMTc2DpovOZQ/vxNRJ29jNrNvv1qtKKIfhXinV0BhzzEdWBukaM25wqM1TEkp+orUUD76X3sYrBtL7UalK2cbOfrLUBVCay0AzNCHFL3ybmpgSZBet0gp40JPsCFcWTAvLmN+OGJMLiE1f4Dp/3WA6jMWnzXfKJbXSejSXccCUWV8AuqeVHMmZkqXc+0rQHMVXhf03SkVsuBPlvr4Fqhr1n0SAk8Nttc3p1pjj8PgkLVKZEueXrJnTJLk4oEXtntTLrLLCrFBc3W+3U8md0SYPbAC4pdAeKdKvVi7wg6OFuX7aLFGOsvcxCKBl8Ha7xi4SPMQzGWOMJu2hcvsZit6n9MF6GB7qEHFJRLpzzlWo2vYtcKGT5jZayXM6wLLmGepJF7SSspGYWEE+eSzntbT6rcMQlkNnpTeHdh6EzqVAkcTR7VB98nnJpfWzuW+k903WYubUEgtbF3rQ09Li6rIe71ho9YY+zhiVTt7QwTa4XxGLZ6WHvzPCkxKusz7Qa0f1BRRCdOd1s36do8IP49sIiyu6cU9iR1+ndDyW/egJSsUg2yVMo/t2xd2RD2P8uAwMd04vv2G0tnAqcgTAhByDV96uqb6PkOSV8VPZWTuNTy6CKjDWO61baV96E4SxOby8OeoIFhJ8u4oe5HzTDDqYQi5jvNJtE1ugXraUxh1TQTYk9j/yvZcMQ4far0vtokK27V+LTUMU6Oa1cesYkt7+b8q+Ol8+LLdh9mnV8qBLKvsqfDzB0HlVwgDy/7UFDEwkGaRvWy6dzRZRnt1135Ih8BzR3+67T3qBICGpKM6UbicVxTp17o1HFfWrzoIl91dEILx0Q2kdRj0Enlm+OmV5DtQOvM9OwfIi5/KcLhkptbOr59OtRPLIR3z8J1N1lEshCPScHzcpHx4a5JbSg1rGRdb8g/7ccZf3P4uhJwUDs3h+OsuP9zxxl+8fTmxvxeX9zNGcZthoLCgxqcVmZfsPOVlXBfemYVxDHaAwBiR3QNLmoMmF9wT/JO0IBlde0yulVq3oGP+Bwe/DuhzfyhnhHt2AWchNy2IngYe7KGi/BKn97pHd0Z2GQEzMEPmmcMZtxzw3bx0NY5eep7+KJs7UDngkjJ7zfEen9KhqeZ53Gm/YT7s69gajVh72Irl/402TKbPw6MmRSaa6JbmrcIf5swWvRjA8/NiF8fdoiLU6HTghLqvbn6Z2U0jVOpUWwGlMfuWyrlzJ5LZWkAiajCyth5/SPYgGXSjQzFi74e1pLf1ZZY/rh1AwoSzWDZIe0FAWPb0YhJYr8b9Ho/btxSbCX5rGyMkbg3+nnJ06FyM0YMJNAna1fnPkGNl5+mZ4ydOZOeLcVWsO6si3gpcLSa8mLT9iwei4T48rZuUumP0AcrhaNlhU6VU/UWjuLAyQBEGpqC6+3uzHi+i3JypaxzP6Wm9JGlvVtmAmrDzDS1Rs5BGln6XermkabxTfCtrdkVwdkl0U6cIMk5AceyUHS0b+iBOh129lt7SIwT5WkWSx1I0yxj8k4+BFdo81JZKEn1S9R1Q3TRPVZhdhQKIXfwluJZGlVU8RIkdHbqJ6oiKUIBIzCBGyJGdlopFGtvcdXd942LivWq4w+f+2Gy1rgyMCfO4sKviin4E7g3vAFLsfFTz+YsiW1QugMg/esjMtbCMESNYxzT0H7TG3K8+ld1OAbwh/NhEg3ecw+gWuPMbXTJnCPGGtuW2mAyF6RA1LlGCzey2X1S1h9yybWJbG5GnB7VsvUShatVdqFXHHmgQSXMdBzlkrkg2FwVbafe6zhzzrDQuEr2iEibULkA11xNaoDG233NYt7vOAruiHORIpdB9x6X+HprAzQzd5+XgSIwdvUQJy1fkoRwz4yp62KwlSUnImGKZvqoOBtGbRkG34rqdbLa/2pZo+U6owTRy0g58BdZTHOHzpksy2y3w5pMQ6tQxSZTx/b+VFktWxJyHixm+FrUx8p9ej4u0pnTQIO0rS57CPnXA2aMHGjbCy4TnvQ7ftjt6LQmnYQaTNefPhhbXI8tpR2z5pEXywFtHXsJR6AP0eZgqJyZ6f2esSD8rW1ncXd3h1iaimzFOzTOSJVtjRiL2OPazK4yrQd0pttW+aw/d4qRe9itvwj25vt6nv1YdZmua0SNi9g9PHBGj5J97VRptvtZInhYzV+7T1tza6GCHfgMDNfPzK068MdTaPYb4tV/RK/2NFyUN9OoKOr9qf1ep71lCBUm/gXxCaOIWHYTuMBRDCSX3m3/fCsSpyJyU9eBWzPXzCdtioBlm8UDmnhkuCThKgqwyaCpWV9DyXPR+GjGjW6cqwee8FH3+K4qiWCVkn7WQEAN4GJrKb3oMkdzKwhFK9i683n8FtlKdyg3p72VgS4MWFQ0AdiZhDtIvstZ1sewWmJj14ay9Y63pTVxokFwq2vz4fhJ//Jn+WHrysxPqTrjorRDdQyBcQfftsrxKe4vkCQEB3QPnte261DPa5EcG/H3C523aUsJEDtyKQHvXNXjr4m4NvlIuV0AKwDF7pNMdZy+e7xoC4ktekCXiBQNVcTtv543eAeEIZb/OqIeJXKrpTRtDHncmYRpUdkTMR6Zom6WzbMZGWxeAF16tnwX9aQfupf/+tpCNt/lkXQN1A8oIACAbVA/c8Wwf6P0e3GX++4dW0pa6yAq5cmIBHl9IoKs8hZSbCtQl6jgM7grdXDB8slPWqt7d1LuZ0jjbbJn4K3AzL37u4yr/CO9ifWdCemk2l0ofkvQzCFIBX1wut2yx2PLtmfEhBmw67jmXpPWuqL2+7cbk+j8SzV9OI6l7HAGFoI4mqb2cVjmBYH0xZF9aGkuDLoQ8sAgeqNfYUk+r2uEw5oYL46CRHekN4PKN61OmrgmQAjZWU7HMoIZiOgLj11pebNfZkOKTG2FsdFf2Fmb6nhrFK4fOfJRwKnMivYvul0wcfBoKTwBBywZjVYLjbvvIPKvPnL58fMeFjP/IzeHxfRwqqW+HhwfD6cnCU7Q79tr1HvVNvJ8zeUFtzAGabtzsEJVtcom5jbWEosQgbzGzSmsmfoF1OmLPbYgfihreqtej4y5fc/ekU8xssGyw+SqPitB8D3jefsZ3msWLnWVKsUAE9aOOfE/PBV2nXjDOgHmxAvYOWo8chzZoaPUW2YloQIYSAdUYLa3olv7rCIJ6smUSh+ZAOyzGro2XHI4clJQkuiuGU/QUFTgHS03KL2frcWdHQQR/j47LYaKnJP0wuvKz3bk7TTx7EYUbUZFuRY90oLImUGz80Kjm5tayE13RMRzfPBTQ7foFwGT+x6M04U1ROdvKSMNFxRSq3fzWn6nJhbZpjO5XCM1z93dRqSF1iVpR0uWOUf+xh3pCTTDMwA/dgYjgAKuFsis7OOhzX03mmg2XBWMbVUUU5mxM0jEtZOvfZJ4mIk7UyOAy+XjuC3OVVQ8ABM9cLKYjp80LHN+Fus0o3ffdpw3wcTBaamDAEEonJ85/wYI8KkeCVn35cbVs0mgTdkvB92hqeWEAX8MnPVb058AmM/kth/4K+WwKBIzRkKjMbPK/RzPu2tOGwr3PlNTXlvcE7OmqS5Ml5dZMDsKeaW4PpejblZhN3oG9dXwZA3aKRFCs//eIksfJZOQkvC7TV0wErT7hvaJMIBmzFwsDEIWKxCoLMzKz5DKqoCZNjrxs5fGqdzxYXoh4hE8pZtJ+jHjNj/b4nC/p9FlDPMbPdDECAgc8j/mSgcfxNFdcYunQnNd0ud6PEnpRURWWiJFLpkKoWrbUMD4XaQ1PfeRxtKGXbVU3vb7DnGlcZAVmueUsQV2CbGJ70t58mFh5WXpqoKeOQ6E5f1O/n1LDGLodt4huHOtfR5aO9klV+HLUaJUd48JN5HCYjmPmTl7yhXy1qaP4NGkQnWaAufoYhTKyWjD6D3Qvq6gwA4tJwR5KPgnwilZzAvVTyibAylG0ORTwP1eVQszMYrbRQqbFJgpTVBtwdl+3VjQ1sJ0bAkxNGAz3ayxj0Tmy3VX5tryY6ouEwej2A/zSNpmqmqepFwEW0T38WR8txd7qSuwbNh97wbU2HLx11tcI3zHyXOwtKI6oUY+1I2MGKbQkseYNA01movVhfl/eOa4irr6oZ+8WnXLzzgdq2c7sLbz+sGIDAslKTt6vXf8HCyVISzVTuIq1WMAmo6+HqqXEYYNd0Y6UeB0szyhNqeLLbPkqq1Tp1NtW8hw8PL+8Jgc3WmGnnCGli4K2TceMtsx28zu+4R1IwH8qXLQldVB/BaPtFycsRvnJEo51JxETIiHbhd+piwOG/oWhziOSXjS3nCZ8k8jl+JIUvKKqS0GJaCdKqTKp2hDcBWDbiaoF3tML+7V8ZHGLQV68jx7meTVFdbqoXZUPVASdxxYTyfRaJFE60HnCPlykf7W89esUphK+cM5NJ8flOhTrQweWkaArE7TryJKR53xIbmFsdQTUU9s9Ld6twu9IfTM8AQPuUovfkSmaPQS0Mwn/vtuIFE4YIXIr8v8jbUH3glYeiAM3TSZVkoLp/b9vR4OrdXHasQ2x07XX7sQNcX1ZZYtqFprQjykzMmzA9lSP4cvBR1PE/ZPA0BUp77GFII5cdcgf9NznA5ZhSz0HjOZ4Y76SasHvxL2zhYQsV3SuzytSUQx8dMqEnpOwMPO55djpbZWw8/NLFczCZmIdsNqzKxiRYOeiUA4y99e9mEHlMipz+Jq9fQJJGlO90Ly/UC+r+lBMd/FiUmRiMW6v60pn3/FyM+zn/chdlwymfH6rxSZrrvUwcD22Wsn4whzp1LtYnXNCcUBF4pgg2XrluyMzd/bFwdXqEsJetxwxseAjB6GZu8HEtuufPjG/o+t9DB2gZSj0mx4QXAWufs0JBr6sn9CGaMBSDDsQ4pJuUGqXhwahiyP3s8jP14jUdfodeK41oCExtkmPme7ainn0YhY94ieh4034LSLQdFj4ypfzI/TvVKUTLW10A/xiKTqO7Fk/WIrUCRwDu4RJaZ0rILDz0Ivmv0YpO8VGFc/lazgMYilC8uoI+iv+BRklAsQJDSVmTgQswd4EdOojAsVqRagob/rbTFYLrrwKdosCRZFqb/VCKi1kY1csuCr4qwBMer2SNHK0uqLFmYY41Q69cKnBK8s/lzg3Xe2EFI8i01cx79jz+tKe2L5Sh/x77WqktR+qaLWzdk+qTdY86EHYiztRK2an1Lys6yLmcsF2MNxKKi65npA71UN3MlCQkBth/qJs7MAF32Q4WcQIqKVwrES34rH9daNvTxq7Aket4FT3J7AupwHQgkp1wFkIdb5HLMr0aWa1PRuiS8D7IsEiWVQhYSmIfSHToswjvVQFVvxQAt4QhLtnlY3UdTj1tNl9ruASW61qJihmu2Lkv7m/lbkUGxwWkQgG/J3ugz8yKb2m1LT4mW9XD1LolCt1WGBedY6yP0t5jSolsKt0qDxHOdiVwqxyQ+ogj+KyYO2jLVc91xs+LHszSe10kGD6rvEeYFvwdIzp9UBbPoOX5+7vJUXUkL6StvgQM922mf2G1zCyYKKzzoJ/hIWEqobcUMlVl2D6z2si9uGmTyabREu7JrtEBa2xrvQJwR9LfhVrjDndnWfH6r6O6FGK7phcAl6A+rviRuxQY36NTcbC02AS+lH8y6oK5Pv1hJ3B6gHuYkVy1C9wiMJLh/BNzH1mc8mrvLmyj8zoiYq2bk403izz43FWhO732ApijcbGI+wvuReo+ki34Nh47a+Y3zja8YNyAGtkJkGPde2MDzip2zUvRerZNwX5XCR499oeQl04OS1f2RMgDyvbrwNO940Jzw+ncyIxjS42E9wrPFGCQeoYcvdD+o3toNuBtSB8B+OFabfw2B90zOhydr4+Zl+oRe0qNnSZtfalH753XAk7tP1lm3XOzX8ItDGmprJqouaUw2FzLvD1TT91BE4LMa5FSJiz6dI1eST7wRqk+3fA8XW/AqR9QoXlKoHGvRpeuhcFKsYdIx+AQsv6tPK1MSlawUzpFi54irI50rWkgm2y2wSYozI+AjAfwO+YQQpNKnJppLLpVUh9Xft0d4it9Eisfj3LeVE7nsxd8ZSPdIpmrcOBiz3W53M0kZK36DPWzO43Hxbak0fJNEufJCw9nFk4siCgpEXs3zIZ1qvGAK8EMiP8szZb6Vrqiyr/x8v5mqFvB/9w7TYmuuxgp5WmfebGrgmhAjUkTzcsMTFQczMOo5m+YQBxzhAM4EsSR6qdzsusbKYYAYlf+f7s46Kup16+NDN0h3SjdISqd0CSMxIN3dKYgwAtIIKM1QAhLSId0g3Y1SQ0mXiLye87735Zw5596L6/53Z/6Y9Vtr9mftqf2s+T57f5+IScrefT0vP/iVV1cJvOosJubtXFpaNcQ8lqrNJvoJoMUuQHGTmB7NJTaF5ECt2PTOR7n3JX5FkymDqhGsccHPpE+vpQkVCyn4gYYeRqrzZLOSn0oGCopvAP9pxRf676r4+uNV8T4/Kz7PHSq+8G8vvelnxU/9XYw0hoaWhV3g0vB6PETuERFJYHzLGABAMk9lCWTri24SSd+y2xNXy8yNB8ik5ZoYWjpFskeLp++n5ahL70vsHqnM4/WPVbxRe//ADRJHx5lQpavKlLlPjJxiHblK16anF7tlrj6z1tHltF/slsTwxPupYx0jDbpndMG3lONtCgBRmWL0rJ5enPRHgyS+HtD3PLZYje/MWceYM/lbzykKQpciC2S6kwcsyBJ8SJ1ctQ7IQuIx3T6LGxQQ2o0W0VoTMqi0vhtVN/xyFaFyyhq179WQ/wkKdNf9FmpMtWwRDlwBuS/k8yxrQMTy/Uvk6uIV+sE656/vzbLWtIxvlzbk2UJPz5JsbeiyyVAp+bjIHmjgaGE58/lPChxeOiq6XRLgjno+XpyobvqOVBGzW0c0ne4yTV7mZFQeNZ3MpfvCE34kVbuiKN1Prcdxa6FA9H6Kh/Hkt4GiYt4f7VUQAn/665SlNsgGe+ZkA5pEsoYvOfIl3gmTFdej9iOEeXkFlxCF3AnRiAiMOJRBcMmOT/OLaJZKS/RmjAFzLhSJsIKsiFfehhFKAe9oH3TvX4jfL2oafK+UYl5sWmTVsKvce5QANQ0MB7x17X+ZdNnW7HjuzHqZE6bJw9dhSrudyy2+vEU24PMaF0QR38MFYY9qsf44oRDvunffMk1DFUmN3eA582h9ioxUPF19F0HgQ+lSsSKC86QH1uPXvmOU19akC5ZCjDu8yiH4ZyQMNMAszvw5j6kCwmCr2eb9H7nYWRZ9pqT6qGWWEj0nShx5VQohVb35ZNX1REdo0bbtH3AeUBVJ8e9hozc0V5GFWOWIZyx+FqY0MpYSIsE5O0zDxvH0Tlo1WDKWrMRBFZGsRQmTHVNDcBeRLEMgkFt5WwDnS5m1jHCS/UCUSR1wjX3PIwjPwVsrAwDB5obC+ZYGmmoFP+G3Ae0FvcSSKe1pdhYyQ30Jym+A1HbPVozeu0rm6/ToBGruE5aFofJ2SVzdTN7DiC6mTRIrBetu9JLhRbLTtvWi/3ygaev9hhvJTt3GfRoLbV9xdr/swo8GBW4HdWSkOatp0tXqQIQ31GO4nTEZlC4eUFZ8ysTA9X7M2UpbqnzIQaf3fQ88au9IN10n++B3fVDoZbI8QTtzylvH8rCV6bMBRlxtn5QEuQa8zZpUrOmX+R3wNTjsBa8anI2/L7bZuVUwK7/dfwZc4KmoWKtSG8gkV+nCdLBcErL8kfwpkhy3JarXMIlRtnFpDeeRy2F32KuLIuIRLvBG1OJxLiTqfVd76jB8B99ouyStrLzxqyMssekaBMQAAk5suQH6Y2lvwSpgS+DV5uK50020RnHWjRxX1WbEYX6egzVrWIjJyiwuetRIMAbCEMLyGw7Rad067BDNMMs4t0udJUzdA9F8WUPh73FVyYRE/p6GcQU8HHr1a1YubwXPqbJYqdFK+rUNA3Qt3fQ+dEkDKUPg5w/hmazH6P3tMvsNNJ6C3uH1QR+BFu114taUNO9P6uR1FRXGDSGefPXlfPYfF27h/67CLdjNfxGFAAAMYtxhkoj7fzXCtt8a6ZvO2VBPVxKS4tn9LO4vtcY/kXuu6qkp0vQAr4lROpxdUcQzAnBZcuZ2xECpFT+9tAvvuWMkG0HW7HNsyTyUWjsfkYOlkxLuO4ZRFkwF8aBVAkqo+VIT1WeexArkcqIR86efeGqfLy19P5GP5ufa71V7jwUfph/T12lAer+HZMdUjg1SFpLL72+AroOLULaNmxzhjwyNWGVGBdfRvT+bu95+fW1ab/6bTmg4OsdHE+FqGtRsxFMowueDnqKtjRA5H6DSt0uf7p31Ss9ebG13AhkovY8szbXxUZa/0NikDbMA9USq5QUPG+ojjAb+IZWBUMjE0PYgl9LQ+gvXxmUnKgLTPDk7TdGFZ9aDzpV9qgeVezGLryNrlXVmcbWl5sOJva2tMmdK4dC0+V51jdt+aAhsq9FdbDaOEkG5aC2MKqI9NxOK86JXqospWi1eT2cWt9HGCOsBL4fU1lqb1uSAqlm4ifp3zMupD7PdFsMtagqZvab6HpEs0pG6OWxY9hT6xZ19tmZeGUAjqHtkd9OxINPAS1qQu4Rh6sg7FKHeiyqrbDkiAsHS6Y17vgqIBVKu8rnGVnFSh9G1iMk4ar+Odu+554XXzGnegn/0Ln8EgQnJEM0IPhGK90W/UJSe4IXMiHYjyo9a9dRhzYUfcoBQPOU5P7lAG6S5g6aRGx5qIGEydsBrnAUfEVfSjC1XNQy4zZRxrHWm1kdW7VxAlfToJQl8MWI7CyBTR89me+X6K2iyOJqLF55l50gOwkhLJxxz9sopcR0r6lPPPGrQV6fKELt2+cNNmt9kSdKL2j53KJOi6MG4nv/O77KkMXd/5YWd187re0UmhIOzq/qjV9VNKmoDSmE5dhRnmbzwiJyZCVLJCSBUP3ScSryndGzKOSlV3z8woou6v70UDMx7wuumJwdOp3MbUopYKiuOGXYnBUkTQ+sA3+RsIDfZ1pXcwy8rt3pxghG/tfKpfddEXE/FRtHkU/qyQz94LlfssMZfLlL9Wznb2dxf/tEsWfKlQw3DMUTEYY5Unw35ee6WNYmF4naBSdrVob37nvrx59ZhlOvftclTp5a5aI7InlBIKeX36l2yPu4f2YnvdbNDiJTddMKK9hQ/EGQWxgfX1/Bhzsm7yuxOcqO/0HQXI+t2SAkyEHxYU7fFYhjufBrdexXFFt+/6PbWIH5EsJb/yDwY59tBauC/qGZ3HAvi/u8qZ9A1xVHhn+Wskh4AYP5/CzAbR3cL18cW7u42jlZusNc8nKY2jnt6w45z3CTDvmxO5QZJIjwawJnXWjzMZHgOOXise9r14QMLYCHXTyR+uU3LX93g4fC5Qyin6LezdZx3uVokzoivBsIhzPsXy/vnEaagH2l12ziyCCofMUqKnvAR+gi4lAs2j8gDyxYmOA0YVmXOa8wCHpRpL3fBPR4cTZZqybG1AMw179MBGoBP+FGus/OOSACgReuis3SemweAylmVlyZci4wJ5WYAFSV/2Vn/1heJl4BFk+hu6sqwZriXtQ9nLEvGCg+DNzioTEk/FcyYNaD1vHsERTwa2CkL+fK002ykSeY5XPsP/xnXi6+HmPNcYVsCcrG4ZDHC/PDdTjGhX4fXXEanAQN+KNKmYEYHpc/+lARgiY5ifmbFyI6q9jiKqnnbCcx7hr05HLhImLwTbp91I9v2c3ggJRFwXwZQaXT7kE1nims6Yp1Y5Cm4VwWIel5S5soiFaeiW3ZFZGMZcj52sVe4p88RYos83SY27DrDqSs+J8U6P8uMDKrLo6FNqmbAVaEu6XLz712+wpnxo8P5YNn4kbtMtdIOHCDSKSXoHDylVXIi3F1dVUO5lWqdBl2QIoKHwJlijmLd6/Fj4Fd2Vi5XPnEOnYCMYCxATwUiy2VH3DieoSvBfxzVGASTEjGavXE7ZaBAFKVibySN9XMKdhAZHg+iZbL/KCMwkEN8I8+N6xHTf+XE4Ylk5XGoSiAYaJ/mxIfBaOFJdYBmeBAea14nhk830D+5wanOMBjV/ZX0oDBjnbQ1D3rchJ7MND17IWTqozBq9/0+DhHvowLTi6RchoeErMoFORdJ+R7LXhGpRRZriFl6Qk0KGRMCV+evKn4AGfK0Ru0Sq6rxBc5HgYiF1sCx99ce6CxA0okqhXXJVUpdPBvMCcCoYBxwS1bztUQevP+HLTy/h1JL8S66w6doLsSsaw28yeA35bod2TPRtvitXhkCT/bYiNQ6bmQyFISSghKg96g3m7ybkuPfGYHFP9ubZXiF7RxZEQ2+oi9zZs55jFixIYUzHhTK0qiBbf+hvyeYpBXeN46egVW3eIr8dGPWpylOTx1yzHKCbtlPVLymqNygP/aGKSPXaLjvpuWYUE687vIa488/P5V50orDn8WH+edfQcI/FqD/Kzq/j8aUPB6wJechWDxn67S3TOz1pCFYdcniGMyPCVrEibUy93snjxe/OzNguVq1Iq3cqJAaJYOhxyfDjGZDawytNWdM0Amkje/GZ7JBNzLPYdtachsSIy6sEQhDhZrRysiL1X4EucLli2NIzx0uPBksUMYxpCGEwNFFmg5Tmm6VTlJPeOvEA6y5E3XWhA3zvAmlt7xcQtZ4V99sg1LDUVkCCChJUKsKFe/Ds+WNsUZqKKSTZnAFb8IrqxBqNYw2KnTS0b9fxA74HnLZpOC2Tg+Pr8zaSJusZihyTE7PrXmU3zqzax1oeIC8fE/gGtJCK0nirTYLRyA340YhpPyp3xi7gtwbY6keSOdjdMHlkZflCI4w1mjW6lWOA4ub/bBDYx5fyE8EbRfRTQvGeT0nc1VdZzOZTYOwJbycPrUYfUMmato2Aq1yr0p+p5Rr+4627ax10FRE85R+SblWvWK1gz1jKquep7icrRYPiZpd9Gb5Uunzx1E7FrtmV+oNi7LE1Gm6F8JrP8CxAZmMhwYHm4i5mflWBU5Dz5rUJfbNDST23/Sqmjdc3b8sD+Qhy3S6/uH3bd0fz+qw1t0r7WMqvcjV1rTNw6Vxe+IcTU/32K4E86tV6cfgYybMzbI5pi/CX7iugKAb/NAuM7+u0/O0QRcj+L1HZU9hduUFoBqD/1ikaP78HfnD8vSnISr0du7f1yVUPd63Vdh0YxNyiG2KJ3DRa3PI8/RrkJlawRwklJ6rb9f1GwcZ8mftspzeHLZ6aOAlxB3/sq5rT/19xBzMpXYSUVue++EyjbalQtKcgnx1Cu9pMvioXaP98noxheD67o0mKxKPIda/LnyC+wnBVzu1aK7oxOHA06SiclI03WFw1iH6IoayYYhUFPk4bWSTGjdC3uoQ3s17o116m8eOc90r8IP2AF6bzvy7rsY9mG41/SzskhwkAGAVBwAg/qP7sLu1h4Opo4mNPaets4XVHtDOGV+HQLzRT5DFYfAeMwcBSnsjb2suhzQbPKPNXP5rgVyOMhewYoIqfgqjidd4klp63DfJ6/s4y4HsSISUVhTaVVnRJXRZOQhhSOiYZrjVF2RUEWXPvb86Gknee93SJOK3n+zW7Pf1cqjJTTDOLK7MxFuusISABPzc1Z/GVX/eoVIXOEs5mVejxPYQUDWfnh2byQ/gQzIf1bQUYH/6YSxrD4WoWxJ5TRo8zhCq4unHYJwDqis1fAiPSYkzrLJ3M530mYieGJAAFoImgVTDDOC8W9jo+wEpD6y5bONkwqq96IbweKQ65SPItUHSLk0RyWxp+i+ReAblNo8eLobN4w6/U68QpDfhR8mzSESDkzqpx6wi8uSBHl6G5ro7fWnumlrD6Zkif+mUP6FbidojWrTIliQCqRtfr5qiyYj0DlQQeHyl3SkRSr6jElaAUH5f1NQmvd9q3+F4ilMmLWpmL8GhWtPPIKu5SD99wJMfmVgYknbN2RfM/yI8TN0HySAvBQfFMbtTaSfUO00QRBU1rKMwyD+lmyZQlqcU1RFenE7o2VkfRo3/ItqW36pU+SBZeOJiYSnWPmajFQv5u06irQoEn14uxzS5qXp9G8T7qFtVezM+keppIUe/E85lYmVYfZyD6Ywm8TqFe8QULz92PQ3iNoTnctTRCq1kj70Tw5hlFREuWCOmCQPemRRzJYiXe5UEHleM6uA5NQe8L1LVxRuRLFyHQh/P0JwviDlSb8UUrFZZC4W30a1y0mj6aOW1wvZFtRQ3Eui0MJErYhceEcXiVREl+BzWn+WebulbrbpMSZLkaC1pcTv1Ym0yTO3ce3IJQskQ9ZrcXfEQxvjgH88GwAPSdKe9fR/49OoqB5/nm8L59csH59Uyp4PbA5mfUS7Fd68uE9CQA4MlwtUl3nALtsRr4jeLM+CwsLwwx2q66F/pfAbwaaNf0mHzhSd3xafSRzMJmMxjhb6JKyeLIQsUOCOtJaklDfyY389S3Omw4elK7dxYt7iwabziW2f0VcaR6xz53GjMaPHCv/PcaJT8sbJYoS1H0FOrqahJ1bFEaPdOPpQV/9BduMHfsN6RzLe7+5zDp8mcQ1z3ecD7osJpLR8P6KnUK4ikFitFUPV02g3Unjd6DX+ev6AmLGOdRMZs8rW1ivGIyjSB3RE/IUHP0biKzFOes6litfQdZPQQemDF0Nv+whyrxCFHoD8easUI6/irKTzMEsIALKNZDWO+If43B48ZSOzhpt+TIhcsO2mA4qUI6KXsiRYqg56hTLJ9g8hcNvPMouAJ+PC0fn96MPTwTXkJJsJHTri1T2ozRwdqFKd0kucUT3Tto5cuMY+RgtZY2DUCLVIOHR8ShoM6r5Qa0VaOuhXW9ksV1o6AkYF4WT3UpIDZue1jALuRilOAAkL7Gry61WpjECl5T54KldEKQSVgJ0ASclYEnVsfXd7u9azgQUZIB6UtyhTG4Rtn31A5Fo/S1JK/CD8JEsfyJVkhESv3BY8/iBPjpnJb15He7egvp/jMP1dlskWqMCNMoQte1W0/FJWy+YQARYFsPlLpFbSR53SxZSrtY9WtdVGeoz+OXtKMltlkJJ56RdkxVukmH9OXzuuhv2Q4brUsZuWoeSiWhGdno1dfAsmvcdziXTBKNjjg8w4oZhBeWBhrqNnLfknt435tFiPxweb4sbrE8a7bcMtItce8MldLxfXk9JL/zl76/sf5JrvzR9T7l+b7zdeZz87WP5d9i6YQmwr0XzkRtGq+/nrVVimR1uJ8OL3Mef2jJzNQ01Db6n3eRKicsa60ECSvgaQmFO8kJDO2jNREH+JRSir8wdhQP8lnNYmyqYOR8OFQVBExTp6VeoYY97poYj5zI78J5Y2yHkhXetqld+2gdUtYjD2E7clRVkIANyUYnG1iTUIGBt8IyX67gdNQhoMnQPjnp2H84xYEB/j7szFgAbAnLdwC1uH+dO4CbCDsyQO3gdgIf3MOAWw4rCH+bXgN4l/t8WGjYR3Tb6PHkf/ePx2WAGuDfUuQRPu3ptiwMFjr51vYW/S/MYKGDYe1Mb4Nx8T8G1Nj2HBY79zb8Cmsv3fShSXAWiXeElgI/tY4ERYA60p4C7ghuINHISwO1rfpFsdO8WsuTrBkWOuiW/ILyrsYGcHyYDWPP/Bof9EYBRYN6zFyiw6lu4PjyL/K9M/v6VfGX/MVgCXDjujfkveZ7jCwf/dEU9l+bab4LyULZjz3lpzGfodh3bsnKs7za5N1sGTYIbVbsgTvHUbW7p4oWODXRldgybBTILfkl4J3mAm5e6KFor/WQA1Lhu1FviUXid2hM/nuiV5J/lpfJiwZtsXxlvxd6g4Nj3dPlFbu11rDYMmwXVa3ZDr5O/Rc3T1RfOVf62iAJcM2B9ySCVTu0Cpw90Q/afzaDh4sGXYz7JY8qHmXrbG7r00pOr+ozsOiYYXuW3Qa8O6yNywVVr+7pZLr/xM1DxYBK+/cIiRA/17s+ctXB0Y3uaXxGf5TFUVDGQn5tycx/rzn/PwoMc1+u/ofUEsDBBQAAAgIAHZzml0P8uApwoUAAHCPAAARAAAA6aG555uu6L+b5bqmLmRvY3iEumVUXEvXLooHdwtOCBDcXRq3YMEluGvj7k5wCO7u7u6QBEtwgjvBrYFGb2fL++39fuec+2f16FlzPjKr1qrq0Uv5PSwcLhQUFCKUm3OGXrVKcUIyNBTUNwQoKBxIVFccaO9iZu9ioObpYOasx+xhZ9ucrKC0LIIZdvaEl8IiTOEtjoFXseXwzoExgUiiNhPEq73IciIPA74d549U/6EcjsCckJV+60u23CDU49NCoysucaKnl6VZ+Aa21KdwtYD51JxnVzKBUnZBZpt0dhihri3L5/UUNzTrdt0gvwF26JlYnk5QshYYKpa2Ok4Dm3wkFFFF6Bt8RG3hD578LioHNZXDL7TbDJa735Tdnsb93d+AxQMkc54WmWk0sm0ykTsCedMiDc/VpcIMmxKHnOvdJhganSzUHRuW+4vRPUZQgJjTO3Z9zO5jmhyHCA3l0deqOmvY1qE7J0CbEJq6mQPYHM0Xe4G8o2UNBssuHe1YNV+rw2AZIq9bcfSso74gOtpGSr3PCBnsXXHVPiG3g7e3dMVxb4XBixH6t7MzCnbj6gFfMMK41AH1Kp2icSlfOfh4XhwPxd/4gvJCdJf4JBR9uyQMhN4Figx5312gP+wZwf8kvEMNrLmVeewu2XVdDiowkWdModN9SiYtwupNMHrwvkcprXwtIdz/uFC6ugv4dvum4AFXQR9K+V+z6EnzXuQO8m0NBgoKBfJp4GRm68zC/PtanTghB8uGGXAmLPmFutS+RV2iaElf4kChSLgvbfy0xN5PpuRnT/cHCT0t/H6y/bNtE/P5zELiRYYS22BNY+25oPyFfq11uoumToMVxBSkrkBKD7WtEG3bjCgQFbqIGc0tt7kGhTDDGs6wLl3j6Q/RGjEJA3o7GfSykPIkrGsUl3earr5MM0AEoJR8C9en0ur2HVv3T3eAFhcZwwCRw3gHLNV0RVM2At4idFlHnGtx2f2p2Ir49iz8jvtOZUvdygvmg2BxJVV9j7fXCBNd2EO8Fk2CpT/atqX3mN5STWh6TZq7rgV/8HeYIjtmrU8902mOW/RF/PpDl/vs3w2KCENRtYIs8x+QBmFBoqZAE2UnoIMziwnQyez3Is9OHFMcZMWUvPWRnFXQiLzCRJSUpYc+/CQngxu42H7DyaVgO5bDPbG+XWSnk8fgRrYuMHrlILzK09wKaxKaGEoennAWaPoJRRvvedkYf+UhR5Kerzo5ZOCs737mksaC3+RbX9QHIlTkuhxY2Uw2Pfn5CH6qoQYuztmwScrsNpWS/AMxVSyFpTANkcR3HVRoFLu4dL8CA8kik6gSG7HKW0vIoLKwyvKhI1OGjOQn9eFmFiuRgp02beHciGp0lLYO1nTZiJZb0JZd6jruTS7Z/P1IddBCjqWHDVX2ssze1SGwk5y4geFRMaA5RD6kq7i3abBvfDpxdnJcn3KD1atEbQ1HRU95nf/jpKxKJCgfcUXXbQ04VFw/Oju7tcLkTB0AcDFt46jDeWoZ46VNNfLLWs1HH3UXsghHyv58e31hxZb5WRa3VDQLTrZDZpqxZ6LgoNH/Rfr59SIJwx3PBRzhoQW6Pt2Mu/jz48Al8b/n5Xp5meAIMi+2cFBQmP+cFyMHhz+mRW3MfpkVs+uBAU7P5ZPVK9EPhIlB86I/xFeJ6hKzWme/vZFLgGtn2/LzBUfg8YWxgCIFGgUemr49LIiav2pStFTHGwMXfFF2XEVurv00urc8sf/GGa4CvhxPYxhLz9Fg6lv1HAITkku6pnLNN+83jcbjF2SvHJyVGKZcfqKLrDV5l3QqOvh8fzQTkTx2q78bOk9Wbl5cS/vAqvSpEvap1rLSs2xKiEt6G3SonZKMhi4FY/TEATfmWWn1bilCikCBgpjNsPt83BLOGsXbBdRg+gsrz8JOl0BwhkrkiIzR4XIG9W4IeYfApGhDxO87SMqhMvv03TIUwaemo0YK1YZyzYjLmJP4Xi3R0Tw+Ltgn8XfRX6epkq2NgP3XWLlagSuO8W03jeUC8ejvb9Dh7gXEFh/xJeh/ir/SIY1PaknH8a//Brw65uFFTaq+hNWC/nS587CXXYfzWcSKZKkD663v5A9hyfqxukq5LeYqSqGaEdq3KaQPxuTEDCZ0p5r7++ILOnqKujF4uVxEWG7Um6F+7dC7QFr4zzZChMrSbjpb5LeWRE+YzBd2bPsbYFchlEN3BF6/tkYkstQTJNunr9FjZIFttuupycITmutvBcKzCNS9bZUSUoeWZQHFStLdXZksjyxk50iZ4CvilznQMfm/F8biCLDjM+RmHUX484Z1BzqZskBWh6sdZHP6vTKKkxWAM6yEo2c+n+hTc1re2tFR63QMligIUKi7+EAtOOLYRJIu2YvzoTFnzpMuwiOdBIQNLYbKUuSzhQyFB5ovR9b2JS3gB5Y06BsDgICXJ15HDY1cBD8zmZCirCV156UyDcTBlfzx5kqlFp4UnblPahF8X/ajF+ewEubmbrqTvzjxksGFlCNjpjUVYC5nlKpZ/uoYIkOK/4j+Dv/jZY/OiOB3z14lth9UzCTd5mlS/CjwoxJyWvZo9ZSJOrEodz5NUJvGOhzR+Iufk6N78S7iWRFv2hHjYVTblCndEDaxWcWLLOPu1WKwNRqHUO3sKNKSOVLkSGVj4GGqjDYIvj62rMhbCuPiGZMlaH/1WrtUy2GOwAjiSyJDK/XtZEAL0odudx3kyIwRa6xfzK9Fwe1nhZ+kWv/6CQag6ifwg3OPNwHug8Y41eYUFwp1I4uBS+v8OPeCXlVrZhDGAF0Ms9SysQA1CnPQi9GuBWcnV3taWk242F0AjK1dezTK7JUolktXYleCDrF9KZm71FfCkrhYmfAaInARtrb4zvJPbnXhH9c3n/RpijDmevjau/iFe5/9BMFeGRLqGVQN49gZtAbdgE8YbrTkikD93glkWoJcmv3wi+exuzkznwZy/5UojLWne7e7qzEPJxc33wuELxd3d+ZAlufHx0PbR5PbYYBmAlxlLFS7A59AnN0EK/d8BsYRsc7mYcSQFWeMuW+1g1v+O9A8sUJjessbl84pCuSzZu1Krui3M8HgJ/xxEOMmltz8BxJhQGNCMeKhlwi7rpT1TZuKYFqY73RupBccH9ysYFmxea4zl0kHbHIG2CntAbuLXSLNlK+c+Jk2M4gfKZN9Oh85+JvXzJe4d0dS/BOTGrnPQT97of+9hO0DiLHZIc+2McizjeTvJfznzvzPhfznLv1ZVCmYlTDs7Bl5IDQJt8Q+6vVxAU0nvVRtsU+o1M/EG/Hddd1VU0bxrcDtW27fXFq7mYkb1fk1AUKGJrkg3mgYDNyZUGUzbEELjNSjvkYZdVGbagok/rp+7u5FQTGFHyf1yZZV+3KfFR6R69uphxqQ3zbn24u049XEFB1IqSaGNfDowGhL/EhMMwrPzXHx6nxzMVHTdtldZbMBWM1w7t9QbNQIGsCCq1+cM9Sj4qI23Drb/w66MyXxf3qlj2zeNEciXrIb+KjwMQbbAE7jNgt2kOPO0Orbtvm8CZSEe694qjh7cV2W6ibsZSlHlCgvdUOGaohN6OsJG17r6x+fh7wUkVy8X8EAtoWjS0m2+Ei1bD6MaUofCQ2cp2EHUtDa4Tv/LNPYM1x5z/vz+kctHB84eJrl371+NVub7swCBYWtDg+F8XevnV08bc2cf/cYcgJN2pJq8O3tLSg0eNyxiw+BGp20h0p0IzHy7s6pP+NQ4Jg5/v6dwDLuxMCfmlKEXF1FXUOuIrFBYCAHX5luVzM7Sc3s6SnXv8v2zM+APDbz6XSVZ7AXradd90zjoXTi9KoT6PdE6CMA3jv10DnNSVl+sn86zQQsjAKfwXEv4IeFs9hSQOvRtt4dePWiM3Wu82F/5heoMzx8+9DzqUHw2e6lYy2Uxe8nuX5K6fnU4H546u7m2PJRa+XT2NFlk+eKLU8pgLyqv69bKYwvIrrh5dqqUcf7YW55zMv9E+DFQQs4iHXbuX21B/J4fVL5xdLgNrx0YdCvWZhs0MJvKWfUW9vebcEoTNEoL3XisA5wCsh+xheWd5K+UN4cDQ++M2BZfoCIcl/3XzvBGBs9uV/15f3+BBCbEDrRXIMcYOy8+aX8yfyE3/rT+A+/oNx0zlycHrmPbVs3ggnl0F55LIWYdOeexGY+nCeDLj0ySHnGrqP8nJi8nvi8qK6SKrfpXD17PH+uACTE4vxDWZ57Vno6W6vGkofZ/O06V3x7Puqe9TyBxO/NVVLJBh3XV1kw1v3SJMl9ZHJOKF+GasG9xv21Y3M0KY2PLjrhflgZ1EQunUjd52tEnakAP88otU4fgRMcytrI+Os6DPji8FNs/qnwRozw2hrAU52BrzbAlzeUpaszziyUwP/peX/Q3B/x6Xr1ySXj42Od31LXuqBQtfvZaXgqz2kOj9LRi6/+mZ9QTa79wgvOUE9KdNvP3hPF/eU44Nbdzku9Tq9UDnFPh64UN5juvo/b65aNmvb5bnnPjWcfha/8YvilM4KE5sZY1lOfpZCwl1gDOWMLsSFtWw7NqBJjswyDTYV8QJ3cuEp4SMI3gs4nYsbP1a3nevTEapgWWV8NHBk0o+ZXsEGVnPuuTWKXFplMGRLqZwB8qANCvu0xPg1Zv37RuxuXWXwlbK+47GoGQ0Rf0vH2ZP2pS5ARQJ5SO+X+Y0UnXoV9ILx1NGmxGn3OHjT4q27dtwbXRNva+DF1YX/X0bkKv6jsPg7rvP1hwehKjc56KN3iLvilS69mfurhZObe4dbxaVT25gpwciac9UGqWW9u9nxw7+rq1+mgcxYnQ2g7SbFmzMvgnkcFWdbVO/VglKXvu3fU/ufkC0qZralR1nDfI2wYPtVVSPKKYCVAS5AZFbH39D119l1QEUetvGiZ+QQ+5JZFAzXjWLKtuuJbP4UuaPG7ETycPJ//smPIIhuZxvLBo7xBnBb1ITV4JxtdTMWbJHxmXqn+ZUXiUY0yTk7mg0wZtspnjsoQxl1cBsr3TAtyiImKHb1V/uskLHca37pGceerutgyC6E/2F7ktj6VE6XpfGJ8fli16haoORsqWvpUx8axLruoZbeVhFnEDSuHqJKJTA3Xvy/hSHmYVBjC2KytIhb/04WOEtFiDbfPAPGqJAA3xFNVBPlnFx0Fit1aVXahDKIKFQN2kENiawBF1o6eQFwCZlFOV2XoBjUQWpv3q64IpuIlPmZIUhf8FyaxS/z4oPgu+KK834OWkEH8vwfhNt8CoUX/yq9pJqJmhmPxRPkyILsG8zf2CWcipJQCkkf3R6kOBC30v0v/QiunPbOm9PgvgrMPVJAI8h8qUrrgTfP/l8T/gYr3uqzBD0qFZP0T3Y0YokcFE6IHt2mHiQKF6b8kMlEg0nqiIP4Rmk1yb8bs+p31n1CRs3jTpFtnD45+Dr+EzhxFD5mGq+8ZGNpf21+HfL4zuU8OWTIwlfZzfFlbi0fPun87ju6inTOJhNbsnmPn0uiY7TNjtBCzbsrj2fDqA8i1Xc9+2Fv0cXBh3C3fctHjSvduZCa3dtOj9tecsNL+7t7Xgs27mHWAXitIgjzWfot5SST5Y+wZVwLRy4MDqjiT55QhJuNKOenbW2wMbUcczfofJjUY8PVT+2P1ZaNmZbf+Z1ruTavHPR9rcqV1BFmS4lab3DxHOZeY4pvfbTv6uPOmv9rnoX3oVhwbNbl8GXso4MRZM7nbP3q+O11zpJU9lenex9wsPNItaRGQ+ezyurYujtGt1pQg3fkpuDMquvBYvSxsl769e275osk/MpsKCPo8fUnD2+virmo5if61JfRIrsFjBmaUXh1/s9xgPjPo6XnovERpf4x9zYUsskv2W6aK3FjmxmNiBQ88nfj8mYIsMhl744yngEjy+5N5/ywJbM23JbNLQxznc197qhZqAaGX5Mz+j5gZz3fxoKRRUOkT5WwAR2T39iH3xfINsPSLnt+drzfeZ7e0TxN9Yy8ptgix+jv2CJM+ly2veTt8llEfPZ7Pth4lKhFh9U+n3aT7Od0m7grZhFGfhBDCWsew4GLNf0nYlE8MJ40lz+5tyV7uhF8q04HeRh3J4pfQasPkDH3RAfFpNvB0fGsPk+JNxZEPc47b/+ip6fS6ZudNW+KEKzXxTLKtuN7XwzAGOv7IQVfsVzOyJNC07VhMdr4j83MW3PsvLZuiVDWvYliFLGfRMJyuL/KiU7ViSbN6RTH7xLeh+oEfa9bb0vy23QaBUvd3CrI1VmtRIx9ZiEy8frQR6+8QbUpOUtxPeP+gmx2eCBe2L2CWcEYlyHDQswz6JZZk3/Zdi5xAZeMjLMI+EcXd9Oej96ryBhlug6k093fYxvwDTk3ysslXyaiNNBnuooq3FLEPqMMr4f7rpWUmil+FRkld5Xrfd0Stq6gPVrudz2xz05UA7HvXJZ+fuMrdc8+uf8XtPu3GRIHcHrYvH0+fGF6ql0GlM+C5TcMBjydHf/4Tg7vcOJTrR2iyBp4rB1/Enh53IEvckfilJMVtZWebo9SH1f0wok8ZKQopgBMWvShCHhfP8hWhYqdUhPU8vcpbMK2fP7gAatum6a4y4tIqsJbRt+J1h9ohNZptMtGiGHvdHBcsjwZTKmepnrUi8dcst7NxpNDFfTw+T++sWmPDI48idkMhEqi9nAXwDGUwylarVExG0q6kvyTv3amgrOR6w4g1gEFBIjn1AsU5SwgzffeNdifiWA9T69fxSjSaqbY5BxJFOHg9CXd7R9rASjl76qaITpIaZqdMkhqgsUsMmXYbeHfPUt5CQ4GxPGLjoS7HapgzqhFnrnnBeq1rgYB1es6sbjoaXnSMMpf3xaSRye8ip6tMOkgZPF+5wTj4AdqGF7Vqc2MvKBrP87kgA6vBb9QdRygpaETDfNRfohy4enUpNcG1UCkHL2mzhE5RxuMIpqLXlxjbfzWn2nssPnWr5D/CFH01RdztYG//EVRmldqNGt7Q5cRN7IVT2/WWtYkdZWGWSuAK7mNxWdiN+gke/xYdnPXeFn/zMpV6rZqJkCg4kdNW1SDBsaGifvJe6Qbp/XXYLuojtqjCmvJHazfvisNh8yrpdwbqGiYbBvsdy6hsprMkYV+4wo+dUy1xxqTvXMORyUU1MP2RzSazAsAqw7rTMyW++kvnXSu+sbEpHUrz89uKhT848J1tprm7RyxamXjS0OUoxamm9MffXjRq0ibc5/jypnFen1+1nrhN3Dx07jSbzzkUB20Cenp7uEbhj6ZhaVEnWbjJ0GzVtSbKgnDwIukz0NFb6I871C9UH4VodXG+2vAfGM1Gk/H+cPSrXzuoK6kRAsGpbXIXIiu6vK0o4+IPUWer0cWLcuiaOK3Wcol2dfRt1tY773PD0ppjz9XPycBhSE0ljsNna55VKZGtDMXh0WzmJOUzto7cJOzQ9/tYg+5t/nRI7VX8pbCGXISyAtWOlRtKGjnilH9tWYCItirqNmzz/HIO4ZZ0e2yBsstd66av3GM0pB6F7wp9+bX6SjnOZI2snyDAdXgB5QMgrnVwT75iO+jyRE5MohYKzQZaH8l9qkNszX9L84O1Lw95csGp1bq1avZxnwD5aKLmT7C1+j0WOIORrJxRiqk8ZiYS5n1PEuEQ4Hi3oMze3Zu95Eatm8kMpmc6WlnNHMNYXzMVJIg+7UUWTpwlu2O6oHIITl7eBvfG2DJ/btoqm/1E9ZYhtsNw+L7VXPbnJFNzdpSpQCtKi41XUnYR9WhxCgmVttOK4/stoEsS53bRbDTOWw7FDsMRN+5M2Z/OOtZTdIlCpXp1pWHEPYtwVglZH3JbD3ePvd7JGjMyErGdlHY4n2vMY604OrtGM6KGSm/E178yRVyCddJtcRfeFQYm7TR8DGFbTIbPK7IyEyU/+inJ+WK4QPCZXMEaTShYQmzwnRXVN2Ye06mw4XcCRcPJ6uTHHTe4vGXeyIvE3tVIhcICzds9HRfCo1cGc/nVrwYZF6tmFdRoZ6LFNTzC1c55KibHxfZOMjJFLn0T1K++YLZb87yWTzQjU3cWjviw6xtdWSoGsNgNYWiGF+Fw7wD57N3NnKBVeDVQevGHtfsTw3CGmeMH/+jbtNxrEOZIbZ9b/VRba0xgZxZaHoSrDqrneaCg5zqEnVxzSTvErKmSItaOYWwOaP347O1oxZ6jKdoBzff+1dLJAfbbopwb6uE9qhlOZqwDc0dVORdqfum8sqSD5LsI6BK56RgWXiVAxaM+fGFx4EeLaPDzeZNwVm9UrICJWt6EKLLdWks6jS+HSC7ecPuxkgG/fYBw11Joilav5sMdsC4OgDsLdMpMNKYYpoWlLo1mTSkoUhQNCkvSjcx1HPjloD1DfQfa2zU2fzgcdM1ycRmR3019WgA73V4bXS2oAwZtfEbOEMP3e2GpBmhJLKrv8DV9tjuH8mgQRibUAOQ15PdNfCRK+Y5n6TUelKtL+jpQvabJYYnEAp199O0NFXM406p99o3VE0JOdC/09Kljzgv+Y3r+Xw62NwuKw5so+cxXmb9WrDZak1Rt6q1qLorMiseHeaHOPJ+3gja7nOoHHuVNNo+4ms6uXAf07BbGxMnWQvz9ftqaFBA86VeTDRE0Npq6nHz0biejeGvfrCV0dhve61VL9o7zwS3ls7Mc5c9dZa6bQNoMEy6RODaOHxl9C+bxs0wqCG+HSlZXmDfQLBs7AxjF7Ey1xexHRHCmbmDWp0STHrOWLI7DKigkr0d+woyKAI+zHTIKW8tNOlsGH2rKxA8UNt6zycDUkqR8z4x17grgyZu4gGlA7E4wQ+p+Dav4SBFC27rEhqbYoPnwaU0ZryhiTUsA9PogptvIwPma2600pduQlqLz/YEdf+6UtOpacBCOx25dyJpL1jZ8F7RdLEG85EEM4/uDCRKHrfseHuMgHAHn5tYDNFXRTwfVHiPcON31GCvzJN0xMBb8OfU436vfLkBfc79umxzfEnrHG6iJ/v5AYZRPv4/4+54HtHbI2peGkLVoaFr9DYVHJJws3vRKX0lgGbKKBJCK7ZqbHat7aTCSI7sR5zuaoDtUN9/VkvHmJRluVh9DOPV1yTYJywaaR2VhhRmWF9UYthfHqyytZ8YvzBv0k+ndUsC03zA1hF7OChLAnhNmhKyfy0wsrlDd8NvlRw7s1ShKG8mD2F4zjrEE5whNfPoi+Pk8DYz5PCZ9shvg2NR15fRcjodoSIvexqzxvgJI3W+QvbyDmaFXahs5qywUqEj8uVQL5IifRgDMGhY5bqRS0Yk+Ji1cbzuBdq+MXvDN5RCYvha93xxKbrTyquyyReaBVRM6WScD1pyqpIkPdI1uRJujMn2URWZJnMhoeY04oHEtHzmlrWafJpam0XwWuKagKiKsVK3VEWHnrDHRgn3A0VEcQIDsIdbOGX6wqQIq0GsgTTxRU2apXZAnAg0QT7B+ODMWdtArrS3TbDAIWZswF9FXYrLtiPD6XW54wHH4Z3n3X+X6f5dLK/0uv8Y8VD9pzHdPIotfUD3KZS5Yy1JvrGa4j/ai2wiFyVFmmaD0alPrLku1DTcVwJsdO7L7LNV9PiIV4qX+kHSwuoK4A5plL48q47GYsx2LEy7UR/bID6Cdfe8cQcasznJIvUy5pAgPuvQSK/7A0kWJm68/18PsxRMaVH2Ur6FKKtHNV2muW3z9GqTShwIvmK+fIX7tUJ6xAEo8cbAtDfLy7G6aLiNYk4lSrrUGkHRnWgV25ei4uGKB9qoy7NhmLGbfQ7Pgnod4WaH/GCw+lOw2FXi7LFu45k/KrUTSRNwLB9+eijcJ51QuGvklrT3Hv6zwOYyfHtqRT8QT8aZzho1op+2nrbAUva/7S8Pj2fO5H34GLZEZqXH0kmOjfO8B7ULBQm4hDzugnT9HJXU/s1ShQEYS18ZcAsMV3UqfeKqlU4VLvDI6GuawcyGVwpBNyu4jvoxqc/vLqZIgUWgW/WhxTqLdsnxBTwehRO+C40y2w8xCxi8HRTIjGNeZ+SnGy0b7+9fW1TUF69bX+CC/SrWuQj+b+A+ikoKbjtQmn+8HVZAGdw728K9ckIDNOlLZ1TzlRdITYXQkDVfBNcNs9Kcfzrleo86q6DIsy+IaCS6j+LzwO91YBlyrK4z57hBXqwjF+Nb0TJODs2iENaWx4hf8hPXgQlpzS98Y9u/N+mkYqiljKXt8/Pqu2A2sds3K19EuKaI3oFt9+MGC1okeZnoJBRd9CSy68IYID5ruLgMVgd9I4jeV6WNfo5Db7fixukJUwH943lD8zeNOpNSBiAiICf8UAJ+pyuMXCLEkArFU+FkRo6Ag/OuPCSaYQ+w1a/U4fgzz/Dd5xljKox55Dnlv8sJu1+O+yjRuzLQgyrQkNWXLi46AfIEupHzeDqb3FSWSIpcxGuU5I8KaBljxPoo4uZWFiF8EslghrsgVZST7giZ+Obz5HzZ01aJ/s02VF/6/2CRER1C6IgHtsVlC0gK+6jMQR1KVakomuZW1iDLCpZFTcx/gdrLnsphhBqasS94YOqLwZs9pCdFX0eYdtDVk3vyytaL3IiRZfcwJyAhpNcZpIoo7KX6TZ60kgrYdOBD4KYBozR9AQzURpLT8hmJJcdqNHf71WC78kqJta+CMJhcTTCKwSQ7EedNO5A2TOPVr09kVF1ov8M3G7rkJPcwbXOhfB9b/Mad2UGZHD+PWdWBk7+IcFdAR0qozJ/5OsBxxUfH/4Y/m3GeU+KO0IoHpyvj/YfLCP8A9Oj41eXqDz7t8kM/qPDjPwbudO66hzoEs3rXlj+4MYPSC9a7mRungXNU+QaiF+WKzALmTaRWKZHcryjpQcKJx2Rat5qbMVbbELwJY+AslfVDc2FzqVPiTLmLh6ZHeO9GLRUvBy0/EX11Ze4iGAHw+rj0s2hRz8j9q8yU9dtbuO1qdTtDqURFIKyqQ35D0RYlej6FuXDebv/MUl62MtMAvCXH1YM/6/HYMp+LrV7MEmHpciRT2nCkElFOjZC2cVxLIpocBX6DlyTDZKFresETcyWneIUuaCyRoE8B9IUXJEmLtmBoPJVmFkqZFmLlbOutwJJxQ7FpIHMbF0N+vJ7y7OBoyRl5ywIreN1Es1EOxQw6Ugc52QYiH5btHpUBwC+lsojBm0zNiw00/kTD3DR0fbw9bwmF5GDf+8gPNwcWY7Z4sbUUZZub4iz6TtvzFjhZZVGAu+XvGkni0/Rtjtk0X5KYfJZgRuF9wYRJg08QojEUYpfQx69Nq6gg/jbu9aWTGjBdIo/M21czVRuXrgI5VZJRaxyHPNGbzyuYro46iI/MdNWE7hz2PGMZt2ORMG9/LyogN5g4VKQpAz4L7EpglgoQJa8x2GRQx7BI6rGzagpPuGhiw8hV7iUP6/h8atedmP7F3oytMQ3xPnW5CfCMJDxl/OrKhjQrcr2vcRPzDN5McwpdARjmEiMCTqAR8CcYSBsawN43ZX6rsDORbuNxarLz+oZKDJ+O3yvu83yqF+yAqqRAhKgUmFfaD2WiJOyxVESWQy5bJRdCLnshFUI8JYa1Eh4w7BozfsS9HjneIiNS0WrQc2fwDsWRTgZq1+6eGzbAxvTtokOdK4ImaaWXmE3MrhuDxO9A1XEoMzBgMWUIYwkJR3g5NOxJ/qlVZtt2aAntsgpemwl39YMmU5NzS9XDegLi5giRI3Sib47VTU4sZQ4leR4FW+XbG9UwIT6Tf+wax+2TEgJrCqTxnzNVT99bYjcTpSJ7sQAKnTw9e6iQ2CLSWC9ztuHYBduU8fTQtsrZJi+YLKonjxgxXGZg460PswhcK2/JhZLVDvDYfmBwVt7JWEV4P8YFmutn3q56NVbv1+H4Hh/g6UxLf0tjA6krh7EOKHBX/LOL730W2zMBynlTaSdmsJF4LCNWQqZ1hMHArS2uEdtIq6+v37WReC6YKash44zJFMG+pX4fmXlayNLTWoTQ05v7b33EbOlnjBu46UgFHRcZtnH3OSdODC7msRvw5bMj4kl28aJYqYJXBefJbMDEjKJg4wvmPePPnt42RX7v2wEN89dFKWTO8SfmjDI6TOmrvfytpFUVwVHxyqR3nY4hbqpuNW6L4j0LUE9azMtitLMs/Fdb9b4Wp+1kA29hH8+YfUcho1tIT8e9TxHf542nRk+1Fc9yoJ9LopgrpyZDdEDWaS/i/GONskwc9nbpEP57+sUNPvZw+m4HXnzafGKMHZLb4Q2Qat83T/X4o1UjWAqSBpn5OroLFzFM8SsRmnLpJvoF8QhM3FT+2WR1KTOJcyfEVnRaYrMf54qtv+aUF7OzZIvycWa99wn/ZNGdzLYzEwLBJqxc+ctwonyUqUcARhOzwn9BgJFs3o6CcfjNCiiBElwhhXLF7N21+fP06lrDMnVNma0l/42G8osQ+Dw6kMWeI1JrqhJ/SR0yHw9gfSt1uHp2u1bRBqc/H2I89aBQZH9qJ9v5ndLbwIDYsKBbh/SNF1slSplyj5nI4dVlrBcL7thPuxjq4NZskQyRmxq+go29DBWgYFxDqFEL097+ptf6gToFQC2r9cfqeBLXY18Fd/UFNpQuhXq7H+oM6hTldy+X/Rn1LrQg5bj9e7o0JHcK/Vwaqo6U4ZN6YGiF1mWD0Y+80Uy/pvaRrkfSLdzlpBVGHDWJTorgTpzS9FvANo0Y4JMVI+eOUPdG2Wmj+N3mtOIQ8kx/zD/KYfAj55v/VN8yUe9fjXspf5HgI77+ldgxotnXEFMTjlyQJi+R+i/H59XR5f4o2ftJfmv1D/eD4bkFSUwO7erQXf/SYi5qXetWi30lZHugTVcx5OoiApvJjsj6D7Mnm8MRWPa63kSvclE8VlIPw/ZN1rZnXYVkn8VpPxYnvXeJcSE057dyJbCixkQCo/riFXp5mxCYQVb6MIKh4DSXwnfard+l95uZg7dpq0mmKupkzfSyEDxzaV8QYmYdvLRIdla7lqbxoDAVUudZ5RZNyKvgPL8NUm24eEi0Vpw81MX9wYipU3g3Id/Og/mhC/84ZuId+6WygS0olkle63u2MWmDVsMdDxj8nO/N2O8cyQ4pToc+txLrHMYNGSN11dhet1Ork1mo6q2SulqLAiiJDY41hTOUsWZKzGpZTIW8p5nFlQeMVKebBL3cWtmDLjCpwTLii6zTn1zbajBIsBZy67PIMYFaJrJI6qavnjJXOke+RS6lVM0OEJVFESfItetOs9ytshSMoBRzLZ2rAbfPcB1Q4r/tV3R8UGTQ2ftv5qtmcCuynkSVWEjNwthYVe8SlVtOq6tJ6aw4Z837kShNWOk/IbzIQCqx2u9WYQPoVEjP8IjNwGZQw+I+ts0ZYLTOFC93maH977OBRYP4HWOZ6Jo3Ab5MKpVbVt1zz2SVzNX+Z1P2pcsak8KdJvqrfJke1f5s8s/v/MzlopfPgu8ZVagWCmMxgVfj9L9nQyTlhd9n3RccVVAaOyG3e4INUhRVmgil7AEbfrrDV6zyWiqJikYq+aTEnvip9tt45hhHlFtpMC/X7Z+SksdEr1eDYb1iEyJOfwtLWjCeXxAhFlBcHaYIPNL8PjjCRdQV7FIq8U567BqMizWYK43C/g3v0ECZmbGN6W/8dWgIZjlxkBwoTRgIVkaoPXrYAzlNUqB/JuppWIBrXkExcK/CXWeOF4PlQd5VCU4BXpbVH4LIvZxTBxqo0Eguudzr8NjitUXbNOEyozIRIBLJN0kK2yXQyEVREFgjaFvxvNBRroe/80QQQNI/ARh5L7pz2Af15Gn2RbnWurj674NRhlHNujxACZCNAK0EUkkVryQSqN6J+gEzgBnwECZR+QAT0JnwbhWwXBUsZi4do+Wul8AuYcRNElrrek0tBYAvmTQP3BcxhdcUmvD2ghFE/4NbkTZey7QCBvLkzuoJDmhGGNehVPIy1Kko87C8YyDFjAMVBNNFDVF9Z6TxIRzMCfRs+bRRT39BrSTANg6+SWvsf4lATIeJGKEIIPhmIK+LDThmFP0W8vskDoUDR/b7wxUMubHUgFEPRhiOCIngQPMs7O6VTVv0AT9RN+JuCgASey6V1r/quqjkQSlprRRhBm8Bsowd0j3j2uZhj77KLMKHzwJpZmJClJqkIsqU0rwi66SD1fzXvYefv5p2YXQ3bjuSE/K2QUP+dwT6iwRqvFQKZMmwmP7TCsLjo9/e78ZhlKnzvoFLVYpFgKIMK5d7EWu8fwXZZ+iwXqyAHTBD2ED8hC2870As1qxtSdNHiS8jjS5kfOgZna9iWrVWOelDVBVyob98S2OzUxOsh0wk9Yyn8amlK52+kFChcUzHdmg+SDygMIi20921dd3glsx/S0ql7uLwaue4asM7Xb8q7f9oIzy4YKCp64lkRHnq9XU6GNx8g7fJxKVZAffsm5Ki5zrUHrWUfXqNPP17aJ+6O7ELILlrEB2OYeW2F3FED99fI3U9gZf4kWO0DssfHuuDZWteZdINhAq/DmPcRYNcAMBNCYeBgpDLKt0c4BHgulXIy/GmeYi81rUzcH45mnQVqMcs4ewtiOJ/x0wxYL4TWcfzkjP0QAnSN/fQ4YdgAJJ1aayuZUaUg/HSDB7TE2fRcejnoOBQWtNma3zyeKPTvu+Hx2HrRWXt/+QiTO940LCvv0bK+KxuWBNXFx+LPFQ4QaUXEMizXFliv9LD27i1rN/c/SlHemmjyaivJjk/BObwfrw2WotgLN04tCw8YZXZlm/GKGq990nA/HFfCKw4YDWWBqdE7KuHovTQPSvHiEDX2IzX0Swo8KnLLNH8zG8gOCBSlHFcy1IK6wiHEG3oMGU029UuGtA7c/D2tDm3PAizaV+PQkJOYlgu9kZJmQBAjMo4RDo7p6rOA9TbXASaAm9eb1LLB5QW4522Gr8oN/qBqqUvx0tX6g2rSp0Wr7RiRVDQ9ty8vz9dvblDsBqweh7y8T8tfcyzcW+H4MPCYAWRbnhQG8KQhA6jZALB9TGy9zESBaeSf9LrSz161eOgAnXMNjk5KsW7AdL+Jzn39mm1WXfY01zaWVYDnCuO1sOMshEp64Tj5zJ/BSKjI1rz6QoxFvR6gsjq3rYLtb24YtUSttOO1oeabdj77+6/QS+Emvf5rqjyeZ01SO9KsuiX3Fp5FYf7un4DMiQ5PMjj57CwYeJTJLX4dXaCgvU1zmt3IHMEfiYZaoGQsLv7u8+KXOjhqjhbbROzXnbQuFaGDWNx8rE104dIF8ypvKWjCunYJsa8EZyPe4aAyOp0LkEIfZOkoLWi6UmWcfgFV2mBV3/vZMetsSVcYzWFeSU3639+LqPvCLXjx42tjKuipK/xiPmD33frg+qY6tolyyjq7vzC6Go9R7NrBUFLpoIlM96mJjP7iQ1AetsHoe5/qrMhClGkewEH5l3DW4n3FnC8jUMnga5CfaknXGi8A716e6Tp/X8S3O0DOt2ykxDi3fCaugtjKLeM1WOPItsd7V1iNXJPhLpl82rySfFoKHiCHpXZ+5NFfm1z43aX/Ye+VEN4jJg1oJVB8iTAvKLdnDfjt8wLxfmlQbjk84JqkrJZAuR9jblHtnMP1/sNpX9ECZcqObnUj+BTvUdn3Y/WGZr275pOtIv3dh095QQYLKH52WQHlKGu/BW+Es5bvT6aPjUDhPf6P4Ed5prs/BSP7QQQH/RbstKpV2xj1tVXH4mqV4S7/vk2nv/ZRxlz3Scb8L+BRFL9qEp+qv4Gni6mcuyy5Eco2SmtvM9l3QSPg8g0L634MoVeHR/Bq5+Jc3BCibD+1VZlGqqN/AQPfapx3ZkUrwgPo76zS3pRtjHp0H+2vHgXdTmB40d8ZNbGN5dBnx0DT3/06eiqR9+x29KO/S9c5F58KvPeChriOUYAHqJaS75L5UQF3Go9GGE9F4HvR7zUg3suEazTOnYeR/ZjxHiHSgBDl5NsgBBS/wH2BLCCr1mi2ar9SbV5pEPlAEVl0ac3gHgCSyXnz/+pNA/EEAcek2Ad8d0gbXvlWHsED1MhT6e48xwZTyblHVfO/EXQ7EPTCMB7HvJrAvUlc0vKkAdZxL/bDTFE8f+U7B8db7cqhE+106DO+jxQfz1rk3MHmDLYNheanrjhU6fPwElnF7i6t9fXQF64WxaQW9zxCgm2hcUSrKObbu9yTUVVSIyurMLwKhjVEe8ejFhdrX4EtEnpfLYe4pdhjQH6ZcLvbCXpviQNHixjrKMUc6ACzqQe3mWLyitk7Abr/nNuw7SQ2iM47kwD6Ah+mCNr7+tUnnuJx/QDHj2b0fRdbCXPwvOjCNRkbHrkbbedIbnCjSLHuWLGdKbta3LRQiLGtDjlBJp0tVPaYQdsjy4UAhy46sxuY2G16VehYAozPjH2O50aJcKMPcKOhU6mUvIoOXVEOKxer+cP2DcBGJ/7+iww0drfSFCanaJT+i5rF/wKI86aHAHxQ+hOgsxeHhJZ3TZLX/tWNw9DzyIzRrkvQNhexKS7vzIX8CgXcaEyrtP+Gh+q3Y3iSUfUSGBIWshHlgO2NYELE2FukWJRbc+q/FBBF05ym4UDBjepqCQhn8c60t4kixhID4577Lko+L6HwxlbKw/Pq2yZ/hFRzf/2TXqAU6096YVKBbWgWiHkejFHfZT3URS6Wkv9V/pqXbPSstNVjgxUa9/vdLqhzjDhP6zFIXqdvi08ksaiK840VUiiDq//USbJ8Dn2zdgNj9xVCtbI6nzU8hg77XPAoo13Yp+m7zBlUdavj8CADl8RKsP31WBHiL5v9kerBcqtrBWrz5RPhHNCPRj2tJy9KuNgle/12SxjDkG/hGFzfBez4k+e5jkLCzWd1yTdUclGZCTi87NrZyPraop2J5VvtUEC0Vu/Q3nhu4WXeSTsQuQTuAz5jvotMHv1RuxEDcyjX6RrC0DbJhLgR+ta3WjQRZnPLrWkchwU0kjLUJ29o2B77OV0Ujzetrw4Kn4aV/oI12zONQAva25+Bjc3YmNTMeH5AO3opmz8iqtypPsvJWXVg16nbtgoaFod85iuRZbStsDajT4K3XW7SxMhV31UoMFkrXZCBgZt7t57dw1/V2Iymjh2yX1bJ44cWxMhVyZto4Mv7TO279jOZuxmbDX3j7/s2YmJjVL/Qx/pAi82QJFPLt7sHc+TUrq8xHxAYmfzLFI1TYy9uL4nPu5DSRsw2Kdmz31bQhGXAfJW+nt1TQ+MYOGZids7dOvQtXlu7xl3dHMYpr4pxIZebo2xCrttyEEYrva9s6JuLuVlhfGr9kd1SWFC2iRlM/fuqqsIq2504ae4HHxFzYgVjM+xfXKUrK58d2j+yMNj09UFqGhCIGK4+rudEuSza5SYzCU5lRq5b8zGoWrAOp/QJIsCeocqjIqT3I264eyJQQVVToErh1+fHyKFKWSCY/D4FKJilCrrE9n9h9zJmXTVinRzI6eyq+cUbX9GLSvM3VbAVhMrwN1WwNiM+bJxvz+vfNvvHg8HfTXDE56unb+Uuq6oWX2eMfttAK4hMpmxs+LjQOg63Iwbx2+hs/h2LAVSAhrIUrC4E6UiMdvoZvH1fTkhDNa/A6Dc441QtbWntdC43CxM3yZSlgBStdAmvCToeHuqPzAtdryr9YHEYIBPp4V33cepqKTNRG8e40rtOau2LRZLefDVkQizMhhE2BTUQznAUq1DTk5EcsD01aKAI/jWjd4HbjbTjxzyWkM42qCMbm60amTm776Avfo9aCk/7J+PYNyJW1nr27KrAkW9B7fvjS9lsWjjGmVWMaSzmWc7T2q0QwJBkSVr2i3KtR/rPfnpubjhPh9fQCjE8TzWuW3RCPV+t4bsVfL3NG0tx9lLWhgvMq7I681G36I75e9di3jjt0ffyz3NRvmWMGH/zSYQTgbQCYLHMiPCj1rCk4QKjJUG7D/c5Yq1Mz61QWV55tY/XN4Wqy5stMMQvIGRPYBpbniJNhDXQMKhJUmgZhZcU2gUWGXLshRe/0K3Gof/sMicvDu/xXiEIGbJzMDXJvi0TUQ7MgxGFB8PqB2My1vUmGu5WcOeLGXo6A5n9Kl3FQhM1gFZlUGdXUsr55Mr54DU932Bko6E7nEjf3Gbx0BU0szwxIxt2Ufgg5A4R+IXb7gSHGmsc+rtGw4P614RXGkchyNRCydPK0GvKkXligDyxKwWnewS8kWeXTRnO9kpS+h37d7B4yL6ESPSYat/h6D0CeTaPP5vsVmjkD3xB4X2gS2vVoVV7Z3WdEIZ8zkwOhwfZWXUOVr7zlGFqmXj3CReHtIv1uJXFd+ZfKpDA4SHSH8DgVUVUoexXaCzQj/sA6oaBzYplyg0Pgmh4G7pTSPTXMPRNddltQOV+N5q1aD0esxbe8r9V6Hkg/qkCLufMQSemwUm90gZP0P+b1ca3LnWXsvPawb1IDKwtzfwvfTSmyvOfS3pO6TA8P6yGvKX3DhcJKLJ1wjFIIHxBXOMyxOlYwWUheOcl7PiExhdCzlWquFZIE2/FDLiYXcsUy5WWtHlkfS3RG/T86qA4AAEBE4iLDF/BIy51prKOKrsYUCeavShi16nsfWD4+/HklpQxuRV8n6tNFWLYWWhIv5Wm14eIJshIJJcWs0/5muBmgNsR8huV/k1oYne8VRHUOoqsTGC8WLaMqF2rsrdMP/kE7VX9ua87DN3syzgRZWi5SSc3MT5baw1RDC6Rh1aXSWHwkseIvuHE5QB3wl9A1X8AIf8HqBEClP9scgoSRwYBGqVkjI4VmXR3jDoD/kDY1haCPFu8jTJloEEaeAliXxW/cKoEnIW8LRKRydcoymvSLBMqUn5xnL6nDP3to4gVOetXWjdx6NL2gGXR977BLdLXWg+/DrzIdmoicOW4xUoSYHyo3lLCiyG7voFvrhY7gdTF8c5h/OkA3pvXseS4djgt80O0FDKkE2v8oT+VjueuHIwki5QbMNhjcDceKJDoMFXKcOjKTnCtIXX+xzl+EAcW84h0dy2d8b8cjDhVLDeMsDC6qh5wZYUwurooQ8d6Y1/u/P/9fr6hZ9AMHxcUlHMtAhTRv9/P17RysZQ0NzczcfnzVX1fvdRCqYaTBzBe8+GwUk4KFOXXMd9JbJgR/bHti/SbO+HKylm9jJrEQzn61hMDf5HcAOwvcTJfQk780uhEXse3cziPokfcPfs/e3j2PPi2r1ZzH92uo75w3+3Zt/stCtbM5677X50ZbANp11dObqJA21uejfo9L3tTu6eZL+Czl/vnI/fOp9ypsVW9ywfQaWdtLcbZWe7Nw8LZWveykCCTAX5nb3cVWUvm6t7MMxAjM9U9UylXA2PM3YBnedR90pCX97F34WTPqH2ZemQvCnQWtfpU3p6KZmDDEhV+9eKKECx7eWvta7V9E8tdO+bqdDlj/tCwSOtvD6DtXfTz9H7itrpyrTfw/ShUe+NfYgdONffz939p0fN3t95eHvMt6gUztwee+fl7Cht0lXfceBSWvvC9GI85J43mhmSGt6buevm3dbsv7zo7DWaCTq1AXic8S/OJSUr7UvTkvFd1BgbhOT/zwpeHF3b8a9AuV563L6RZpkYFau0deTcIE5oix1g87CmBVz602ue+yUcZtvt+GkfLvUAeYO3CvIZ19VPbs5MVgzaCxE/+mA83P9ysea42rS4y5PNSw8/8HrvWbAnIc5ME5LwemSV3nvxfFlb1GgSF7MkGdkuHl6/8Usn4SJafG4RIBcj4yQVfXB8F1qpuOztr15ncMCrnar8+UVf3VmGLA8bnO+d8nczbF08sOufeeLPzk76fAhQTsPuD65Yt0F9Vjs49dWaBVg2+qvey5KyvC0xOlINrrneujJ/APk7tzzfr5A236XzXbGzgZ7/6p5vB458Dt2fsqw73VAsfIgM1Nda78e/tbzs8tEjtTS+seuXnW0zvVCunKnE5JxcBLxe1rS7j+MAHhWdm/Ub3BJ50MjrUw832269vbjbbCKgJGAFPTZ53DT6PdUqKXb0ALSX054dRg5bKCW7tlfV1pdLSYPIUlkpyjbi4MdDDwyZ4ADRz6Ah+yUk58j9LiVvYfiEm33spHw6fWPby98l7/0rojKwQQJZS+6sg62ODftHgo/N95f41bWd0vTgxsPKIiRQDV54c/fmlcXWzvfCbvBATwa8aX56qZm7qpj1WYgLgKLX1KJW1hcRsrNLsZFpZNtIHAdVht5vMcCqVRrs21ZzcVZHYMwsexO2HJbS8Oz+3YPKe3NW+UEjoYAMSIoSEOG5AAG8tkuce8KYMKldvzc3U2E+QnUx9Vs5NeqcB/vLw/skW6BfzLjxPyWEG+PzGccp9Rjwo87lu3V7lRtdkzBHRVpKlVilq1VoTGGPM66egvba63lo5quNdmPhUPTLAMhUVvjuzB3Zs735wBY/qVyTk8riTx5KU+fUhee2Wzu2XPukNhJN7Mt5Tw/ab7ZTO2RsA83fy2xgd0GoMYFaJUF60hGvW9CeFhvsTfFIHYlWBo6r1SejIU4PRn2McBCNrjd+S+uTQvmYg3vRIjGzAal2LWKHHY24xuNvb0rJvmeKZyjwpbbU4VTdj5Nlncbsjk7L/aRDtUM1k0s6XqxtyZo6BESn+DdZsbk6r7/NhA6PhJ3NffFaZRmUUwrda9fBVX5lWX3See35mI7XetZ2xd7Xe4K8momMZs788tCwtJJmGi3XcOXYb1LiPCQgnMcN7T5wUwQQr1RUja1Et6sJXYdk2wMzjuuv6vZdYrgkQDXrS7CPql2I0jHGQ3tvwVRNgD6erIE0fxD2JHTeKd5O2HwnHrpPakEfSolqB4a3CsoeeuNOGmY9oCfB6P6QLFS46wBQwSLSJ32cU44Cycf6tvAUKXVUNMkD3EzJAcQIZiIcM1Em1wTv8B4JkHrEV6imDuJd663fS39W/kzwm7KBJSsp+ozT9hv/53wn/RPk/qyDkaoV3SCv4CcMr/wOShWDVCoUeHALJ4vqX1r/AfsIcMmEBIWlIkDSbv9L6gPYoG6ySzb9xVmF4Uaft/yvhXzhN8LO6b9Ygadh/WUO3caqUvUe/ubqMfQjdpdzVpXmslU3qgvLzmfVnAjC1joFgR4+YcDWmpugNU7bQrg0bwU6jt7IBukEkbN6VcVOVE5vFZQAgarTNuuHL/uNp+O5u9reBW5xoYlmAx5jfmhuv2/0pf7vPy77N9KHNDVf16DYPSqn7GAbB850HGPHEyfvX00p2D55gdufawy/mmlctnaafcmrIULfaAa7bR2hk0bPrS7v6ikKspusTIOKWyqe4KNOq53bm7k3QZZzvr6/7c/dj4J2l60er+omPTqQRV6Gq7ae8WZM+WOmPILN2nye+9l73UBNA9fyY3s0GaPBr3JhSpt2079pOwOSM++dUrlMH0J5drp8EeOZsKlWgfUXslOrbykL1eqrvcsed0nBr9a+v00Bd594uv+UMskn/5YxYk9M4z9ML8umnjUfGGsCn0ldw5D8FjvHOzgjCFba8eFcJZ/he70ebCudm4yqaCudkm3ofzYojG7pV9B9bwjVSwe093ltAfVHKfeUc5LNIGe99YUoYYkbBEthkgG6Viz9tz1WkFxPv9gBnVQqMLwks1URTUqISFKL00Je1sqA4+om2pH6KwbEhWBF2JUOVJe0b3mghnOVc5yLII/xphuTYg2QGZq4WoaIWq8xvPZCfnbxsxcamkoJMM9ijCmtouyd48Qwzolv0vhZxy3c6RhPxpUPuSgJ+CDFHjcqjAKs/qYfKw1Y4aC40THRTQsqS8LuYpw7abrnUO6UH9N1IsPJ8B6GN5JM4TM2wODs6XmC6amz5WOlNOKrqOFg5MaYCuUvc8VwD8ENYoV/tgjMcVwFUX9I56Dp3pei2dQIQ3s/LfHza5s/2NFDq79lOEnyu/4Lm6rTkA358jJMUztz1u9J5mtn+1vDYBNDnJpGvYH5sWzrjYSFhsscA3sxypseqX/QojXpstPt5g9tWcowTih0Hxe1TEusFaezzyaTSq3f2J/j2NZaqc6auJgma4R9pUA6NmpT4lLvHyFv5lDmO6vq2Ls9b3ju4RmARSLMSXJq6TWLsRxzpGfEwHreMF1c4eZM6Aau5sm0m7U1dEVUxORSFzEmcxnmFRuQfsERFQ9pAiI5fsbZgKOcQP7iMxdaqsr0CecgFA9ws2+ZfE5uvX6ku5xkEjwrOdCo3Dp7NkFyVun97lusu6txOyen57Ew4adJ7Nbng7unN6LeB7vF6AAn3aLbeU1cw1yPmwv4j+sigY4PQmsvHewnF1XmPX21db/ycEloJGNeOs1JzeYtR9r78aDHUh9YXrj/Q+LYlWJ0uN1+VRAqP5U3asxNj/mbPSWPQ2se+00+05CoNG9ikLGsMGvc4O1pMTo+a0LuwNOAwhHbnpQ8s3U4emLloqnbkW1QLSrEvNpEPJkrTaVx0RQAc7zLNxda8lkp3oDOl3DX4ZU+54WXKMHdIQVuSYXB/MZZXJzp3yZ7eg8wd50+GPc3RSSfkPa45tS6+xOdi3y1MOHD106yH5f8j7C2A4lrWr+/B3d3d3TW4y+BOcHdNsODu7u7u7u4Et+DuBE/wj5xz733/577y1RS7alN7r2f9Vu/u6R6YavMGQ26YR9f6vAGPmCyzb+OfzF0V5hgUU/L2LlduEFX9gGN4p8tUmO6SWfe++D/zuMByIvBcn7zzSfI4tpBcs+SRanF35AT7ZfSwewQaR+n2Kqn23Rg6qyDChQmqO05qdfPxThOOb7rUudjv3CrjTn5frRj0JDckOjnli0kf96WbUl5eH7SXDD05a4/eX30Fk6O4SIqvOlQVK9xhdCYQzEZsbbc5b1wypbA+ypsQS54q7rDhTm1cMu9bu72tN3LazGJkrvhl5xq9PxqTspUCRzDlYr64/knPcB29+kSp5ICwKv1HCSGHbfDyXemadsybl5tpUb6oApbmYlZBckeD1ThRjYX3OJ/KVlYyWlY64b3O5Ww5jc/p7HBJp3ZMtM7ZrPvcndWrOioEj8vJAWpDe+O4q8ncfbDbfFtH+eHrI+6eWbdiCWfhdzO+JqtTfd7FxjGmhTKo8S2hmjfj69qNxIhNppMTVJjdGxUCfyV5/Ussoq9truw8Dm+OP/xO2Lrtvow1C363UUnSQAxZdXC+L9qzGW2/UR4hcOtMAdaL6rmXnUW5EU3Iuql467Q9ZEmpck1RPDR/JoCoE2288CCvQfqsC/qt5lED2sldlVX4W2sgN8AxSzLeYx1hW54Q/kHbqfJ25Pxmj+btPvWZIlx0oAkutiDeklYQef16t29H8CGEtb3X5yLqRil3wMtR0fqpi28jc0Kx//zk1rON8NGzTe8eNIFn4gl5MH2ZVeDwjZm0IZSYV+L+GDuuwHgByYU9fU/IYf31yfHX2MjGz5FWvIRfIshoex5ykWMsLJCU6bJkJNCh0p+IKfd9U+/AkINNTZHFhhsJcVScTOSe/eA9E/BrCS4fd2Mf06OSQ+alSUsyrut/lkJiedR/0TVVrUPqwtGsdGJN1IgzfJQcEh2KCa/ZAj1vyaivuVY4MtGACWbLiVIuDaOmIKhZwUuBBUy+tWZSnKMkMVG03SEOQeyqMuWKpPJpoM9Qzpja56mXOOs83S3M/z6h4TONZaOJeZXbEA2KFv0Sv6c/XpG2Ez+GIHVaJzPi55QQiJeFfpbFIprw3HrurtUVi1nROVNVMoBp8jRm4OTRUR99WjYOLt6o8etGXguv31b2wFO5wu9bVYZK0PmZmsu3y7n7R8ZVmxy0U/3NvNs+i+0kF4u3hNOWfm8p2Kv0zW4GM7GVjR9ttI+Kqt6MNeaZc+1ADHcpVtMcaMlhW3uT8XZNjqQJwaMjD5VJ70nMQtoLKQlWJiWfziz69JYTxpJV7wMPrpP466sfJSdxjRafpVOKS5DEL8Y92TMo68q3JECFrZ5enEOC9+dpIDMu9px03LBOY4F1w1M4JuuZXrsZZMIClDqq1oHLB+WWh5nFSlVJi7w4Pw6QxC5eiue+03wzMTzv/mnqPblW5lPa4kk7ovWQbV68UPsEug332zUd0/dlePjVf+JxWx40ezJavbkXH//ax7Yb8mOlGbKon/KdADMldSAobPUHnCu9VkI8zND1D6QR0sIFjx4zR0SEHhumKi9t26/P4BK/0hBH5eL72XkiDB/PV72ci5mtw2+LhWDspXc6dtn5+HUQM5GCDh+QuAwWYZczqr52eXTz1CDMQHQmbgoZUjH07LfEyyL20n65uN5mcj/PmlGH6D2CuIJ6aQrpGQBN5Z/5BEI/qLjVOhsDA4b91rx++VNaUReqMdnXQZc1m5H+ase9bQWzzevmqGTxVnhb+v1zLAER4uGqlsc5NUmHo+FIUu+aIbL3is17P/ExETjG1sHaqnRf9S/Dy+gU9aS9y2A2srSarttLePNcLY93DGiTgSI/WVFYLdtC5XNE+oIkB2vfvmYW6OXi5UpelwHucNjK9tHF7XVNfnjwS3lLb7RgT5W4w0K8y6kF52/LdJ5rBT2XCEc6zHMdzD91OB3stzcVRdXxmtA7wCZKKdbxDGpt4fu7TjhqoncDtfS1tJI1jmL6u+pcsKHXM+bkAuB/FZPuGHCtZ9QJuq7zeHI5eJ5vygUQY8tPPIlvdO3YEF0irOM5jVoVJBt9NcBpCvQEg2+OEm7lej1c9EYPIqOs+eIsubOpyfvhLYpqe9OELebLXBfO0KYLv/FPyOVc4Pt6xljvLzOgVk9pB1fmxUCXn6coopbtwl+oyQ72f6H+Kl7u5I0ckGY3vLFi+op+GVU0ILS9GQm+nmHDOQ9s57p02JUHe7BzcFV8Ptp067MR+PX/7w7IHnGb83XdiaOVCxMJzM9zD66VaxVWKcvFnnQ5B0kmn2tZPt/nUp4/+0lvjFGLnpSuAc65GekX5CUCj0mTkmwdX22kdn8XCOTaMPF6ht7tKXdkZ21qbcVHS2x+tITy5ZRCxUb3eAlPpsYv43rLpUjp33YtKX05MW38DZ19bdn2Jeyo0r8WOdqTCHcHfIaU3lrdft+4d7jLNmd5coZsr/u3ptyC/qi3ZE5qmc7mQ4jJaIlZPrmsqKLwWBbeoMtbakK2CyaxkzCmGfb7Jr9C9cUNAK0DILnwuDapBNYUyGkg6NN7au2NFQ5RZZOUlZtSEbIaDlBZz1HRbTPkdKHpaaHppXklWxDw5OJ9Z5XvOu7na5jjG8BndkFsvCgCwWYAE13UqZDrzbpfoq63T/G0vjX4WO+io1wtHTsbRygIirLaTwA/kT8EtywVtqj36gjg0HQ2UXZyPBYu8yprc2WyZ3jMBrWYFbUE8xgc41us6YAxa0MGl7eopynwn1UpkaOFtCR3VV6rbu3OT8eK7darILmP71RxnFRhXCVPV8HaV8HYywuEtETDbyAcAUr0XHaqtE6qDBGxeaF+PCwBIpP98k6r1Iolpz2s0dtmd6pMmaz5ndt+37GRM7WfL4j+cHWzlvewhug8UBnq17Hu10lQkK4m23EboJkqw/rsZq3uYZ0KFvzdr7mLA1BgalDqYZ20utmwiSte/tXNenUCV2GQ8Zq0Hsdy07SEsH50QMf6rqOJf/Mmzf7D4k7VmLnmcpxg1w78xUIEYycHXRfHJIjokdDaJq7vLCuzalfT+P69ln0UqfOnzqZz06ijJKwc72CTqpQsD6lwJPsqafsq3xYvUv0Pi27WNzB7roUB9tw7/Pf5cPZTMvYIzr0zPDPNLZAGjfDwNPYXP9cWjZNSvnDXXGaaoiX08ojyviXPXxPhMqkezcy/2OOmh8haZsu2RXGdvTLaev6q1X5NR9x8fk4Z8uFcIzKDQZ4bToH5nHmhHnE+duxC/+k9UW/05WDALocHv5JQY4jEct3wVNn7OG8VJl8rAkOSJu8hQVUnj+POdjd/HOKwSiJpKPpErPx65Xp05elCR/j4ngQ95oSQ+DKwX+pW+OmnEY2OEL3n5Ep+Zu/nDtVi4WwjkFoCAF4v5VZ/UZJX9inwxDVxMYv4wpxJ1JVKtJyvrtP+MyR4CuJCyTiDV+yj7a/7CxpmZdr7DBVDsQqbFSAIPvQbA9AQXXEAPvgO6YTIpXe4qVCFBAAQZWMeRJ+fQdijbl8ZX66aIrwAMgOgF0SccQ+Y1X07p3oBQnaCo64h0LSy4Wai4OgU4iiko3rB8fnBieimjyft8NCMhNTh6Tq/kUlrP6PVlpR/tgztzaz/og0x/KWckVRsZhddYlFv0iAQGpkUQFDryHCiGgronYGHZ7lnDxflMsFyGSO6AIb+z5LIIP8uebZi/lHS9fyvkrwPwQt15v8qmQmJTCoU2oso35utPF5EAupsRWONgb1Gcx+FLByhksokZjCNPgxvZwhJJmZwTRaAuNKR7EIrBjCwgAzO9TiVVOL+oC0vsbu0+CoCLpSLmT5PHVIHum8bDA1wehau5hPbvg6Grn/6JAI+HAj9O6JrYtIhbsn0sEXqGbVBp9C9DNmvFaRvKGAeIAIOjbKSB+Mwjb1Bp36RroZLisyW57w6R8t8U2MLjeJiAnsbBH2e1p/ax/AnA3pvkxkQz+V4YBA0AH6qF1lFYYA7UywhoqrS4/Qg+guVGADcKo8nygmbTmjTLBRA3EK03y4KTraJ3AdNAoomCq7HnDEta6UeA+vtL0bL4rdUhBoG08iUICGX696mDd4PKdaQeI0jFAogAeVjB7nEKfAcKv/cMG6NAp0202ZjiYH9uMwZCM3LGsRjjaLJFsQSoJPaB42i+TKaC/ZQTZEFiwLATvcjKc3mnaX/TmXSkz5O+M+mWdQGB7TdEy8TkF65i4ILiIBTBkPvXi/8kpk5wHoBv8ZhnGuffMG01Df6EsHOhEGKzEXc6uaA+99+ZETBjShdGHW0ISTemhBI/KPlDLuR/T6pYLO1BuFEIvsNxcDzGvzUnitDBvHNw8E2OrXEl9Djbv3TYN7/5wYDEpD+HrlxvH+42bG8Tl1/+ZgVcOs5f20/viT1owOHqk+CR8bPffQ2iH2j27XqeSFT8X5tTYZw7DOMDYUcx0uARRjPSAhDG9dJeH4QGifsBxwGgdDy/xzwG/DN6UMheqNDfB4ZGkiZXpvS6Q+5TV7zbFBw4mXvbGTvbmXv6pQaDwmShS693b7S9+Ml+qmfRoaHgcqsljgSef4SuUAz2kIaNo+XpMrQltL2SPw6ontYPxKJ0Se3Qqt9IioSVZQ1VnU4mKP3sOdyOF3z0lfBNVdBBNXQ11noVATZozeWOaleY6JoVKFRT3WwMaEd6IP03o3yructw9492lg7yd4zgy262enGCl8dE4sQ1zdvPzw/sn4+tR44stU+QtRuiC9OAaf3QO3lfeuBoufzYyA6dTnnVQpJr4dF752fEGov3kgVeABJ0XRCl5awepMEL2PzW+ahsNNbK+Lqaeeea/d+QiFsGCsNMzntEAvX+HjNixnXzaZmS8nc6uqJp9N7cmpzUt7ttcrzVSnTrRI45p/yCbZmq1MvcDnnoZbu8N780xe312G3Vz++HAWZU9nWJLzEheIaE6DZhAYrdd0O3WrCzZMpQ/9ZyPJW6DKTIAWuvom2plm6vkVknv08MbSExhG17JauazFkTc7A2d9gy1vdyz8/ejCt1lW95M59xvKH03nCh8HOt0pZxJot7BofXAUz4TD6CzU7ReWM7nieNAb9sdzB4BoThfGzlCboGiI9HzK9npdEC684S8M0S+88luBuDFrcI1nLgTP7/v9UaV8mGt4hT0+kd1stuHqaOhN3ex1hFRHRey86Re70Tuh8uzYRgP70AMlRvp5byPmNwlmZ6L4MO/GxUGEoe/3razzmzv2H3uBZSg5qFBMrAz3bFBP78EyLSFy/l6uc2+tHaqkZXWkZV09rv56qatxt+5sNfZRMI7re4ue6TPUExUH03V5XJyxgfwMD+lpNAm7ouKjL5PXHMlW/IWIEsB7wqp6PYYAkN/5feE4RD+D0+v7JY++DI0vWjHB2Rq59fH9rel0gtZlyv7uzD8fzOFCPQKOgYfVV+fuXbeH+APJ74rZrT1EBLVlqkH44QLlWlRJYFUroEbHX896SF41vYkDHgUYmmZQsVibmOgYalvSSFIhGFKM3AUCVwMhD8Hv8pk/JM19m4Tvt0tl52gKcbnGPpXwz81vb0sRCXy4ItkWj3o7zaxO3epJc47dsADp1rpA8AVq5w4miemugbnIXvBPOPuuo6avuzhC2QYwMjAhzA1Yx8iRx6mrbiytAOSvW4S6aXYzNeZAi1OweAJYWbAGJjk2R7titLaFFjJmv9cAaaoY8RZx+7xyEZez7qXwQZnZSL1WEPcDC7OhmGUTKVaR/lm8OeWoSJYU4fREM3gQ3H0fRINFiWEN/Na+yBn6W3hNHjO2PxlNbfwRLLyFGfZCFGZMcSbowe4Pz4xmgkJdk55jAMtTsMFQWeeoUBJIVYRaemlmGfY9O4VIxmSrE4gMi/y+Nf0GcComy/4H4cPX/hogaFGuQ7dL7G4AlF2YWnq6T0GytgPUUeeo8iOaP5BdGHwJfVSpy/C4yhNlJfMePOcanXqFiknQQCIkws+5Uiy80Xz/8/KkPyU6Sbhi0XCgRWdI98kDxAjpJkh62i56Pg/M3jNP/FcZCg/3ZsqmCJi1NT1iZku1ZW5vvVJOwnucKq1w7pzeHzjoLrGtKWwfnB8+TrzErTRPi52q5FDrGjTW3hs2fczx1nppV3vIdd6+vE7uCGRdIDSaO0vaWaczvq3ZNo9mRwJG5W4WToEl9gfOHtIG+U8fF8JxSBLNBPAZRQ2WnuuA6LoKQSnMH3M0ADM/VciVVdP2bNVHRSx4hIXhQaSJt4gr3p5rtFgIiGs/z5UWP97fNqKmvYk2fYkFzDmghfPabEl23hR3gsNIlHOBcuRW+OaiEqnj07doQkWORt6Dk+h3SsuJfejfbkAu7ggRKHNsdBzuis4DpNaPqRcUUAt0r4NoOaZjEMTQUN/uDipU2RTCq1ut3kRX1vj8Iuwu744HgUteQzu9cmk9IoCZiCVkE3kg49iOvrg7eSF7kdeISSWfdqKcYTqjohePa5HYGwckXdAbhYreZDlHkdmZeBNz433CCsivqiRcPbEwnR5FTM/nOwB/cF1DjszzmWdMdLP6SOk1saQ+Vyb5RVlUEOWDQtcA9YDCp/c5ARwhycGBDlIiV+IfihpaV4G8Kd5BAMz2b0AFp1Ze3mxfFL8r/4lDJPfrgeHP+N8fb2Ho9K+n/w4Rrvlamz9D9k2Kyst63vyTQUv9E8aD8b4mH0o8o0P4fUQwb7gcN7UMehdQn3Fh5kbuPT1yv4g4tW3Ubwrd88gZ8qYp9pc+wmkmftOKRiWy0tW0D7+j5vvETXX9y9ZVjqw7IKXWoFm/Bm43Lbw9iZQU0fHXfxqmWCbBRMukdRDa2xT35ovyOxzptLRlFqP6K7RwsuToaewb8GWKpx7s/Ouuzdta8L0auJMUCXbR6QqOGeIHmTuX4vAuIV55Ad8F+m0xDND2Ug2ZDNpOq/xLegC/q5D8eb1WIHyQ0EDaj7CdB35aHkVh/hhq1Eitc6CdVAKH5iu3aYIqbtNCYeloUgJgXfN1eybHqxcew2MgMj2zNTbwQrzlwewNv+t08lAPZWupGPsKZQLReayLemnwiWPOPap0EPUMNRmP9mdEf1Uo/zX+pDuEmFZ7+pVoXHNc3l85/l4VprY0NGcqBj2wlXblTqr6tqE7nqwlWF1yo7M+9zFKIGEDfJpEGFcqRCc2AYT2IOq4jTNfBuBSKgDOIG8qh7bsYo8SlU6lEA+Vfpsd7jGyNTevHgaHazrDELvgfr0rmI3mVDWB1kEYI0lFEjtXGUhAkWk5RoOIfF6Bo0y6FJonU+at/+VyJgsf6h6gRUEFUYNesWaA8CqvS5TJDssTc3VNX/KBRMpSOGQxihAAVqI1qzU07yJOIsUu8JFRJUgakuh5rwWn6aTLGIXMmXLkjZuH+HTePVE99Zrw6gsNIFPKjeBSmwb3xwhSmtaoMs1F5CiLvIG6wjIH84rhdBMcUEtggLiJ0E/mSwwKnK7V1hshHaKLKGmqZZ9jKTWrJugXU9IO4wMDkcA6jA6qq3KTPWNaDwfBGCIO4DL2nI6UZDEul6EjDqkwELqEckXotxZtO/8ssLrr1W/fnT+oafjI1xDRv7HafM04y83cQ5nxs1I68rri/BnBDMZcZRHeylKWo7E+NDWIeVGGo3wSfvy4FdgmUf0J6bJJ0/jzUX85YxfmN/m7da0Q9KdEFRqugXSyK5PE8ftVN3OvFLLjKsSBeAPHXfjr8nE9mgvV6dsvMGxhNrVB1eq4kp5QWGnojsycODAP+n8leoyo6D4sqK5UowscMLFaUwlP5LrY3n1g4sQk6vLQnG03KCFLQhFzJMNqPElcazXyPGPGRKhVBTGmPrExl6DTcxL1cSikOXpXFE0eeoMYNP1LWiYh3MSJX9TM8hrNyUrcq/HiilVIdlTgGDD2ssrhWRG74U4W0L63ZlagEBsYhdml+nCpLpPle2vSnPpvc8D/jF636suiYini4B3Vu+OqEVKnR9vejhPhJWbt7UmpRjKTJMUVxigBUVaWxbHQ18lpqKQxTBn/a02lThPLUPiQcNdVU49xwCeUhd+zgBp5f4A1+tB8jgWu5ZlbUJwUMmvq6AFozpgIabqw/M7WeczUmf2UIXdVJ6aRCFRZqFRWpoX+qFsL8U5UYMZiCaKGWMhVB9V8R6NZ+RBAHh/kngqmO8IRH4ruViO1SD5REDw2locyFjnBaSNNNNdU6ql/V+e3is18xKP5S3oP4o7zREX7jDK86K1XOjRdUEPoaDGXtvyqEwSEQz6tW+V0spSQcPe1YCKMhZXbfPgMywHGM9Fjjw/Kj4odlU7cPywn5kv9lmRT0n5a5U6fNbPSG0g04FcWjYsgVMHgEzPN+h5vO8bKJRRsZ8zBKEmWmY1I1vthO1Gq8LVGU0vrsKXeqNroLo44v8mObQzldSDFYOUUq7UPM7hOZ2yOUnO4LR33iWgnaLVxT0hGyw7QjV1LvTcuPMMScwZVaX9cvvGoNwkJG5xq2rn7bpfEt+XY1ifR+7QSiQSA76qqOMCEDeol2npOErjsLACHGIxKUVaalO2Z9STvBH590QbYiXkikWoiiGshl90wsVyWba1d1MvV7MK2ngWNnShHQWvG16DYRAEO25Y17/S61ShmZlfpaBxmIB831xE8LzSUidFb3E2EHcjuuBp1ArCCea9I2ye58TFCGdtMhwdH9MTjnZwVYQ5DSeVTgwG04gumwphR3rMP4bSqiBFiNiZIjbKQw6WKV0Jlymi3EjxRpE7qZTt1NbUOwfEurR3ih/hMxdW00ikw31CCl0Q39WAfiHd3gTYcRfFTEWFCYkp/bjv3E8L8ffSFQoz+590lT4NuxMjLtXN1+A7Wte/yrZtzYRt7kPiIMFCrQfW70Y6FBQXO3DmocO0pHO9Ouiqv0hzQY9oOUXPWDFKgoABbrwBvHsCkFY46uILOpbXSPRY4vxZ2Sx7XOEhIIVvhhicdtjj6GhE+sbx8MU4r7YeGMOMmhday1M3Bg+hdM95m1N7on2Y6DqqYjNV2lUL9foMrpngJkd4o0RJKOaieoMXKKg5h2SpyD2I+UWAex9JR4h0EEaBnuTEjiHZf88Ig41Gi0IRY+7MFTpj9JMYratxp/2JfyC5x3vhIrYI5eyWZNQNIk3llRkYxQ7d+h3LtBRRTc0oAygytYwYMJKbhJE9V6hEdFJM+8MaH580HuasR4aS82udMOdCNjEpxk7rc0XW7QqYmDfhRO4nS4kGkAeSZQVYNNqT+sfyWmZP0V4iOs76bHCF8nSXYANLEOHojZDpjidRPTUPSxDudl9tIZcCEpkROy3C9eOcRYwNu/y5KWiWrFof9Vljdtr+xnEj2ttx+LVKIyhsXncqdyoWfWIGWI9JSKCFoboUZ42hwQKe6sUg+r/EA0yToN1CKT/z1nPrd+C9x6UXQ5AQO/QGOFDUtlmJCMf9UFpE7FGB1R4Efjc6OX2RenzV9Qc27M89wc80zxU3qZNCEKwyl7hOQi4EyJzgSuK9OZirnUHXCBvhbQcbRqmOq6D0kXQCgVbBxQpZXI01s2RaTvxaXNdlVLe2Dxqmu6kmo6wDewLYGXVTmzJSMf2Spo8dKl1gVPasLOzi3RrA26lAN4d/oN/G+KPPVPaKQgTNRsr05DOSvQ8uJJbWIefY7GwD/5UgXcEZU02OYiIqniRVt1mcGXrP4wSxHx3bmLPo4lm3Hwlrx7qiclRQzlJt71DRVtIUXMwxumKFtBcQbwiU72CVmpla5l5TSE8hKfznxOgXXGdAzBpFT12UV8+pWc3Y8eByXLHL4CRh30BXp6WBj/pmMjVACwHCqQytKzsIcULfSyozyIcw01SITsk8vu/zsA5DqEGnEj9pWEoKKUfxdp2zxUsFGu+jBgttf4eQtRMKZ8LpTZHMWnN7PJ/Dvpm+/vAARu8ReQa6h5lvDfH1Xe1leubfiNU36atG2ECn4UEvy7EH9Y8vdrKBNdkY9rQ/gGidpxfa4KqCc1PnMzLTzOkYQK+uaQvBmAt6VDCjMbmQdRSAEifoPtIqU2fJnS+uOtFqQkVJD4zYBXAsUHUDRDJAI34DDMqDvo1PFxXo3iw2zsXTZCxO/3W5ST2/fPnX+unin6LYodkmDRr1v6aVgk6jfYb5xdJIaEirHeXzLhPu4v/OUyZP2ZH/adl7J5/qrHuY3+Jwu5EepdpFz0HyT4g33M+A4d/0Ah8/s9AP13YkIveRXXUFTpQ4+JbkdBvO9q4H8nhi1c3WnAmdMgyEhwfVtKGwXtjHkNNanleUj/x9iKr8qfm5kJCj6wlY9r3plhJVH4Aof/yeLl9zsg5j8ks79F8SX0pHO5p68+LhIUfemDdsKI+bOE6/nmTahWhGL4pzV4rKcz/2oNPIfwP7cWG3/gKMK+IiMeNsQruGnace0i9XLsIplNMn0Itq54P1o2rTUEIJ6sdgxYHnAPuMXybAAzSRSS9y00ol1wMDt83TIzTAMGfIK0mvXf6qYRis2SWiniv/PqN6XBc1xQFsffediUtsVB9FoQswaSUULiWxM0hLNMEz5fNbrpzsVqJ1+Zjt7VEIjbWjQgwYKAoGP/UIazQthhfnBSyhXyF4Ao8VMDGSjVr+1ltsKW0Or5fae8WTssKNAT+9WVYZt6QKl5UOlhd4zZQKMyuAJeA6e6nt6hciOEYDrq24NnikMyzt6KpfnqveR1YhY4+KXT9PoBZy0gpE0WDCZlNdtP1SWdAFiy6jf/0aU4S9wFsBH4m+fPTULQgGyZZtxT31bCvo1c47eYiPvOrzOVuJ+2dZ9dB4AAnb9mHX7IlPyRKflb5jOw5FF5guDPfTqZh5bI4AU0zpttqzuBH9I4QGeiL0ZMNyGIHf11Ez/Cdti/rlgSPquMZN3+n8U+AUt4zmb7LYPnbYLmJ1UUsf5lZzVsY4UgeuWnl3tlFjbQOSTrUOlcfoTNm7nX8rJ6fh0Sc5v9qyXxDvsaW2w40Fk67xavJC13lOfPvQg+85NKEIj/Ecrqs9iNkVUH5556dUrf2BnMgHwx+ID8XNKGQP+hNifUb9lsToyRdRh/mskFZBM2BXJPOaRnuKa7y6T0fhiDL2lj4rt2OY+CMqUDzTz05pmKO5uGOteERIN3SO84Y2/xg+Ce+owrxT31AF9YOu+lCSXYRSBHAUezZi6g7/K1W2bD+HvxFud3Y8aro3k9R5XYUVX9NAjgdfxCUKNWCZB6f8pIbt3r1rTK2YXFeU6lRa8PZhGvprJQUjn6/ksbKZeTtjFsrj/tgPbK6x3R/M/vhHxLsPhAkoUZJomHWt9+dH7/Ii/IOSmOfLX6g0ATW7eJgiEqLeGmcVt4Tq6s8hh6WTcaxCpDUXPILY2tnWkonII0Nku5CwLYTpZGgt6phaihdBHLlx8PO4JAvYNnMSRyRk9oL+r0tz0vYtgi7y45GqZfLwdOjjeMzO9VXrYv6ujicafjRuKOgfW92Krx/UGfVKRh77udqlSOyUkvZKkpSKdE6U7S1FGHgZNAKsimQHt1UQY/baMc7d3JrsfUrFksjzBLRPotRC3suX4BH4H1fKM5yMPctFHh6iyF79qAULtF8tTJI5RpttWCjMmPQVpiPQb8YBD+oLCwUzfNSUTJFHFceqc/m4aKtGqCmupPSaqPkjwnKU6oCvnMtBXmbh0wIjx+TqAHYvD2ZrRUe3VsX1d+IrBZkwjztGVyqvHQwFsadvEQ2SnxWII5KwL3iZfHH+YghVzoqGapU8HPwcXog00DnFCHG64jX92pz+JyM1PzMhMXsOlVgNQyCCI8NLoWmU7K1GyxZAh6du4pSkDYpHenqo6gJdNEtLgHio/DYV7mnRwPzlBCKIHA6PKQnxNpZaYDk8yDog411WcloMSs2z7mVks1dSjEwb7TD9WDQubCoG9vXq3iB4UIk8I8cQG6fBBQf6I4IL8j49ou47eIcWJF+hjj36VIx2GiJBSVlevkyHJLK6Gjch3yHHH9QvHoq1FCqZFZcf2knlE/Drcz0B7FKNxK+A1BNy8diTPQgRygl+JjhKhQUbl0uH5cX8F6Kt1qKHkRo7ZfZrTZ/ftjMR8eb3cwOfw5maGihBCdqmyYbAFiLRLMOdNQhiwZkjwD9cJk0LsG2PVF+EtkOxewbJvV1GUVWsWZionLgU7KrTPcB4WK2mSSuC/rN4xJs2T6F6zLT6Uf00UJpI/pIqsHNDvSQaH+uDT6sPfk5vJtU25uJjQd1XpE/KcFzHFpjUQ08/Pp4XNonAZo/MSECUuVpIR/eeJk82j05aGmcoq1piqQhAPMZs8OIA2EZrFFDdXaKALNChzQ6yAYl8iEeVhEeWhoqrU/LC1oBv1tSUwMH1kDKOaCg3MgVvgN5uPgTk31qgzcpX4g5dQY6wn7eEo0eXb0Es/zmhWB7fmZ4G+jRLUwnxpQif/pAjMp4SOZA7H/JOOECpWHVeucV4+djDAujT9pztbs1O9BTk1lS0MlWPXlGbdt3yGsXSxePhM2LFCd1G/CSrpMxXhFLKmD1wX+Wqg4js95NeMT27dlL7vsr1puwfgH3dL5Gl6Ai26zE8XbpbhmYeZtR1p3cUrlFv/NUnK1oGmlR+Bv4teRtqxWVQo6V28O798xv/x036CUDfMyg+DnZWkqsP2TMRnBGS6M1XiQVf5+fZYQluNA/vMnzPjEuGbleeZQievY97h0ihLXpvz6/cR8RfRRyx2R2HkBzEsQHoi/Xoum6PuqYDxRu4HZ9fogBrbUnLHzKzABzNs+hWZjlp95oul5ikqHQJy0W5H3G2OaUISA4hKsWlj5YULfqdHGLHdwnPbvKJ3xRmlGy+KVYlUI9hdi8h0Gu/JWhIAFWvzwq6CIt38ZcN9u2E8kheH/lwHKA0geDJwxR/YsT1BxBTnykiDz0bj5jDlR4hLiEhkJYaBr4P2eg3K8dEhTnqYwUNJQN17M91FqKn6+XbVDy0kmzhxrv9GBZNSS6DbbPzO8Dcf4K7NxNPnthPlfpspvkXwz/TNpcT4AhYFZqhb7m4o2xCU79OFGKX8Hsgr/x08Syb/8FCeDffiRXs4IZPvCH5U2syLmpP3RTjxd0nSITrBO5SYfKUnejDHfyMhk1XGi441a3kjNx/u7TEpa+Wa+fevwqCQpCpFdaCuFY0zviY2NqKdMv1z/TgVPeuH02pkyOTsLYEvO43shYiL4GGttwuVCF+iV+dNy7j9baM/pXWbTRqppKWRR+wj1YsJPcFg7KJwA23lxCt+5zWHEvZU3xJTWwMpmxL4XAk+KEqWzevHgsPy5HoK4ZKhmarN4IBMe+Y3MZyG/sreiVZnG/PlPYX42hJe6pO65KeK/PiFpYFrtJeEQQAWJqJzoTjSNQ19N6SX90BB/CBKXMW+vzRKXKDBAjWwjwqefiwU2JosDPy1/XY3MSKuqmKavj/rQIR1w48yu6yE0ncLA0ywcliQ1iHO1jK+njyeVR9U02RGpHe2ulTpJRG9uGJ2JWfd9NaI76+sjRTgRs9baX8nhZVTQ9xNvntNo19rnhx/Aedet8xO38iIHxdRKmaaeIKW5wfET/3iaI84RIhKnCAz5IjKnjwLiNXq0kBAxLaWotCdIJeu4CBpU4JkTGh7SxJtnP5RMkKEG4qfNNZ2HIDHLruOgNU0+7+bRRxRK8YNjarUi09cz0SvzjgVc0LNeDdSSZ+D/x1AhX6abykMH2aQu4JtZnO1d0sMvUskdaqMUN4P/QYfj/4dOFPl/0dnAf9BxQ3f5vp5i/EfMZP/JOc6l5G8hO0wcqNvVSPm2f5tipb+58UnIenn/rx3hCgQl9HvAAIAjmP+xf5KzqYuLpZ35X9+zalLfcPrBjd69VWLQumMG0+wot0dzQl67KU9pw+b6BKj/BrC944qHz1PYIlsLH0s2S704x7h5/N7T7Tw4osCUifAlFyHJSACWyX8WIEZDR8t5O7tcYvNiyM6cHBrOTGMgwOuL86397WJPgMOAwSoNxAOZ8uDAq7VJvSghjKalN6wtFhbc37qMp+53GRca8M65arhoP1xTW1HiwhAVQpj1fH30sXaJ9EI3koehid3JNkuadtlaW+TXHsMdj6NOQhG9NWI/JwoVLvYhcdCqsmkn15t+F0nrPfDLT4y6vcmzi4HtSKdfyho1mEeFR/CJyRTYAViDaQqx4QIOLwEFyytY2B10dY5Bh4YzmU+TCHxUcZgeuUGUTw6ZEEzzHVGx6ejwh6KTZm5RkU+UFETn8wTCRxDYGUp8mdyAiLizdVQ4aDyISB4PRFlI8KyL+ShK/LQDiih5CGtltmex8HWZg43v+blBEwyzhY25zuIyd82x/VZjnXoU78lf/OgXVwaX+mMJ+K1WlFYE5+aWcLUlEZI2yjhjX6+FEOubJaU2o2F4MQON6+xLe+IxWkGt5Kd7YvIUUNcegMRhKlWWEArVY22fmEdrhzO9A/CUNpaHle9W4HuZTK70QIl196elIkoC/OFDz9Iec/w5sJJZytVVrct+igUlPFb0UY4sR9DVs75dicucqQVsc2ZPFRPU4f8g62MH9u+Tx4OPuTjCwjAFaHl5woZVx58s3qCzRsWfn5pAcnHt3AxIZ+SYd7UixJMLBJlE7Fulu3ad8PartDwTNgnypCO4WdcRd84kwqvb8QEzJfJy7Muu3EBambaxx876A/Yc4bCB2BMOup+QG2/CcZsCXZ3N6PK5uraAojmJu1atPvdqpApC72WmVdouNWFWJ3tq/dyX9GW1SImebWUR6zow6w6Sigzl03wbd2X20wJNUj1m8ERSAxsSWIO/rS9DoQZX8ETHvH4j4WwJfnEx5/1aGYShVG7qVQdzJCrBpYPHyxahj9FdMSVZF8ZLb1VbOpSOpNxupNTBd1c/OhF9V6zHeWFalzLUdT43weiptWsalmDr+MJRfW6eKerjctNkIneZ91Qx4oPsOrEu/0vetkh/bAOS88JsExVi4ssWGZEp3TEhgG2l6MqobgpDgAqswGJoDE7PCnkq8xaYweH5HFU9kFnvcZZHmvz79Wq4NS3M52B3My+e1OcWjOnp6CCfIUIpIEJuR9ak6OFjaok5rOniHlIQUiJBOCSMCiH9G7ZF+JJ7tVd5Vs8RF3zD96nHYnnrv7aaOtY+UAGAAADNHz/o/+7tX02NVP5Hh4+a6bMaYIYHzHh29+/Hq+yZRLKIxLNiE3QkCjcjOeBTsDQxGLdNPf1i0+LE7rijJDkhKdv0wZ1i3JbOs61nZWKFVN/NPV8wIfoZsmE8TA3NBx2FmX4Om3ixVqhXDvGEKBIaNUhqVMZaL32ErDvEM4YTmYtPsKKJP4uHYnRKZRcomLUBzHckLdWzxKh+qaYmnIu6bqHmjpbpZxtvAMFbcr8UlkRhmBqfjWlez2c4hjpSAlXqHDm2n4Y29Um7eSMySbyT4g7mJ2ywbVR27KRfGj1OxNHqAmJ2HXOwWwbOcRrSeytaRE2sXQfZP/pKwme19qK5OiIgQBWRYFq/Ha3Z3kD8M7FnnlxnY1AA4BkWAED9d2Jm9nYuqoZGNn/tCLmR3Gf3gxl/+Oe3cOqUTBmbhCZ0FNrh4MYJRDxPABp+LeZa3IVQ29zzdz6bGOaLWumOO9tYjwu6SXIQf2gcF1EpMBKe9+lHo/e7VwLtlq/09ZRitLStP3txHej7wVgKvfb5iJ66JoKNaaIekSX90bbSUA7Wm5m0582oW9WT27IqKOG8PCtd110+Y0TCDJRTGvVHYcOO1XKmOO2z0gtSXpsSa0ZyEMyEnqZFAFrrnfHcQyOgRXFjNUilsHd4u7aSyFmj/StYohbHbT1C11RHDenFhRJZdcyUDkeYD6zxji+wWXCl8sRKrc3YHsOV6Zz5wE9CxZuH/A8zULBQkUh314ZH7fQ11b9/T+fkMSt+8x6GJJUpUo1kwQoXKlBw2F/L3TfuOFvtw5YVv/PgpLUgMWNPryLPtFBCNi4PuJbJMJBOqaA/Do+OTC8FWans+04707LzBeJissxew3+hpO6zXxDPSYCO3XAxvEoOa35li4lVFxr87Wtn7KOeH68bCP+tqNm+2hVoyfb9j3NoV48uhJrqMl0u/taBs+JwDQ8Ythxjd1cWvFRxdUftmzFuBve8WwfQ0tExHfVO14NeXdNMu+yhk5OdtfkBpLPr25IRJv13JSzOh/l4SzcuWqx2JrS5nCETpIHYzThDV+N+BKEZwLJpFMw7OPKnFpYO7nxKSzXhs6Ko0LnRLCqLWnqLLDvpGUSL0R7YH0ZvzizvTa09+pM9OQJ2cvBhL9M3lKjSYZXjeMzufLEbljfJgs1626oGDvt9ybcCySojlbW79hCgTFN1Pw++hX13fUnppjwr8ZCvlij/dv1fe2EmCpO2DkMCAB20AADGvx9JFwtTW9O/jyx/fT1aW95+jRO7+5cGcvv+wtOaa3i7+PnKxVIxAmqLaEyjmI4NtRLxCXk3woVjr6/hRu0A7HnzQG2VENz53Gu6HUEz4rE+Ns1qOLWS0+GQ/A8KqBHSR36vHn3lq8WzEEKQ51BHudcH7QNldwTirWLEh5GLJs+At6El3G3QJ0TyBcmLJppd6+Waz62wNdBY7tBSrdM1vc0HsCi6NEmtDCEkPWJg+xNtKKaE6DdxUbKIAVDxS2RFVm3r9O7Iz5hXeSE/ljZmodeg4dGLXC9AAc5vhHFE3dtW9PhNMGtNA1kJUnTpSBrcnkmPKr8nSzplsVdCCm3HXgk8mIVC+kHBnUiofqjzvDTIsEhKk8Whi9Hny83cDwhmMQojy2gunqy4Yd+qPd3fT2RYWpans0Nc6dUsX6jNdVDtzDQXidM9ot97V8xJS8eCDrFDxLtMRDltSCUkFScrNGyeuOCeUaZrBxdnK8zTcp3hqaHJfxKdp66VNy9Ys023wMVJNxOQf7/xaLArtKS00PV/7fJCxWg6EZonRmXO3zdjkZWtb1SerSlYkMr84kgaXcqEaZIPRaS8lHLWuAGDvgJlhJuL0khRDQdDyOpFLtwK2zcYv5A5dXuUqOm7Bg+Vb/sNX0jLKHqp+9vj3lrKdF+FJJPep6eDxb2RGsJXXfAemFdH1LfDZ6Y37yea32ePX+2zvZoAowm9Wz5P5y36Pbq+yNKDZzU5r9e7q2f2Au+3IVTirQiQIdLrAM/QAL5jwLmiAq1+IwVuPUUeGNYuucsAkfOxKASj/31gRd+lHImfuC/iHIFDzpiRTmgri3spTdNZfZjUSHJw64EHrlGE8lxe5QqgJRFbek3+5Rq0bYUcZsXPoUex0o420CNB6BCXcb3wjFQ+yZa0ADY6LgZc0dkFKY/0BSyS493GMEMJKAnK35sL5lhHAuVGPXmcsZIQnY05zigq03C89G0mr9BhQL6xRtSkXUS5FYY0HcuuN8xXr059hkx61JZ6XUT8S8nkEv5IEHwxCyn6Hf6gO8lvxgwr2o34JkdhE9u4shLR1F7PoNi12Dlyk4RL18/HEEMehlvy/gK7nqwqxCvF+ZoC5Ue1HsnRQW+7oe0xcZr1IhsDxsv4kVZm/bDOGEpdwXJj0PmDX8pJzDwyTr+uCKr33Jp0yK7ZJL0Cm+OWtwRee3k3ghsNDetLntdEhNorXGmcr0JmFzh3BrckWP2mPX+4K/D9tDQvLWGolKn4aeKxHH7pc9uxMes6reOyhmco8mUoMXdN195XN334ZGK1YNaCfz+CKd+PrsfqR2KkZhg+GzYiqMQQlWZrByN8oRwGXdNAqnX9YAFxru5mDsM3Wv3Su/bjV/TkZEQsjrtfkrxE6DoLYUuL44dBefm331R2kxM722gXFpaoiiQubizLlMKwFaRiZPZSPfZ/X+ifoEQV9stlPe2nKSRL0cg34FpSNaCi7pcyy0M88mdOO0VqOGUSorTPCI9opdR6F31pLihlLkuZ+dWYX9VJ/aPf3750I3yJC9NlNyCguWmzlJPeYCDXNmqfQNL7HrSNSKMKJb5uq9mmb27W6hxi5Fec3bOrc34JWJWNdrL1Q2Y12hxkZIT86EYot25SM+M1QnE55+k4RUWTmuWi9oJ20i+1iOMx5B0LdpFmZgl3I9omV3Zj2g4XUuQ11ywwZnK0ZrAi11MlXt7UCTAt17deE7+yaVY1pqtD0GTvn/alzjsiUqBY32GBdD2bYi6rkaEHCp59uTezDuMSFfWfLwh+MJbUZ65d3tlyVRCMSnJQGUPr6AGxwcu5GxnGA2VNO+B0bX6ldc6nqiaqA+pTacAAIq9XgqLPZcM8KVS70zay+2py59ssBpqchjusgc1Dk5vvdssyi2650HArNglyQZM/RLSomVPNQx9QcEqNNlXt6n357IGr7RU7zqCcHJXLSzut7z1dqEtbB2WKKnne8SHbHrNqtI7IOoIMtgq7kzmKhR5yLWp4EOKXPYSHYNS6uQL77rBsGcR0Bd28NUjH0ZN8yPpqvpWUWDoNc4RIiEVR2lpVC5tWEb9+klopDh/nNzwmk6JY8/zasqnMCiSlC20KJlmAf/zWKaViXOyNogfsGpyQ4oh9NE3lBUEgkoHhmoUGSu0eGfHHioZlDwbYqsvwI5WxLUpCx3hoOUWaI1oObgmT+WaJipIW5hs+zJedH5gcSdWvzLBY2/Is4YTsCOGwaaQYR2u5pB2U0ZohbpEzGVBBppFFm1CTwxNmiRsxBTfrtymkNM6C5iRrHM5TGF8FetEiplxZng9dveSM6RXt5RnU8r3vpNHDOMVwv9Z8/g31zze+bF/e5ZKPM0iQv/egN3Z1drG31bS1YbJ0MbX9622vKrIOtp8ZHfDLW3wsfqyYNxR9XhmZCiUPtlr66QdkfGd8odH7ZmjPtttXh5FDW/k3UCJ2XmCLuLSzA6znhQSQ6NftodAtctBZkDBUZjWyhYq5pJZrqxsEiQIYFu3YGPqeLgvmArh6IKi5QxnCcVUozOuoA3ajP1r5kH+EjUayJ2UTO64k06ElRc+qjzoBtiLKE2M1JLfhRRVD9gZFUE0rbIaJU+Di6n9xCYwfLHZ9nFF9cBH+g+vvXWD/Q/fXFrBR03Uf83NkyO0uBZJGi3JTc+o8zQdU0FURB5KK2Onm0CK0dlmpze58FTAc1k2C91/Otj5IFa3ClDGzpcXlSb7HDneOnKfmKz52ScTNjo10EsynIIVPlwWf+qzaTCyuw8SESXHamEvsq8YYkOnVUomTJwJ5NBmNs13rL43MZzLa3+Yee0g6qFTwJchuDW0KsQlhNusc0zsDCNqtfUeZaBs7UI25Q+5T69jD+w5xVqSmkd/U5dXkyjrUBV+XX0H/Cd7UISe/83Fm9AGO/b816F8bfP/FnRVbZxfAjC7+tbv/ZneMJRfcAj1UCkBjvSjzmcDNl8KGbE0sqvzNU56Xw3jka7XL5SIfvuBBoJ1B5Qwt1SwlObRqBV9ecGZnDwc72ShvNa+AJQRPWwDFCCm3y5ctx5GqeUhGRPIbwoO0qevj9U7zyWYyKTsuD8iDAT28sSzBqV6XrQhM2g1G1ERjR2zKys+dst6jMGQ/MfXcy5xe1Lgc002VRM6c52ZYVy+PZVPV2W13P2vlKCg1MfQ4ohA3Ap8uvII2q/fDqjaHQt8RO8PPyO8MfvNvsniy15eMQ/2+TSb9/V+rtNiZkDBrMAAgDON/rDnsXG2NTJ0+Fml/ApnS3LDb5cbu2ioRipPQbQpLYAdnb8wXUv8cJUHWdAugxK49zRllYV6/lL0wnqKrzBIsDWeTQ/0yEYXms8Xz5gV8gfj9chUQv4kYhu7MeRmgU7IlSn8oO7m09/Yr5Zjy/JcyzCoq6veZVh8hy/edt5jpZ5S1OQhU2poSak3eH1TXKz+k0iJt+KK4Qvvvknc1rxJr9m0ny6Y06PDJPKeH5r4QbJtohG2zyKgMsQXZQKlU5Ba8sHLC7t3MuWYqbhirO3bWhFKFlm2Hw8EWtWNYByHXrO1LOFIq7kJQahKyayjOng8vqdcq9TmqLOaxkKn1WkhKp02eOd2KROSJhcqGT5KwEdrTGLHSTWOGlvrzyHJx85wuJcpDcFFIXwQrcHYo+G59v0vz9eTAh2Gi8UkLoB6jqzEH/w4RbREO6ygNY79MT8fz7ffDVCEPxtcN4JogxBalJOd69EVYl7puOdoLosbO7MnS3JchfnuDfETkKEkF62EIXWS1OOXOkhypM70mqlapIt+6l/aiLq6vChN1ByY09EOyGGvCrM3552yp2s3RMwxxv+F+kNw4SSmmFWBRUmd8nyeXl8LJ9OhNU/jGFRObhWjAkRhRRklrkgZ/Q78oQqYtz6gUSUOO0Qf3pDQk4Ldm9VbTmklhQXF7sp8xCqv8TD/MKlllWHYWSDckfMzNuyVgZlRMMSMmrrlhS6xz9mbvLpyWfb22erPqln/ENARJWWceNZT9DOR20X0Xjbh4bjI6c/hl1EFZdxQ1FE3ohwffJS1pRDV9I1Se1LOtmlLdLe22fNcPY901s3PZdSWnJxbVdSWyBdX3WePz8H6QpzgTpF0WBu+PLrTuvjBk9i+g8L0mp/LajblDycjk07Svtz993t4RG4nCjEK5E8rUOaLqnjCvvXLhgKzHYpZPZqBsZTl1GKrhH7PdIMevlHvrhxeTGQr5q14/ohx/KswYY37amuK9afrM9QzdDUmp33VY5Qh5qMR+diyU7vVpC6fjuknN/AW6GlGuOjjqcxZPQu+3yecVDH03Da8tgm+8R+XRX9674eQl4PHwdhChQBT1dH+5fb52abrZEeT9TM+WkPVm57Fn01ZTm2tsblCNg7nQy892Xg35cDnygHK43Hs5WSuMQM880Im70gvvbG2QhwNpZSDKNskTtEr1nrf5DvfPrpk/umTeBQEABBIDAFgfvzWxN/5rmPpYeX30TztDSxtGKwdT8wt1awc0NXSBDk8uGtspZGoGdKj+DtbeQgYROlBOyx/FiZyFDDWOwdIJ8mjplIZf55OBWXFPgPsQfq/3OnRVl0xHxVl/XmVxIUkoZDh07GFSq2sOfnR9sOv1jUIYxcA4/e/nG6uv3Zm3G87TPJ5Hdvkj+foDMzeonjDM8GCmbsJ3jd0Tdk3VDtwVMucYnC6A45a2/h2ANagF/Hh+w4KRdrtNm/QWHH2kP/toMHuKDiwWDz6Gb4DVTrvjCTQzOpIC0fp7DdnUxygIoIRwHyVrw4trAVyBfNVMBHExn9GboQ+JO/splk1i5D86lbhc0Zl6w5vEpMbOAaRzSo/ou3B2j20hyVFPMalR2LVCHB+lxvD3P/6aYcGEbzR6hgQtfbI5+C2igAU5rIYL8qdLWZ4HiBFi1QZVMo9x58BFvRpZTqiXj2az4rPJvqA4rlVErAKEQYj7ULy22vTm2mmFlj8/WtsI05q10cOSwWfTJN6UCxtoBodh9ueNeAxPyL24nBuYB1gOIkR+kbqoB7hHbP1CeswcupT0cttr7ioB6yLcEDSN9nGC0Ya4GjTR77Qc5tUq0Im8i7/XN2vPQw9676HAkjCs5IyQyYskhhifrcYX2kySI5mUsmSTPV8pHlK7GfAVH0gPJZrDUcxt5ZxnKH7ILHLv+yNXRg3tS3roDjW2sMVOBwxFwoFDCxMIbCAHThiAUiX6Q7DAk3p0bocAtMHvYC2u2b4Kgf2AXOZBjxpHC/cw/SKYFVUBX62kwY03HyiFyZLg1XkUC8uagh4rwhz3uC/AGoNe0BQ7iZN6JqWdU+36hfg7baiBarkOfPL9alzmoMfFLmzPc2/CUXU6QTujOUm2ghOUUD/iYNJ8wtnW8sPbqFgk4Zzr+87dN1tF14a3G/Pf3t1QOV0vY4H+gn05gxVY4cwtvvFKZJveFEg0NAH7uO3XyX1B0wILQfEuGlXHCNXTQDcLqsCmpBTavG/a/VYCVm+r68abNptWb9fpjEg/KOzQWgKefdfGLnYFoNBaMs4OBfYfPrrFT4quCryfMX5faxbwapI9IM+aACABQ8w/mPsUbbCtU01KpQbZTHCcEEyDaY5xPl1txi/LVg8hTVzh/Dzdti5r1757ytMqE1LmxQ9cXD5/X7FhDd5HfeboaPa9PGgVMZ/HOAvvLcwop1s4OB2niTkqyfDvFvH6Uf3D9RJPlZi8LP4ss/qct13j5JxyiMqPGI6B9ZNFVd6V1az+zwR5d7NbGxUU73LwhE/H2SxT+7DgcuGyrGH+5KHy/uaQMz9zPcT0XWi3uChvhfopmcBTn+GytaDQmg9QfJcpfCvTYHQQs8PI9MCP0w+iQ+Xr2HIMuwGxnY/upzUucNnyJfmzEW56J1ygupvIUW8bOFF6m/7XCqDniGLPQs1Nv7sAcFhzKkTKvsyrvfOrbtPGEkhXqJRQSA7jWr5N3sQsnqY2F/Ur9hiriJzVBtnH27uZaoWzaAZF74R21jPELXgBYZeQxrARNE6RKJpkAzhpx4TYEW035cRvhqaa0Ve838ZjF9jRz7Fh6Qcc6Xfcsg0sJ8GOoYz2Q6ImGOYQ9PfnYvST4lr+v6UdfjaFc9rbu8pz2s/5nlkvfLt9SVpar8xU28xPU+bsXnZuT/W1N02Hqtcc3TbpklF1Zanv20eqP6ruyh2Mfv95/ZQnHsHFp19da5ere3Jx62u56prHy5bPq3t28/m8+oXFp69Nj6tLvb16/d6f125b36vcnv18Xb/dvc8n79X+tv/75vTh+K8yllVrvlfcf5l/rub33e9/0+st6h8+Wr8/9tfffvv/i0oND/BOscuIvcHSptqiXBUlftgsuHHih8dFpYe7xF7Grm7rPx89eVLizQ2V1d8ncP48V6z86ojzypnC6d98rfy9g7V2bz10639wKnOr6isrvpcyeRbK6S0/C5568ZVs4F/WxCaVsaARK/HfuOPbIfsAb0YmEWZEmb82aOnEqcAW6ik2SLcDBhoYQWS0c35eSWpeSXxIZUFqcSyodYZuQKWat8MPIO8eEwMDN4oBx4BGQNr44KY9usaONu7gTKCSi0yQyTmExudMSHVPcn5RKjZ7v9y+Lf4aqD2HhYFBAEV7PQuS9sSCAmy6bxzL3zUFaM1xNnTLZ7BB26RAI0pzgX7Hpj2vQVrICGj5aaBVMijaozmh2iE+RzYEayiwX1k/s1gf2BQOZWXgRzHpOBfKCZHYnIF+oCRCc7oVvuMl0c1BnydFmHMjH8usKbp29IkXpCRQjH0aBt0E9IkIhAk/SrBNS6DrRx81RujvLscxhoxuBHr/G2FESx3W3ji6AegdXYQBMfWEur3oZqH3HRFmhTbg7kmim4Le1UKYktOIreOFrh+9PYjQz96Ks3UY4M3KBlIkCISJwOzxswvEAwBQSwMEFAAACAgAdnOaXXa/z9aXAAAAyQAAABAAAADluILlnLrotYTmlpkuemlwC/BmZhFhYOBgYCgrnhUrM3WquDsDAwMICwDx0x1NT+fserG15dm0mXrJxWXvd+9/sbDnyY5ZOk/n9wEldZ7PXvdsQTvXsyn7n+xpfLKj79nUmS+aNum8WLr/6bpOnZftvc+bdj5dt+hZx/anEzqe7J3zYvv8FztWBXgzMokw47YWBhoYGbA4IsCblQ0kzgiEdkC6FKwWAFBLAQIUAxQAAAgIAHZzml3zcOytiwUAAPIJAAAQAAAAAAAAAAAAAACAAQAAAADplIDllK7lkajmiqUucGRmUEsBAhQDFAAACAgAdnOaXS2YBhfqEAAAGRMAABEAAAAAAAAAAAAAAIABuQUAAOe7j+iQpeaMh+aghy54bHN4UEsBAhQDFAAACAgAdnOaXQF5k+LwVwAAxW4AABEAAAAAAAAAAAAAAIAB0hYAAOWuouaIt+i1sOiuvy5wcHR4UEsBAhQDFAAACAgAdnOaXQ/y4CnChQAAcI8AABEAAAAAAAAAAAAAAIAB8W4AAOmhueebrui/m+W6pi5kb2N4UEsBAhQDFAAACAgAdnOaXXa/z9aXAAAAyQAAABAAAAAAAAAAAAAAAIAB4vQAAOW4guWcuui1hOaWmS56aXBQSwUGAAAAAAUABQA5AQAAp/UAAAAA'
 
 Object.defineProperty(__exports,"reportArchive",{enumerable:true,get:()=>reportArchive});
 },
-63:(__exports,__require)=>{
+67:(__exports,__require)=>{
 
 const searchConfig = {
   fields: ['全部', '发件人', '收件人', '主题', '附件', '正文'],
@@ -8523,20 +8684,20 @@ Object.defineProperty(__exports,"suggestSearch",{enumerable:true,get:()=>suggest
 Object.defineProperty(__exports,"groupSearch",{enumerable:true,get:()=>groupSearch});
 Object.defineProperty(__exports,"summarizeSearch",{enumerable:true,get:()=>summarizeSearch});
 },
-64:(__exports,__require)=>{
-const contactTitle=__require(65)["contactTitle"];
-const directoryOptions=__require(65)["directoryOptions"];
-const directoryClick=__require(65)["directoryClick"];
+68:(__exports,__require)=>{
+const contactTitle=__require(69)["contactTitle"];
+const directoryOptions=__require(69)["directoryOptions"];
+const directoryClick=__require(69)["directoryClick"];
 const component=__require(4)["renderHtmlComponent"];
-const renderPrimaryNavigationSidebar=__require(70)["renderPrimaryNavigationSidebar"];
-const createCalendar=__require(73)["createCalendar"];
-const openSettingsModal=__require(76)["openSettingsModal"];
-const applyRailIcons=__require(57)["applyRailIcons"];
-const COMPOSE_ICON_SVG=__require(57)["COMPOSE_ICON_SVG"];
-const watch=__require(58)["watch"];
-const act=__require(58)["act"];
-const state=__require(58)["state"];
-const accounts=__require(58)["accounts"];
+const renderPrimaryNavigationSidebar=__require(74)["renderPrimaryNavigationSidebar"];
+const createCalendar=__require(77)["createCalendar"];
+const openSettingsModal=__require(80)["openSettingsModal"];
+const applyRailIcons=__require(61)["applyRailIcons"];
+const COMPOSE_ICON_SVG=__require(61)["COMPOSE_ICON_SVG"];
+const watch=__require(62)["watch"];
+const act=__require(62)["act"];
+const state=__require(62)["state"];
+const accounts=__require(62)["accounts"];
 
 
 
@@ -8650,18 +8811,18 @@ function bindNavigation(host) {
 
 Object.defineProperty(__exports,"bindNavigation",{enumerable:true,get:()=>bindNavigation});
 },
-65:(__exports,__require)=>{
-const avatarState=__require(22)["avatarState"];
+69:(__exports,__require)=>{
+const avatarState=__require(24)["avatarState"];
 const render=__require(4)["renderHtmlComponent"];
-const renderIconButtonGroup=__require(66)["renderIconButtonGroup"];
-const readDirectory=__require(67)["readDirectory"];
-const addGroup=__require(67)["addGroup"];
-const addContact=__require(67)["addContact"];
-const deleteContacts=__require(67)["deleteContacts"];
-const act=__require(58)["act"];
-const update=__require(58)["update"];
-const esc=__require(58)["escape"];
-const settingRow=__require(69)["settingRow"];
+const renderIconButtonGroup=__require(70)["renderIconButtonGroup"];
+const readDirectory=__require(71)["readDirectory"];
+const addGroup=__require(71)["addGroup"];
+const addContact=__require(71)["addContact"];
+const deleteContacts=__require(71)["deleteContacts"];
+const act=__require(62)["act"];
+const update=__require(62)["update"];
+const esc=__require(62)["escape"];
+const settingRow=__require(73)["settingRow"];
 
 
 
@@ -8891,8 +9052,8 @@ Object.defineProperty(__exports,"renderContacts",{enumerable:true,get:()=>render
 Object.defineProperty(__exports,"contactClick",{enumerable:true,get:()=>contactClick});
 Object.defineProperty(__exports,"contactDetail",{enumerable:true,get:()=>contactDetail});
 },
-66:(__exports,__require)=>{
-const renderButton=__require(15)["renderButton"];
+70:(__exports,__require)=>{
+const renderButton=__require(16)["renderButton"];
 const escapeHtml=__require(9)["escapeHtml"];
 
 
@@ -8947,16 +9108,16 @@ function renderIconButtonGroup({
 Object.defineProperty(__exports,"DEFAULT_ICON_BUTTON_GROUP_ITEMS",{enumerable:true,get:()=>DEFAULT_ICON_BUTTON_GROUP_ITEMS});
 Object.defineProperty(__exports,"renderIconButtonGroup",{enumerable:true,get:()=>renderIconButtonGroup});
 },
-67:(__exports,__require)=>{
+71:(__exports,__require)=>{
 
 
 
-Object.defineProperty(__exports,"readDirectory",{enumerable:true,get:()=>__require(68)["readDirectory"]});
-Object.defineProperty(__exports,"addContact",{enumerable:true,get:()=>__require(68)["addContact"]});
-Object.defineProperty(__exports,"addGroup",{enumerable:true,get:()=>__require(68)["addGroup"]});
-Object.defineProperty(__exports,"deleteContacts",{enumerable:true,get:()=>__require(68)["deleteContacts"]});
+Object.defineProperty(__exports,"readDirectory",{enumerable:true,get:()=>__require(72)["readDirectory"]});
+Object.defineProperty(__exports,"addContact",{enumerable:true,get:()=>__require(72)["addContact"]});
+Object.defineProperty(__exports,"addGroup",{enumerable:true,get:()=>__require(72)["addGroup"]});
+Object.defineProperty(__exports,"deleteContacts",{enumerable:true,get:()=>__require(72)["deleteContacts"]});
 },
-68:(__exports,__require)=>{
+72:(__exports,__require)=>{
 
 const all = '所有联系人'
 const test = '测试联系人'
@@ -9011,8 +9172,8 @@ Object.defineProperty(__exports,"addGroup",{enumerable:true,get:()=>addGroup});
 Object.defineProperty(__exports,"addContact",{enumerable:true,get:()=>addContact});
 Object.defineProperty(__exports,"deleteContacts",{enumerable:true,get:()=>deleteContacts});
 },
-69:(__exports,__require)=>{
-const esc=__require(58)["escape"];
+73:(__exports,__require)=>{
+const esc=__require(62)["escape"];
 
 
 function settingRow(title, desc, trailingSlot, interactive = true) {
@@ -9036,15 +9197,15 @@ function settingRow(title, desc, trailingSlot, interactive = true) {
 
 Object.defineProperty(__exports,"settingRow",{enumerable:true,get:()=>settingRow});
 },
-70:(__exports,__require)=>{
-const renderButtonComponent=__require(15)["render"];
-const renderSidebarComponent=__require(34)["render"];
-const renderTitlebarComponent=__require(38)["render"];
-const renderCalendarComponent=__require(16)["render"];
-const PRIMARY_NAVIGATION_DEFAULT_ITEMS=__require(29)["PRIMARY_NAVIGATION_DEFAULT_ITEMS"];
-const renderPrimaryNavigationBar=__require(29)["renderPrimaryNavigationBar"];
-const DEFAULT_COLLAPSIBLE_NAV_GROUPS=__require(71)["DEFAULT_COLLAPSIBLE_NAV_GROUPS"];
-const renderCollapsibleNavigationGroup=__require(71)["renderCollapsibleNavigationGroup"];
+74:(__exports,__require)=>{
+const renderButtonComponent=__require(16)["render"];
+const renderSidebarComponent=__require(38)["render"];
+const renderTitlebarComponent=__require(42)["render"];
+const renderCalendarComponent=__require(17)["render"];
+const PRIMARY_NAVIGATION_DEFAULT_ITEMS=__require(34)["PRIMARY_NAVIGATION_DEFAULT_ITEMS"];
+const renderPrimaryNavigationBar=__require(34)["renderPrimaryNavigationBar"];
+const DEFAULT_COLLAPSIBLE_NAV_GROUPS=__require(75)["DEFAULT_COLLAPSIBLE_NAV_GROUPS"];
+const renderCollapsibleNavigationGroup=__require(75)["renderCollapsibleNavigationGroup"];
 
 
 
@@ -9275,13 +9436,13 @@ function createPrimaryNavigationBlockSlots(options = {}) {
 Object.defineProperty(__exports,"renderPrimaryNavigationSidebar",{enumerable:true,get:()=>renderPrimaryNavigationSidebar});
 Object.defineProperty(__exports,"createPrimaryNavigationBlockSlots",{enumerable:true,get:()=>createPrimaryNavigationBlockSlots});
 },
-71:(__exports,__require)=>{
+75:(__exports,__require)=>{
 const escapeHtml=__require(9)["escapeHtml"];
 const disclosureState=__require(6)["disclosureState"];
-const sidebarNavMarkup=__require(34)["sidebarNavMarkup"];
-const avatarState=__require(22)["avatarState"];
-const DEFAULT_CHECKBOX_CARD_ITEMS=__require(72)["DEFAULT_CHECKBOX_CARD_ITEMS"];
-const renderCheckboxCard=__require(72)["renderCheckboxCard"];
+const sidebarNavMarkup=__require(38)["sidebarNavMarkup"];
+const avatarState=__require(24)["avatarState"];
+const DEFAULT_CHECKBOX_CARD_ITEMS=__require(76)["DEFAULT_CHECKBOX_CARD_ITEMS"];
+const renderCheckboxCard=__require(76)["renderCheckboxCard"];
 
 
 
@@ -9438,11 +9599,11 @@ Object.defineProperty(__exports,"DEFAULT_CHECKBOX_NAV_GROUPS",{enumerable:true,g
 Object.defineProperty(__exports,"DEFAULT_COLLAPSIBLE_NAV_GROUPS",{enumerable:true,get:()=>DEFAULT_COLLAPSIBLE_NAV_GROUPS});
 Object.defineProperty(__exports,"renderCollapsibleNavigationGroup",{enumerable:true,get:()=>renderCollapsibleNavigationGroup});
 },
-72:(__exports,__require)=>{
+76:(__exports,__require)=>{
 const icon=__require(7)["icon"];
 const escapeHtml=__require(9)["escapeHtml"];
-const renderCheckboxComponent=__require(18)["render"];
-const renderButtonComponent=__require(15)["render"];
+const renderCheckboxComponent=__require(19)["render"];
+const renderButtonComponent=__require(16)["render"];
 
 
 
@@ -9703,12 +9864,12 @@ Object.defineProperty(__exports,"DEFAULT_SCHEDULE_CARD_ITEMS",{enumerable:true,g
 Object.defineProperty(__exports,"renderScheduleCard",{enumerable:true,get:()=>renderScheduleCard});
 Object.defineProperty(__exports,"renderCard",{enumerable:true,get:()=>renderCard});
 },
-73:(__exports,__require)=>{
+77:(__exports,__require)=>{
 const component=__require(4)["renderHtmlComponent"];
-const renderScheduleCard=__require(72)["renderScheduleCard"];
-const escape=__require(58)["escape"];
-const createCalendarSources=__require(74)["createCalendarSources"];
-const loadSchedules=__require(74)["loadSchedules"];
+const renderScheduleCard=__require(76)["renderScheduleCard"];
+const escape=__require(62)["escape"];
+const createCalendarSources=__require(78)["createCalendarSources"];
+const loadSchedules=__require(78)["loadSchedules"];
 
 
 
@@ -10384,14 +10545,14 @@ function createCalendar(root, pane, redraw) {
 
 Object.defineProperty(__exports,"createCalendar",{enumerable:true,get:()=>createCalendar});
 },
-74:(__exports,__require)=>{
+78:(__exports,__require)=>{
 
 
 
-Object.defineProperty(__exports,"createCalendarSources",{enumerable:true,get:()=>__require(75)["initialCalendars"]});
-Object.defineProperty(__exports,"loadSchedules",{enumerable:true,get:()=>__require(75)["sampleSchedules"]});
+Object.defineProperty(__exports,"createCalendarSources",{enumerable:true,get:()=>__require(79)["initialCalendars"]});
+Object.defineProperty(__exports,"loadSchedules",{enumerable:true,get:()=>__require(79)["sampleSchedules"]});
 },
-75:(__exports,__require)=>{
+79:(__exports,__require)=>{
 
 function initialCalendars() {
   return [
@@ -10445,13 +10606,13 @@ async function sampleSchedules(week, selected) {
 Object.defineProperty(__exports,"initialCalendars",{enumerable:true,get:()=>initialCalendars});
 Object.defineProperty(__exports,"sampleSchedules",{enumerable:true,get:()=>sampleSchedules});
 },
-76:(__exports,__require)=>{
-const settingRow=__require(69)["settingRow"];
+80:(__exports,__require)=>{
+const settingRow=__require(73)["settingRow"];
 const render=__require(4)["renderHtmlComponent"];
-const sidebarNavMarkup=__require(34)["sidebarNavMarkup"];
-const esc=__require(58)["escape"];
-const createSettings=__require(77)["createSettings"];
-const assistantAccounts=__require(77)["assistantAccounts"];
+const sidebarNavMarkup=__require(38)["sidebarNavMarkup"];
+const esc=__require(62)["escape"];
+const createSettings=__require(81)["createSettings"];
+const assistantAccounts=__require(81)["assistantAccounts"];
 
 
 
@@ -10775,10 +10936,10 @@ function openSettingsModal(doc, account = 'zhaobohai@huawei.com') {
 
 Object.defineProperty(__exports,"openSettingsModal",{enumerable:true,get:()=>openSettingsModal});
 },
-77:(__exports,__require)=>{
-const settingsTree=__require(78)["settingsTree"];
-const defaultPreferences=__require(78)["defaultPreferences"];
-const assistantAccounts=__require(78)["assistantAccounts"];
+81:(__exports,__require)=>{
+const settingsTree=__require(82)["settingsTree"];
+const defaultPreferences=__require(82)["defaultPreferences"];
+const assistantAccounts=__require(82)["assistantAccounts"];
 
 
 
@@ -10790,7 +10951,7 @@ function createSettings() {
 Object.defineProperty(__exports,"assistantAccounts",{enumerable:true,get:()=>assistantAccounts});
 Object.defineProperty(__exports,"createSettings",{enumerable:true,get:()=>createSettings});
 },
-78:(__exports,__require)=>{
+82:(__exports,__require)=>{
 
 const settingsTree = [
   {
@@ -10883,28 +11044,28 @@ Object.defineProperty(__exports,"settingsTree",{enumerable:true,get:()=>settings
 Object.defineProperty(__exports,"defaultPreferences",{enumerable:true,get:()=>defaultPreferences});
 Object.defineProperty(__exports,"assistantAccounts",{enumerable:true,get:()=>assistantAccounts});
 },
-79:(__exports,__require)=>{
-const renderContacts=__require(65)["renderContacts"];
-const contactClick=__require(65)["contactClick"];
-const isSearching=__require(59)["isSearching"];
-const groupMessages=__require(59)["groupMessages"];
-const messageCounts=__require(59)["messageCounts"];
-const togglePanel=__require(80)["togglePanel"];
-const renderIconButtonGroup=__require(66)["renderIconButtonGroup"];
-const bindSearch=__require(81)["bindSearch"];
-const renderGroupedMailList=__require(86)["renderGroupedMailList"];
-const FLAG_FILL_ICON_SVG=__require(57)["FLAG_FILL_ICON_SVG"];
-const getSortIconSvg=__require(57)["getSortIconSvg"];
-const bindPatternPaneResizers=__require(54)["bindPatternPaneResizers"];
+83:(__exports,__require)=>{
+const renderContacts=__require(69)["renderContacts"];
+const contactClick=__require(69)["contactClick"];
+const isSearching=__require(63)["isSearching"];
+const groupMessages=__require(63)["groupMessages"];
+const messageCounts=__require(63)["messageCounts"];
+const togglePanel=__require(84)["togglePanel"];
+const renderIconButtonGroup=__require(70)["renderIconButtonGroup"];
+const bindSearch=__require(85)["bindSearch"];
+const renderGroupedMailList=__require(90)["renderGroupedMailList"];
+const FLAG_FILL_ICON_SVG=__require(61)["FLAG_FILL_ICON_SVG"];
+const getSortIconSvg=__require(61)["getSortIconSvg"];
+const bindPatternPaneResizers=__require(58)["bindPatternPaneResizers"];
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const filters=__require(58)["filters"];
-const watch=__require(58)["watch"];
-const update=__require(58)["update"];
-const choose=__require(58)["choose"];
-const state=__require(58)["state"];
-const visible=__require(58)["visible"];
-const selectable=__require(58)["selectable"];
-const escape=__require(58)["escape"];
+const filters=__require(62)["filters"];
+const watch=__require(62)["watch"];
+const update=__require(62)["update"];
+const choose=__require(62)["choose"];
+const state=__require(62)["state"];
+const visible=__require(62)["visible"];
+const selectable=__require(62)["selectable"];
+const escape=__require(62)["escape"];
 
 
 
@@ -11062,7 +11223,7 @@ function mount(host, { renderComponent }) {
       } else {
         const m = selectable().find((m) => m.id === id)
         if (!m) return
-        if (m.folder === '草稿箱') {
+        if (m.draft && (m.folder === '草稿箱' || m.folder === '发件箱')) {
           update({ id, editor: m.draft })
           return
         }
@@ -11117,7 +11278,7 @@ function mount(host, { renderComponent }) {
 
 Object.defineProperty(__exports,"mount",{enumerable:true,get:()=>mount});
 },
-80:(__exports,__require)=>{
+84:(__exports,__require)=>{
 
 // Standalone panels share the same open-menu state as the built-in triggers.
 function togglePanel(trigger,panel){
@@ -11158,23 +11319,23 @@ function fitMenu(panel,host){
 Object.defineProperty(__exports,"togglePanel",{enumerable:true,get:()=>togglePanel});
 Object.defineProperty(__exports,"fitMenu",{enumerable:true,get:()=>fitMenu});
 },
-81:(__exports,__require)=>{
-const searchExamples=__require(59)["searchExamples"];
-const visibleMessages=__require(59)["visibleMessages"];
-const parseSearch=__require(59)["parseSearch"];
-const suggestSearch=__require(59)["suggestSearch"];
-const searchConfig=__require(59)["searchConfig"];
-const groupSearch=__require(59)["groupSearch"];
-const summarizeSearch=__require(59)["summarizeSearch"];
-const filters=__require(58)["filters"];
-const state=__require(58)["state"];
-const choose=__require(58)["choose"];
-const reset=__require(58)["reset"];
-const update=__require(58)["update"];
-const SmartSearchPanel=__require(82)["SmartSearchPanel"];
-const SmartSearchSummaryCard=__require(83)["SmartSearchSummaryCard"];
-const renderAnalysis=__require(83)["renderAnalysis"];
-const SearchResultCard=__require(85)["SearchResultCard"];
+85:(__exports,__require)=>{
+const searchExamples=__require(63)["searchExamples"];
+const visibleMessages=__require(63)["visibleMessages"];
+const parseSearch=__require(63)["parseSearch"];
+const suggestSearch=__require(63)["suggestSearch"];
+const searchConfig=__require(63)["searchConfig"];
+const groupSearch=__require(63)["groupSearch"];
+const summarizeSearch=__require(63)["summarizeSearch"];
+const filters=__require(62)["filters"];
+const state=__require(62)["state"];
+const choose=__require(62)["choose"];
+const reset=__require(62)["reset"];
+const update=__require(62)["update"];
+const SmartSearchPanel=__require(86)["SmartSearchPanel"];
+const SmartSearchSummaryCard=__require(87)["SmartSearchSummaryCard"];
+const renderAnalysis=__require(87)["renderAnalysis"];
+const SearchResultCard=__require(89)["SearchResultCard"];
 
 
 
@@ -11356,9 +11517,9 @@ function bindSearch(host, render, tool) {
 
 Object.defineProperty(__exports,"bindSearch",{enumerable:true,get:()=>bindSearch});
 },
-82:(__exports,__require)=>{
+86:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const escape=__require(58)["escape"];
+const escape=__require(62)["escape"];
 
 
 
@@ -11673,11 +11834,11 @@ function SmartSearchPanel({
 
 Object.defineProperty(__exports,"SmartSearchPanel",{enumerable:true,get:()=>SmartSearchPanel});
 },
-83:(__exports,__require)=>{
+87:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const smartSummaryAssetAttrs=__require(84)["customAssetAttrs"];
+const smartSummaryAssetAttrs=__require(88)["customAssetAttrs"];
 const hmIcon=__require(7)["icon"];
-const escape=__require(58)["escape"];
+const escape=__require(62)["escape"];
 
 
 
@@ -11737,7 +11898,7 @@ function SmartSearchSummaryCard({ fields, field, conditions, showAll, adjusted, 
 Object.defineProperty(__exports,"renderAnalysis",{enumerable:true,get:()=>renderAnalysis});
 Object.defineProperty(__exports,"SmartSearchSummaryCard",{enumerable:true,get:()=>SmartSearchSummaryCard});
 },
-84:(__exports,__require)=>{
+88:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
 
 
@@ -11758,9 +11919,9 @@ Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>custo
 Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
 Object.defineProperty(__exports,"renderSmartSearchSummary",{enumerable:true,get:()=>renderSmartSearchSummary});
 },
-85:(__exports,__require)=>{
-const renderGroupedMailList=__require(86)["renderGroupedMailList"];
-const escape=__require(58)["escape"];
+89:(__exports,__require)=>{
+const renderGroupedMailList=__require(90)["renderGroupedMailList"];
+const escape=__require(62)["escape"];
 
 
 
@@ -11824,11 +11985,11 @@ function SearchResultCard({ groups, terms, selected, checked, multi, closed, sou
 
 Object.defineProperty(__exports,"SearchResultCard",{enumerable:true,get:()=>SearchResultCard});
 },
-86:(__exports,__require)=>{
+90:(__exports,__require)=>{
 const renderAccordionComponent=__require(5)["render"];
 const escapeHtml=__require(9)["escapeHtml"];
-const DEFAULT_MAIL_CARD_ITEMS=__require(72)["DEFAULT_MAIL_CARD_ITEMS"];
-const renderCard=__require(72)["renderCard"];
+const DEFAULT_MAIL_CARD_ITEMS=__require(76)["DEFAULT_MAIL_CARD_ITEMS"];
+const renderCard=__require(76)["renderCard"];
 
 
 
@@ -11894,28 +12055,31 @@ function renderGroupedMailList({
 Object.defineProperty(__exports,"DEFAULT_GROUPED_MAIL_LIST",{enumerable:true,get:()=>DEFAULT_GROUPED_MAIL_LIST});
 Object.defineProperty(__exports,"renderGroupedMailList",{enumerable:true,get:()=>renderGroupedMailList});
 },
-87:(__exports,__require)=>{
-const readDirectory=__require(67)["readDirectory"];
-const addContact=__require(67)["addContact"];
+91:(__exports,__require)=>{
+const readMailCopy=__require(92)["readMailCopy"];
+const previewMailCopy=__require(92)["previewMailCopy"];
+const readDirectory=__require(71)["readDirectory"];
+const addContact=__require(71)["addContact"];
 const hmIcon=__require(7)["icon"];
-const contactDetail=__require(65)["contactDetail"];
-const togglePanel=__require(80)["togglePanel"];
-const fitMenu=__require(80)["fitMenu"];
-const fileAction=__require(88)["fileAction"];
-const header=__require(88)["header"];
-const saveFiles=__require(88)["saveFiles"];
-const download=__require(88)["download"];
-const isSearching=__require(59)["isSearching"];
-const names=__require(59)["names"];
-const watch=__require(58)["watch"];
-const update=__require(58)["update"];
-const current=__require(58)["current"];
-const state=__require(58)["state"];
-const act=__require(58)["act"];
-const esc=__require(58)["escape"];
-const drawEditor=__require(90)["drawEditor"];
-const createSecondaryPageRuntime=__require(54)["createSecondaryPageRuntime"];
-const choose=__require(58)["choose"];
+const contactDetail=__require(69)["contactDetail"];
+const togglePanel=__require(84)["togglePanel"];
+const fitMenu=__require(84)["fitMenu"];
+const fileAction=__require(93)["fileAction"];
+const header=__require(93)["header"];
+const saveFiles=__require(93)["saveFiles"];
+const download=__require(93)["download"];
+const isSearching=__require(63)["isSearching"];
+const names=__require(63)["names"];
+const watch=__require(62)["watch"];
+const update=__require(62)["update"];
+const current=__require(62)["current"];
+const state=__require(62)["state"];
+const act=__require(62)["act"];
+const esc=__require(62)["escape"];
+const drawEditor=__require(95)["drawEditor"];
+const createSecondaryPageRuntime=__require(58)["createSecondaryPageRuntime"];
+const choose=__require(62)["choose"];
+
 
 
 
@@ -11927,6 +12091,7 @@ const choose=__require(58)["choose"];
 
 const editor = createSecondaryPageRuntime({ layout: 'new-page', mode: 'runtime' })
 function messageBody(m) {
+  if (m.html) return '<div class="writer-copy">'+m.html+'</div>'
   if (!m.content) return '<div class="plain">' + esc(m.body) + '</div>'
   const { lead, metrics, heading, items, note, signature } = m.content
   const cards = metrics
@@ -12084,7 +12249,7 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
       const email = hoverAct.dataset.personEmail || ''
       const notice = host.querySelector('.notice')
       if (kind === 'mail') {
-        update({ editor: { mode: 'new', to: email, subject: '', body: '', source: '' } })
+        update({ editor: { mode: 'new', to: [{ name, email }], subject: '', body: '', source: '' } })
       } else if (kind === 'message') {
         if (notice) notice.textContent = '已发起消息沟通：' + name
       } else if (kind === 'call') {
@@ -12096,6 +12261,8 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
     const m = current(),
       quick = e.target.closest('[data-quick]')?.dataset.quick
     const menu = host.querySelector('.recipient-menu')
+    const copy = e.target.closest('.writer-copy [data-mail-copy]')
+    if (copy) return previewMailCopy(host.ownerDocument, readMailCopy(copy))
     const fileTrigger = e.target.closest('.file-grid [data-slot="menu-trigger"]')
     if (fileTrigger) fitMenu(fileTrigger.closest('article').querySelector('[role=menu]'), host)
     const entry = e.target.closest('.file-grid [role="menuitem"]')
@@ -12164,11 +12331,12 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
       if (q && !window.find(q, false, false, true)) notice.textContent = '未找到匹配内容'
     }
     const draft = {
-      mode: op,
       to: names(m.recipients).split('　'),
       cc: m.cc?.length ? names(m.cc).split('　') : [],
       subject: m.subject,
-      body: m.body
+      body: m.body,
+      ...m.editable,
+      mode: op
     }
     if (op === 'reedit') update({ editor: draft })
     if (op === 'translate') notice.textContent = '离线演示未连接翻译服务'
@@ -12204,16 +12372,93 @@ ${['已删除', '存档'].includes(m.folder) ? tool('restore', '移回收件箱'
 
 Object.defineProperty(__exports,"mount",{enumerable:true,get:()=>mount});
 },
-88:(__exports,__require)=>{
-const sentAt=__require(59)["sentAt"];
-const filesFor=__require(59)["filesFor"];
-const names=__require(59)["names"];
-const readDirectory=__require(67)["readDirectory"];
+92:(__exports,__require)=>{
+
+// Store the message at insertion time. Opening it never queries the sender's mailbox.
+function encode(text) {
+  const bytes = new TextEncoder().encode(text)
+  let binary = ''
+  for (const byte of bytes) binary += String.fromCharCode(byte)
+  return btoa(binary)
+}
+
+function subjectHeader(value) {
+  const parts = []
+  let part = ''
+  for (const char of value) {
+    if (encode(part + char).length > 60) {
+      parts.push(part)
+      part = ''
+    }
+    part += char
+  }
+  return [...parts, part].map(x => '=?UTF-8?B?' + encode(x) + '?=').join('\r\n ')
+}
+
+function mailFile(data) {
+  const name = data.subject.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').slice(0, 100) + '.eml'
+  const address = /^[^\s<>@]+@[^\s<>@]+$/.test(data.email) ? data.email : 'sender@example.invalid'
+  const body = '发件人：' + data.sender + '\n时间：' + data.date + '\n\n' + data.body
+  const raw = [
+    'From: ' + subjectHeader(data.sender) + ' <' + address + '>',
+    'Subject: ' + subjectHeader(data.subject),
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: base64', '',
+    encode(body.replace(/\r?\n/g, '\r\n')).match(/.{1,76}/g).join('\r\n'), '',
+  ].join('\r\n')
+  const file = new File([raw], name, {type: 'message/rfc822'})
+  return {name, file, mailCopy: data, size: Math.max(0.001, +(file.size / 1048576).toFixed(3))}
+}
+
+function readMailCopy(node) {
+  try {
+    const data = JSON.parse(node.dataset.mailCopy)
+    if (['subject','sender','email','date','body'].every(k => typeof data[k] === 'string')) return data
+  } catch {}
+}
+
+function previewMailCopy(doc, data) {
+  if (!data) return
+  const dialog = doc.createElement('dialog')
+  dialog.className = 'mail-copy-preview'
+  dialog.setAttribute('aria-label', '邮件附件预览')
+  dialog.innerHTML = '<small>邮件附件 · EML</small><h3></h3><div></div><article></article><footer><button type="button">关闭</button><button type="button">下载附件</button></footer>'
+  dialog.querySelector('h3').textContent = data.subject
+  dialog.querySelector('div').textContent = [data.sender, data.email, data.date].filter(Boolean).join(' · ')
+  dialog.querySelector('article').textContent = data.body
+  const [close, save] = dialog.querySelectorAll('button')
+  close.onclick = () => dialog.close()
+  save.onclick = () => {
+    const {file,name} = mailFile(data)
+    const a = doc.createElement('a')
+    a.download = name
+    a.href = URL.createObjectURL(file)
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000)
+  }
+  dialog.onclose = () => dialog.remove()
+  doc.body.append(dialog)
+  dialog.showModal()
+}
+
+Object.defineProperty(__exports,"mailFile",{enumerable:true,get:()=>mailFile});
+Object.defineProperty(__exports,"readMailCopy",{enumerable:true,get:()=>readMailCopy});
+Object.defineProperty(__exports,"previewMailCopy",{enumerable:true,get:()=>previewMailCopy});
+},
+93:(__exports,__require)=>{
+const mailFile=__require(92)["mailFile"];
+const previewMailCopy=__require(92)["previewMailCopy"];
+const sentAt=__require(63)["sentAt"];
+const filesFor=__require(63)["filesFor"];
+const names=__require(63)["names"];
+const readDirectory=__require(71)["readDirectory"];
 const icon=__require(7)["icon"];
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
-const recipientCardAssetAttrs=__require(89)["customAssetAttrs"];
-const esc=__require(58)["escape"];
-const reportArchive=__require(59)["reportArchive"];
+const recipientCardAssetAttrs=__require(94)["customAssetAttrs"];
+const esc=__require(62)["escape"];
+const reportArchive=__require(63)["reportArchive"];
+
 
 
 
@@ -12326,6 +12571,11 @@ async function fileAction(m,index,action,notice,rows){
   catch {notice.textContent='请手动复制文件名 '+file.name}
   return
  }
+ if(file.mailCopy){
+  if(action==='save-as') download(file.name,mailFile(file.mailCopy).file)
+  else previewMailCopy(document,file.mailCopy)
+  return
+ }
  const source=rows.find(x=>x.id===file.source)
  const blob=source?new Blob(['Subject: '+source.subject+'\r\nFrom: '+source.author+'\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n'+source.body],{type:'message/rfc822'}):file.report?await reportFile(file.name):null
  if(action==='save-as'){
@@ -12347,7 +12597,7 @@ Object.defineProperty(__exports,"download",{enumerable:true,get:()=>download});
 Object.defineProperty(__exports,"saveFiles",{enumerable:true,get:()=>saveFiles});
 Object.defineProperty(__exports,"fileAction",{enumerable:true,get:()=>fileAction});
 },
-89:(__exports,__require)=>{
+94:(__exports,__require)=>{
 const renderHtmlComponent=__require(4)["renderHtmlComponent"];
 
 
@@ -12368,1059 +12618,787 @@ Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>custo
 Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
 Object.defineProperty(__exports,"renderRecipientHoverCard",{enumerable:true,get:()=>renderRecipientHoverCard});
 },
-90:(__exports,__require)=>{
-const render=__require(4)["renderHtmlComponent"];
-const composeActionIcons=__require(57)["composeActionIcons"];
-const accounts=__require(58)["accounts"];
-const state=__require(58)["state"];
-const choose=__require(58)["choose"];
-const reset=__require(58)["reset"];
-const update=__require(58)["update"];
-const esc=__require(58)["escape"];
-const toolbar=__require(91)["toolbar"];
-const bindFormatting=__require(91)["bindFormatting"];
+95:(__exports,__require)=>{
+const bindWriterInspection=__require(96)["bindWriterInspection"];
+const mailFile=__require(92)["mailFile"];
+const readMailCopy=__require(92)["readMailCopy"];
+const previewMailCopy=__require(92)["previewMailCopy"];
+const state=__require(62)["state"];
+const update=__require(62)["update"];
+const choose=__require(62)["choose"];
+const reset=__require(62)["reset"];
+const composeModel=__require(106)["composeModel"];
+const mailboxRow=__require(106)["mailboxRow"];
+const applyIcons=__require(61)["applyIcons"];
+const bindFields=__require(109)["bindFields"];
+const mountControls=__require(112)["mountControls"];
+const recipientChip=__require(112)["recipientChip"];
+const recipientAlert=__require(112)["recipientAlert"];
+const markup=__require(113)["markup"];
+const theme=__require(114)["theme"];
+const mountWriter=__require(115)["mountWriter"];
+const installOptions=__require(116)["installOptions"];
 
 
 
 
 
-let signature = '鸿蒙电脑办公'
-const removed = new Set()
-const button = (op, label, variant, icon) =>
-  '<span data-op="' +
-  op +
-  '">' +
-  render('button', { label, variant, mode: icon ? 'icon-text' : 'text', icon }) +
-  '</span>'
-const attachments = ['添加本地附件', '添加云空间文件', '大附件管理', '上传到云空间']
-const policies = ['无限访问', '全员不可转发', '全员可转发', '全员只读', '全员可编辑', '全员可打印']
-function dropdown(op, label, iconName, menuItems) {
-  return (
-    '<div data-op="' +
-    op +
-    '">' +
-    render('button', {
-      mode: 'icon-text-dropdown',
-      variant: 'secondary-neutral',
-      label,
-      iconName,
-      menuItems
-    }) +
-    '</div>'
+
+
+
+
+
+
+
+let pinPreference = false
+try {
+  pinPreference = localStorage.getItem('cm_pin_ai') === '1'
+} catch {}
+let sequence = 0
+const newId = () => 'local-' + Date.now() + '-' + ++sequence
+function feedback(doc, text) {
+  const node = doc.createElement('div')
+  node.className = 'writer-status'
+  node.setAttribute('role', 'status')
+  node.textContent = text
+  doc.body.append(node)
+  setTimeout(() => node.remove(), 2200)
+}
+function planDelivery(message, doc) {
+  const delay = Date.parse(message.scheduledAt) - Date.now()
+  setTimeout(
+    () => {
+      if (!state.rows.includes(message) || message.folder !== '发件箱') return
+      if (Date.parse(message.scheduledAt) > Date.now()) return planDelivery(message, doc)
+      Object.assign(message, { folder: '已发送', draft: null, scheduledAt: '', status: '' })
+      message.editable.scheduledAt = ''
+      choose()
+      feedback(doc, '定时邮件已发送')
+    },
+    Math.min(2147483600, Math.max(0, delay)),
   )
 }
-function actions() {
-  return (
-    '<div class="compose-actions"><div>' +
-    button('send', '发送', 'primary', 'navigation/sent') +
-    button('draft', '保存', 'secondary-neutral', 'action/save') +
-    dropdown('attach', '附件', 'object/attachment', attachments) +
-    dropdown('encrypt', '加密', 'action/mark-important', policies) +
-    '</div><div>' +
-    button('check', '检查收件人', 'ghost', 'navigation/contacts') +
-    '<div data-op="signature">' +
-    render('button', {
-      mode: 'split-dropdown',
-      label: '签名',
-      iconName: 'action/rename',
-      menuItems: ['鸿蒙电脑办公', '不使用签名', '签名管理']
-    }) +
-    '</div>' +
-    '<div data-op="more">' +
-    render('button', { mode: 'icon', variant: 'ghost', icon: 'action/more', label: '更多' }) +
-    '<div class="compose-more" hidden>' +
-    render('dropdown-menu', {
-      panelOnly: true,
-      items: [
-        { label: '定时发送', icon: 'field/clock' },
-        { label: '标头栏设置', icon: 'action/settings' }
-      ]
-    }) +
-    '</div></div></div></div>'
-  )
-}
-
-function drawEditor(host, d, contacts, editor) {
+function drawEditor(host, draft, directory, editor) {
   const doc = host.ownerDocument
-  const template = doc.createElement('template')
-  template.innerHTML = render('semi-modal', {
-    id: 'compose-layer',
-    title: '新建邮件',
-    size: 'xl',
-    mode: 'modal',
-    open: true
-  })
-  const layer = template.content.querySelector('[data-overlay-id]')
-  const dialog = layer.querySelector('[role=dialog]')
-  dialog.removeAttribute('onkeydown')
-  dialog.removeAttribute('aria-describedby')
-  dialog.removeAttribute('aria-labelledby')
-  dialog.setAttribute('aria-label', '新建邮件')
-  const leadingSelect = accounts.length > 1 ? { items: accounts, value: d.from || state.account } : null
-  const title = render('titlebar', {
-    layout: 'standalone',
-    size: 'small',
-    label: '新建邮件',
-    leadingSelect
-  })
-  const content =
-    '<div class="compose-grid">' +
-    actions() +
-    '<div class="compose-fields"></div><div class="compose-files"></div>' +
-    '<div class="format-bar" role="toolbar" aria-label="正文格式">' +
-    toolbar() +
-    '</div>' +
-    '<div class="compose-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="正文" data-typography-role="body-l"></div>' +
-    '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="file" data-attachments multiple hidden>' +
-    '<div role="status" class="notice"></div></div>'
-  dialog.innerHTML =
-    '<div class="compose-window">' +
-    editor.render({ slots: { titlebar: title, content } }) +
-    '</div>' +
-    ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se']
-      .map((dir) => `<div class="compose-resize compose-resize--${dir}" data-resize="${dir}" aria-hidden="true"></div>`)
-      .join('')
-  const find = (q) => dialog.querySelector(q)
-  const swapActionIcon = (op, markup) => {
-    const svg = find(`[data-op="${op}"] [data-slot="icon"] svg`)
-    if (svg) svg.outerHTML = markup
-  }
-  for (const [op, icon] of Object.entries(composeActionIcons)) swapActionIcon(op, icon)
-  // Standalone Titlebar-S inserts a default logo when the account selector is absent.
-  if (!leadingSelect) find('[data-slot=leading] > [data-slot=logo]')?.remove()
-  const fields = find('.compose-fields')
-  fields.insertAdjacentHTML(
-    'beforebegin',
-    '<div class="compose-fields-summary" hidden>' +
-      '<span class="compose-fields-summary__text" data-typography-role="body-m"></span>' +
-      render('button', {
-        mode: 'icon',
-        variant: 'ghost',
-        size: 'standard',
-        iconName: 'navigation/chevron-up',
-        label: '展开收件人信息',
-        extraAttrs: ' data-toggle-fields aria-expanded="false"'
-      }) +
-      '</div>'
-  )
-  const summaryRow = find('.compose-fields-summary')
-  const summaryText = find('.compose-fields-summary__text')
-  const formatRecipientSummary = () => {
-    const all = [...new Set([...addresses('to'), ...addresses('cc'), ...addresses('bcc')])]
-    if (!all.length) return '未填写收件人'
-    return `${all.slice(0, 3).join('、')} 等 ${all.length} 位收件人`
-  }
-  const setFieldsCollapsed = (collapsed) => {
-    dialog.classList.toggle('is-fields-collapsed', collapsed)
-    fields.hidden = collapsed
-    summaryRow.hidden = !collapsed
-    if (collapsed) summaryText.textContent = formatRecipientSummary()
-    dialog.querySelectorAll('[data-toggle-fields]').forEach((btn) => {
-      btn.setAttribute('aria-expanded', String(!collapsed))
-      btn.setAttribute('aria-label', collapsed ? '展开收件人信息' : '收起收件人信息')
-      btn.classList.toggle('is-rotated', collapsed)
-    })
-  }
-  for (const [key, label] of [
-    ['to', '收件人'],
-    ['cc', '抄　送'],
-    ['bcc', '密　送'],
-    ['subject', '主　题']
-  ]) {
-    fields.insertAdjacentHTML('beforeend', render('form-field', { label, layout: 'inline' }))
-    const row = fields.lastElementChild,
-      subject = key === 'subject'
-    if (subject) row.dataset.subject = ''
-    else row.dataset.address = key
-    const options = subject
-      ? {
-          variant: 'underline-text',
-          value: d.subject,
-          trailingSelect: {
-            items: ['普通', '重要', '紧急'],
-            value: d.priority || '普通',
-            surface: 'gray',
-            size: 'small'
-          }
-        }
-      : {
-          variant: 'underline-people',
-          tags: d[key] || [],
-          contacts: contacts.filter((c) => !removed.has(c.name)),
-          contactMenuTitle: '最近联系人',
-          footerItems: [{ label: '从通讯录选择', icon: 'navigation/contacts' }]
-        }
-    row.querySelector('[data-slot=control]').innerHTML = render('input', {
-      ...options,
-      label: label.replace('　', ''),
-      showLabel: false,
-      placeholder: ''
-    })
-  }
-  find('[data-op=signature] [role=menu]').lastElementChild.insertAdjacentHTML(
-    'beforebegin',
-    '<div class="signature-divider" role="separator"></div>'
-  )
-  const more = find('.compose-more'),
-    trigger = find('[data-op=more] button')
-  trigger.setAttribute('aria-haspopup', 'menu')
-  const setMore = (open) => {
-    more.hidden = !open
-    more.firstElementChild.hidden = !open
-    trigger.setAttribute('aria-expanded', String(open))
-  }
-  setMore(false)
-  const toRow = find('[data-address="to"]')
-  if (toRow) {
-    toRow.insertAdjacentHTML(
-      'beforeend',
-      render('button', {
-        mode: 'icon',
-        variant: 'ghost',
-        size: 'standard',
-        iconName: 'navigation/chevron-up',
-        label: '收起收件人信息',
-        className: 'compose-fields-toggle',
-        extraAttrs: ' data-toggle-fields aria-expanded="true"'
-      })
-    )
-  }
-  const body = find('.compose-body'),
-    notice = find('.notice')
-  const notify = (text) => (notice.textContent = text)
-  if (d.html) body.innerHTML = d.html
-  else body.textContent = d.body || ''
-  const files = [...(d.files || [])]
-  function listFiles() {
-    find('.compose-files').innerHTML = files
-      .map((f, i) => button('remove-' + i, f.name + ' ×', 'ghost'))
-      .join('')
-  }
-  listFiles()
-  const picker = find('[data-attachments]')
-  picker.onchange = () => {
-    if (!picker.files.length) return
-    for (const file of picker.files)
-      files.push({ name: file.name, size: Number((file.size / 1048576).toFixed(4)) })
-    picker.value = ''
-    listFiles()
-    dirty = true
-    notify('离线演示，仅记录附件名称和大小')
-  }
-  let policy = d.policy || policies[0]
-  function syncEncryption() {
-    for (const option of dialog.querySelectorAll('[data-op=encrypt] [role=menuitem]')) {
-      const active = option.textContent === policy
-      option.setAttribute('aria-current', String(active))
-      option.classList.toggle('current-policy', active)
+  const existing = doc.getElementById('compose-layer')
+  if (existing) {
+    if (existing.classList.contains('writer-minimized')) {
+      existing.contentDocument.getElementById('restoreCompose').click()
     }
+    return
   }
-  syncEncryption()
-  host.querySelector('#compose-layer')?.remove()
-  host.append(layer)
-  bindFormatting(dialog, body, notify)
-  dialog.focus()
-  // Constrain suggestions to the visible editor, keeping the footer reachable.
-  function fitContacts(e) {
-    const panel = e.target.closest('[data-address]')?.querySelector('[role=listbox]')
-    if (!panel) return
-    requestAnimationFrame(() => {
-      if (panel.hidden || !panel.isConnected) return
-      const available = dialog.getBoundingClientRect().bottom - panel.getBoundingClientRect().top
-      panel.style.maxHeight = 'min(55vh, ' + Math.max(0, available) + 'px)'
-    })
-  }
-  dialog.addEventListener('focusin', fitContacts)
-  dialog.addEventListener('click', fitContacts)
-  dialog.addEventListener('recentcontactremove', (e) => {
-    removed.add(e.detail.value)
-    for (const row of dialog.querySelectorAll('[data-contact-row]'))
-      if (row.dataset.optionValue === e.detail.value) row.remove()
-  })
-  function addresses(key) {
-    const group = find('[data-address="' + key + '"]')
-    const typed = group
-      .querySelector('input')
-      .value.trim()
-      .split(/[,，;；]+/)
-      .map((x) => x.trim())
-      .filter(Boolean)
-    return [
-      ...new Set(
-        [...group.querySelectorAll('[data-tag-value]')].map((x) => x.dataset.tagValue).concat(typed)
-      )
-    ]
-  }
-  function snapshot() {
-    return {
-      ...d,
-      files,
-      policy,
-      encrypted: policy !== policies[0],
-      from: find('[data-slot=leading-select] [data-slot=value]')?.textContent || state.account,
-      priority: find('[data-subject] [data-slot=trailing] [data-slot=value]').textContent,
-      to: addresses('to'),
-      cc: addresses('cc'),
-      bcc: addresses('bcc'),
-      subject: find('[data-subject] input').value.trim(),
-      body: body.innerText,
-      html: body.innerHTML
-    }
-  }
-  function useSignature(on) {
-    body.querySelector('[data-signature]')?.remove()
-    if (on)
-      body.insertAdjacentHTML('beforeend', '<div data-signature><br>--<br>' + esc(signature) + '</div>')
-  }
-  function hasUnsavedContent() {
-    if (dirty) return true
-    const s = snapshot()
-    const bodyClone = body.cloneNode(true)
-    bodyClone.querySelector('[data-signature]')?.remove()
-    return Boolean(
-      s.subject ||
-        s.to.length ||
-        s.cc.length ||
-        s.bcc.length ||
-        s.files.length ||
-        bodyClone.textContent.trim()
-    )
-  }
-  function openCloseConfirm() {
-    if (dialog.querySelector('.compose-confirm')) return
-    const overlay = doc.createElement('div')
-    overlay.className = 'compose-confirm'
-    overlay.setAttribute('role', 'presentation')
-    overlay.innerHTML =
-      '<div class="tui-dialog__panel compose-confirm__panel" role="dialog" aria-modal="true" aria-labelledby="compose-confirm-title">' +
-      '<h2 id="compose-confirm-title" class="compose-confirm__title" data-typography-role="title-s">关闭前保存草稿吗？</h2>' +
-      '<p class="compose-confirm__desc" data-typography-role="body-l">邮件有未保存的修改。选择“取消”将放弃这些修改并关闭写信窗口。</p>' +
-      '<div class="compose-confirm__actions">' +
-      render('button', { label: '保存草稿', variant: 'primary', mode: 'text', extraAttrs: ' data-confirm="save"' }) +
-      render('button', { label: '继续编辑', variant: 'secondary', mode: 'text', extraAttrs: ' data-confirm="keep"' }) +
-      render('button', { label: '取消', variant: 'secondary', mode: 'text', extraAttrs: ' data-confirm="discard"' }) +
-      '</div></div>'
-    overlay.addEventListener('click', (event) => {
-      event.stopPropagation()
-      const action = event.target.closest('[data-confirm]')?.dataset.confirm
-      if (action === 'save') {
-        overlay.remove()
-        save(dialog, snapshot(), false)
-      } else if (action === 'keep') {
-        overlay.remove()
-      } else if (action === 'discard') {
-        overlay.remove()
-        update({ editor: null })
-      }
-    })
-    dialog.append(overlay)
-    overlay.querySelector('[data-confirm="save"]')?.focus()
-  }
-  function close() {
-    if (hasUnsavedContent()) {
-      openCloseConfirm()
-      return
-    }
-    update({ editor: null })
-  }
-  let dirty = false
-  dialog.addEventListener('input', () => (dirty = true))
-  dialog.addEventListener('click', (e) => {
-    if (e.target.closest('[role=option],[data-remove-tag]')) dirty = true
-  })
-  dialog.onkeydown = (e) => {
-    if (e.key !== 'Escape') return
-    const confirmOverlay = dialog.querySelector('.compose-confirm')
-    if (confirmOverlay) {
-      confirmOverlay.remove()
-      return
-    }
-    if (!more.hidden) {
-      setMore(false)
-      return
-    }
-    if (!find('[aria-expanded=true]')) close()
-  }
-  let savedBounds = null
-  let resizing = null
-  const onResizeMove = (event) => {
-    if (!resizing) return
-    const { dir, startX, startY, startLeft, startTop, startW, startH } = resizing
-    const dx = event.clientX - startX
-    const dy = event.clientY - startY
-    const vw = doc.defaultView?.innerWidth || 1440
-    const vh = doc.defaultView?.innerHeight || 900
-    const minW = Math.min(560, vw)
-    const minH = Math.min(420, vh)
-    let left = startLeft
-    let top = startTop
-    let width = startW
-    let height = startH
-    if (dir.includes('e')) {
-      width = Math.min(Math.max(startW + dx, minW), vw - startLeft)
-    }
-    if (dir.includes('w')) {
-      const maxW = startLeft + startW
-      width = Math.min(Math.max(startW - dx, minW), maxW)
-      left = startLeft + (startW - width)
-    }
-    if (dir.includes('s')) {
-      height = Math.min(Math.max(startH + dy, minH), vh - startTop)
-    }
-    if (dir.includes('n')) {
-      const maxH = startTop + startH
-      height = Math.min(Math.max(startH - dy, minH), maxH)
-      top = startTop + (startH - height)
-    }
-    dialog.style.left = `${Math.round(left)}px`
-    dialog.style.top = `${Math.round(top)}px`
-    dialog.style.width = `${Math.round(width)}px`
-    dialog.style.height = `${Math.round(height)}px`
-  }
-  const onResizeEnd = () => {
-    if (!resizing) return
-    resizing = null
-    dialog.classList.remove('is-resizing')
-    doc.removeEventListener('pointermove', onResizeMove)
-    doc.removeEventListener('pointerup', onResizeEnd)
-    doc.removeEventListener('pointercancel', onResizeEnd)
-  }
-  dialog.addEventListener('pointerdown', (event) => {
-    const handle = event.target.closest('[data-resize]')
-    if (!handle || dialog.classList.contains('compose-wide')) return
-    event.preventDefault()
-    event.stopPropagation()
-    const rect = dialog.getBoundingClientRect()
-    dialog.classList.add('is-resized', 'is-resizing')
-    dialog.style.position = 'fixed'
-    dialog.style.margin = '0'
-    dialog.style.maxWidth = 'none'
-    dialog.style.maxHeight = 'none'
-    dialog.style.left = `${Math.round(rect.left)}px`
-    dialog.style.top = `${Math.round(rect.top)}px`
-    dialog.style.width = `${Math.round(rect.width)}px`
-    dialog.style.height = `${Math.round(rect.height)}px`
-    resizing = {
-      dir: handle.dataset.resize,
-      startX: event.clientX,
-      startY: event.clientY,
-      startLeft: rect.left,
-      startTop: rect.top,
-      startW: rect.width,
-      startH: rect.height
-    }
-    doc.addEventListener('pointermove', onResizeMove)
-    doc.addEventListener('pointerup', onResizeEnd)
-    doc.addEventListener('pointercancel', onResizeEnd)
-  })
-  dialog.onclick = (e) => {
-    const target = e.target,
-      op = target.closest('[data-op]')?.dataset.op
-    const item = target.closest('[role=menuitem]')?.textContent.trim()
-    if (target.closest('[data-toggle-fields]')) {
-      setFieldsCollapsed(!dialog.classList.contains('is-fields-collapsed'))
-      return
-    }
-    const control = target.closest('[data-slot=titlebar-action]')?.dataset.action
-    if (trigger.contains(target)) {
-      const open = more.hidden
-      requestAnimationFrame(() => setMore(open))
-      return
-    }
-    if (target.closest('[data-op=signature] [aria-haspopup], [data-subject] [aria-haspopup]')) {
-      const panel = target
-        .closest('[data-op], [data-subject]')
-        .querySelector('[role=menu], [role=listbox]')
-      requestAnimationFrame(() => {
-        for (const prop of ['left', 'right', 'inset-inline-start', 'inset-inline-end'])
-          panel.style.removeProperty(prop)
-        panel.dataset.align = 'end'
-      })
-    }
-    setMore(false)
-    if (control === 'close') return close()
-    if (control === 'maximize') {
-      e.stopPropagation()
-      const wide = dialog.classList.toggle('compose-wide')
-      layer.classList.toggle('compose-full', wide)
-      if (wide) {
-        dialog.dataset.windowMaximized = 'true'
-        savedBounds = {
-          position: dialog.style.position,
-          left: dialog.style.left,
-          top: dialog.style.top,
-          width: dialog.style.width,
-          height: dialog.style.height,
-          margin: dialog.style.margin,
-          maxWidth: dialog.style.maxWidth,
-          maxHeight: dialog.style.maxHeight
-        }
-        for (const prop of ['position', 'left', 'top', 'width', 'height', 'margin', 'max-width', 'max-height']) {
-          dialog.style.removeProperty(prop)
-        }
-      } else {
-        delete dialog.dataset.windowMaximized
-        dialog.querySelectorAll('[data-window-maximized]').forEach((el) => delete el.dataset.windowMaximized)
-        if (savedBounds) {
-          Object.assign(dialog.style, savedBounds)
-          savedBounds = null
-        }
-      }
-      return
-    }
-    if (control === 'minimize' || op === 'draft' || op === 'send')
-      return save(dialog, snapshot(), op === 'send')
-    if (target.closest('[data-contact-footer]')) {
-      const key = target.closest('[data-address]').dataset.address
-      const values = snapshot()
-      const choice = window.prompt(
-        '从通讯录选择，输入序号（可用逗号分隔）\n' +
-          contacts.map((c, i) => i + 1 + ' · ' + c.name + ' ' + c.email).join('\n')
-      )
-      if (choice) {
-        const chosen = choice
-          .split(/[,，、 ]+/)
-          .map((i) => contacts[Number(i) - 1]?.name)
-          .filter(Boolean)
-        if (chosen.length) {
-          values[key] = [...new Set([...values[key], ...chosen])]
-          update({ editor: values })
-        }
-      }
-      return
-    }
-    if (op === 'check') {
-      const list = ['to', 'cc', 'bcc'].flatMap(addresses)
-      const invalid = list.filter((x) => x.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x))
-      notify(
-        !addresses('to').length
-          ? '请先填写收件人'
-          : invalid.length
-            ? '请检查邮箱地址 ' + invalid.join('、')
-            : new Set(list).size !== list.length
-              ? '存在重复收件人'
-              : '已检查 ' + list.length + ' 位收件人（离线）'
-      )
-    }
-    if (op === 'attach' || op === 'encrypt') {
-      const group = target.closest('[data-op]')
-      const panel = group.querySelector('[role=menu]')
-      if (!item) {
-        requestAnimationFrame(() => {
-          if (panel.hidden) return
-          const bounds = dialog.getBoundingClientRect()
-          const rect = panel.getBoundingClientRect()
-          if (rect.right > bounds.right && panel.dataset.align === 'start') {
-            for (const prop of ['left', 'right', 'inset-inline-start', 'inset-inline-end'])
-              panel.style.removeProperty(prop)
-            panel.dataset.align = 'end'
-          }
-          panel.style.maxHeight =
-            Math.max(0, Math.min(bounds.bottom, window.innerHeight) - rect.top - 8) + 'px'
-          panel.style.overflowY = 'auto'
-        })
+  const frame = doc.createElement('iframe')
+  frame.id = 'compose-layer'
+  frame.title = '写邮件'
+  frame.className = 'writer-frame'
+  const model = composeModel(draft, directory)
+  const previous = doc.activeElement
+  let messageId = draft.mailId
+  let inspection
+  let destination = null
+  const put = (row) => [row, ...state.rows.filter((m) => m.id !== row.id)]
+  const bridge = {
+    ...model,
+    refreshAssets: () => inspection?.labelParts(),
+    mailFile, readMailCopy, previewMailCopy,
+    bindFields,
+    recipientChip,
+    recipientAlert,
+    pinned: () => pinPreference,
+    minimize(on) {
+      frame.classList.toggle('writer-minimized', on)
+      if (on) update({ editor: null })
+      else update({ editor: draft })
+    },
+    save(data) {
+      messageId ||= newId()
+      const row = mailboxRow(data, messageId, draft, '草稿箱')
+      update({ rows: put(row) })
+      return messageId
+    },
+    sendContact(data) {
+      const message = mailboxRow(data, newId(), { mode: 'new' }, '已发送')
+      update({ rows: put(message) })
+    },
+    send(data) {
+      const folder = data.scheduledAt ? '发件箱' : '已发送'
+      destination = mailboxRow(data, messageId || newId(), draft, folder)
+    },
+    close() {
+      inspection?.dispose()
+      // Let the current click finish bubbling in its own document before disposal.
+      frame.hidden = true
+      frame.removeAttribute('id')
+      setTimeout(() => frame.remove(), 0)
+      if (!destination) {
+        choose({ editor: null })
+        if (previous?.isConnected) previous.focus({ preventScroll: true })
         return
       }
-      // The shared dropdown replaces its label after selection. Keep action names stable.
-      const label = group.querySelector('[data-slot=label]')
-      requestAnimationFrame(() => (label.textContent = op === 'attach' ? '附件' : '加密'))
-      if (op === 'encrypt') {
-        policy = item
-        syncEncryption()
-        notify('离线演示，已设为「' + policy + '」')
-        dirty = true
-      } else if (item === attachments[0]) picker.click()
-      else notify('离线演示，暂不支持「' + item + '」')
-      return
-    }
-    if (op?.startsWith('remove-')) {
-      files.splice(Number(op.slice(7)), 1)
-      listFiles()
-      dirty = true
-    }
-    if (op === 'signature' && !target.closest('[aria-haspopup]')) {
-      if (item === '签名管理') {
-        const text = window.prompt('鸿蒙电脑办公 · 编辑签名', signature)
-        if (!text?.trim()) return
-        signature = text.trim()
-        if (!body.querySelector('[data-signature]')) return
+      if (draft.mode === 'forward') {
+        const original = state.rows.find((m) => m.id === draft.source)
+        if (original) original.forwarded = true
       }
-      useSignature(item !== '不使用签名')
-      dirty = true
-    }
-    if (item === '定时发送') notify('离线演示暂不支持定时发送，可先保存草稿')
-    if (item === '标头栏设置') {
-      const rows = [find('[data-address=cc]'), find('[data-address=bcc]')]
-      if (addresses('cc').length || addresses('bcc').length)
-        return notify('已填写抄送或密送，保留标头栏')
-      for (const row of rows) row.hidden = !row.hidden
-    }
+      const bar = doc.querySelector('[type=search]')
+      if (bar?.value) {
+        bar.value = ''
+        bar.dispatchEvent(new Event('input', { bubbles: true }))
+      }
+      choose({
+        ...reset,
+        editor: null,
+        rows: put(destination),
+        account: destination.account,
+        folder: destination.folder,
+        id: destination.id,
+        threadOpen: false,
+      })
+      if (destination.scheduledAt) planDelivery(destination, doc)
+      feedback(doc, destination.scheduledAt ? '定时邮件已加入发件箱' : '邮件发送成功')
+    },
   }
-}
+  // The editor owns its selection, dialogs and shortcuts. Data is passed by reference,
+  // never interpolated into script or markup.
+  doc.body.append(frame)
+  const child = frame.contentDocument
+  child.open()
+  child.write(
+    '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>写邮件</title></head><body></body></html>',
+  )
+  child.close()
+  // The regular entry links the shared components, while the offline export embeds them.
+  const shared = doc.querySelector('link[rel="stylesheet"][href$="/library/styles/app.css"]') ||
+    [...doc.querySelectorAll('style')].find(node => node.textContent.includes('.tui-select__trigger'))
+  if (shared) {
+    const sheet = shared.cloneNode(true)
+    if (shared.href) {
+      sheet.href = shared.href
+      sheet.onload = sheet.onerror = startWriter
+    }
+    child.head.append(sheet)
+  }
+  const style = child.createElement('style')
+  style.textContent = theme
+  child.head.append(style)
+  child.body.innerHTML = markup
+  const modal = child.querySelector('#modal .modal')
+  const heading = modal.querySelector('.modal-title')
+  heading.remove()
+  editor.mount(modal, { slots: { titlebar: heading.outerHTML, content: modal.innerHTML } })
+  const shell = modal.firstElementChild
+  for (const part of [shell, ...shell.children]) part.style.display = 'contents'
+  mountControls(child)
+  applyIcons(child.getElementById('toolbarItems'))
+  if (!shared?.href) startWriter()
 
-function save(host, values, send) {
-  if (send && !values.to.length) {
-    host.querySelector('.notice').textContent = '请先填写收件人'
-    return
+  function startWriter() {
+    if (!frame.isConnected) return
+    inspection = bindWriterInspection(child)
+    frame.contentWindow.writerBridge = bridge
+    const boot = child.createElement('script')
+    boot.textContent =
+      '(' + mountWriter.toString() + ')(window.writerBridge, ' + installOptions.toString() + ')'
+    child.body.append(boot)
+    delete frame.contentWindow.writerBridge
+    inspection.labelParts()
   }
-  if (send && !values.subject) {
-    host.querySelector('.notice').textContent = '请填写邮件主题'
-    return
-  }
-  const folder = send ? '已发送' : '草稿箱',
-    mailId = values.mailId || 'local-' + Date.now()
-  const message = {
-    account: values.from || state.account,
-    from: values.from || state.account,
-    encrypted: values.encrypted,
-    policy: values.policy,
-    priority: values.priority,
-    important: values.priority !== '普通',
-    bcc: values.bcc,
-    html: values.html,
-    id: mailId,
-    files: values.files,
-    attachmentCount: values.files?.length,
-    hasAttachment: !!values.files?.length,
-    folder,
-    sender: '我',
-    author: '我',
-    subject: values.subject || '（无主题）',
-    preview: values.body.slice(0, 80),
-    body: values.body,
-    group: '今天',
-    time: '刚刚',
-    stamp: new Date().toLocaleString('sv-SE').slice(0, 16),
-    recipients: values.to.join('　') || '未填写',
-    cc: values.cc.join('　'),
-    draft: send ? null : { ...values, mailId }
-  }
-  const source = state.rows.find((m) => m.id === values.source)
-  if (send && source && values.mode === 'forward') source.forwarded = true
-  const doc = host.ownerDocument,
-    bar = doc.querySelector('[type=search]')
-  doc.querySelector('[data-scope-option]')?.click()
-  bar.value = ''
-  bar.dispatchEvent(new Event('input', { bubbles: true }))
-  choose({
-    ...reset,
-    editor: null,
-    account: message.account,
-    rows: [message, ...state.rows.filter((m) => m.id !== mailId)],
-    folder,
-    id: mailId
-  })
 }
 
 Object.defineProperty(__exports,"drawEditor",{enumerable:true,get:()=>drawEditor});
 },
-91:(__exports,__require)=>{
-const splitButton=__require(92)["splitButton"];
-const bindSplits=__require(92)["bindSplits"];
-const formatFields=__require(93)["formatFields"];
-const bindFields=__require(93)["bindFields"];
-const place=__require(93)["place"];
-const render=__require(4)["renderHtmlComponent"];
+96:(__exports,__require)=>{
+const bindComponentInteractions=__require(4)["bindComponentInteractions"];
+const formatAsset=__require(97)["customAssetMeta"];
+const selectionAsset=__require(98)["customAssetMeta"];
+const imageAsset=__require(99)["customAssetMeta"];
+const tableAsset=__require(100)["customAssetMeta"];
+const quickAsset=__require(101)["customAssetMeta"];
+const smartAsset=__require(102)["customAssetMeta"];
+const layoutAsset=__require(103)["customAssetMeta"];
+const findAsset=__require(104)["customAssetMeta"];
+const mailcopyAsset=__require(105)["customAssetMeta"];
 
 
 
 
-// V48 toolbar.js and workbench.js scriptGlyphs. Keep the color swatch inside the SVG for overflow clones.
-const tools=[
- ['后退','undo','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>'],
- ['前进','redo','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg>'],
- ['格式刷','paint','<svg class="format-icon tool-vector" width="24" height="24" viewBox="-8.05 -92.48 112 112" aria-hidden="true" fill="currentColor"><path d="M60.67 -48.77Q60 -48.77 59.42 -49.34Q58.85 -49.92 58.85 -50.59L58.85 -71.81Q58.85 -74.3 57.65 -76.32Q56.45 -78.34 54.43 -79.54Q52.42 -80.74 50.02 -80.74Q47.62 -80.74 45.55 -79.54Q43.49 -78.34 42.29 -76.27Q41.09 -74.21 41.09 -71.81L41.09 -50.59Q41.09 -49.82 40.56 -49.3Q40.03 -48.77 39.36 -48.77L28.8 -48.77Q25.82 -48.77 23.33 -47.28Q20.83 -45.79 19.34 -43.3Q17.86 -40.8 17.86 -37.82L17.76 -15.07Q17.76 -9.22 16.94 -4.66Q16.13 -0.1 14.69 2.21Q13.92 3.46 14.16 4.75Q14.4 6.05 15.36 6.91Q16.32 7.78 17.66 7.78L70.85 7.78Q73.82 7.78 76.32 6.29Q78.82 4.8 80.3 2.26Q81.79 -0.29 81.79 -3.26L81.79 -37.82Q81.79 -40.8 80.3 -43.3Q78.82 -45.79 76.32 -47.28Q73.82 -48.77 70.85 -48.77L60.67 -48.77ZM39.26 -42.82Q42.53 -42.82 44.78 -45.07Q47.04 -47.33 47.04 -50.59L47.04 -71.81Q47.04 -73.06 47.9 -73.87Q48.77 -74.69 49.92 -74.69Q51.17 -74.69 51.98 -73.87Q52.8 -73.06 52.8 -71.81L52.8 -50.59Q52.8 -47.33 55.1 -45.07Q57.41 -42.82 60.67 -42.82L70.85 -42.82Q72.86 -42.82 74.35 -41.38Q75.84 -39.94 75.84 -37.82Q75.84 -36.77 75.84 -35.71L23.81 -35.71L23.81 -37.82Q23.81 -39.94 25.3 -41.38Q26.78 -42.82 28.8 -42.82L39.26 -42.82ZM60.38 1.73Q62.88 -4.61 62.88 -10.75L62.88 -22.75Q62.88 -24 62.02 -24.86Q61.15 -25.73 59.9 -25.73Q58.66 -25.73 57.79 -24.86Q56.93 -24 56.93 -22.75L56.93 -10.75Q56.93 -7.87 56.06 -4.61Q55.2 -1.34 53.76 1.73L40.42 1.73Q43.01 -4.8 43.01 -10.75L43.01 -22.75Q43.01 -24 42.14 -24.86Q41.28 -25.73 40.03 -25.73Q38.78 -25.73 37.87 -24.86Q36.96 -24 36.96 -22.75L36.96 -10.75Q36.96 -7.78 36.14 -4.56Q35.33 -1.34 33.79 1.73L21.5 1.73Q23.81 -4.99 23.81 -15.07L23.81 -29.76L75.84 -29.76L75.84 -3.26Q75.84 -1.15 74.4 0.29Q72.96 1.73 70.85 1.73L60.38 1.73Z"/></svg>'],
- ['删除格式','removeFormat','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/></svg>'],
- ['增大字号','larger','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 20 8.8 4 15.6 20M4.5 14.5H13M15 7h7M18.5 3.5v7"/></svg>'],
- ['减小字号','smaller','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 20 8.8 4 15.6 20M4.5 14.5H13M15 7h7"/></svg>'],
- ['字体颜色','foreColor','<svg class="format-icon color-main" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5.3 17 12 4 18.7 17M7.7 12.4h8.6"/><rect x="3" y="20" width="18" height="3" rx="1" fill="#242b36" stroke="none"/></svg>'],
- ['字体背景','hiliteColor','<svg class="format-icon color-main" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="24" height="24" rx="4" fill="#fff08a" stroke="none"/><path d="M5.3 18.5 12 5.5 18.7 18.5M7.7 13.9h8.6" style="fill:none;stroke:var(--letter-ink,#191919);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round"/></svg>'],
- ['加粗','bold','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg>'],
- ['斜体','italic','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg>'],
- ['下划线','underline','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/></svg>'],
- ['删除线','strikeThrough','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" x2="20" y1="12" y2="12"/></svg>'],
- ['下标','subscript','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 4l10 12M12 4 2 16M15 14a3.1 3.1 0 0 1 6.1.7c0 2-2.3 3.1-6.1 6.3h6.5"/></svg>'],
- ['上标','superscript','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 9l10 12M12 9 2 21M15 5a3.1 3.1 0 0 1 6.1.7c0 2-2.3 3.1-6.1 6.3h6.5"/></svg>'],
- ['对齐方式','align','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/></svg>'],
- ['数字符号','insertOrderedList','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></svg>'],
- ['项目符号','insertUnorderedList','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>'],
- ['减少缩进','outdent','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m7 8-4 4 4 4"/></svg>'],
- ['增加缩进','indent','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m3 8 4 4-4 4"/></svg>'],
- ['行距','spacing','<svg class="format-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 5h12M9 12h12M9 19h12M4 4v16M2 7l2-3 2 3M2 17l2 3 2-3"/></svg>'],
- ['查找','find','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>'],
- ['插入图片','image','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>'],
- ['插入表格','table','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>'],
- ['插入超链接','link','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>'],
- ['插入表情','emoji','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>'],
- ['插入分割线','insertHorizontalRule','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 12h20M7 6h10M7 18h10"/></svg>'],
- ['插入代码','code','<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>']
+
+
+
+
+
+
+
+const parts = [
+  ['.editor-toolbar', formatAsset],
+  ['#selectionToolbar', selectionAsset],
+  ['#imageToolbar', imageAsset],
+  ['#tableToolbar', tableAsset],
+  ['.quick-menu', quickAsset],
+  ['#smartWritePanel', smartAsset],
+  ['.beautify-float', layoutAsset],
+  ['#findPanel', findAsset],
+  ['.mail-copy-chip', mailcopyAsset],
 ]
-const moreIcon='<svg class="format-icon tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><g fill="rgba(0,0,0,.902)" stroke="none"><path fill-rule="evenodd" d="M12 22.99Q14.98 22.99 17.51 21.52Q20.04 20.04 21.52 17.51Q22.99 14.98 22.99 12Q22.99 9.02 21.52 6.49Q20.04 3.96 17.51 2.48Q14.98 1.01 12 1.01Q9.02 1.01 6.49 2.48Q3.96 3.96 2.48 6.49Q1.01 9.02 1.01 12Q1.01 14.98 2.48 17.51Q3.96 20.04 6.49 21.52Q9.02 22.99 12 22.99ZM12 2.5Q14.57 2.5 16.75 3.78Q18.94 5.06 20.22 7.25Q21.5 9.43 21.5 12Q21.5 14.57 20.22 16.75Q18.94 18.94 16.75 20.22Q14.57 21.5 12 21.5Q9.41 21.5 7.22 20.22Q5.04 18.94 3.77 16.75Q2.5 14.57 2.5 12Q2.5 9.43 3.77 7.25Q5.04 5.06 7.22 3.78Q9.41 2.5 12 2.5Z"/><path transform="translate(0 2.25)" d="M13.75 6.5Q13.75 5.76 13.24 5.26Q12.72 4.75 12 4.75Q11.28 4.75 10.76 5.26Q10.25 5.76 10.25 6.5Q10.25 7.22 10.76 7.74Q11.28 8.26 12 8.26Q12.72 8.26 13.24 7.74Q13.75 7.22 13.75 6.5Z"/><path transform="translate(0 -2.25)" d="M13.75 17.5Q13.75 16.78 13.24 16.26Q12.72 15.74 12 15.74Q11.28 15.74 10.76 16.26Q10.25 16.78 10.25 17.5Q10.25 18.22 10.76 18.73Q11.28 19.25 12 19.25Q12.72 19.25 13.24 18.73Q13.75 18.22 13.75 17.5Z"/></g></svg>'
-function withIcon(button,svg){
- return button.replace(/<svg[\s\S]*?<\/svg>/,svg)
-}
-function toolbar(){
- const dividers=['redo','removeFormat','smaller','superscript','insertUnorderedList','find']
- const divider='<span class="format-divider" role="separator" aria-orientation="vertical"></span>'
- const more=(group,label)=>withIcon(render('button',{label,mode:'icon',variant:'ghost',icon:'action/more',extraAttrs:' title="'+label+'" data-more="'+group+'" aria-expanded="false" aria-haspopup="menu" hidden'}),moreIcon)
- return tools.map(([label,cmd,svg])=>{
-  const button=splitButton(cmd,label)||render('button',{label,mode:'icon',variant:'ghost',icon:'action/add',extraAttrs:' title="'+label+'" data-format="'+cmd+'"'})
-  return (cmd==='larger'?formatFields():'')+withIcon(button,svg)+
-   (cmd==='find'?more('format','格式区更多'):'')+(dividers.includes(cmd)?divider:'')
- }).join('')+more('insert','插入区更多')
+
+function mark(node, meta) {
+  Object.assign(node.dataset, {
+    customAsset: meta.id,
+    assetName: meta.name,
+    assetReason: meta.reason,
+    assetCategory: meta.category,
+  })
 }
 
-function bindOverflow(bar){
- const doc=bar.ownerDocument
- const nodes=[...bar.children]
- const format=bar.querySelector('[data-more=format]'),insert=bar.querySelector('[data-more=insert]')
- const boundary=format.nextElementSibling
- const first=nodes.slice(0,nodes.indexOf(format))
- const last=nodes.slice(nodes.indexOf(boundary)+1,-1)
- const divider=node=>node.classList.contains('format-divider')
- const movable=first.filter(node=>node.dataset.picker||node.dataset.split)
- function menu(trigger){
-  const panel=doc.createElement('div')
-  panel.className='format-options format-overflow tui-advanced-menu__panel'
-  panel.popover='auto'
-  panel.setAttribute('role','menu')
-  panel.setAttribute('aria-label',trigger.title)
-  bar.append(panel)
-  panel.onbeforetoggle=e=>trigger.setAttribute('aria-expanded',String(e.newState==='open'))
-  trigger.popoverTargetElement=panel
-  trigger.onclick=e=>{
-   e.preventDefault()
-   e.stopPropagation()
-   if(panel.matches(':popover-open'))return panel.hidePopover()
-   panel.hidden=false
-   panel.showPopover()
-   panel.scrollTop=0
-   place(panel,trigger)
+// The editor has its own document. Keep the shared runtime off rich-text and recipient events.
+function bindWriterInspection(doc) {
+  const view = doc.defaultView
+  const dispose = bindComponentInteractions(doc.getElementById('modalTitle'))
+  function labelParts() {
+    for (const [selector, meta] of parts) {
+      for (const node of doc.querySelectorAll(selector)) {
+        if (!node.dataset.customAsset) mark(node, meta)
+      }
+    }
   }
-  return panel
- }
- const formatMenu=menu(format),insertMenu=menu(insert)
- function fill(panel,items){
-  panel.replaceChildren()
-  for(const item of items){
-   if(divider(item))continue
-   if(item.dataset.split){
-    item.hidden=false
-    const group=doc.createElement('div')
-    group.className='format-picker-row'
-    group.append(item.title,item)
-    panel.append(group)
-    continue
-   }
-   if(item.dataset.picker){
-    item.hidden=false
-    const label=doc.createElement('label')
-    label.className='format-picker-row'
-    const icon=bar.querySelector('[data-format=larger] svg').cloneNode(true)
-    icon.querySelector('path').setAttribute('d',{
-     '样式':'M4 5h16M4 10h16M4 15h10M4 20h10',
-     '字体':'M4 7V4h16v3M12 4v16M8 20h8',
-     '字号':'M2 19 8 5l6 14M5 13h6M16 10h6M19 10v9'
-    }[item.dataset.picker])
-    label.append(icon,item.dataset.picker,item)
-    panel.append(label)
-    continue
-   }
-   const row=doc.createElement('button')
-   row.type='button'
-   row.className='tui-advanced-menu__item'
-   row.setAttribute('role','menuitem')
-   row.append(item.querySelector('svg').cloneNode(true),item.title)
-   row.onclick=()=>{panel.hidePopover();item.click()}
-   panel.append(row)
+  function inspect(event) {
+    if (event.code === 'KeyA' && event.shiftKey && (event.altKey || event.ctrlKey)) labelParts()
+    if (event.key !== 'Escape') return
+    const close = doc.querySelector('[data-tui-asset-inspector-panel] .tui-xray-close')
+    if (!close) return
+    // Consume this Escape before editor shortcuts can close an open popup or draft.
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    close.click()
   }
- }
- function layout(){
-  if(!bar.isConnected){observer.disconnect();return}
-  bar.dispatchEvent(new Event('format-resize'))
-  for(const panel of [formatMenu,insertMenu])if(panel.matches(':popover-open'))panel.hidePopover()
-  // Restore controls from right to left so each following sibling is already in place.
-  for(const item of movable.slice().reverse()){
-   if(item.parentNode!==bar)bar.insertBefore(item,nodes[nodes.indexOf(item)+1])
+  view.addEventListener('keydown', inspect, true)
+  return {
+    labelParts,
+    dispose() {
+      view.removeEventListener('keydown', inspect, true)
+      dispose()
+    },
   }
-  for(const node of nodes)node.hidden=false
-  const style=getComputedStyle(bar),gap=parseFloat(style.columnGap)
-  const available=bar.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
-  const widths=new Map(nodes.map(node=>{
-   const css=getComputedStyle(node)
-   return [node,node.getBoundingClientRect().width+parseFloat(css.marginLeft)+parseFloat(css.marginRight)+gap]
-  }))
-  let used=-gap
-  for(const node of nodes)if(!node.dataset.more)used+=widths.get(node)
-  // Reserve each overflow trigger only when its first command moves into the menu.
-  function fold(items,keep,trigger,panel){
-   let end=items.length
-   while(end>keep&&(used>available||divider(items[end-1]))){
-    if(end===items.length)used+=widths.get(trigger)
-    const node=items[--end]
-    node.hidden=true
-    used-=widths.get(node)
-   }
-   trigger.hidden=end===items.length
-   fill(panel,items.slice(end))
-  }
-  fold(last,2,insert,insertMenu)
-  fold(first,0,format,formatMenu)
- }
- const observer=new ResizeObserver(layout)
- observer.observe(bar)
 }
 
-function bindFormatting(root,body,notify){
- const doc=root.ownerDocument
- const exec=(cmd,value)=>doc.execCommand(cmd,false,value)
- let brush
- const styles=['bold','italic','underline','strikeThrough']
- const bar=root.querySelector('.format-bar')
- const restore=bindFields(bar,body,exec)
- bindSplits(bar,body,exec,restore,notify)
- bindOverflow(bar)
- root.addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || e.isComposing) return
-  const picker = bar.querySelector('#mailPicker:popover-open')
-  if (picker) {
-   e.preventDefault()
-   e.stopPropagation()
-   picker.hidePopover()
-   restore()
-   return
-  }
-  const panel = bar.querySelector('.format-split-menu:popover-open, .format-overflow:popover-open')
-  if (!panel || bar.querySelector('[role=listbox]:popover-open')) return
-  e.preventDefault()
-  e.stopPropagation()
-  const child = panel.querySelector('.format-split-menu:popover-open')
-  if (child) child.hidePopover()
-  panel.hidePopover()
- }, true)
- bar.onmousedown=e=>{if(e.target.closest('[data-format],[data-split],[data-more],.format-overflow [role=menuitem]'))e.preventDefault()}
- bar.onclick=e=>{
-  const cmd=e.target.closest('[data-format]')?.dataset.format
-  if(!cmd)return
-  body.focus()
-  if(cmd==='paint'){
-   brush=styles.map(k=>doc.queryCommandState(k))
-   notify('请选择要套用格式的文字')
-  }else if(cmd==='larger'||cmd==='smaller'){
-   const n=Number(doc.queryCommandValue('fontSize'))||3
-   exec('fontSize',Math.min(7,Math.max(1,n+(cmd==='larger'?1:-1))))
-  }else if(cmd==='find'){
-   const query=window.prompt('查找正文')
-   if(!query)return
-   const walker=doc.createTreeWalker(body,NodeFilter.SHOW_TEXT)
-   while(walker.nextNode()){
-    const node=walker.currentNode
-    const index=node.data.indexOf(query)
-    if(index<0)continue
-    doc.getSelection().setBaseAndExtent(node,index,node,index+query.length)
-    node.parentElement.scrollIntoView({block:'nearest'})
-    return
-   }
-   notify('正文中未找到匹配内容')
-  }else if(cmd==='code')exec('formatBlock','pre')
-  else if(cmd==='image'){
-   const input=root.querySelector('[type=file]')
-   input.onchange=()=>{
-    const file=input.files[0]
-    if(!file||!/^image\/(png|jpeg|gif|webp)$/.test(file.type))return
-    const reader=new FileReader()
-    reader.onload=()=>{body.focus();exec('insertImage',reader.result)}
-    reader.readAsDataURL(file)
-    input.value=''
-   }
-   input.click()
-  }else if(cmd==='table')exec('insertHTML','<table><tbody>'+('<tr>'+'<td><br></td>'.repeat(3)+'</tr>').repeat(3)+'</tbody></table><p><br></p>')
-  else if(cmd==='link'){
-   const url=window.prompt('请输入链接地址','https://')
-   if(!url)return
-   if(!/^https?:\/\/[^\s]+$/i.test(url))return notify('请输入完整的 HTTP 或 HTTPS 地址')
-   if(doc.getSelection().isCollapsed){
-    const a=doc.createElement('a')
-    a.href=url
-    a.textContent=url
-    exec('insertHTML',a.outerHTML)
-   }else exec('createLink',url)
-  }else if(cmd==='emoji')exec('insertText','😊')
-  else exec(cmd)
- }
- body.onmouseup=()=>{
-  if(!brush||doc.getSelection().isCollapsed)return
-  styles.forEach((k,i)=>{if(doc.queryCommandState(k)!==brush[i])exec(k)})
-  brush=null
-  notify('')
- }
- body.onpaste=e=>{e.preventDefault();exec('insertText',e.clipboardData.getData('text/plain'))}
- body.ondrop=e=>e.preventDefault()
-}
-
-Object.defineProperty(__exports,"toolbar",{enumerable:true,get:()=>toolbar});
-Object.defineProperty(__exports,"bindFormatting",{enumerable:true,get:()=>bindFormatting});
+Object.defineProperty(__exports,"bindWriterInspection",{enumerable:true,get:()=>bindWriterInspection});
 },
-92:(__exports,__require)=>{
-const render=__require(4)["renderHtmlComponent"];
-const place=__require(93)["place"];
-const createColorPicker=__require(96)["createColorPicker"];
+97:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
 
 
+const customAssetMeta = Object.freeze({"id":"compose-format","name":"正文格式工具栏","category":"variant-gap","reason":"正文选区需在双热区操作及工具溢出时保持，字体和字号另有专用菜单。"});
 
-
-const colorCommands = ['foreColor', 'hiliteColor']
-const choices = {
-  align: [
-    ['左对齐', 'justifyLeft'], ['居中对齐', 'justifyCenter'],
-    ['右对齐', 'justifyRight'], ['两端对齐', 'justifyFull']
-  ],
-  insertOrderedList: [
-    ['1. 2. 3.', 'decimal'], ['a. b. c.', 'lower-alpha'], ['A. B. C.', 'upper-alpha'],
-    ['i. ii. iii.', 'lower-roman'], ['I. II. III.', 'upper-roman'], ['一、二、三、', 'cjk-ideographic']
-  ],
-  insertUnorderedList: [
-    ['● 实心圆点', 'disc'], ['○ 空心圆点', 'circle'], ['■ 实心方块', 'square'], ['— 短横线', '"- "']
-  ],
-  spacing: [
-    ['单倍行距', '1'], ['1.5倍行距', '1.5'], ['2倍行距', '2'],
-    ['2.5倍行距', '2.5'], ['3倍行距', '3'], ['自定义行距', 'custom']
-  ]
+function customAssetAttrs(extra = "") {
+  const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const base = `data-custom-asset="${esc(customAssetMeta.id)}" data-asset-name="${esc(customAssetMeta.name)}" data-asset-category="${esc(customAssetMeta.category)}" data-asset-reason="${esc(customAssetMeta.reason)}"`;
+  return extra ? `${base} ${extra}` : base;
 }
 
-function splitButton(cmd, label) {
-  if (!choices[cmd] && !colorCommands.includes(cmd)) return ''
-  return render('button', {
-    mode: 'split-dropdown', iconOnly: true, label, iconName: 'action/add',
-    menuItems: choices[cmd]?.map(([text]) => text) || [label]
-  }).replace('<div ', '<div data-split="' + cmd + '" title="' + label + '" ')
+function renderComposeFormat({ title = customAssetMeta.name } = {}) {
+  const badge = renderHtmlComponent("status-tag", { label: "特殊资产", tone: "warning" });
+  return `<section ${customAssetAttrs()}><header><strong>${title}</strong>${badge}</header></section>`;
 }
 
-function bindSplits(bar, body, exec, restore, notify) {
-  const doc = body.ownerDocument
-  const selection = doc.getSelection()
-  const openPicker = createColorPicker(bar, restore)
-  function selectedLists(tag) {
-    const node = selection.anchorNode
-    const element = node?.nodeType === 1 ? node : node?.parentElement
-    const list = element?.closest(tag)
-    if (list && body.contains(list) && (selection.isCollapsed || list.contains(selection.focusNode))) {
-      return [list]
-    }
-    // Select All can anchor the range on the editor itself, outside the list.
-    if (selection.isCollapsed) return []
-    return [...body.querySelectorAll(tag)].filter(item => selection.containsNode(item, true))
-  }
-
-  for (const split of bar.querySelectorAll('[data-split]')) {
-    const cmd = split.dataset.split
-    const options = choices[cmd]
-    const main = split.querySelector('.tui-split-button__main')
-    const trigger = split.querySelector('.tui-split-button__trigger')
-    const panel = split.querySelector('[role=menu]')
-    const swatch = main.querySelector('rect')
-    const tag = { insertOrderedList: 'ol', insertUnorderedList: 'ul' }[cmd]
-    main.dataset.format = cmd
-    main.title = split.title
-    trigger.setAttribute('aria-label', '展开' + split.title)
-    if (colorCommands.includes(cmd)) {
-      panel.remove()
-      trigger.setAttribute('aria-haspopup', 'dialog')
-      trigger.setAttribute('aria-controls', 'mailPicker')
-      let color = swatch.getAttribute('fill')
-      function commit(next, keepOpen = false) {
-        color = next
-        swatch.setAttribute('fill', color)
-        if (cmd === 'hiliteColor') {
-          const [r, g, b] = color.slice(1).match(/../g).map(pair => parseInt(pair, 16))
-          main.style.setProperty('--letter-ink', r * .299 + g * .587 + b * .114 < 140 ? '#fff' : '#191919')
-        }
-        if (!keepOpen) split.closest('.format-overflow:popover-open')?.hidePopover()
-        restore()
-        exec(cmd, color)
-      }
-      main.onclick = e => {
-        e.stopPropagation()
-        commit(color)
-      }
-      trigger.onclick = e => {
-        e.preventDefault()
-        e.stopPropagation()
-        openPicker(split, trigger, color, commit)
-      }
-      continue
-    }
-
-    let value = options[0][1]
-    panel.className = 'format-options format-split-menu tui-advanced-menu__panel'
-    panel.setAttribute('aria-label', split.title)
-    panel.popover = 'auto'
-    trigger.popoverTargetElement = panel
-    panel.onbeforetoggle = e => trigger.setAttribute('aria-expanded', String(e.newState === 'open'))
-    const close = () => {
-      if (panel.matches(':popover-open')) panel.hidePopover()
-    }
-    bar.addEventListener('format-resize', close)
-
-    function apply(next, toggle = false) {
-      close()
-      split.closest('.format-overflow:popover-open')?.hidePopover()
-      restore()
-      if (next === 'custom') {
-        const input = window.prompt('请输入行距倍数', value)
-        if (input === null) return
-        const n = Number(input)
-        if (!Number.isFinite(n) || n <= 0) return notify('请输入大于零的行距倍数')
-        next = String(n)
-      }
-      value = next
-      if (cmd === 'align') exec(value)
-      else if (cmd === 'spacing') {
-        body.style.lineHeight = value
-        body.dispatchEvent(new Event('input', { bubbles: true }))
-      } else if (tag) {
-        // Choosing a different marker must not toggle an existing list off.
-        if (toggle || !selectedLists(tag).length) exec(cmd)
-        for (const list of selectedLists(tag)) list.style.listStyleType = value
-      }
-    }
-
-    main.onclick = e => {
-      e.stopPropagation()
-      apply(value, true)
-    }
-    const rows = [...panel.querySelectorAll('button')]
-    rows.forEach((row, i) => {
-      const next = options[i][1]
-      row.setAttribute('role', 'menuitemradio')
-      row.onclick = e => {
-        e.stopPropagation()
-        apply(next)
-      }
-    })
-    trigger.onclick = e => {
-      e.preventDefault()
-      e.stopPropagation()
-      if (panel.matches(':popover-open')) return close()
-      let selected = value
-      if (cmd === 'align') selected = options.find(([, key]) => doc.queryCommandState(key))?.[1] || value
-      if (tag) selected = selectedLists(tag)[0]?.style.listStyleType || value
-      const active = options.findIndex(([, key]) => key === selected)
-      rows.forEach((row, i) => row.setAttribute('aria-checked', String(i === active || (active < 0 && options[i][1] === 'custom'))))
-      panel.hidden = false
-      panel.showPopover()
-      panel.scrollTop = 0
-      place(panel, split)
-    }
-  }
-}
-
-Object.defineProperty(__exports,"splitButton",{enumerable:true,get:()=>splitButton});
-Object.defineProperty(__exports,"bindSplits",{enumerable:true,get:()=>bindSplits});
+Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>customAssetMeta});
+Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
+Object.defineProperty(__exports,"renderComposeFormat",{enumerable:true,get:()=>renderComposeFormat});
 },
-93:(__exports,__require)=>{
+98:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+
+
+const customAssetMeta = Object.freeze({"id":"compose-selection","name":"文本悬浮工具栏","category":"block-candidate","reason":"跟随跨行选区定位，支持智能编辑和双热区格式操作。"});
+
+function customAssetAttrs(extra = "") {
+  const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const base = `data-custom-asset="${esc(customAssetMeta.id)}" data-asset-name="${esc(customAssetMeta.name)}" data-asset-category="${esc(customAssetMeta.category)}" data-asset-reason="${esc(customAssetMeta.reason)}"`;
+  return extra ? `${base} ${extra}` : base;
+}
+
+function renderComposeSelection({ title = customAssetMeta.name } = {}) {
+  const badge = renderHtmlComponent("status-tag", { label: "特殊资产", tone: "warning" });
+  return `<section ${customAssetAttrs()}><header><strong>${title}</strong>${badge}</header></section>`;
+}
+
+Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>customAssetMeta});
+Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
+Object.defineProperty(__exports,"renderComposeSelection",{enumerable:true,get:()=>renderComposeSelection});
+},
+99:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+
+
+const customAssetMeta = Object.freeze({"id":"compose-image","name":"图片悬浮工具栏","category":"block-candidate","reason":"跟随图片缩放和裁切区域定位，关联旋转及还原状态。"});
+
+function customAssetAttrs(extra = "") {
+  const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const base = `data-custom-asset="${esc(customAssetMeta.id)}" data-asset-name="${esc(customAssetMeta.name)}" data-asset-category="${esc(customAssetMeta.category)}" data-asset-reason="${esc(customAssetMeta.reason)}"`;
+  return extra ? `${base} ${extra}` : base;
+}
+
+function renderComposeImage({ title = customAssetMeta.name } = {}) {
+  const badge = renderHtmlComponent("status-tag", { label: "特殊资产", tone: "warning" });
+  return `<section ${customAssetAttrs()}><header><strong>${title}</strong>${badge}</header></section>`;
+}
+
+Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>customAssetMeta});
+Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
+Object.defineProperty(__exports,"renderComposeImage",{enumerable:true,get:()=>renderComposeImage});
+},
+100:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+
+
+const customAssetMeta = Object.freeze({"id":"compose-table","name":"表格悬浮工具栏","category":"block-candidate","reason":"需区分单元格、行列及全表选择，联动合并拆分与表格样式。"});
+
+function customAssetAttrs(extra = "") {
+  const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const base = `data-custom-asset="${esc(customAssetMeta.id)}" data-asset-name="${esc(customAssetMeta.name)}" data-asset-category="${esc(customAssetMeta.category)}" data-asset-reason="${esc(customAssetMeta.reason)}"`;
+  return extra ? `${base} ${extra}` : base;
+}
+
+function renderComposeTable({ title = customAssetMeta.name } = {}) {
+  const badge = renderHtmlComponent("status-tag", { label: "特殊资产", tone: "warning" });
+  return `<section ${customAssetAttrs()}><header><strong>${title}</strong>${badge}</header></section>`;
+}
+
+Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>customAssetMeta});
+Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
+Object.defineProperty(__exports,"renderComposeTable",{enumerable:true,get:()=>renderComposeTable});
+},
+101:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+
+
+const customAssetMeta = Object.freeze({"id":"compose-quick","name":"正文快捷插入菜单","category":"block-candidate","reason":"跟随光标响应 / 和 @ 检索，支持模板预览、提及联系人和插入邮件附件。"});
+
+function customAssetAttrs(extra = "") {
+  const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const base = `data-custom-asset="${esc(customAssetMeta.id)}" data-asset-name="${esc(customAssetMeta.name)}" data-asset-category="${esc(customAssetMeta.category)}" data-asset-reason="${esc(customAssetMeta.reason)}"`;
+  return extra ? `${base} ${extra}` : base;
+}
+
+function renderComposeQuick({ title = customAssetMeta.name } = {}) {
+  const badge = renderHtmlComponent("status-tag", { label: "特殊资产", tone: "warning" });
+  return `<section ${customAssetAttrs()}><header><strong>${title}</strong>${badge}</header></section>`;
+}
+
+Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>customAssetMeta});
+Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
+Object.defineProperty(__exports,"renderComposeQuick",{enumerable:true,get:()=>renderComposeQuick});
+},
+102:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+
+
+const customAssetMeta = Object.freeze({"id":"compose-smart","name":"智能写信与编辑","category":"business-only","reason":"关联正文选区、原邮件上下文和生成过程，支持替换与插入。"});
+
+function customAssetAttrs(extra = "") {
+  const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const base = `data-custom-asset="${esc(customAssetMeta.id)}" data-asset-name="${esc(customAssetMeta.name)}" data-asset-category="${esc(customAssetMeta.category)}" data-asset-reason="${esc(customAssetMeta.reason)}"`;
+  return extra ? `${base} ${extra}` : base;
+}
+
+function renderComposeSmart({ title = customAssetMeta.name } = {}) {
+  const badge = renderHtmlComponent("status-tag", { label: "特殊资产", tone: "warning" });
+  return `<section ${customAssetAttrs()}><header><strong>${title}</strong>${badge}</header></section>`;
+}
+
+Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>customAssetMeta});
+Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
+Object.defineProperty(__exports,"renderComposeSmart",{enumerable:true,get:()=>renderComposeSmart});
+},
+103:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+
+
+const customAssetMeta = Object.freeze({"id":"compose-layout","name":"排版预览操作栏","category":"business-only","reason":"联动原文对比、保留表格结构与应用撤销。"});
+
+function customAssetAttrs(extra = "") {
+  const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const base = `data-custom-asset="${esc(customAssetMeta.id)}" data-asset-name="${esc(customAssetMeta.name)}" data-asset-category="${esc(customAssetMeta.category)}" data-asset-reason="${esc(customAssetMeta.reason)}"`;
+  return extra ? `${base} ${extra}` : base;
+}
+
+function renderComposeLayout({ title = customAssetMeta.name } = {}) {
+  const badge = renderHtmlComponent("status-tag", { label: "特殊资产", tone: "warning" });
+  return `<section ${customAssetAttrs()}><header><strong>${title}</strong>${badge}</header></section>`;
+}
+
+Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>customAssetMeta});
+Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
+Object.defineProperty(__exports,"renderComposeLayout",{enumerable:true,get:()=>renderComposeLayout});
+},
+104:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+
+
+const customAssetMeta = Object.freeze({"id":"compose-find","name":"正文查找替换","category":"variant-gap","reason":"在保留正文焦点及检索范围时支持拖动和逐项替换。"});
+
+function customAssetAttrs(extra = "") {
+  const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const base = `data-custom-asset="${esc(customAssetMeta.id)}" data-asset-name="${esc(customAssetMeta.name)}" data-asset-category="${esc(customAssetMeta.category)}" data-asset-reason="${esc(customAssetMeta.reason)}"`;
+  return extra ? `${base} ${extra}` : base;
+}
+
+function renderComposeFind({ title = customAssetMeta.name } = {}) {
+  const badge = renderHtmlComponent("status-tag", { label: "特殊资产", tone: "warning" });
+  return `<section ${customAssetAttrs()}><header><strong>${title}</strong>${badge}</header></section>`;
+}
+
+Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>customAssetMeta});
+Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
+Object.defineProperty(__exports,"renderComposeFind",{enumerable:true,get:()=>renderComposeFind});
+},
+105:(__exports,__require)=>{
+const renderHtmlComponent=__require(4)["renderHtmlComponent"];
+
+
+const customAssetMeta = Object.freeze({"id":"compose-mail-copy","name":"正文邮件附件","category":"business-only","reason":"在可编辑正文和表格中插入独立的 EML 副本，支持预览和下载。"});
+
+function customAssetAttrs(extra = "") {
+  const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const base = `data-custom-asset="${esc(customAssetMeta.id)}" data-asset-name="${esc(customAssetMeta.name)}" data-asset-category="${esc(customAssetMeta.category)}" data-asset-reason="${esc(customAssetMeta.reason)}"`;
+  return extra ? `${base} ${extra}` : base;
+}
+
+function renderComposeMailCopy({ title = customAssetMeta.name } = {}) {
+  const badge = renderHtmlComponent("status-tag", { label: "特殊资产", tone: "warning" });
+  return `<section ${customAssetAttrs()}><header><strong>${title}</strong>${badge}</header></section>`;
+}
+
+Object.defineProperty(__exports,"customAssetMeta",{enumerable:true,get:()=>customAssetMeta});
+Object.defineProperty(__exports,"customAssetAttrs",{enumerable:true,get:()=>customAssetAttrs});
+Object.defineProperty(__exports,"renderComposeMailCopy",{enumerable:true,get:()=>renderComposeMailCopy});
+},
+106:(__exports,__require)=>{
+const writerSamples=__require(107)["writerSamples"];
+const accounts=__require(62)["accounts"];
+const state=__require(62)["state"];
+const names=__require(63)["names"];
+
+
+
+
+const modeNames = {
+  reply: 'reply',
+  'reply-all': 'replyall',
+  forward: 'forward',
+  reedit: 'edit',
+  recall: 'edit',
+}
+const personList = (value) =>
+  Array.isArray(value)
+    ? value
+    : String(value || '')
+        .split(/[;；，,、\u3000\n]/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+const uniqueBy = (rows, key) => [...new Map(rows.map((row) => [row[key], row])).values()]
+
+function keepReferenceOrder(items, order, key) {
+  if (!order) return items
+  const rank = new Map(order.map((id, i) => [id, i]))
+  return items.slice().sort((a, b) => (rank.get(a[key]) ?? Infinity) - (rank.get(b[key]) ?? Infinity))
+}
+
+function composeModel(draft, directory) {
+  const samples = writerSamples()
+  const activeAccount = draft.from || state.account
+  const accountConfig = Object.fromEntries(accounts.map((email) => [email, { email, name: '赵博海' }]))
+  const all = [...state.rows, ...state.thread]
+  const contacts = directory.map((person) => ({ ...person, dept: person.department || '' }))
+  const resolve = (value, fallback) => {
+    const item = typeof value === 'string' ? { name: value } : value
+    const name = item.name || item.email || ''
+    const match = contacts.find((c) =>
+      item.email
+        ? c.email === item.email && (!item.name || c.name === name)
+        : c.name === name || c.email === name,
+    )
+    if (match) return match
+    const email = item.email || (name.includes('@') ? name : name === '我' ? activeAccount : fallback)
+    return { name, email: email || '', dept: item.department || '', kind: email ? undefined : 'bad' }
+  }
+  // Some fixtures have display names only. Match the address conventions of the reader.
+  for (const [index, mail] of all.entries()) {
+    if (mail.author && mail.author !== '我') {
+      contacts.push(
+        resolve(
+          { name: mail.author, email: mail.email || mail.senderEmail },
+          'sender' + (index + 1) + '@huawei.com',
+        ),
+      )
+    }
+    for (const list of [mail.recipients, mail.cc]) {
+      personList(list).forEach((person) => {
+        if ((person.name || person) !== '我')
+          contacts.push(
+            resolve(
+              person,
+              person.id ? person.id + '@huawei.com' : 'member' + (contacts.length + 1) + '@huawei.com',
+            ),
+          )
+      })
+    }
+  }
+  const seen = new Set()
+  const quickContacts = keepReferenceOrder(
+    [...contacts, ...samples.moreContacts].filter((person) => {
+      if (!person.email || seen.has(person.email)) return false
+      seen.add(person.email)
+      return true
+    }),
+    draft.directory,
+    'email',
+  )
+  const quickMails = keepReferenceOrder(
+    all
+      .filter((m) => !['草稿箱', '已删除', '发件箱'].includes(m.folder))
+      .map((m, i) => ({
+        messageId: m.id,
+        sender: m.author || m.sender,
+        account: m.account,
+        date: m.stamp || m.date || m.time,
+        created: all.length - i,
+        subject: m.subject,
+        body: m.body || m.preview || '',
+        bodyHtml: m.html || '',
+        email: m.email,
+      })),
+    draft.references,
+    'messageId',
+  )
+  const original = all.find(
+    (m) => m.id === draft.source && m.account === (draft.sourceAccount || state.account),
+  )
+  const source = original
+    ? {
+        id: original.id,
+        subject: original.subject,
+        sender: original.author || original.sender,
+        body: original.body || original.preview || '',
+        to: names(original.recipients),
+        cc: original.cc ? names(original.cc) : '',
+        email: original.email,
+        threadId: original.threadId,
+      }
+    : null
+  const mode = modeNames[draft.mode] || 'new'
+  const seed = {
+    ...draft,
+    mode,
+    wasDraft: !!draft.mailId,
+    files: (draft.files || []).filter(item => !item.mailCopy || !draft.html?.includes('data-mail-copy')),
+    quoted: !!source && !draft.mailId && !!draft.body && ['reply', 'replyall', 'forward'].includes(mode),
+  }
+  for (const field of ['to', 'cc', 'bcc']) {
+    const input = personList(draft[field]).filter(Boolean)
+    seed[field] = input.map((person) => resolve(person)).filter((p) => p.name)
+  }
+  if (source && !draft.mailId && ['reply', 'replyall'].includes(mode)) {
+    seed.to = [resolve({ name: source.sender, email: source.email })]
+    if (mode === 'replyall') {
+      const excluded = new Set([source.sender, '我', seed.to[0].email, activeAccount])
+      const others = [...personList(original.recipients), ...personList(original.cc)]
+      seed.cc = uniqueBy(
+        others.map((p) => resolve(p)).filter((p) => !excluded.has(p.name) && !excluded.has(p.email)),
+        'email',
+      )
+    }
+  }
+  return { quickMails, quickContacts, seed, source, samples, accountConfig, activeAccount }
+}
+
+function mailboxRow(data, id, draft, folder) {
+  const isDraft = folder === '草稿箱' || folder === '发件箱'
+  const files = data.files || []
+  const fields = data.fields || {}
+  const getField = (key) => {
+    const rows = fields[key] || []
+    if (!rows.length && data[key]) return [{ name: data[key], email: data.recipientAddresses?.[key] }]
+    return rows
+  }
+  const to = getField('to'),
+    cc = getField('cc'),
+    bcc = getField('bcc')
+  const body = data.body === '（无正文）' && !data.bodyHtml ? '' : data.body
+  const time = new Date()
+  const editable = {
+    from: data.account,
+    files,
+    to,
+    cc,
+    bcc,
+    mode: draft.mode,
+    source: draft.source,
+    sourceAccount: draft.sourceAccount || state.account,
+    level: data.level,
+    signature: data.signature,
+    importance: data.importance,
+    beautyStyle: data.beautyStyle,
+    scheduledAt: data.scheduledAt,
+    subject: data.rawSubject ?? data.subject,
+    body,
+    html: data.bodyHtml,
+    references: data.references,
+    directory: data.directory,
+  }
+  return {
+    id,
+    account: data.account,
+    from: data.account,
+    email: data.account,
+    sender: '我',
+    author: '我',
+    recipients: to,
+    cc,
+    bcc,
+    subject: data.subject,
+    body,
+    html: data.bodyHtml,
+    group: '今天',
+    time: '刚刚',
+    date: '今天',
+    stamp: time.toLocaleString('sv-SE', { hour12: false }),
+    preview: body.slice(0, 80) || '（无正文）',
+    folder,
+    unread: false,
+    files,
+    hasAttachment: files.length > 0,
+    attachmentCount: files.length,
+    important: data.importance === 'high',
+    threadId: data.threadId,
+    encrypted: !!data.level,
+    policy: data.policy,
+    scheduledAt: data.scheduledAt,
+    status: folder === '发件箱' ? '定时发送' : undefined,
+    editable,
+    draft: isDraft ? { ...editable, mailId: id } : null,
+  }
+}
+
+Object.defineProperty(__exports,"composeModel",{enumerable:true,get:()=>composeModel});
+Object.defineProperty(__exports,"mailboxRow",{enumerable:true,get:()=>mailboxRow});
+},
+107:(__exports,__require)=>{
+
+
+
+Object.defineProperty(__exports,"writerSamples",{enumerable:true,get:()=>__require(108)["writerSamples"]});
+},
+108:(__exports,__require)=>{
+
+const moreContacts = [
+  { name: '林', dept: '产品设计部', email: 'lin@example.com' },
+  { name: '张三', dept: '产品部', email: 'zhangsan@example.com' },
+  { name: '李四', dept: '研发部', email: 'lisi@example.com' },
+  { name: '王五', dept: '项目组', email: 'wangwu@example.com' },
+  { name: '张敏', dept: '销售部', email: 'zhangmin@example.com' },
+  { name: '陈思远', dept: '设计部', email: 'chensiyuan@example.com' },
+  { name: '王佳宁', dept: '产品部', email: 'wangjianing@example.com' },
+  { name: '李明', dept: '研发部', email: 'liming@example.com' },
+  { name: '周子涵', dept: '客户服务部', email: 'zhouzihan@example.com' },
+  { name: '刘洋', dept: '市场部', email: 'liuyang@example.com' },
+  { name: '赵静', dept: '人力资源部', email: 'zhaojing@example.com' },
+  { name: '林悦', dept: '设计部', email: 'linyue@example.com' },
+  { name: '黄晨', dept: '运营部', email: 'huangchen@example.com' },
+  { name: '孙宁', dept: '项目组', email: 'sunning@example.com' },
+  { name: '徐佳', dept: '财务部', email: 'xujia@example.com' },
+  { name: '何宇', dept: '研发部', email: 'heyu@example.com' },
+]
+
+const quickEvents = [
+  { subject: '项目周会', date: '明天 10:00', body: '讨论项目进展与后续安排。' },
+  { subject: '产品评审会议', date: '后天 14:00', body: '评审产品设计与交付计划。' },
+  { subject: '设计方案讨论', date: '周五 15:00', body: '讨论设计方案与待确认问题。' },
+]
+
+const samplePictureDefs = [
+  { name: '晨光山景', width: 220, height: 150, quality: 0.86, base: [80, 140, 205], seed: 3 },
+  { name: '城市剪影', width: 420, height: 280, quality: 0.9, base: [115, 145, 180], seed: 7 },
+  { name: '海岸风景', width: 800, height: 520, quality: 0.92, base: [65, 160, 190], seed: 11 },
+  { name: '森林远景', width: 1200, height: 800, quality: 0.94, base: [78, 160, 125], seed: 17 },
+  { name: '暮色云海', width: 2000, height: 1400, quality: 0.96, base: [170, 120, 165], seed: 23 },
+]
+const contactPortraits = [
+  'data:image/jpeg;base64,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',
+  'data:image/jpeg;base64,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',
+  'data:image/jpeg;base64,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',
+  'data:image/jpeg;base64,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',
+]
+
+const smartPresets = [
+  { name: '会议通知', desc: '会议议程与安排', prompt: '写一份会议议程，主题是：' },
+  { name: '项目进度同步', desc: '同步进展和下一步', prompt: '写一封项目进度同步邮件，项目名称是：' },
+  { name: '工作周报', desc: '整理本周工作与下周计划', prompt: '写一封工作周报，本周完成的主要工作是：' },
+  { name: '事项催办', desc: '礼貌跟进待办事项', prompt: '写一封礼貌的事项催办邮件，需要跟进的内容是：' },
+  { name: '客户回复', desc: '根据情况回复客户', prompt: '写一封客户回复邮件，需要说明的内容是：' },
+  { name: '感谢邮件', desc: '表达感谢与后续期待', prompt: '写一封感谢邮件，感谢的对象和事情是：' },
+  { name: '请假申请', desc: '说明请假和交接安排', prompt: '写一封请假申请邮件，请假时间和原因是：' },
+]
+const smartReplyDirect = {
+  name: '直接生成回复',
+  desc: '基于原邮件生成中性回复',
+  prompt: '基于当前邮件内容生成回复',
+  direct: true,
+}
+const smartReplyDirections = {
+  meeting: [
+    ['确认参加', '确认参加会议'],
+    ['无法参加', '礼貌说明无法参加'],
+    ['建议调整时间', '协商其他会议时间'],
+    ['询问详情', '询问会议安排'],
+  ],
+  delivery: [
+    ['确认按时提供', '确认按原邮件时间提供'],
+    ['申请延期', '说明需要延期并协调时间'],
+    ['确认后答复', '确认安排后再反馈'],
+    ['询问具体需求', '请对方补充具体要求'],
+  ],
+  leave: [
+    ['同意申请', '表达同意并提醒交接'],
+    ['暂不同意', '说明暂时无法同意并沟通'],
+    ['需要补充信息', '询问工作交接安排'],
+    ['确认后答复', '确认安排后再反馈'],
+  ],
+  report: [
+    ['确认收到', '确认收到并感谢同步'],
+    ['肯定工作', '感谢对方同步工作情况'],
+    ['询问进展', '询问后续进展'],
+    ['要求补充', '请对方补充相关情况'],
+  ],
+  complaint: [
+    ['致歉并跟进', '表达歉意并说明会跟进'],
+    ['询问问题详情', '询问影响和复现情况'],
+    ['同步处理进展', '补充已确认的处理进展'],
+    ['约定沟通', '协商进一步沟通'],
+  ],
+  generic: [
+    ['确认收到', '确认收到并感谢来信'],
+    ['感谢告知', '感谢对方的同步'],
+    ['询问详情', '请对方补充相关信息'],
+    ['稍后回复', '确认情况后再回复'],
+  ],
+}
+
+function writerSamples() {
+  return {
+    moreContacts,
+    quickEvents,
+    samplePictureDefs,
+    contactPortraits,
+    smartPresets,
+    smartReplyDirect,
+    smartReplyDirections,
+  }
+}
+
+Object.defineProperty(__exports,"writerSamples",{enumerable:true,get:()=>writerSamples});
+},
+109:(__exports,__require)=>{
 const render=__require(4)["renderHtmlComponent"];
-const getComposeFonts=__require(94)["getComposeFonts"];
+const getComposeFonts=__require(110)["getComposeFonts"];
 
 
 
@@ -13474,6 +13452,7 @@ function formatFields() {
 }
 
 function place(panel, anchor) {
+  const { innerHeight, innerWidth } = anchor.ownerDocument.defaultView
   const r = anchor.getBoundingClientRect()
   const below = innerHeight - r.bottom - 12,
     above = r.top - 12
@@ -13484,8 +13463,9 @@ function place(panel, anchor) {
   panel.style.top = (up ? r.top - panel.offsetHeight - 4 : r.bottom + 4) + 'px'
 }
 
-function bindFields(bar, body, exec) {
+function bindFields(bar, body, exec, applySize) {
   const doc = body.ownerDocument
+  const view = doc.defaultView
   const selection = doc.getSelection()
   let saved
   function remember() {
@@ -13525,8 +13505,8 @@ function bindFields(bar, body, exec) {
   })
   const defaults = [
     '正文',
-    getComputedStyle(body).fontFamily.split(',')[0].replace(/["']/g, ''),
-    getComputedStyle(body).fontSize
+    view.getComputedStyle(body).fontFamily.split(',')[0].replace(/["']/g, ''),
+    view.getComputedStyle(body).fontSize
   ]
   const pickers = []
   const closeAll = (except = null) => {
@@ -13567,14 +13547,19 @@ function bindFields(bar, body, exec) {
       control.removeAttribute('aria-activedescendant')
       if (input) input.value = value
     }
+    function display(text) {
+      if (value === text) return
+      value = text
+      if (input) input.value = text
+      else trigger.querySelector('[data-slot=value]').textContent = text
+    }
     const picker = { field, panel, close, opened }
     pickers.push(picker)
     function apply(text, font, weight = 'Regular') {
-      value = text
+      display(text)
       close()
       field.closest('.format-overflow:popover-open')?.hidePopover()
       restore()
-      if (!input) trigger.querySelector('[data-slot=value]').textContent = text
       if (index === 0) {
         exec('formatBlock', blocks[text])
       } else if (index === 1) {
@@ -13594,6 +13579,8 @@ function bindFields(bar, body, exec) {
         try {
           localStorage.setItem('coremail.fonts', JSON.stringify(recent.map(([f, w]) => [f.id, w])))
         } catch {}
+      } else if (applySize) {
+        applySize(parseFloat(value))
       } else {
         pendingSize = { value, previous: new Set(body.querySelectorAll('font[size="7"]')) }
         exec('fontSize', '7')
@@ -13708,7 +13695,7 @@ function bindFields(bar, body, exec) {
       }
       const options = panel.querySelectorAll('[role=option]')
       if (e.key === 'Enter') {
-        if (index === 2 && active < 0) {
+        if (input && index === 2 && active < 0) {
           const n = Number(input.value.trim().replace(/px$/i, ''))
           if (n >= 1 && n <= 512) apply(n + 'px')
           else input.select()
@@ -13729,10 +13716,13 @@ function bindFields(bar, body, exec) {
     field.onfocusout = (e) => {
       if (!field.contains(e.relatedTarget)) close()
     }
+    if (index === 2) {
+      bar.addEventListener('format-size', e => display(e.detail + 'px'))
+    }
     bar.addEventListener('format-resize', close)
     panel.addEventListener('beforetoggle', (e) => {
-      if (e.newState === 'open') window.addEventListener('resize', close)
-      else window.removeEventListener('resize', close)
+      if (e.newState === 'open') view.addEventListener('resize', close)
+      else view.removeEventListener('resize', close)
     })
   })
   return restore
@@ -13742,13 +13732,13 @@ Object.defineProperty(__exports,"formatFields",{enumerable:true,get:()=>formatFi
 Object.defineProperty(__exports,"place",{enumerable:true,get:()=>place});
 Object.defineProperty(__exports,"bindFields",{enumerable:true,get:()=>bindFields});
 },
-94:(__exports,__require)=>{
-const norm=__require(95)["norm"];
-const themes=__require(95)["themes"];
-const local=__require(95)["local"];
-const css=__require(95)["css"];
-const weights=__require(95)["weights"];
-const familyKey=__require(95)["familyKey"];
+110:(__exports,__require)=>{
+const norm=__require(111)["norm"];
+const themes=__require(111)["themes"];
+const local=__require(111)["local"];
+const css=__require(111)["css"];
+const weights=__require(111)["weights"];
+const familyKey=__require(111)["familyKey"];
 
 
 function getComposeFonts() {
@@ -13757,7 +13747,7 @@ function getComposeFonts() {
 
 Object.defineProperty(__exports,"getComposeFonts",{enumerable:true,get:()=>getComposeFonts});
 },
-95:(__exports,__require)=>{
+111:(__exports,__require)=>{
 
 // Offline snapshot from 字体选择器/index.html. Family, label, PostScript name and style.
 const snapshot=[
@@ -14397,370 +14387,18091 @@ Object.defineProperty(__exports,"css",{enumerable:true,get:()=>css});
 Object.defineProperty(__exports,"weights",{enumerable:true,get:()=>weights});
 Object.defineProperty(__exports,"familyKey",{enumerable:true,get:()=>familyKey});
 },
-96:(__exports,__require)=>{
+112:(__exports,__require)=>{
+const render=__require(4)["renderHtmlComponent"];
+const applyIcons=__require(61)["applyIcons"];
+const composeActionIcons=__require(61)["composeActionIcons"];
 
-// V48 mail picker shared by the two compose color commands.
-const markup = `<section hidden popover="auto" id="mailPicker" role="dialog" class="tui-component tui-color-picker" data-component="color-picker" data-renderer-key="color-picker" data-logical-component="ColorPicker/Tablet" data-variant="default" data-state="default" data-framework="html" data-color-value="FA2A2F" aria-label="颜色编辑器">
-<h3 class="tui-color-picker__title" data-slot="title" data-typography-role="title-s">颜色选择</h3>
-<div class="tui-color-picker__tabs" role="tablist" aria-label="颜色模式">
-<button type="button" class="tui-color-picker__tab is-selected" role="tab" aria-selected="true" data-color-picker-tab="color-card">色卡</button>
-<button type="button" class="tui-color-picker__tab" role="tab" aria-selected="false" data-color-picker-tab="slider">滑块</button>
-<button type="button" class="tui-color-picker__tab" role="tab" aria-selected="false" data-color-picker-tab="color-disc">色盘</button>
-</div>
-<div class="cards">
-</div>
-<canvas width="176" height="176" aria-label="色盘" hidden>
-</canvas>
-<button type="button" class="tui-color-picker__mode" data-color-picker-mode aria-label="颜色模式：HSB">
-<span data-slot="mode" data-typography-role="body-l">HSB</span>
-<span class="tui-color-picker__mode-icon" aria-hidden="true">
-</span>
-</button>
-<div class="tui-color-picker__controls">
-<label class="tui-color-picker__field" data-axis="hue">
-<span class="tui-color-picker__field-label" data-typography-role="body-m">Hue</span>
-<span class="tui-color-picker__track-row">
-<input class="tui-color-picker__track" type="range" min="0" max="360" value="360" aria-label="Hue" data-color-picker-axis="hue" />
-<output class="tui-color-picker__value" data-color-picker-value data-typography-role="body-s">360</output>
-</span>
-</label>
-<label class="tui-color-picker__field" data-axis="saturation">
-<span class="tui-color-picker__field-label" data-typography-role="body-m">Saturation</span>
-<span class="tui-color-picker__track-row">
-<input class="tui-color-picker__track" type="range" min="0" max="360" value="360" aria-label="Saturation" data-color-picker-axis="saturation" />
-<output class="tui-color-picker__value" data-color-picker-value data-typography-role="body-s">360</output>
-</span>
-</label>
-<label class="tui-color-picker__field" data-axis="brightness">
-<span class="tui-color-picker__field-label" data-typography-role="body-m">Brightness</span>
-<span class="tui-color-picker__track-row">
-<input class="tui-color-picker__track" type="range" min="0" max="360" value="360" aria-label="Brightness" data-color-picker-axis="brightness" />
-<output class="tui-color-picker__value" data-color-picker-value data-typography-role="body-s">360</output>
-</span>
-</label>
-</div>
-<div class="tui-color-picker__divider" role="separator">
-</div>
-<div class="tui-color-picker__summary">
-<span class="tui-color-picker__summary-main">
-<span class="tui-color-picker__swatch" data-slot="preview" aria-label="当前颜色">
-</span>
-<button type="button" class="tui-color-picker__eyedropper" data-slot="eyedropper" aria-label="吸取颜色">
-<svg class="tui-color-picker__eyedropper-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon-manual-fallback="color-picker/eyedropper" data-source="pixso">
-<path d="M12.7092 5.73192C12.187 5.20968 11.3402 5.20968 10.818 5.73192C10.2958 6.25416 10.2958 7.10088 10.818 7.62312L12.1787 8.98384L3.66864 17.4946C3.0485 18.1147 2.91928 19.0399 3.28102 19.7871L3.19584 19.8586C2.93472 20.1197 2.93472 20.543 3.19584 20.8042C3.45696 21.0653 3.88032 21.0653 4.14144 20.8042L4.21286 20.719C4.96012 21.0807 5.8853 20.9515 6.50544 20.3314L15.0155 11.8206L16.4916 13.2967C17.0138 13.819 17.8606 13.819 18.3828 13.2967C18.905 12.7745 18.905 11.9278 18.3828 11.4055L17.3798 10.4026L20.2166 7.56576C21.2611 6.52128 21.2611 4.82784 20.2166 3.78336C19.1722 2.73888 17.4787 2.73888 16.4342 3.78336L13.5974 6.62016L12.7092 5.73192ZM4.61398 18.4405L13.1241 9.92978L14.0697 10.8754L5.55958 19.3861C5.29846 19.6472 4.8751 19.6472 4.61398 19.3861C4.35286 19.125 4.35286 19.6472 4.61398 18.4405Z" fill="currentColor" />
-</svg>
-</button>
-</span>
-<label class="tui-color-picker__hex" data-slot="hex">
-<span data-typography-role="body-s">色值 #</span>
-<input class="tui-color-picker__hex-input" type="text" value="FA2A2F" maxlength="6" inputmode="text" aria-label="十六进制色值" data-color-picker-hex />
-</label>
-</div>
-<div class="tui-color-picker__favorites" data-slot="favorites">
-<span class="tui-color-picker__favorites-label" data-typography-role="body-s">收藏</span>
-<div class="tui-color-picker__favorites-grid">
-<button type="button" class="tui-color-picker__favorite tui-color-picker__favorite--add" data-color-picker-add aria-label="添加收藏色">+</button>
-</div>
-</div>
-</section>`
 
-function createColorPicker(bar, restore) {
-  const document = bar.ownerDocument
-  const template = document.createElement('template')
-  template.innerHTML = markup
-  const panel = template.content.firstElementChild
-  const q = (s) => panel.querySelector(s),
-    all = (s) => Array.from(panel.querySelectorAll(s))
-  const hex = q('[data-color-picker-hex]'),
-    tabs = all('[role=tab]'),
-    tracks = all('input[type=range]'),
-    mode = q('[data-color-picker-mode]'),
-    disc = q('canvas'),
-    grid = q('.cards'),
-    favorites = q('.tui-color-picker__favorites-grid')
-  let target = null,
-    rgb = [0, 0, 0],
-    hsb = [0, 0, 0],
-    tab = 0,
-    useRGB = false,
-    saved = []
-  const palette =
-    'FFFFFF E1E4EA ADB4BF 737B88 444B57 242B36 16191F 080808 000000 FFD6D9 FFE2CE FFF08A DAF6C9 BEF1EC CBE7FF D3DFFF EAD8FF FFD9EC FF8D95 FFB679 FFDA4D 94DA72 5DD6C3 69B9FF 819EFF BE91FF F88AC4 E84026 F78122 FFC400 47B04B 00AA95 008FF5 0A59F7 8644DD E83288 A41625 A24B0A 926000 207330 00695C 00588B 123698 57248F 9F1B61'.split(
-      ' ',
-    )
-  const fromHSV = ([h, s, v]) =>
-    [5, 3, 1].map((n) => {
-      let k = (n + h / 60) % 6
-      return Math.round(
-        2.55 * v * (1 - (s / 100) * Math.max(0, Math.min(k, 4 - k, 1))),
-      )
-    })
-  function toHSV([r, g, b]) {
-    const v = Math.max(r, g, b),
-      d = v - Math.min(r, g, b)
-    return [
-      d
-        ? ((v === r
-            ? (g - b) / d
-            : v === g
-              ? (b - r) / d + 2
-              : (r - g) / d + 4) *
-            60 +
-            360) %
-          360
-        : 0,
-      v ? (100 * d) / v : 0,
-      (100 * v) / 255,
-    ]
-  }
-  const code = () =>
-    rgb
-      .map((v) => v.toString(16).padStart(2, '0'))
-      .join('')
-      .toUpperCase()
-  function read(v) {
-    rgb = v
-      .replace('#', '')
-      .match(/../g)
-      .map((x) => parseInt(x, 16))
-    hsb = toHSV(rgb)
-  }
 
-  function close() {
-    if (panel.matches(':popover-open')) panel.hidePopover()
-  }
-  panel.onbeforetoggle = (e) => {
-    const open = e.newState === 'open'
-    target?.trigger.setAttribute('aria-expanded', String(open))
-    if (!open) {
-      target = null
-      document.defaultView.removeEventListener('resize', close)
-    }
-  }
-  function apply(keepOpen = false) {
-    if (!target) return
-    const { commit } = target
-    const focus = keepOpen && document.activeElement
-    const caret = focus === hex ? hex.selectionStart : null
-    if (!keepOpen) close()
-    commit('#' + code(), keepOpen)
-    if (focus && panel.contains(focus)) {
-      focus.focus({ preventScroll: true })
-      if (focus === hex) hex.setSelectionRange(caret, caret)
-    }
-  }
-  function paint() {
-    q('[data-slot=preview]').style.backgroundColor = '#' + code()
-    panel.dataset.colorValue = code()
-    hex.value = code()
-    hex.removeAttribute('aria-invalid')
-    all('[data-shade]').forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.shade === code())),
-    )
-    tabs.forEach((b, i) => {
-      b.setAttribute('aria-selected', String(i === tab))
-      b.classList.toggle('is-selected', i === tab)
-    })
-    grid.hidden = tab !== 0
-    disc.hidden = tab !== 2
-    mode.hidden = tab !== 1
-    q('[data-slot=mode]').textContent = useRGB ? 'RGB' : 'HSB'
-    mode.setAttribute('aria-label', '颜色模式：' + (useRGB ? 'RGB' : 'HSB'))
-    const raw = useRGB && tab === 1,
-      values = raw ? rgb : hsb
-    tracks.forEach((t, i) => {
-      let row = t.closest('label'),
-        name = (raw ? ['红', '绿', '蓝'] : ['色相', '饱和度', '亮度'])[i]
-      row.hidden = tab === 0 || (tab === 2 && i < 2)
-      row.querySelector('.tui-color-picker__field-label').textContent = name
-      t.setAttribute('aria-label', name)
-      t.max = raw ? 255 : i === 0 ? 360 : 100
-      t.value = Math.round(values[i])
-      row.querySelector('output').textContent =
-        t.value + (!raw && i > 0 ? '%' : '')
-      let stops = Array.from({ length: 7 }, (_, j) => {
-        let a = values.slice()
-        a[i] = (j * t.max) / 6
-        return 'rgb(' + (raw ? a : fromHSV(a)).join(',') + ')'
-      })
-      t.style.background = 'linear-gradient(90deg,' + stops.join(',') + ')'
-    })
-    if (tab === 2) {
-      let ctx = disc.getContext('2d'),
-        im = ctx.createImageData(176, 176)
-      for (let i = 0; i < 176 * 176; i++) {
-        let x = (i % 176) - 88,
-          y = Math.floor(i / 176) - 88,
-          r = Math.hypot(x, y)
-        if (r <= 88)
-          im.data.set(
-            [
-              ...fromHSV([
-                ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360,
-                (100 * r) / 88,
-                hsb[2],
-              ]),
-              255,
-            ],
-            4 * i,
-          )
-      }
-      ctx.putImageData(im, 0, 0)
-      let a = (hsb[0] * Math.PI) / 180
-      ctx.beginPath()
-      ctx.arc(
-        88 + 0.84 * hsb[1] * Math.cos(a),
-        88 + 0.84 * hsb[1] * Math.sin(a),
-        5,
-        0,
-        2 * Math.PI,
-      )
-      ctx.strokeStyle = '#fff'
-      ctx.lineWidth = 3
-      ctx.stroke()
-      ctx.lineWidth = 1
-      ctx.strokeStyle = '#333'
-      ctx.stroke()
-    }
-  }
-  function chip(v) {
-    const b = document.createElement('button')
-    b.type = 'button'
-    b.className = 'tui-color-picker__favorite'
-    b.dataset.shade = v
-    b.style.background = '#' + v
-    b.title = '#' + v
-    b.setAttribute('aria-label', b.title)
-    b.onclick = () => {
-      read(v)
-      paint()
-      apply()
-    }
-    return b
-  }
-  grid.replaceChildren(...palette.map(chip))
-  const add = q('[data-color-picker-add]')
-  favorites.replaceChildren(add)
-  add.onclick = () => {
-    saved = [code(), ...saved.filter((x) => x !== code())].slice(0, 8)
-    favorites.replaceChildren(add, ...saved.map(chip))
-    paint()
-  }
-  tabs.forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        tab = i
-        paint()
-      }),
-  )
-  mode.onclick = () => {
-    useRGB = !useRGB
-    paint()
-  }
-  tracks.forEach(
-    (t, i) =>
-      (t.oninput = () => {
-        if (useRGB && tab === 1) {
-          rgb[i] = +t.value
-          hsb = toHSV(rgb)
-        } else {
-          hsb[i] = +t.value
-          rgb = fromHSV(hsb)
-        }
-        paint()
-        apply(true)
-      }),
-  )
-  function point(e) {
-    const r = disc.getBoundingClientRect(),
-      x = e.clientX - r.left - 88,
-      y = e.clientY - r.top - 88
-    hsb = [
-      ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360,
-      Math.min(100, Math.hypot(x, y) / 0.88),
-      hsb[2] || 100,
-    ]
-    rgb = fromHSV(hsb)
-    paint()
-    apply(true)
-  }
-  disc.onpointerdown = (e) => {
-    disc.setPointerCapture(e.pointerId)
-    point(e)
-  }
-  disc.onpointermove = (e) => {
-    if (disc.hasPointerCapture(e.pointerId)) point(e)
-  }
-  function submit() {
-    if (!/^[0-9a-f]{6}$/i.test(hex.value)) {
-      hex.setAttribute('aria-invalid', 'true')
-      hex.focus()
-      hex.select()
-      return
-    }
-    close()
-    restore()
-  }
-  hex.oninput = () => {
-    if (/^[0-9a-f]{6}$/i.test(hex.value)) {
-      read(hex.value)
-      paint()
-      apply(true)
-    }
-  }
-  hex.onkeydown = (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      submit()
-    }
-  }
+// Render against the editor document so selection, focus and form events stay in the frame.
+function element(doc, component, options, selector) {
+  const template = doc.createElement('template')
+  template.innerHTML = render(component, options)
+  return selector ? template.content.querySelector(selector) : template.content.firstElementChild
+}
 
-  const eye = q('[data-slot=eyedropper]')
-  eye.hidden = !window.EyeDropper
-  eye.onclick = async () => {
-    try {
-      const owner = target
-      const c = await new EyeDropper().open()
-      if (!owner || target !== owner) return
-      read(c.sRGBHex)
-      paint()
-      apply()
-    } catch {}
-  }
+const commands = [
+  ['sendMail', '发送', 'navigation/sent', 'primary'],
+  ['saveDraft', '保存', 'action/save', 'secondary-neutral'],
+  ['addAttachment', '附件', 'object/attachment', 'secondary-neutral', true],
+  ['encrypt', '加密', 'action/mark-important', 'secondary-neutral', true],
+  ['checkRecipients', '检查收件人', 'navigation/contacts', 'ghost'],
+  ['signature', '签名', 'action/rename', 'ghost', true],
+]
 
-  function position() {
-    if (!target) return
-    const r = target.split.getBoundingClientRect()
-    panel.style.left =
-      Math.max(8, Math.min(innerWidth - panel.offsetWidth - 8, r.left)) + 'px'
-    panel.style.top =
-      Math.max(
-        8,
-        Math.min(innerHeight - panel.offsetHeight - 8, r.bottom + 4),
-      ) + 'px'
-  }
-  new ResizeObserver(position).observe(panel)
-  panel.oninput = panel.onmousedown = panel.onclick = (e) => e.stopPropagation()
-  bar.addEventListener('format-resize', close)
-  return (split, trigger, value, commit) => {
-    const same = target?.trigger === trigger
-    close()
-    if (same) return
-    target = { split, trigger, commit }
-    split.append(panel)
-    trigger.popoverTargetElement = panel
-    q('h3').textContent =
-      split.dataset.split === 'foreColor' ? '字体颜色' : '背景颜色'
-    read(value)
-    tab = 0
-    paint()
-    panel.hidden = false
-    panel.showPopover()
-    panel.scrollTop = 0
-    position()
-    document.defaultView.addEventListener('resize', close)
+function mountCommands(doc) {
+  for (const [id, label, icon, variant, menu] of commands) {
+    // V49 supplies live signature, attachment and permission menus.
+    const button = element(doc, 'button', {
+      label, icon, variant, mode: menu ? 'icon-text-dropdown' : 'icon-text', menuItems: [],
+    }, 'button')
+    button.id = id
+    button.classList.add('compose-action')
+    button.disabled = id === 'sendMail' || id === 'checkRecipients'
+    applyIcons(button)
+    const glyph = { encrypt: 'encrypt', sendMail: 'send', signature: 'signature' }[id]
+    if (glyph) button.querySelector('[data-slot=icon]').innerHTML = composeActionIcons[glyph]
+    doc.querySelector('[data-command-slot="' + id + '"]').replaceWith(button)
   }
 }
 
-Object.defineProperty(__exports,"createColorPicker",{enumerable:true,get:()=>createColorPicker});
+function mountFields(doc) {
+  for (const [id, label] of [['to', '收件人'], ['cc', '抄送'], ['bcc', '密送'], ['subjectInput', '主题']]) {
+    const subject = id === 'subjectInput'
+    const row = doc.querySelector('[data-mail-field="' + id + '"]')
+    const caption = doc.createElement('label')
+    caption.className = 'field-label'
+    caption.htmlFor = id
+    caption.textContent = label
+    row.prepend(caption)
+    const field = element(doc, 'input', {
+      id, label, variant: subject ? 'underline-text' : 'underline-people',
+      placeholder: '', contacts: [], footerItems: [],
+    })
+    const input = field.querySelector('input')
+    const editor = input.parentElement
+    input.autocomplete = 'off'
+    if (subject) {
+      const wrap = row.querySelector('#subjectInputWrap')
+      input.replaceWith(wrap)
+      wrap.prepend(input)
+    } else {
+      // The compose editor owns the five-line scrolling area, live contacts and custom book icon.
+      field.querySelector('[role=listbox]')?.remove()
+      field.querySelector('[data-action=open-contacts]')?.remove()
+      input.setAttribute('aria-controls', 'writer-contact-options')
+      const tags = field.querySelector('[data-slot=tags]')
+      tags.id = id + 'Chips'
+      tags.classList.add('recipient-chips')
+      const area = doc.createElement('div')
+      area.className = 'recipient-editor'
+      area.dataset.recipientEditor = id
+      area.append(tags, input)
+      editor.prepend(area)
+    }
+    editor.append(...row.querySelectorAll(':scope > button, :scope > .subject-ai-wrap'))
+    row.append(field)
+  }
+}
+
+function mountControls(doc) {
+  const picker = element(doc, 'color-picker', {})
+  picker.id = 'mailPicker'
+  picker.hidden = true
+  picker.setAttribute('role', 'dialog')
+  picker.querySelector('[data-slot=title]').textContent = '颜色选择'
+  picker.querySelectorAll('[role=tab]').forEach((tab, i) => {
+    tab.textContent = ['色卡', '滑块', '色盘'][i]
+  })
+  // Message formatting stores six-digit colors. Keep the custom swatches and HSV disc.
+  picker.querySelector('[data-axis=alpha]')?.remove()
+  picker.querySelector('[data-color-picker-hex]').setAttribute('aria-label', '十六进制颜色')
+  picker.querySelector('[data-slot=favorites] span').textContent = '收藏'
+  const extras = doc.getElementById('pickerExtras')
+  picker.querySelector('[data-color-picker-mode]').before(extras.content)
+  extras.replaceWith(picker)
+  mountCommands(doc)
+  mountFields(doc)
+  const dialog = element(doc, 'dialog', {
+    title: '关闭前保存草稿吗？',
+    description: '邮件有未保存的修改，直接关闭将丢失这些修改。',
+    actionLayout: 'triple',
+    confirmLabel: '保存为草稿',
+    thirdActionLabel: '不保存并关闭',
+    cancelLabel: '继续写邮件',
+  }, '[role=dialog]')
+  // Keep native showModal() for focus trapping, Escape and the existing draft lifecycle.
+  dialog.removeAttribute('onkeydown')
+  dialog.querySelectorAll('[onclick]').forEach(node => node.removeAttribute('onclick'))
+  doc.getElementById('draftDialog').append(dialog)
+}
+
+function recipientChip(doc, person, field, index, symbol) {
+  const chip = element(doc, 'chips', {
+    label: person.name, closable: true, iconName: symbol ? 'status/info' : null,
+  })
+  chip.dataset.kind = symbol ? person.kind : 'internal'
+  chip.setAttribute('role', 'listitem')
+  if (symbol) chip.querySelector('[data-slot=leading]').innerHTML = symbol
+  const name = chip.querySelector('[data-slot=label]')
+  name.tabIndex = 0
+  name.setAttribute('role', 'button')
+  name.dataset.chipDetails = field
+  name.dataset.chipIndex = index
+  const close = chip.querySelector('[data-slot=close]')
+  close.dataset.chipRemove = field
+  close.dataset.chipIndex = index
+  return chip
+}
+
+function recipientAlert(doc, tone, message) {
+  const alert = element(doc, 'alert', { tone, message, title: '' })
+  alert.querySelector('[data-slot=action]')?.remove()
+  return alert
+}
+
+Object.defineProperty(__exports,"mountControls",{enumerable:true,get:()=>mountControls});
+Object.defineProperty(__exports,"recipientChip",{enumerable:true,get:()=>recipientChip});
+Object.defineProperty(__exports,"recipientAlert",{enumerable:true,get:()=>recipientAlert});
+},
+113:(__exports,__require)=>{
+const formatFields=__require(109)["formatFields"];
+
+
+const addressBookIcon = `<svg class="mail-glyph" data-icon="BookUser" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round">
+  <rect x="4.5" y="3" width="16.5" height="18" rx="2.5"/>
+  <path d="M2.5 8.5h4M2.5 12h4M2.5 15.5h4"/>
+  <circle cx="13" cy="9.25" r="2.25"/>
+  <path d="M9 16.5c0-2.1 1.8-3.25 4-3.25s4 1.15 4 3.25"/>
+</svg>`
+
+// V49 editor controls and inline icon definitions.
+const markup = `<!-- Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<dialog id="draftDialog"></dialog>
+<div hidden id="savedTip" role="status" class="address-popup tip">保存草稿成功</div>
+<template id="pickerExtras">
+  <div class="cards"></div>
+  <canvas width="176" height="176" aria-label="色盘" hidden></canvas>
+</template>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="mail" viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24">
+<path d="m4 20 4-.8L19 8.2a2.1 2.1 0 0 0-3-3l-11 11zM14.5 6.5l3 3"/></symbol>
+<symbol id="inbox" viewBox="0 0 24 24">
+<path d="M4 4h16l2 9v6H2v-6z"/>
+<path d="M2 13h6l2 3h4l2-3h6"/></symbol>
+<symbol id="send" viewBox="0 0 24 24">
+<path d="m3 4 18 8-18 8 3-8-3-8Zm3 8h15"/></symbol>
+<symbol id="draft" viewBox="0 0 24 24">
+<path d="M5 3h10l4 4v14H5z"/>
+<path d="M14 3v5h5M8 12h8M8 16h6"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24">
+<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24">
+<path d="M3 6h7l2 2h9v11H3z"/></symbol>
+<symbol id="archive" viewBox="0 0 24 24">
+<path d="M4 8h16v12H4zM3 4h18v4H3zM9 12h6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24">
+<path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.5l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24">
+<path d="M5 21V4m0 1c6-4 9 4 15 0v10c-6 4-9-4-15 0"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="16" rx="2"/>
+<path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2"/></symbol>
+<symbol id="contacts" viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="3.5"/>
+<path d="M5 20c.4-4 2.7-6 7-6s6.6 2 7 6"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="3"/>
+<path d="M19 12a7 7 0 0 0-.1-1.2l1.7-1.3-1.7-3-2 .7A7 7 0 0 0 15 6l-.3-2H9.3L9 6a7 7 0 0 0-1.9 1.2l-2-.7-1.7 3 1.7 1.3a7 7 0 0 0 0 2.4l-1.7 1.3 1.7 3 2-.7A7 7 0 0 0 9 18l.3 2h5.4l.3-2a7 7 0 0 0 1.9-1.2l2 .7 1.7-3-1.7-1.3A7 7 0 0 0 19 12Z"/></symbol>
+<symbol id="icon-search" viewBox="0 0 24 24">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 4 4"/></symbol>
+<symbol id="icon-filter" viewBox="0 0 24 24">
+<path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="unread-folder" viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="m4 7 8 6 8-6"/>
+<circle cx="19" cy="5" r="2.5" fill="currentColor" stroke="#fff" stroke-width="1.5"/></symbol>
+<symbol id="outbox-folder" viewBox="0 0 24 24">
+<path d="M4 13v6h16v-6M12 3v12M8 7l4-4 4 4"/></symbol>
+<symbol id="junk-folder" viewBox="0 0 24 24">
+<path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6zM12 8v5M12 16h.01"/></symbol>
+<symbol id="icon-refresh" viewBox="0 0 24 24">
+<path d="M19 8a8 8 0 1 0 1 4"/>
+<path d="M19 4v4h-4"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24">
+<path d="m9 7-6 5 6 5v-3c5 0 8 1 11 5 0-7-3-10-11-10z"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24">
+<path d="m15 7 6 5-6 5v-3c-5 0-8 1-11 5 0-7 3-10 11-10z"/></symbol>
+<symbol id="replyall" viewBox="0 0 24 24">
+<path d="m10 7-5 5 5 5v-3c5 0 8 1 10 5 0-7-3-10-10-10zM5 7l-4 5 4 5"/></symbol>
+<symbol id="more" viewBox="0 0 24 24">
+<circle cx="5" cy="12" r="1"/>
+<circle cx="12" cy="12" r="1"/>
+<circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24">
+<path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="min" viewBox="0 0 24 24">
+<path d="M5 12h14"/></symbol>
+<symbol id="max" viewBox="0 0 24 24">
+<rect x="5" y="5" width="14" height="14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24">
+<path d="m6 6 12 12M18 6 6 18"/></symbol></svg>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-wrap" id="modal">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-title">
+<div class="compose-heading">
+<div class="compose-sender-wrap">
+<button type="button" class="compose-sender-button" id="composeSenderButton" aria-label="切换发件账号" aria-haspopup="menu" aria-expanded="false">
+<span>发件人：</span>
+<span id="composeSender"></span>
+<svg class="hm-arrow chevron-down" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="stroke:none">
+<path d="M12 14.81L5.04 7.85Q4.8 7.63 4.5 7.63Q4.2 7.63 3.96 7.85Q3.74 8.06 3.74 8.38Q3.74 8.69 3.96 8.9L10.94 15.89Q11.38 16.32 12 16.32Q12.62 16.32 13.06 15.89L19.99 8.93Q20.21 8.74 20.21 8.41Q20.21 8.09 19.99 7.87Q19.78 7.66 19.46 7.66Q19.15 7.66 18.94 7.87Z" fill="rgba(0,0,0,0.9019607843137255)"/></svg></button>
+<div class="compose-sender-menu tui-advanced-menu__panel" id="composeSenderMenu" role="menu" hidden></div></div>
+<span class="mail-title-divider"></span>
+<span id="modalTitle">新建邮件</span>
+<span id="autoSavedAt" role="status"></span></div>
+<div class="compose-window-controls tui-titlebar__actions" data-slot="actions" data-component="titlebar-controls" data-logical-component="Titlebar Controls/Normal" data-size="medium">
+<button class="tui-component tui-button tui-button--icon tui-titlebar__action" type="button" data-component="button" data-renderer-key="button" data-logical-component="Icon Button/Ghost/Default" data-variant="ghost" data-state="default" data-framework="html" data-mode="icon" data-size="standard" aria-label="最大化" title="最大化" id="maximizeCompose" data-slot="titlebar-action" data-window-command="maximize" data-button-type="icon">
+<span data-slot="icon">
+<svg class="tui-icon tui-icon--regular" viewBox="0 0 24 24" width="24" height="24" data-icon-alias="window/maximize" data-icon-size="24" data-display-size-token="size/24" data-icon-kind="regular" data-icon-source="asset" aria-hidden="true">
+<path d="M5.25 7.33333V10.8C5.25 11.22 5.58 11.55 6 11.55C6.42 11.55 6.75 11.22 6.75 10.8V7.33333C6.75 7.25279 6.76424 7.17815 6.79271 7.1094C6.82119 7.04065 6.8639 6.97781 6.92085 6.92085C6.97781 6.8639 7.04065 6.82119 7.1094 6.79271C7.17815 6.76424 7.25279 6.75 7.33333 6.75H10.8C11.22 6.75 11.55 6.42 11.55 6C11.55 5.58 11.22 5.25 10.8 5.25H7.33333C7.18252 5.25 7.0351 5.26561 6.89106 5.29683C6.76553 5.32404 6.64257 5.36311 6.52218 5.41403C6.40243 5.46467 6.2893 5.5253 6.18279 5.5959C6.06751 5.67231 5.95998 5.76041 5.86019 5.86019C5.76041 5.95998 5.67231 6.06751 5.5959 6.18279C5.5253 6.2893 5.46467 6.40243 5.41403 6.52218C5.36311 6.64257 5.32404 6.76553 5.29683 6.89106C5.26561 7.0351 5.25 7.18252 5.25 7.33333ZM18.75 13.2C18.75 12.78 18.42 12.45 18 12.45C17.58 12.45 17.25 12.78 17.25 13.2V16.6667C17.25 16.7472 17.2358 16.8219 17.2073 16.8906C17.1788 16.9593 17.1361 17.0222 17.0791 17.0791C17.0222 17.1361 16.9593 17.1788 16.8906 17.2073C16.8219 17.2358 16.7472 17.25 16.6667 17.25H13.2C12.78 17.25 12.45 17.58 12.45 18C12.45 18.42 12.78 18.75 13.2 18.75H16.6667C16.8175 18.75 16.9649 18.7344 17.1089 18.7032C17.2344 18.676 17.3574 18.6369 17.4778 18.586C17.7272 18.4805 17.9478 18.3318 18.1398 18.1398C18.3318 17.9478 18.4805 17.7272 18.586 17.4778C18.6953 17.2193 18.75 16.9489 18.75 16.6667V13.2Z" fill="currentColor" fill-rule="evenodd"/></svg></span></button>
+<button class="tui-component tui-button tui-button--icon tui-titlebar__action" type="button" data-component="button" data-renderer-key="button" data-logical-component="Icon Button/Ghost/Default" data-variant="ghost" data-state="default" data-framework="html" data-mode="icon" data-size="standard" aria-label="最小化" title="最小化" id="minimizeCompose" data-slot="titlebar-action" data-window-command="minimize" data-button-type="icon">
+<span data-slot="icon">
+<svg class="tui-icon tui-icon--regular" viewBox="0 0 24 24" width="24" height="24" data-icon-alias="window/minimize" data-icon-size="24" data-display-size-token="size/24" data-icon-kind="regular" data-icon-source="asset" aria-hidden="true">
+<path d="M5.25 11.25H18.75C19.17 11.25 19.5 11.58 19.5 12C19.5 12.42 19.17 12.75 18.75 12.75H5.25C4.83 12.75 4.5 12.42 4.5 12C4.5 11.58 4.83 11.25 5.25 11.25Z" fill="currentColor" fill-rule="evenodd"/></svg></span></button>
+<button class="tui-component tui-button tui-button--icon tui-titlebar__action" type="button" data-component="button" data-renderer-key="button" data-logical-component="Icon Button/Ghost/Default" data-variant="ghost" data-state="default" data-framework="html" data-mode="icon" data-size="standard" aria-label="关闭" title="关闭" id="closeModal" data-slot="titlebar-action" data-window-command="close" data-button-type="icon">
+<span data-slot="icon">
+<svg class="tui-icon tui-icon--regular" viewBox="0 0 24 24" width="24" height="24" data-icon-alias="window/close" data-icon-size="24" data-display-size-token="size/24" data-icon-kind="regular" data-icon-source="asset" aria-hidden="true">
+<path d="M.75 0H15.5992C16.0192 0 16.3492.33 16.3492.75C16.3492 1.17 16.0192 1.5 15.5992 1.5H.75C.33 1.5 0 1.17 0 .75C0 .33.33 0 .75 0Z" fill="currentColor" fill-rule="evenodd" transform="matrix(.707107 .707107 -.707107 .707107 6.75 5.68896)"/>
+  <path d="M.75 0H15.5992C16.0192 0 16.3492.33 16.3492.75C16.3492 1.17 16.0192 1.5 15.5992 1.5H.75C.33 1.5 0 1.17 0 .75C0 .33.33 0 .75 0Z" fill="currentColor" fill-rule="evenodd" transform="matrix(-.707107 .707107 .707107 .707107 17.25 5.68896)"/></svg></span></button></div></div>
+<div class="compose-actions">
+<div class="compose-group">
+<template data-command-slot="sendMail"></template>
+<template data-command-slot="saveDraft"></template>
+<template data-command-slot="addAttachment"></template>
+<button type="button" class="tui-component tui-button compose-action" data-variant="ghost" data-mode="icon-text" data-size="standard" id="composeTemplate" hidden title="插入邮件模板" aria-label="插入邮件模板" aria-haspopup="menu" aria-expanded="false">
+<svg viewBox="0 0 24 24">
+<rect x="4" y="3" width="16" height="18" rx="2"/>
+<path d="M8 8h8M8 12h8M8 16h5"/></svg>
+<span>插入模板</span>
+<svg class="hm-arrow chevron-down" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="stroke:none">
+<path d="M12 14.81L5.04 7.85Q4.8 7.63 4.5 7.63Q4.2 7.63 3.96 7.85Q3.74 8.06 3.74 8.38Q3.74 8.69 3.96 8.9L10.94 15.89Q11.38 16.32 12 16.32Q12.62 16.32 13.06 15.89L19.99 8.93Q20.21 8.74 20.21 8.41Q20.21 8.09 19.99 7.87Q19.78 7.66 19.46 7.66Q19.15 7.66 18.94 7.87Z" fill="rgba(0,0,0,0.9019607843137255)"/></svg></button>
+<template data-command-slot="encrypt"></template></div>
+<div class="compose-group">
+<template data-command-slot="checkRecipients"></template>
+<div class="signature-wrap">
+<template data-command-slot="signature"></template>
+<div class="signature-menu tui-advanced-menu__panel" id="signatureMenu" role="menu" hidden>
+<button type="button" role="menuitemradio" data-signature="harmony" aria-checked="false">鸿蒙电脑办公<span>
+<svg data-icon="checkmark" class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="harmony" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 6 9 17l-5-5"/></svg></span></button>
+<button type="button" role="menuitemradio" data-signature="none" aria-checked="true">不使用签名<span>
+<svg data-icon="checkmark" class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 6 9 17l-5-5"/></svg></span></button>
+<div class="signature-divider" role="separator"></div>
+<button id="manageSignature" type="button" role="menuitem">管理签名</button></div></div>
+<div class="compose-more-wrap">
+<button type="button" class="tui-component tui-button tui-button--icon icon-btn" data-variant="ghost" data-mode="icon" data-size="standard" id="composeMore" title="更多" aria-label="更多写信操作" aria-haspopup="menu" aria-expanded="false">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" style="stroke:none" aria-hidden="true">
+<rect width="24" height="24" opacity="0"></rect>
+<g>
+<path d="M17.76 4.75Q17.02 4.75 16.51 5.26Q16.01 5.76 16.01 6.5Q16.01 7.22 16.51 7.74Q17.02 8.26 17.76 8.26Q18.48 8.26 19 7.74Q19.51 7.22 19.51 6.5Q19.51 5.76 19 5.26Q18.48 4.75 17.76 4.75ZM6.24 4.75Q5.52 4.75 5.02 5.26Q4.51 5.76 4.51 6.5Q4.51 7.22 5.02 7.74Q5.52 8.26 6.24 8.26Q6.96 8.26 7.48 7.74Q7.99 7.22 7.99 6.5Q7.99 5.76 7.48 5.26Q6.96 4.75 6.24 4.75ZM17.76 15.74Q17.02 15.74 16.51 16.26Q16.01 16.78 16.01 17.5Q16.01 18.22 16.51 18.73Q17.02 19.25 17.76 19.25Q18.48 19.25 19 18.73Q19.51 18.22 19.51 17.5Q19.51 16.78 19 16.26Q18.48 15.74 17.76 15.74ZM6.24 15.74Q5.52 15.74 5.02 16.26Q4.51 16.78 4.51 17.5Q4.51 18.22 5.02 18.73Q5.52 19.25 6.24 19.25Q6.96 19.25 7.48 18.73Q7.99 18.22 7.99 17.5Q7.99 16.78 7.48 16.26Q6.96 15.74 6.24 15.74Z" fill="rgba(0,0,0,0.9019607843137255)"></path></g></svg>
+<span id="composeMoreIndicator" class="compose-more-indicator" hidden></span></button>
+<div id="composeMoreMenu" class="compose-more-menu tui-advanced-menu__panel" role="menu" hidden>
+<button type="button" id="composeScheduleAction" role="menuitem">
+<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"/>
+<path d="M12 6v6l4 2"/></svg>
+<span>定时发信</span>
+<small id="composeScheduleMark"></small></button>
+<div class="compose-importance-wrap">
+<button type="button" id="composeImportanceAction" role="menuitem" aria-haspopup="menu" aria-expanded="false">
+<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<rect width="18" height="18" x="3" y="3" rx="2"/>
+<path d="M3 9h18"/></svg>
+<span>标头栏设置</span>
+<svg class="hm-arrow sub-caret" aria-hidden="true" width="24" height="24" viewBox="-6 0 24 24" style="stroke:none">
+<path d="M2.78 18Q3.07 18.24 3.36 18.24Q3.65 18.24 3.86 18L9.14 12.65L9.24 12.55Q9.46 12.26 9.46 11.88Q9.46 11.4 9.14 11.11L3.86 5.74Q3.65 5.52 3.34 5.52Q3.02 5.52 2.81 5.74Q2.62 5.93 2.6 6.22Q2.59 6.5 2.76 6.74L2.81 6.79L7.82 11.88L2.78 16.94Q2.57 17.16 2.57 17.47Q2.57 17.78 2.78 18Z" fill="rgba(0,0,0,0.9019607843137255)"/></svg></button>
+<div class="compose-importance-menu tui-advanced-menu__panel" id="composeImportanceMenu" role="menu" hidden>
+<button type="button" role="menuitemcheckbox" aria-checked="true" data-field="cc">抄送<svg data-icon="checkmark" class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 6 9 17l-5-5"/></svg></button>
+<button type="button" role="menuitemcheckbox" aria-checked="true" data-field="bcc">密送<svg data-icon="checkmark" class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 6 9 17l-5-5"/></svg></button></div></div></div></div></div></div>
+<input type="file" id="attachmentInput" multiple hidden>
+<div id="recipientAlert" hidden></div>
+<div class="compose-attachments" id="fileList" aria-label="已添加附件"></div>
+<div class="fields-wrap" id="composeFields">
+<div class="field" data-mail-field="to">
+<button type="button" class="open-book" data-book="to" aria-label="从通讯录选择收件人" title="通讯录">
+${addressBookIcon}</button>
+<button type="button" class="toggle-fields" id="collapseFields" title="收起邮件信息" aria-label="收起收件人、抄送、密送和主题" aria-expanded="true">
+<svg class="field-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="stroke:none">
+<path transform="rotate(180 12 12)" d="M12 14.81L5.04 7.85Q4.8 7.63 4.5 7.63Q4.2 7.63 3.96 7.85Q3.74 8.06 3.74 8.38Q3.74 8.69 3.96 8.9L10.94 15.89Q11.38 16.32 12 16.32Q12.62 16.32 13.06 15.89L19.99 8.93Q20.21 8.74 20.21 8.41Q20.21 8.09 19.99 7.87Q19.78 7.66 19.46 7.66Q19.15 7.66 18.94 7.87Z" fill="rgba(0,0,0,0.9019607843137255)"/></svg></button></div>
+<div class="field" data-mail-field="cc">
+<button type="button" class="open-book" data-book="cc" aria-label="从通讯录选择抄送" title="通讯录">
+${addressBookIcon}</button></div>
+<div class="field" data-mail-field="bcc">
+<button type="button" class="open-book" data-book="bcc" aria-label="从通讯录选择密送" title="通讯录">
+${addressBookIcon}</button></div>
+<div class="field subject-field" data-mail-field="subjectInput">
+<span class="subject-input-wrap" id="subjectInputWrap">
+
+<span class="smart-generating-text" id="subjectGeneratingText" role="status" aria-live="polite" hidden>正在智能生成中...</span></span>
+<span class="subject-ai-wrap">
+<button class="subject-ai" id="generateSubject" type="button" aria-label="根据当前正文内容生成主题" aria-describedby="subjectTooltip" disabled>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<defs>
+<linearGradient id="subjectAiGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#4b8fff"/>
+<stop offset="100%" stop-color="#a564ef"/></linearGradient></defs>
+<path stroke="url(#subjectAiGradient)" d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+<span id="generateSubjectLabel">生成主题</span></button>
+<span class="subject-tooltip" id="subjectTooltip" role="tooltip">根据当前正文内容生成</span></span>
+<button id="mailPriority" type="button" aria-haspopup="menu" aria-expanded="false">
+<span>重要性</span>
+<svg class="hm-arrow chevron-down" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="stroke:none">
+<path d="M12 14.81L5.04 7.85Q4.8 7.63 4.5 7.63Q4.2 7.63 3.96 7.85Q3.74 8.06 3.74 8.38Q3.74 8.69 3.96 8.9L10.94 15.89Q11.38 16.32 12 16.32Q12.62 16.32 13.06 15.89L19.99 8.93Q20.21 8.74 20.21 8.41Q20.21 8.09 19.99 7.87Q19.78 7.66 19.46 7.66Q19.15 7.66 18.94 7.87Z" fill="currentColor"/></svg></button></div></div>
+<div class="field-summary" id="fieldSummary" hidden>
+<span class="summary-text" id="summaryText"></span>
+<button type="button" class="toggle-fields" id="expandFields" title="展开邮件信息" aria-label="展开收件人、抄送、密送和主题" aria-expanded="false">
+<span class="expand-tile">
+<svg class="field-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="stroke:none">
+<path d="M12 14.81L5.04 7.85Q4.8 7.63 4.5 7.63Q4.2 7.63 3.96 7.85Q3.74 8.06 3.74 8.38Q3.74 8.69 3.96 8.9L10.94 15.89Q11.38 16.32 12 16.32Q12.62 16.32 13.06 15.89L19.99 8.93Q20.21 8.74 20.21 8.41Q20.21 8.09 19.99 7.87Q19.78 7.66 19.46 7.66Q19.15 7.66 18.94 7.87Z" fill="#fff"/></svg></span></button></div>
+<div class="editor-toolbar" aria-label="正文格式工具栏">
+<div class="toolbar-items" id="toolbarItems">
+<button class="format-btn" data-command="undo" title="撤销" aria-label="撤销">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 14 4 9l5-5"/>
+<path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button>
+<button class="format-btn" data-command="redo" title="重做" aria-label="重做">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="m15 14 5-5-5-5"/>
+<path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg></button>
+<span class="format-sep" aria-hidden="true"></span>
+<button class="format-btn" id="formatBrush" title="格式刷" aria-label="格式刷">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 2v2"/>
+<path d="M14 2v4"/>
+<path d="M17 2a1 1 0 0 1 1 1v9H6V3a1 1 0 0 1 1-1z"/>
+<path d="M6 12a1 1 0 0 0-1 1v1a2 2 0 0 0 2 2h2a1 1 0 0 1 1 1v2.9a2 2 0 1 0 4 0V17a1 1 0 0 1 1-1h2a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1"/></svg></button>
+<button class="format-btn" id="clearFormat" title="清空格式" aria-label="清空格式">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/>
+<path d="m5.082 11.09 8.828 8.828"/></svg></button>
+<span class="format-sep" aria-hidden="true"></span>
+${formatFields()}
+<button class="format-btn" id="increaseSize" title="加大字号" aria-label="加大字号">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2 20 8.8 4 15.6 20M4.5 14.5H13M15 7h7M18.5 3.5v7"/></svg></button>
+<button class="format-btn" id="decreaseSize" title="减小字号" aria-label="减小字号">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2 20 8.8 4 15.6 20M4.5 14.5H13M15 7h7"/></svg></button>
+<span class="format-sep" aria-hidden="true"></span>
+<span class="toolbar-color font-color-control color-text-control" title="字体颜色" style="--selected-color:#242b36">
+<button type="button" class="apply-color" data-color-command="foreColor" title="应用当前字体颜色" aria-label="应用当前字体颜色">
+<svg class="color-main" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5.3 17 12 4 18.7 17M7.7 12.4h8.6"/></svg>
+<span class="color-swatch"></span></button>
+<svg class="color-caret" viewBox="0 0 24 24" aria-hidden="true">
+<path d="m6 9 6 6 6-6"/></svg>
+<input type="color" id="fontColor" value="#242b36" aria-label="字体颜色"></span>
+<span class="toolbar-color highlight-color-control color-text-control color-highlight" title="文本背景色" style="--selected-color:#fff08a">
+<button type="button" class="apply-color" data-color-command="hiliteColor" title="应用当前文本背景色" aria-label="应用当前文本背景色">
+<svg class="color-main" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+<rect width="24" height="24" rx="4" style="fill:var(--selected-color);stroke:none"/>
+<path d="M5.3 18.5 12 5.5 18.7 18.5M7.7 13.9h8.6" style="fill:none;stroke:var(--letter-ink);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round"/></svg></button>
+<svg class="color-caret" viewBox="0 0 24 24" aria-hidden="true">
+<path d="m6 9 6 6 6-6"/></svg>
+<input type="color" id="highlightColor" value="#fff08a" aria-label="文本背景色"></span>
+<button class="format-btn" data-command="bold" title="加粗" aria-label="加粗">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg></button>
+<button class="format-btn" data-command="italic" title="斜体" aria-label="斜体">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<line x1="19" x2="10" y1="4" y2="4"/>
+<line x1="14" x2="5" y1="20" y2="20"/>
+<line x1="15" x2="9" y1="4" y2="20"/></svg></button>
+<button class="format-btn" data-command="underline" title="下划线" aria-label="下划线">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 4v6a6 6 0 0 0 12 0V4"/>
+<line x1="4" x2="20" y1="20" y2="20"/></svg></button>
+<button class="format-btn" data-command="strikeThrough" title="删除线" aria-label="删除线">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M16 4H9a3 3 0 0 0-2.83 4"/>
+<path d="M14 12a4 4 0 0 1 0 8H6"/>
+<line x1="4" x2="20" y1="12" y2="12"/></svg></button>
+<span class="script-tools">
+<button type="button" id="scriptApply" class="format-btn" data-command="superscript" title="上标" aria-label="上标">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2 9l10 12M12 9 2 21M15 5a3.1 3.1 0 0 1 6.1.7c0 2-2.3 3.1-6.1 6.3h6.5"/></svg></button>
+<label class="script-pick" title="切换上下标">
+<svg viewBox="0 0 16 16" aria-hidden="true">
+<path d="m4 6 4 4 4-4"/></svg>
+<select id="scriptChoice" aria-label="切换上标和下标">
+<option value="superscript">上标</option>
+<option value="subscript">下标</option></select></label></span>
+<span class="format-sep" aria-hidden="true"></span>
+<span class="icon-select">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 5H3"/>
+<path d="M15 12H3"/>
+<path d="M17 19H3"/></svg>
+<svg class="icon-select-arrow" viewBox="0 0 16 16" aria-hidden="true">
+<path d="m4 6 4 4 4-4"/></svg>
+<select class="format-select toolbar-menu" id="textAlign" title="对齐方式" aria-label="对齐方式">
+<option value="">对齐</option>
+<option value="justifyLeft">左对齐</option>
+<option value="justifyCenter">居中</option>
+<option value="justifyRight">右对齐</option>
+<option value="justifyFull">两端对齐</option></select></span>
+<button class="format-btn" data-command="outdent" title="减少缩进" aria-label="减少缩进">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 5H11"/>
+<path d="M21 12H11"/>
+<path d="M21 19H11"/>
+<path d="m7 8-4 4 4 4"/></svg></button>
+<button class="format-btn" data-command="indent" title="增加缩进" aria-label="增加缩进">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 5H11"/>
+<path d="M21 12H11"/>
+<path d="M21 19H11"/>
+<path d="m3 8 4 4-4 4"/></svg></button>
+<button class="format-btn" data-command="insertOrderedList" title="有序列表" aria-label="有序列表">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M11 5h10"/>
+<path d="M11 12h10"/>
+<path d="M11 19h10"/>
+<path d="M4 4h1v5"/>
+<path d="M4 9h2"/>
+<path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></svg></button>
+<button class="format-btn" data-command="insertUnorderedList" title="无序列表" aria-label="无序列表">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 5h.01"/>
+<path d="M3 12h.01"/>
+<path d="M3 19h.01"/>
+<path d="M8 5h13"/>
+<path d="M8 12h13"/>
+<path d="M8 19h13"/></svg></button>
+<span class="format-sep" aria-hidden="true"></span>
+<span class="icon-select">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M9 5h12M9 12h12M9 19h12M4 4v16M2 7l2-3 2 3M2 17l2 3 2-3"/></svg>
+<svg class="icon-select-arrow" viewBox="0 0 16 16" aria-hidden="true">
+<path d="m4 6 4 4 4-4"/></svg>
+<select class="format-select toolbar-menu" id="lineHeight" title="行高" aria-label="行高">
+<option value="">行高</option>
+<option value="1">1.0</option>
+<option value="1.5">1.5</option>
+<option value="1.85">1.85</option>
+<option value="2">2.0</option></select></span>
+<button class="format-btn" id="findReplace" title="查找与替换" aria-label="查找与替换">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.5" cy="10.5" r="7.5"/>
+<path d="m16 16 5 5"/></svg></button></div>
+<div class="toolbar-more-wrap">
+<button class="format-btn" id="formatMore" title="更多文本工具" aria-label="更多文本工具" aria-expanded="false">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+<g fill="rgba(0,0,0,.902)" stroke="none">
+<path fill-rule="evenodd" d="M12 22.99Q14.98 22.99 17.51 21.52Q20.04 20.04 21.52 17.51Q22.99 14.98 22.99 12Q22.99 9.02 21.52 6.49Q20.04 3.96 17.51 2.48Q14.98 1.01 12 1.01Q9.02 1.01 6.49 2.48Q3.96 3.96 2.48 6.49Q1.01 9.02 1.01 12Q1.01 14.98 2.48 17.51Q3.96 20.04 6.49 21.52Q9.02 22.99 12 22.99ZM12 2.5Q14.57 2.5 16.75 3.78Q18.94 5.06 20.22 7.25Q21.5 9.43 21.5 12Q21.5 14.57 20.22 16.75Q18.94 18.94 16.75 20.22Q14.57 21.5 12 21.5Q9.41 21.5 7.22 20.22Q5.04 18.94 3.77 16.75Q2.5 14.57 2.5 12Q2.5 9.43 3.77 7.25Q5.04 5.06 7.22 3.78Q9.41 2.5 12 2.5Z"/>
+<path transform="translate(0 2.25)" d="M13.75 6.5Q13.75 5.76 13.24 5.26Q12.72 4.75 12 4.75Q11.28 4.75 10.76 5.26Q10.25 5.76 10.25 6.5Q10.25 7.22 10.76 7.74Q11.28 8.26 12 8.26Q12.72 8.26 13.24 7.74Q13.75 7.22 13.75 6.5Z"/>
+<path transform="translate(0 -2.25)" d="M13.75 17.5Q13.75 16.78 13.24 16.26Q12.72 15.74 12 15.74Q11.28 15.74 10.76 16.26Q10.25 16.78 10.25 17.5Q10.25 18.22 10.76 18.73Q11.28 19.25 12 19.25Q12.72 19.25 13.24 18.73Q13.75 18.22 13.75 17.5Z"/></g></svg></button>
+<div class="format-overflow" id="formatOverflow" role="group" aria-label="更多文本工具" hidden></div></div>
+<span class="format-sep" id="insertDivider" aria-hidden="true"></span>
+<div id="insertItems">
+<button class="format-btn" id="insertImage" title="插入图片" aria-label="插入图片">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+<circle cx="9" cy="9" r="2"/>
+<path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></button>
+<button class="format-btn" id="insertTable" title="插入表格" aria-label="插入表格">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg></button>
+<button class="format-btn" id="insertRule" title="插入分隔线" aria-label="插入分隔线">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2 12h20M7 6h10M7 18h10"/></svg></button>
+<button class="format-btn" id="insertLink" title="插入超链接" aria-label="插入超链接">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 17H7A5 5 0 0 1 7 7h2"/>
+<path d="M15 7h2a5 5 0 1 1 0 10h-2"/>
+<line x1="8" x2="16" y1="12" y2="12"/></svg></button>
+<button type="button" class="format-btn" id="insertEmoji" title="表情" aria-label="表情">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"/>
+<path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+<line x1="9" x2="9.01" y1="9" y2="9"/>
+<line x1="15" x2="15.01" y1="9" y2="9"/></svg></button>
+<button type="button" class="format-btn" id="insertCode" title="代码" aria-label="代码">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="m18 16 4-4-4-4"/>
+<path d="m6 8-4 4 4 4"/>
+<path d="m14.5 4-5 16"/></svg></button></div>
+<div class="toolbar-more-wrap">
+<button class="format-btn" id="insertMore" title="更多插入工具" aria-label="更多插入工具" aria-expanded="false">
+<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+<g fill="rgba(0,0,0,.902)" stroke="none">
+<path fill-rule="evenodd" d="M12 22.99Q14.98 22.99 17.51 21.52Q20.04 20.04 21.52 17.51Q22.99 14.98 22.99 12Q22.99 9.02 21.52 6.49Q20.04 3.96 17.51 2.48Q14.98 1.01 12 1.01Q9.02 1.01 6.49 2.48Q3.96 3.96 2.48 6.49Q1.01 9.02 1.01 12Q1.01 14.98 2.48 17.51Q3.96 20.04 6.49 21.52Q9.02 22.99 12 22.99ZM12 2.5Q14.57 2.5 16.75 3.78Q18.94 5.06 20.22 7.25Q21.5 9.43 21.5 12Q21.5 14.57 20.22 16.75Q18.94 18.94 16.75 20.22Q14.57 21.5 12 21.5Q9.41 21.5 7.22 20.22Q5.04 18.94 3.77 16.75Q2.5 14.57 2.5 12Q2.5 9.43 3.77 7.25Q5.04 5.06 7.22 3.78Q9.41 2.5 12 2.5Z"/>
+<path transform="translate(0 2.25)" d="M13.75 6.5Q13.75 5.76 13.24 5.26Q12.72 4.75 12 4.75Q11.28 4.75 10.76 5.26Q10.25 5.76 10.25 6.5Q10.25 7.22 10.76 7.74Q11.28 8.26 12 8.26Q12.72 8.26 13.24 7.74Q13.75 7.22 13.75 6.5Z"/>
+<path transform="translate(0 -2.25)" d="M13.75 17.5Q13.75 16.78 13.24 16.26Q12.72 15.74 12 15.74Q11.28 15.74 10.76 16.26Q10.25 16.78 10.25 17.5Q10.25 18.22 10.76 18.73Q11.28 19.25 12 19.25Q12.72 19.25 13.24 18.73Q13.75 18.22 13.75 17.5Z"/></g></svg></button>
+<div class="format-overflow" id="insertOverflow" role="group" aria-label="更多插入工具" hidden></div></div></div>
+<div class="editor-area">
+<div class="find-panel" id="findPanel" hidden>
+<div class="find-heading">
+<span>查找与替换</span>
+<button id="closeFind" aria-label="关闭">×</button></div>
+<input id="findText" placeholder="查找内容">
+<input id="replaceText" placeholder="替换为">
+<div class="find-buttons">
+<button id="findNext">查找下一个</button>
+<button id="replaceOne">替换</button>
+<button id="replaceAll">全部替换</button></div></div>
+<input type="file" id="imageInput" accept="image/*" hidden>
+<div id="bodyInput" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="邮件正文"></div>
+<div class="editor-prompt" id="editorPrompt">
+<span class="editor-prompt-copy">输入 / 唤起更多，输入 @ 设置提及，或者直接使用</span>
+<button id="aiWrite" type="button">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<defs>
+<linearGradient id="composeAiGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#4b8fff"/>
+<stop offset="100%" stop-color="#a564ef"/></linearGradient></defs>
+<path stroke="url(#composeAiGradient)" d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+<span id="smartEntryLabel">智能写信</span></button></div></div></div></div>
+<div class="minimized-compose" id="minimizedCompose">
+<span id="minimizedTitle">新建邮件</span>
+<div class="compose-window-controls">
+<button id="restoreCompose" title="还原" aria-label="还原写信窗口">
+<svg viewBox="0 0 24 24">
+<rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
+<button id="closeMinimized" title="关闭" aria-label="关闭写信窗口">
+<svg>
+<use href="#close"/></svg></button></div></div>
+<div class="reference-window-backdrop" id="referenceWindow">
+<div class="reference-window" id="referenceWindowPanel" role="dialog" aria-label="邮件详情">
+<div class="reference-window-head">
+<span id="referenceWindowTitle">邮件详情</span>
+<div class="compose-window-controls tui-titlebar__actions" data-slot="actions" data-component="titlebar-controls" data-logical-component="Titlebar Controls/Normal" data-size="medium">
+<button class="tui-component tui-button tui-button--icon tui-titlebar__action" type="button" data-component="button" data-renderer-key="button" data-logical-component="Icon Button/Ghost/Default" data-variant="ghost" data-state="default" data-framework="html" data-mode="icon" data-size="standard" aria-label="最小化" title="最小化" id="minReference" data-slot="titlebar-action" data-window-command="minimize" data-button-type="icon">
+<span data-slot="icon">
+<svg class="tui-icon tui-icon--regular" viewBox="0 0 24 24" width="24" height="24" data-icon-alias="window/minimize" data-icon-size="24" data-display-size-token="size/24" data-icon-kind="regular" data-icon-source="asset" aria-hidden="true">
+<path d="M5.25 11.25H18.75C19.17 11.25 19.5 11.58 19.5 12C19.5 12.42 19.17 12.75 18.75 12.75H5.25C4.83 12.75 4.5 12.42 4.5 12C4.5 11.58 4.83 11.25 5.25 11.25Z" fill="currentColor" fill-rule="evenodd"/></svg></span></button>
+<button class="tui-component tui-button tui-button--icon tui-titlebar__action" type="button" data-component="button" data-renderer-key="button" data-logical-component="Icon Button/Ghost/Default" data-variant="ghost" data-state="default" data-framework="html" data-mode="icon" data-size="standard" aria-label="最大化" title="最大化" id="maxReference" data-slot="titlebar-action" data-window-command="maximize" data-button-type="icon">
+<span data-slot="icon">
+<svg class="tui-icon tui-icon--regular" viewBox="0 0 24 24" width="24" height="24" data-icon-alias="window/maximize" data-icon-size="24" data-display-size-token="size/24" data-icon-kind="regular" data-icon-source="asset" aria-hidden="true">
+<path d="M5.25 7.33333V10.8C5.25 11.22 5.58 11.55 6 11.55C6.42 11.55 6.75 11.22 6.75 10.8V7.33333C6.75 7.25279 6.76424 7.17815 6.79271 7.1094C6.82119 7.04065 6.8639 6.97781 6.92085 6.92085C6.97781 6.8639 7.04065 6.82119 7.1094 6.79271C7.17815 6.76424 7.25279 6.75 7.33333 6.75H10.8C11.22 6.75 11.55 6.42 11.55 6C11.55 5.58 11.22 5.25 10.8 5.25H7.33333C7.18252 5.25 7.0351 5.26561 6.89106 5.29683C6.76553 5.32404 6.64257 5.36311 6.52218 5.41403C6.40243 5.46467 6.2893 5.5253 6.18279 5.5959C6.06751 5.67231 5.95998 5.76041 5.86019 5.86019C5.76041 5.95998 5.67231 6.06751 5.5959 6.18279C5.5253 6.2893 5.46467 6.40243 5.41403 6.52218C5.36311 6.64257 5.32404 6.76553 5.29683 6.89106C5.26561 7.0351 5.25 7.18252 5.25 7.33333ZM18.75 13.2C18.75 12.78 18.42 12.45 18 12.45C17.58 12.45 17.25 12.78 17.25 13.2V16.6667C17.25 16.7472 17.2358 16.8219 17.2073 16.8906C17.1788 16.9593 17.1361 17.0222 17.0791 17.0791C17.0222 17.1361 16.9593 17.1788 16.8906 17.2073C16.8219 17.2358 16.7472 17.25 16.6667 17.25H13.2C12.78 17.25 12.45 17.58 12.45 18C12.45 18.42 12.78 18.75 13.2 18.75H16.6667C16.8175 18.75 16.9649 18.7344 17.1089 18.7032C17.2344 18.676 17.3574 18.6369 17.4778 18.586C17.7272 18.4805 17.9478 18.3318 18.1398 18.1398C18.3318 17.9478 18.4805 17.7272 18.586 17.4778C18.6953 17.2193 18.75 16.9489 18.75 16.6667V13.2Z" fill="currentColor" fill-rule="evenodd"/></svg></span></button>
+<button class="tui-component tui-button tui-button--icon tui-titlebar__action" type="button" data-component="button" data-renderer-key="button" data-logical-component="Icon Button/Ghost/Default" data-variant="ghost" data-state="default" data-framework="html" data-mode="icon" data-size="standard" aria-label="关闭" title="关闭" id="closeReference" data-slot="titlebar-action" data-window-command="close" data-button-type="icon">
+<span data-slot="icon">
+<svg class="tui-icon tui-icon--regular" viewBox="0 0 24 24" width="24" height="24" data-icon-alias="window/close" data-icon-size="24" data-display-size-token="size/24" data-icon-kind="regular" data-icon-source="asset" aria-hidden="true">
+<path d="M.75 0H15.5992C16.0192 0 16.3492.33 16.3492.75C16.3492 1.17 16.0192 1.5 15.5992 1.5H.75C.33 1.5 0 1.17 0 .75C0 .33.33 0 .75 0Z" fill="currentColor" fill-rule="evenodd" transform="matrix(.707107 .707107 -.707107 .707107 6.75 5.68896)"/>
+  <path d="M.75 0H15.5992C16.0192 0 16.3492.33 16.3492.75C16.3492 1.17 16.0192 1.5 15.5992 1.5H.75C.33 1.5 0 1.17 0 .75C0 .33.33 0 .75 0Z" fill="currentColor" fill-rule="evenodd" transform="matrix(-.707107 .707107 .707107 .707107 17.25 5.68896)"/></svg></span></button></div></div>
+<div class="reference-window-body">
+<h2 id="referenceWindowSubject"></h2>
+<div class="reference-window-meta" id="referenceWindowMeta"></div>
+<div class="reference-window-text" id="referenceWindowText"></div></div></div></div>
+<div class="reference-minimized" id="referenceMinimized">
+<span>邮件详情</span>
+<button id="restoreReference">还原</button></div>
+<div class="table-toolbar" id="tableToolbar" role="toolbar" aria-label="表格工具栏" hidden>
+<button type="button" class="table-ai" id="tableAI" hidden disabled title="智能编辑表格" aria-label="智能编辑表格">
+<svg viewBox="0 0 24 24">
+<defs>
+<linearGradient id="tableAiGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#4b8fff"/>
+<stop offset="100%" stop-color="#a564ef"/></linearGradient></defs>
+<path stroke="url(#tableAiGradient)" d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
+<span class="selection-divider"></span>
+<select class="table-font-size" id="tableFontSize" title="文字字号" aria-label="文字字号">
+<option value="10">10</option>
+<option value="12">12</option>
+<option value="14" selected>14</option>
+<option value="16">16</option>
+<option value="18">18</option>
+<option value="24">24</option></select>
+<span id="cellColors"></span>
+<span class="selection-divider"></span>
+<button type="button" id="tableStyleButton" title="表格样式" aria-label="表格样式" aria-haspopup="menu" aria-expanded="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M10 9v11"/><path d="M4 5h16v3H4z" fill="currentColor" stroke="none" opacity=".35"/></svg></button>
+<span id="cellPaint"></span>
+<span class="icon-select" title="表格内容对齐">
+<select id="tableContentAlign" aria-label="表格内容对齐">
+<option value="">表格内容对齐</option>
+<option value="left">左对齐</option>
+<option value="center">水平居中</option>
+<option value="right">右对齐</option>
+<option value="top">顶部对齐</option>
+<option value="middle">垂直居中</option>
+<option value="bottom">底部对齐</option></select></span>
+<span class="icon-select" title="表格自适应">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M21 4v16M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></svg>
+<select id="tableFit" aria-label="表格自适应">
+<option value="">表格自适应</option>
+<option value="content">适应内容</option>
+<option value="width">适应正文宽度</option>
+<option value="equal">均分列宽</option></select></span>
+<span class="icon-select" title="合并拆分单元格">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3M3 16v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3M12 4v3m0 10v3M2 12h7m-3-3 3 3-3 3m16-3h-7m3-3-3 3 3 3"/></svg>
+<select id="tableMerge" aria-label="合并拆分单元格">
+<option value="">合并拆分单元格</option>
+<option value="merge">合并单元格</option>
+<option value="split">拆分单元格</option></select></span>
+<span class="icon-select" title="插入行列">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v5M3 10h17M9 4v16M14 17h8m-4-4v8"/></svg>
+<select id="tableInsert" aria-label="插入行列">
+<option value="">插入行列</option>
+<option value="above">上方插入行</option>
+<option value="below">下方插入行</option>
+<option value="left">左侧插入列</option>
+<option value="right">右侧插入列</option></select></span>
+<span class="icon-select" title="删除行列或表格">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v5M3 10h17M9 4v16M15 14l6 6m0-6-6 6"/></svg>
+<select id="tableDelete" aria-label="删除行列或表格">
+<option value="">删除行列或表格</option>
+<option value="row">删除行</option>
+<option value="column">删除列</option>
+<option value="table">删除表格</option></select></span></div>
+<button type="button" class="table-handle table-corner" id="tableCorner" title="选择整个表格" aria-label="选择整个表格" hidden>
+<svg viewBox="0 0 24 24">
+<rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
+<button type="button" class="table-handle table-row-handle" id="tableRowHandle" title="选择当前行" aria-label="选择当前行" hidden>
+<svg viewBox="0 0 24 24">
+<path d="M4 12h14m-5-5 5 5-5 5"/></svg></button>
+<button type="button" class="table-handle table-col-handle" id="tableColHandle" title="选择当前列" aria-label="选择当前列" hidden>
+<svg viewBox="0 0 24 24">
+<path d="M12 4v14m-5-5 5 5 5-5"/></svg></button>
+<div class="table-style-menu" id="tableStyleMenu" role="menu" aria-label="表格样式" hidden>
+<button type="button" role="menuitem" data-table-style="simple" title="简约" aria-label="简约">
+<span class="table-style-preview simple">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i></span>
+<small>简约</small></button>
+<button type="button" role="menuitem" data-table-style="blue" title="蓝色标题" aria-label="蓝色标题">
+<span class="table-style-preview blue">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i></span>
+<small>蓝色标题</small></button>
+<button type="button" role="menuitem" data-table-style="stripe" title="隔行底色" aria-label="隔行底色">
+<span class="table-style-preview stripe">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i></span>
+<small>隔行底色</small></button>
+<button type="button" role="menuitem" data-table-style="green" title="清新绿" aria-label="清新绿">
+<span class="table-style-preview green">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i></span>
+<small>清新绿</small></button>
+<button type="button" role="menuitem" data-table-style="gray" title="商务灰" aria-label="商务灰">
+<span class="table-style-preview gray">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i></span>
+<small>商务灰</small></button>
+<button type="button" role="menuitem" data-table-style="indigo" title="淡紫" aria-label="淡紫">
+<span class="table-style-preview indigo">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i></span>
+<small>淡紫</small></button>
+<button type="button" role="menuitem" data-table-style="teal" title="青绿" aria-label="青绿">
+<span class="table-style-preview teal">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i></span>
+<small>青绿</small></button>
+<button type="button" role="menuitem" data-table-style="amber" title="暖橙" aria-label="暖橙">
+<span class="table-style-preview amber">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i></span>
+<small>暖橙</small></button>
+<button type="button" role="menuitem" data-table-style="minimal" title="无边框" aria-label="无边框">
+<span class="table-style-preview minimal">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i></span>
+<small>无边框</small></button></div>
+<div class="image-toolbar" id="imageToolbar" role="toolbar" aria-label="图片工具栏" hidden>
+<button type="button" class="image-ai" id="imageAI" hidden disabled title="智能编辑图片" aria-label="智能编辑图片">
+<svg viewBox="0 0 24 24">
+<defs>
+<linearGradient id="imageAiGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#4b8fff"/>
+<stop offset="100%" stop-color="#a564ef"/></linearGradient></defs>
+<path stroke="url(#imageAiGradient)" d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
+<span class="selection-divider"></span>
+<button type="button" id="imageCrop" title="裁切" aria-label="裁切">
+<svg viewBox="0 0 24 24">
+<path d="M6 3v12a3 3 0 0 0 3 3h12M3 6h12a3 3 0 0 1 3 3v12"/></svg></button>
+<button type="button" id="imageSize" title="调整图片尺寸" aria-label="调整图片尺寸" aria-haspopup="menu" aria-expanded="false">
+<svg viewBox="0 0 24 24">
+<path d="M4 10V4h6M20 14v6h-6M4 4l6 6m10 10-6-6M14 4h6v6M4 14v6h6"/></svg></button>
+<button type="button" id="imageRotate" title="旋转 90°" aria-label="旋转">
+<svg viewBox="0 0 24 24">
+<path d="M4 11a8 8 0 1 1 2.3 6M4 5v6h6"/></svg></button>
+<button type="button" id="imageCompress" hidden disabled title="智能压缩" aria-label="智能压缩">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M7.5 3.5h9l-.9 8.5.9 8.5h-9l.9-8.5zM4.5 6.5c1.3 3.5 1.3 7.5 0 11M19.5 6.5c-1.3 3.5-1.3 7.5 0 11"/></svg></button>
+<button type="button" id="imageReset" title="重置图片" aria-label="重置">
+<svg viewBox="0 0 24 24">
+<path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg></button>
+<button type="button" id="imageDownload" title="下载图片" aria-label="下载">
+<svg viewBox="0 0 24 24">
+<path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg></button>
+<span class="icon-select">
+
+<select id="imageAlign" title="图片对齐" aria-label="图片对齐">
+<option value="">对齐</option>
+<option value="left">左对齐</option>
+<option value="center">居中</option>
+<option value="right">右对齐</option></select></span>
+<button type="button" id="imageLink" title="超链接" aria-label="超链接">
+</button>
+<button type="button" id="imageDelete" title="删除图片" aria-label="删除">
+<svg viewBox="0 0 24 24">
+<path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 10v7m4-7v7"/></svg></button></div>
+<div class="image-popup" id="imageAIMenu" role="menu" aria-label="智能编辑图片" hidden></div>
+<div class="image-popup" id="imageSizeMenu" role="menu" aria-label="调整图片尺寸" hidden>
+<div class="image-popup-title">图片尺寸</div>
+<button type="button" role="menuitem" data-image-size="auto">自适应<span class="image-popup-note">保持原始比例，不超出正文宽度</span></button>
+<button type="button" role="menuitem" data-image-size="fill">铺满正文宽度</button>
+<div class="image-popup-divider"></div>
+<button type="button" role="menuitem" data-image-size="0.5">小尺寸 · 原图的 50%</button>
+<button type="button" role="menuitem" data-image-size="0.75">中尺寸 · 原图的 75%</button>
+<button type="button" role="menuitem" data-image-size="1">原图尺寸</button></div>
+<div class="image-crop-backdrop" id="imageCropPanel" hidden>
+<div class="image-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="imageCropTitle">
+<h3 id="imageCropTitle">裁切图片</h3>
+<div class="image-crop-preview">
+<img id="imageCropPreview" alt="图片裁切预览"></div>
+<div class="image-crop-row">
+<label for="imageCropRatio">裁切比例</label>
+<select id="imageCropRatio">
+<option value="1">1 : 1</option>
+<option value="1.3333333333">4 : 3</option>
+<option value="1.7777777778">16 : 9</option>
+<option value="0.75">3 : 4</option></select></div>
+<p class="image-crop-note">将以图片中心为基准裁切。</p>
+<div class="image-crop-actions">
+<button type="button" id="imageCropCancel">取消</button>
+<button type="button" class="confirm" id="imageCropApply">完成裁切</button></div></div></div>
+<div class="selection-toolbar" id="selectionToolbar" role="toolbar" aria-label="选中文字格式工具栏" hidden>
+<button type="button" class="selection-ai" id="selectionSmartEdit" title="智能编辑" aria-label="智能编辑">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<defs>
+<linearGradient id="selectionAiGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#4b8fff"/>
+<stop offset="100%" stop-color="#a564ef"/></linearGradient></defs>
+<path stroke="url(#selectionAiGradient)" d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
+<span class="selection-divider"></span>
+<select id="selectionBlock" title="正文标题" aria-label="正文标题">
+<option value="p">正文</option>
+<option value="h1">标题 1</option>
+<option value="h2">标题 2</option>
+<option value="h3">标题 3</option>
+<option value="h4">标题 4</option>
+<option value="h5">标题 5</option>
+<option value="h6">标题 6</option></select>
+<select id="selectionSize" title="字号" aria-label="字号">
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="14" selected>14</option>
+<option value="15">15</option>
+<option value="16">16</option>
+<option value="17">17</option>
+<option value="18">18</option>
+<option value="19">19</option>
+<option value="20">20</option>
+<option value="21">21</option>
+<option value="22">22</option>
+<option value="23">23</option>
+<option value="24">24</option>
+<option value="25">25</option>
+<option value="26">26</option>
+<option value="27">27</option>
+<option value="28">28</option>
+<option value="29">29</option>
+<option value="30">30</option>
+<option value="31">31</option>
+<option value="32">32</option>
+<option value="33">33</option>
+<option value="34">34</option>
+<option value="35">35</option>
+<option value="36">36</option>
+<option value="37">37</option>
+<option value="38">38</option>
+<option value="39">39</option>
+<option value="40">40</option>
+<option value="41">41</option>
+<option value="42">42</option>
+<option value="43">43</option>
+<option value="44">44</option>
+<option value="45">45</option>
+<option value="46">46</option>
+<option value="47">47</option>
+<option value="48">48</option></select>
+</div>
+<div id="writerChoices" class="tui-advanced-menu__panel" role="menu" hidden></div>
+<div class="smart-write-panel" id="smartWritePanel" hidden>
+<div class="smart-write-row">
+<svg class="smart-write-symbol" viewBox="0 0 24 24" aria-hidden="true">
+<defs>
+<linearGradient id="smartWriteGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#4b8fff"/>
+<stop offset="100%" stop-color="#a564ef"/></linearGradient></defs>
+<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" stroke="url(#smartWriteGradient)"/></svg>
+<div class="smart-input-wrap">
+<textarea class="smart-write-input" id="smartWriteInput" rows="1" aria-label="描述写信需求" placeholder="告诉我你想写什么…"></textarea>
+<span class="smart-generating-text" id="smartGeneratingText" aria-hidden="true" hidden>正在生成中...</span></div>
+<button type="button" class="smart-write-send" id="smartWriteSend" aria-label="生成邮件内容" title="生成邮件内容" disabled>
+<svg viewBox="0 0 24 24">
+<path d="m3 4 18 8-18 8 3-8-3-8Zm3 8h15"/></svg></button></div>
+<div class="smart-preset-menu" id="smartPresetMenu" role="listbox" hidden></div>
+<div class="smart-result-panel" id="smartResultPanel" hidden>
+<div class="smart-result-title">
+<span>生成结果</span>
+<div class="smart-result-title-right">
+<span id="smartResultStatus" aria-live="polite"></span>
+<button type="button" id="smartResultClose" class="smart-result-close" title="关闭" aria-label="关闭并弃用生成结果">
+<svg viewBox="0 0 24 24">
+<path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+<div class="smart-thought" id="smartThought" hidden>
+<span class="smart-thought-dot"></span>
+<span id="smartThoughtText">正在理解写信需求…</span></div>
+<div class="smart-result" id="smartWriteResult"></div>
+<div class="smart-result-actions">
+<div class="smart-result-left">
+<div class="smart-adjust-wrap">
+<button type="button" class="smart-adjust-button" id="smartAdjust" aria-haspopup="menu" aria-expanded="false">调整 <svg viewBox="0 0 24 24">
+<path d="m6 9 6 6 6-6"/></svg></button>
+<div class="smart-adjust-menu" id="smartAdjustMenu" role="menu" hidden>
+<div class="smart-direction-wrap" id="smartDirectionWrap" hidden>
+<button type="button" id="smartChangeReplyDirection" role="menuitem" aria-haspopup="menu" aria-expanded="false">更换方向 <svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m9 6 6 6-6 6"/></svg></button>
+<div class="smart-direction-submenu" id="smartDirectionSubmenu" role="menu" aria-label="回复方向"></div></div>
+<button type="button" role="menuitem" data-smart-adjust="缩写">缩写</button>
+<button type="button" role="menuitem" data-smart-adjust="扩写">扩写</button>
+<button type="button" role="menuitem" data-smart-adjust="更正式">更正式</button>
+<button type="button" role="menuitem" data-smart-adjust="更专业">更专业</button>
+<button type="button" role="menuitem" data-smart-adjust="简单易懂">简单易懂</button>
+<button type="button" role="menuitem" data-smart-adjust="口语化">口语化</button>
+<button type="button" role="menuitem" data-smart-adjust="友好">友好</button></div></div>
+<button type="button" id="smartRegenerate">重新生成</button>
+<button type="button" class="smart-feedback" id="smartLike" aria-label="点赞" aria-pressed="false" title="点赞">
+<svg viewBox="0 0 24 24">
+<path d="M7 10v10H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM7 19h10a2 2 0 0 0 2-1.7l1-6a2 2 0 0 0-2-2.3h-5l.6-3A3 3 0 0 0 11 3l-4 7"/></svg></button>
+<button type="button" class="smart-feedback" id="smartDislike" aria-label="点踩" aria-pressed="false" title="点踩">
+<svg viewBox="0 0 24 24">
+<path d="M7 14V4H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zM7 5h10a2 2 0 0 1 2 1.7l1 6a2 2 0 0 1-2 2.3h-5l.6 3A3 3 0 0 1 11 21l-4-7"/></svg></button></div>
+<div class="smart-result-right">
+<button type="button" id="smartInsertBelow" hidden>插入到下方</button>
+<button type="button" class="smart-insert" id="smartInsert">插入正文</button>
+<button type="button" id="smartTableAbove" hidden>插入上方</button></div></div></div></div>
+<div class="smart-discard-backdrop" id="smartDiscardConfirm" hidden>
+<div class="smart-discard-dialog" role="dialog" aria-modal="true" aria-labelledby="smartDiscardTitle">
+<h3 id="smartDiscardTitle">放弃生成结果？</h3>
+<p>关闭后，当前生成的内容将不再保留。</p>
+<div class="smart-discard-actions">
+<button type="button" id="smartDiscardCancel">取消</button>
+<button type="button" class="smart-discard-primary" id="smartDiscardAccept">放弃并关闭</button></div></div></div>
+<div class="contact-compose-overlay" id="contactCompose" hidden>
+<div class="contact-compose-panel" role="dialog" aria-modal="true" aria-label="给联系人写邮件">
+<div class="contact-compose-title">
+<span>新建邮件</span>
+<button id="closeContactCompose" type="button" aria-label="关闭">×</button></div>
+<div class="contact-compose-field">
+<label>收件人</label>
+<span class="contact-compose-recipient" id="contactComposeRecipient"></span></div>
+<div class="contact-compose-field">
+<label for="contactComposeSubject">主题</label>
+<input id="contactComposeSubject"></div>
+<textarea id="contactComposeBody" aria-label="邮件正文"></textarea>
+<div class="contact-compose-footer">
+<button class="tui-component tui-button primary" data-variant="primary" data-mode="text" data-size="standard" id="sendContactMail" type="button">发送</button>
+<span class="contact-compose-sender" id="contactComposeSender"></span></div></div></div>
+<dialog id="signatureFallback" aria-label="设置">
+<iframe title="签名设置"></iframe></dialog>
+`
+
+Object.defineProperty(__exports,"markup",{enumerable:true,get:()=>markup});
+},
+114:(__exports,__require)=>{
+
+// The frame inherits the shared stylesheet in compose.js. Only writer-specific layout and states live here.
+const theme = `
+:root {
+  --writer-line: calc(var(--space-1) / 2);
+  --letter-ink: var(--color-text);
+  --tag-icon: currentColor;
+}
+#draftDialog {
+  background: var(--color-dialog-bg);
+}
+#composeFields .field {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-13);
+  gap: var(--space-5);
+  padding-inline: var(--padding-modal-content-x);
+}
+#composeFields .field-label {
+  width: var(--size-13);
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--type-subtitle-m-size);
+  font-weight: var(--type-subtitle-m-weight);
+  line-height: var(--line-height-24);
+}
+#composeFields .field:focus-within .field-label {
+  color: var(--color-text);
+}
+#composeFields .field > [data-component="input"] {
+  flex: 1;
+  min-width: 0;
+}
+#composeFields .field input {
+  caret-color: var(--color-primary);
+}
+#composeFields .recipient-editor {
+  align-self: center;
+  flex: 1;
+  min-width: 0;
+}
+#composeFields .field:has(.recipient-editor) .field-label {
+  align-self: flex-start;
+  margin-top: var(--space-4);
+}
+#composeFields .field:has(.recipient-editor) :is(.open-book, .toggle-fields) {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+}
+#composeFields .recipient-chips [data-kind] {
+  cursor: pointer;
+}
+#modal .compose-group:first-child > .compose-action {
+  flex: 0 0 auto;
+  min-width: calc(var(--size-17) + var(--size-10));
+}
+#modal .compose-group .compose-action:is(.is-on, [aria-expanded="true"]) {
+  background: var(--color-brand-10);
+  color: var(--color-primary);
+}
+#modal .compose-group .compose-action svg[data-symbol] {
+  stroke: none;
+}
+#modal .compose-group [data-slot="icon"] {
+  flex: none;
+}
+#modal .compose-group [data-slot="trigger"] {
+  flex: none;
+}
+
+.selection-color, .table-color {
+  --selected-color: var(--color);
+}
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+  font-size: var(--type-body-m-size);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  min-width: 920px;
+  overflow: hidden;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: var(--space-1) solid var(--color-focus-ring);
+  outline-offset: var(--space-1);
+}
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.primary:hover {
+  background: var(--color-primary);
+}
+
+.icon-btn:hover {
+  background: var(--state-layer-hover);
+  color: var(--color-text-brand);
+}
+.list-meta {
+  padding: var(--space-1) calc(var(--space-5) + var(--space-2)) calc(var(--space-1) * 6.5);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+  display: flex;
+  justify-content: space-between;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--size-8);
+  transform: translate(-50%, var(--size-6));
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  padding: calc(var(--space-3) + var(--space-1)) calc(var(--space-1) * 9);
+  border-radius: var(--radius-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+  z-index: 10;
+  box-shadow: var(--shadow-3);
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.modal-wrap {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--color-neutral-dark-30);
+  z-index: 5;
+  align-items: center;
+  justify-content: center;
+}
+.modal-wrap.open {
+  display: flex;
+}
+.modal {
+  width: min(690px, 85vw);
+  height: min(580px, 85vh);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-4);
+  box-shadow: var(--shadow-4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-title {
+  height: 60px;
+  padding: 0 calc(var(--space-1) * 11);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--writer-line) solid var(--color-border);
+  font-size: var(--type-body-l-size);
+  font-weight: var(--font-weight-500);
+}
+
+.modal textarea {
+  flex: 1;
+  resize: none;
+  border: 0;
+  outline: 0;
+  padding: calc(var(--space-1) * 11);
+  line-height: 1.8;
+  color: var(--color-text);
+}
+.modal-footer {
+  padding: calc(var(--space-1) * 7) calc(var(--space-1) * 11);
+  border-top: var(--writer-line) solid var(--color-border);
+  display: flex;
+  gap: calc(var(--space-3) + var(--space-1));
+  align-items: center;
+}
+.primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: calc(var(--space-1) * 4.5) var(--space-6);
+  border-radius: var(--radius-2);
+}
+
+.smart-preset-divider {
+  height: var(--writer-line);
+  background: var(--color-surface-muted);
+  margin: calc(var(--space-1) * 2.5) var(--space-3);
+}
+.secondary {
+  padding: calc(var(--space-1) * 4.5) calc(var(--space-1) * 7.5);
+  color: var(--color-text-muted);
+}
+
+/* 写信窗口 */
+.modal.maximized {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+}
+
+.compose-window-controls {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 1.5);
+}
+.compose-window-controls button {
+  width: var(--size-9);
+  height: var(--size-9);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
+}
+.compose-window-controls button:hover {
+  background: var(--state-layer-hover);
+}
+.compose-window-controls svg {
+  width: 15px;
+  height: 15px;
+}
+.compose-window-controls .close-window:hover {
+  background: var(--color-danger);
+  color: var(--color-text-inverse);
+}
+
+.fields-wrap[hidden],
+.field-summary[hidden] {
+  display: none;
+}
+.field-summary {
+  height: 45px;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--padding-modal-content-x);
+  border-bottom: var(--writer-line) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+  gap: var(--space-5);
+}
+.summary-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toggle-fields {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-2);
+  color: var(--color-text-muted);
+  flex: none;
+}
+.toggle-fields:hover {
+  background: var(--state-layer-hover);
+  color: var(--color-text-brand);
+}
+.toggle-fields svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+.minimized-compose {
+  display: none;
+  position: fixed;
+  right: var(--size-7);
+  bottom: 0;
+  z-index: 6;
+  width: 260px;
+  height: 46px;
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius-3) var(--radius-3) 0 0;
+  box-shadow: var(--shadow-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(var(--space-3) + var(--space-1)) 0 calc(var(--space-1) * 7.5);
+  font-weight: var(--font-weight-500);
+  color: var(--color-text-muted);
+}
+.minimized-compose.show {
+  display: flex;
+}
+.minimized-compose button {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-1);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+}
+.minimized-compose button:hover {
+  background: var(--state-layer-hover);
+}
+.minimized-compose svg {
+  width: 15px;
+  height: 15px;
+}
+
+.modal {
+  width: min(1100px, 94vw);
+  height: min(800px, 92vh);
+  border-radius: var(--radius-3);
+  min-height: 490px;
+}
+
+.modal-title {
+  height: var(--size-13);
+  min-height: var(--size-13);
+  padding: 0 calc(var(--space-1) * 11);
+  font-size: var(--type-body-m-size);
+}
+
+.compose-actions {
+  min-height: 62px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap-button-group);
+  padding: 0 calc(var(--space-5) + var(--space-2));
+  border-bottom: var(--writer-line) solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.compose-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.action-sep {
+  height: 21px;
+  width: var(--writer-line);
+  background: var(--color-surface-muted);
+  margin: 0 calc(var(--space-1) * 2.5);
+}
+
+.editor-toolbar {
+  min-height: var(--size-13);
+  border-bottom: var(--writer-line) solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: calc(var(--space-1) * 2.5) calc(var(--space-5) + var(--space-2));
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.format-btn {
+  min-width: var(--size-9);
+  height: var(--size-9);
+  border-radius: var(--radius-2);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+  padding: 0 var(--space-3);
+  font-size: var(--type-body-m-size);
+}
+.format-btn svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+.format-select {
+  height: var(--size-9);
+  border: 0;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-2);
+  color: var(--color-text-muted);
+  padding: 0 var(--space-2);
+  cursor: pointer;
+  outline: 0;
+  font-size: var(--type-body-m-size);
+}
+.format-sep {
+  width: var(--writer-line);
+  height: 19px;
+  background: var(--color-surface-muted);
+  margin: 0 calc(var(--space-2) + var(--space-1));
+  flex: none;
+}
+
+.editor-area {
+  position: relative;
+  flex: 1;
+  min-height: 120px;
+  overflow: auto;
+  background: var(--color-surface-raised);
+}
+.editor {
+  position: relative;
+  min-height: 100%;
+  padding: var(--space-5) calc(var(--space-6) + var(--space-2)) var(--padding-modal-content-x);
+  outline: none;
+  line-height: 1.85;
+  color: var(--color-text);
+  font-size: var(--type-body-m-size);
+  white-space: pre-wrap;
+}
+.editor-prompt {
+  position: absolute;
+  top: var(--size-5);
+  left: var(--size-8);
+  right: var(--size-7);
+  color: var(--color-text-subtle);
+  line-height: 1.85;
+  pointer-events: none;
+  font-size: var(--type-body-m-size);
+}
+.editor-prompt button {
+  padding: 0;
+  color: var(--color-text-brand);
+  font-weight: var(--font-weight-500);
+  pointer-events: auto;
+}
+.editor-prompt button:hover {
+  text-decoration: underline;
+}
+.editor-prompt.hidden {
+  display: none;
+}
+.compose-status {
+  height: 34px;
+  min-height: 34px;
+  border-top: var(--writer-line) solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+}
+.file-list {
+  color: var(--color-text-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.file-list:empty {
+  display: none;
+}
+
+/* 正文工具栏 */
+.editor-toolbar {
+  position: relative;
+  overflow: visible;
+  gap: 0;
+  padding: calc(var(--space-1) * 2.5) var(--space-5);
+  min-height: var(--size-13);
+  flex: none;
+}
+.toolbar-items {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  flex: 1;
+  gap: var(--writer-line);
+}
+.toolbar-items > * {
+  flex: none;
+}
+.format-btn {
+  width: var(--size-9);
+  min-width: var(--size-9);
+  padding: 0;
+  position: relative;
+}
+.format-btn:hover,
+.format-select:hover {
+  background: var(--state-layer-hover);
+}
+.format-select {
+  max-width: 88px;
+  padding: 0 calc(var(--space-1) * 1.5);
+}
+.toolbar-more-wrap {
+  position: relative;
+  flex: none;
+}
+.format-overflow {
+  position: absolute;
+  right: 0;
+  top: calc(var(--space-1) * 19);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: calc(100vw - var(--size-11));
+  padding: calc(var(--space-1) * 4.5);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-3);
+}
+.format-overflow[hidden] {
+  display: none;
+}
+.format-overflow:empty:after {
+  content: "当前没有更多工具";
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-subtle);
+  padding: var(--space-3);
+}
+.toolbar-menu {
+  height: var(--size-9);
+  max-width: 85px;
+}
+.toolbar-color {
+  width: var(--size-9);
+  height: var(--size-9);
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+  border-radius: var(--radius-2);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-500);
+}
+.toolbar-color:hover {
+  background: var(--state-layer-hover);
+}
+.toolbar-color input {
+  position: absolute;
+  width: 22px;
+  height: 5px;
+  bottom: calc(var(--space-1) * 1.5);
+  padding: 0;
+  border: 0;
+  opacity: 0.9;
+  cursor: pointer;
+}
+.toolbar-color span {
+  pointer-events: none;
+}
+.find-panel {
+  position: absolute;
+  right: var(--size-6);
+  top: var(--size-3);
+  width: 320px;
+  max-width: calc(100% - var(--size-11));
+  z-index: 11;
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  box-shadow: var(--shadow-2);
+  border-radius: var(--radius-3);
+  padding: calc(var(--space-1) * 7);
+}
+.find-panel[hidden] {
+  display: none;
+}
+.find-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: calc(var(--space-3) + var(--space-1));
+  font-weight: var(--font-weight-500);
+}
+.find-heading button {
+  font-size: var(--type-subtitle-l-size);
+  color: var(--color-text-subtle);
+}
+.find-panel input {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: calc(var(--space-1) * 3.5) 0;
+  padding: 0 calc(var(--space-1) * 4.5);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-1);
+  outline: 0;
+}
+.find-buttons {
+  display: flex;
+  gap: var(--gap-button-group);
+  justify-content: flex-end;
+  margin-top: calc(var(--space-3) + var(--space-1));
+}
+.find-buttons button {
+  padding: calc(var(--space-1) * 3.5) calc(var(--space-3) + var(--space-1));
+  border-radius: var(--radius-1);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+.find-buttons button:last-child {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.editor table {
+  border-collapse: collapse;
+  white-space: normal;
+}
+.editor td {
+  border: var(--writer-line) solid var(--color-divider);
+  min-width: 70px;
+  height: 30px;
+  padding: var(--space-2);
+}
+.editor hr {
+  border: 0;
+  border-top: var(--writer-line) solid var(--color-divider);
+}
+.format-btn.active {
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+}
+
+/* 正文快捷命令与引用 */
+.toast {
+  z-index: 60;
+}
+
+.quick-menu {
+  position: fixed;
+  z-index: 40;
+  width: 300px;
+  max-width: calc(100vw - var(--size-6));
+  max-height: min(350px, 55vh);
+  overflow: auto;
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  padding: calc(var(--space-2) + var(--space-1));
+  color: var(--color-text);
+  white-space: normal;
+  font-size: var(--type-body-m-size);
+}
+.quick-menu[hidden],
+.quick-overlay[hidden] {
+  display: none;
+}
+.quick-group {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-subtle);
+  padding: calc(var(--space-1) * 4.5) calc(var(--space-3) + var(--space-1)) calc(var(--space-1) * 2.5);
+}
+.quick-item {
+  width: 100%;
+  min-height: 37px;
+  padding: calc(var(--space-2) + var(--space-1)) calc(var(--space-1) * 4.5);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-3) + var(--space-1));
+  text-align: left;
+  border-radius: var(--radius-2);
+}
+.quick-item:hover,
+.quick-item.active {
+  background: var(--color-brand-10);
+}
+.quick-icon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-2);
+  color: var(--color-text-muted);
+  background: var(--color-surface-raised);
+  flex: none;
+  font-size: var(--type-body-m-size);
+}
+.quick-main {
+  min-width: 0;
+  flex: 1;
+}
+.quick-name {
+  display: block;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quick-sub {
+  display: block;
+  color: var(--color-text-subtle);
+  font-size: var(--type-caption-m-size);
+  margin-top: var(--space-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quick-shortcut {
+  font-size: var(--type-caption-m-size);
+  color: var(--color-text-subtle);
+}
+.quick-empty {
+  padding: var(--space-5) calc(var(--space-3) + var(--space-1));
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+.quick-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: var(--color-neutral-dark-30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.quick-dialog {
+  width: 430px;
+  max-width: calc(100vw - var(--size-9));
+  max-height: 80vh;
+  overflow: auto;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-4);
+  box-shadow: var(--shadow-4);
+  padding: calc(var(--space-5) + var(--space-2)) calc(var(--space-1) * 11);
+  color: var(--color-text);
+}
+.quick-dialog h3 {
+  margin: 0 0 var(--space-5);
+  font-size: var(--type-body-l-size);
+}
+.quick-dialog p {
+  font-size: var(--type-body-m-size);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+.quick-dialog input,
+.quick-dialog textarea {
+  width: 100%;
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-2);
+  padding: calc(var(--space-1) * 4.5) calc(var(--space-3) + var(--space-1));
+  outline: none;
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  margin: calc(var(--space-1) * 2.5) 0 calc(var(--space-3) + var(--space-1));
+}
+.quick-dialog textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+.quick-dialog input:focus,
+.quick-dialog textarea:focus {
+  border-color: var(--color-brand-50);
+}
+.quick-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-button-group);
+  margin-top: calc(var(--space-1) * 7);
+}
+.quick-dialog-actions button,
+.quick-choice {
+  border-radius: var(--radius-2);
+  padding: var(--space-3) calc(var(--space-1) * 6.5);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+.quick-dialog-actions .quick-primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.quick-choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: calc(var(--space-1) * 3.5);
+  background: var(--color-surface);
+}
+.quick-choice:hover {
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+}
+.quick-result {
+  background: var(--color-surface);
+  border-radius: var(--radius-2);
+  padding: var(--space-4);
+  white-space: pre-wrap;
+  font-size: var(--type-body-m-size);
+  line-height: 1.7;
+}
+.reference-chip {
+  display: inline-block;
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+  border-radius: var(--radius-1);
+  padding: 0 var(--space-2);
+  cursor: pointer;
+  white-space: normal;
+}
+.editor .demo-file {
+  display: inline-block;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-1);
+  padding: var(--space-1) calc(var(--space-1) * 3.5);
+}
+.quick-date {
+  color: var(--color-text-brand);
+}
+
+/* 快捷菜单布局 */
+.quick-menu {
+  width: 320px;
+  max-height: min(490px, 70vh);
+  padding: calc(var(--space-2) + var(--space-1));
+}
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--space-1) * 1.5);
+  padding: 0 var(--space-1) calc(var(--space-1) * 2.5);
+}
+.quick-grid .quick-item {
+  min-width: 0;
+  min-height: 34px;
+  gap: calc(var(--space-1) * 2.5);
+  padding: var(--space-2) calc(var(--space-1) * 2.5);
+}
+.quick-grid .quick-icon {
+  width: 23px;
+  height: 23px;
+  font-size: var(--type-caption-m-size);
+}
+.quick-grid .quick-name {
+  font-size: var(--type-body-s-size);
+}
+.quick-grid .quick-shortcut {
+  display: none;
+}
+.quick-tabs {
+  position: sticky;
+  top: calc(-1 * var(--size-2));
+  z-index: 1;
+  display: flex;
+  gap: var(--space-2);
+  background: var(--color-surface-raised);
+  padding: calc(var(--space-1) * 2.5) var(--space-2) calc(var(--space-1) * 3.5);
+  border-bottom: var(--writer-line) solid var(--color-border);
+}
+.quick-tab {
+  flex: 1;
+  min-width: 0;
+  height: 29px;
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-s-size);
+}
+.quick-tab:hover {
+  background: var(--state-layer-hover);
+}
+.quick-tab.active {
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+  font-weight: var(--font-weight-500);
+}
+.quick-menu .quick-group {
+  padding-top: var(--space-3);
+}
+.quick-menu .quick-item:not(.quick-grid .quick-item) {
+  min-height: 33px;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+/* 写信区域和图标 */
+.format-btn svg,
+.quick-icon svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  display: block;
+}
+.quick-grid .quick-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.quick-grid .quick-icon {
+  font-weight: var(--font-weight-500);
+}
+.quick-icon svg {
+  stroke-width: 1.7;
+}
+
+/* 收件人联想与引用菜单 */
+.recipient-suggestions {
+  position: fixed;
+  z-index: 42;
+  width: 320px;
+  max-width: calc(100vw - var(--size-7));
+  max-height: 260px;
+  overflow: auto;
+  padding: calc(var(--space-2) + var(--space-1));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.recipient-suggestions[hidden] {
+  display: none;
+}
+.recipient-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: calc(var(--space-3) + var(--space-1));
+  padding: var(--space-3);
+  border-radius: var(--radius-2);
+}
+.recipient-option:hover,
+.recipient-option.active {
+  background: var(--color-brand-10);
+}
+.recipient-avatar {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+  flex: none;
+}
+.recipient-detail {
+  min-width: 0;
+}
+.recipient-name {
+  font-weight: var(--font-weight-500);
+  color: var(--color-text);
+}
+.recipient-email {
+  display: block;
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+  margin-top: var(--space-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recipient-empty {
+  padding: var(--space-4);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+}
+.quick-menu.mention-menu {
+  height: min(480px, calc(100vh - var(--size-5)));
+  max-height: min(480px, calc(100vh - var(--size-5)));
+  overflow-y: auto;
+}
+.quick-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: var(--space-3);
+}
+.quick-more {
+  color: var(--color-text-brand);
+  font-size: var(--type-body-s-size);
+  padding: calc(var(--space-2) + var(--space-1));
+}
+.quick-more:hover {
+  text-decoration: underline;
+}
+.quick-grid {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+.quick-grid .quick-item {
+  justify-content: center;
+  padding: calc(var(--space-1) * 1.5) var(--writer-line);
+  min-height: var(--size-9);
+}
+.quick-grid .quick-icon {
+  border: 0;
+  background: transparent;
+  font-size: var(--type-body-m-size);
+}
+.quick-grid .quick-main,
+.quick-grid .quick-shortcut {
+  display: none;
+}
+.quick-grid .quick-item:hover .quick-icon,
+.quick-grid .quick-item.active .quick-icon {
+  color: var(--color-text-brand);
+}
+
+/* 收件人标签 */
+.recipient-editor {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 2.5);
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.recipient-editor::-webkit-scrollbar {
+  display: none;
+}
+.recipient-editor input {
+  flex: 1;
+  min-width: 55px;
+}
+.recipient-chips {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 2.5);
+  flex: none;
+}
+.recipient-chips:empty {
+  display: none;
+}
+
+.quick-tabs .quick-tab {
+  white-space: nowrap;
+}
+.quick-tabs .quick-tab:nth-child(2) {
+  flex: 1.55;
+}
+
+/* 颜色、签名与格式工具 */
+.toolbar-color svg {
+  width: 17px;
+  height: 17px;
+  margin-top: calc(-1 * calc(var(--space-1) * 1.5));
+}
+.toolbar-color .color-swatch {
+  position: absolute;
+  bottom: var(--size-1);
+  left: var(--size-2);
+  width: var(--size-6);
+  height: 3px;
+  border-radius: var(--radius-1);
+  background: var(--selected-color);
+  border: var(--writer-line) solid var(--color-neutral-dark-15);
+  pointer-events: none;
+}
+.toolbar-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.signature-wrap {
+  position: relative;
+}
+.signature-menu {
+  position: absolute;
+  top: var(--size-11);
+  right: 0;
+  width: 168px;
+  padding: calc(var(--space-1) * 2.5);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  z-index: 25;
+}
+.signature-menu[hidden] {
+  display: none;
+}
+.signature-menu button {
+  width: 100%;
+  height: 34px;
+  padding: 0 calc(var(--space-3) + var(--space-1));
+  border-radius: var(--radius-1);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+}
+.signature-menu button:hover {
+  background: var(--state-layer-hover);
+}
+.signature-menu button span {
+  visibility: hidden;
+  color: var(--color-text-brand);
+}
+.signature-menu button[aria-checked="true"] span {
+  visibility: visible;
+}
+.signature-divider {
+  height: var(--writer-line);
+  margin: calc(var(--space-1) * 2.5) calc(var(--space-1) * 1.5);
+  background: var(--color-surface-muted);
+}
+.format-btn.active {
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+}
+.editor.format-brush-mode {
+  cursor: crosshair;
+}
+.editor.format-eraser-mode {
+  cursor: crosshair;
+}
+
+.compose-attachments {
+  padding: var(--space-3) var(--space-6);
+  border-bottom: var(--writer-line) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-s-size);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.compose-attachments:empty {
+  display: none;
+}
+
+/* 邮件模板二级菜单 */
+.template-submenu,
+.template-preview {
+  position: fixed;
+  z-index: 43;
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.template-submenu[hidden],
+.template-preview[hidden] {
+  display: none;
+}
+.template-submenu {
+  width: 218px;
+  max-height: min(470px, calc(100vh - var(--size-5)));
+  overflow-y: auto;
+  padding: calc(var(--space-2) + var(--space-1));
+}
+.template-group {
+  padding: var(--space-3) calc(var(--space-1) * 4.5) calc(var(--space-1) * 2.5);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+}
+.template-option {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 4.5);
+  text-align: left;
+  border-radius: var(--radius-2);
+  padding: calc(var(--space-1) * 2.5) calc(var(--space-1) * 3.5);
+}
+.template-option:hover,
+.template-option.active {
+  background: var(--color-brand-10);
+}
+.template-option-icon {
+  width: var(--size-8);
+  height: var(--size-8);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+  color: var(--color-text-brand);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.template-option-text {
+  min-width: 0;
+  flex: 1;
+  font-size: var(--type-body-m-size);
+  color: var(--color-text);
+}
+.template-option-text > span,
+.template-option-text small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.template-option-text small {
+  font-size: var(--type-caption-m-size);
+  color: var(--color-text-subtle);
+  margin-top: var(--space-1);
+}
+.template-chevron {
+  color: var(--color-text-subtle);
+  font-size: var(--type-subtitle-l-size);
+}
+.template-preview {
+  width: 260px;
+  max-width: calc(100vw - var(--size-5));
+  overflow: hidden;
+  pointer-events: auto;
+}
+.template-preview-head {
+  height: 42px;
+  padding: 0 calc(var(--space-1) * 6.5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--writer-line) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-s-size);
+}
+.template-preview-head span {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-500);
+}
+.template-preview-body {
+  height: 280px;
+  overflow: hidden;
+  padding: calc(var(--space-1) * 6.5) calc(var(--space-1) * 7.5);
+  color: var(--color-text-muted);
+  font-size: var(--type-caption-m-size);
+  line-height: 1.55;
+  white-space: normal;
+}
+.template-preview-body h2 {
+  font-size: var(--type-body-m-size);
+  margin: calc(var(--space-1) * 1.5) 0 var(--space-3);
+  color: var(--color-text);
+}
+.template-preview-body h3 {
+  font-size: var(--type-caption-m-size);
+  margin: calc(var(--space-1) * 4.5) 0 calc(var(--space-1) * 2.5);
+  color: var(--color-text-muted);
+}
+.template-preview-body p {
+  font-size: var(--type-caption-m-size);
+  margin: calc(var(--space-1) * 2.5) 0;
+}
+.template-preview-body table {
+  font-size: var(--type-caption-m-size) !important;
+  table-layout: fixed;
+}
+.template-preview-body td,
+.template-preview-body th {
+  font-size: var(--type-caption-m-size);
+  padding: calc(var(--space-1) * 1.5) !important;
+  min-width: 0;
+  word-break: break-all;
+}
+.template-preview-body img {
+  max-height: 58px;
+  object-fit: cover;
+}
+.template-trigger-arrow {
+  font-size: var(--type-body-l-size);
+  color: var(--color-text-subtle);
+  margin-left: var(--space-2);
+}
+
+.reading-reference-card {
+  position: fixed;
+  z-index: 35;
+  width: 264px;
+  padding: calc(var(--space-1) * 6.5) calc(var(--space-1) * 7.5);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-3);
+  white-space: normal;
+}
+.reading-reference-card[hidden] {
+  display: none;
+}
+.reading-card-title {
+  color: var(--color-text);
+  font-weight: var(--font-weight-500);
+  font-size: var(--type-body-m-size);
+}
+.reading-card-meta {
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+  line-height: 1.7;
+  margin-top: calc(var(--space-1) * 2.5);
+}
+.reading-card-body {
+  color: var(--color-text-muted);
+  font-size: var(--type-body-s-size);
+  line-height: 1.6;
+  margin-top: var(--space-3);
+}
+.reading-card-hint {
+  color: var(--color-text-subtle);
+  font-size: var(--type-caption-m-size);
+  margin-top: calc(var(--space-3) + var(--space-1));
+}
+.body-text .reference-chip {
+  line-height: 1.8;
+}
+
+/* 账号与独立邮件窗口 */
+.account-switcher {
+  padding: 0 calc(var(--space-3) + var(--space-1)) calc(var(--space-1) * 4.5);
+}
+.account-choice {
+  width: 100%;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: var(--space-3);
+  padding: 0 calc(var(--space-3) + var(--space-1));
+  border-radius: var(--radius-2);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-s-size);
+}
+.account-choice:hover {
+  background: var(--state-layer-hover);
+}
+.account-choice.active {
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+}
+.account-choice .avatar-sm {
+  width: 25px;
+  height: 25px;
+}
+.account-choice .avatar-zhang {
+  background: var(--color-brand-10);
+  color: var(--color-multi-05);
+}
+.account-choice > span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-check {
+  margin-left: auto;
+  visibility: hidden;
+  color: var(--color-text-brand);
+}
+.account-choice.active .account-check {
+  visibility: visible;
+}
+.compose-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.compose-heading #composeSender {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-subtle);
+  font-weight: var(--font-weight-400);
+}
+.reference-window-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--color-neutral-dark-30);
+  z-index: 44;
+  align-items: center;
+  justify-content: center;
+}
+.reference-window-backdrop.open {
+  display: flex;
+}
+.reference-window {
+  width: min(850px, 90vw);
+  height: min(700px, 86vh);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-3);
+  overflow: hidden;
+  box-shadow: var(--shadow-3);
+}
+.reference-window.maximized {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+.reference-window-head {
+  height: var(--size-13);
+  min-height: var(--size-13);
+  padding: 0 calc(var(--space-1) * 9) 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--writer-line) solid var(--color-border);
+  font-weight: var(--font-weight-500);
+}
+.reference-window-body {
+  overflow: auto;
+  flex: 1;
+  padding: calc(var(--space-1) * 17.5) calc(var(--space-1) * 22);
+}
+.reference-window-body h2 {
+  font-size: var(--type-title-s-size);
+  color: var(--color-text);
+  margin: 0 0 calc(var(--space-1) * 11);
+}
+.reference-window-meta {
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+  line-height: 1.9;
+  border-bottom: var(--writer-line) solid var(--color-border);
+  padding-bottom: calc(var(--space-5) + var(--space-2));
+}
+.reference-window-text {
+  white-space: pre-wrap;
+  line-height: 2;
+  color: var(--color-text);
+  padding-top: calc(var(--space-5) + var(--space-2));
+}
+.reference-minimized {
+  display: none;
+  position: fixed;
+  right: var(--size-7);
+  bottom: 0;
+  width: 250px;
+  height: 46px;
+  z-index: 45;
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3) var(--radius-3) 0 0;
+  box-shadow: var(--shadow-3);
+  padding: 0 calc(var(--space-1) * 7);
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+}
+.reference-minimized.show {
+  display: flex;
+}
+.reference-minimized span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.reference-minimized button {
+  color: var(--color-text-brand);
+  padding: calc(var(--space-2) + var(--space-1));
+}
+
+.editor [data-quick-inline="h1"] {
+  font-size: 2em;
+  font-weight: var(--font-weight-700);
+}
+.editor [data-quick-inline="h2"] {
+  font-size: 1.5em;
+  font-weight: var(--font-weight-700);
+}
+.editor [data-quick-inline="h3"] {
+  font-size: 1.17em;
+  font-weight: var(--font-weight-700);
+}
+.editor [data-quick-inline="h4"] {
+  font-size: 1em;
+  font-weight: var(--font-weight-700);
+}
+.editor [data-quick-inline="h5"] {
+  font-size: 0.83em;
+  font-weight: var(--font-weight-700);
+}
+.editor [data-quick-inline="h6"] {
+  font-size: 0.75em;
+  font-weight: var(--font-weight-700);
+}
+.editor [data-quick-inline="p"] {
+  font-size: var(--type-body-m-size);
+  font-weight: var(--font-weight-400);
+}
+.quick-list-marker {
+  padding-right: calc(var(--space-1) * 2.5);
+  user-select: none;
+}
+.template-preview {
+  cursor: pointer;
+}
+.template-preview-head:after {
+  content: "点击应用";
+  font-size: var(--type-caption-m-size);
+  color: var(--color-text-brand);
+  margin-left: calc(var(--space-1) * 3.5);
+}
+
+/* 正文生成主题 */
+.subject-ai {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 2.5);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-2);
+  color: var(--color-text-brand);
+  font-size: var(--type-body-s-size);
+  white-space: nowrap;
+  flex: none;
+}
+.subject-ai svg {
+  width: 15px;
+  height: 15px;
+}
+.subject-ai:not(:disabled):hover {
+  background: var(--color-brand-10);
+}
+.subject-ai:disabled {
+  color: var(--color-text-subtle);
+  cursor: not-allowed;
+}
+
+.subject-ai-wrap[hidden] {
+  display: none;
+}
+.subject-ai-wrap {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  flex: none;
+}
+.subject-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--size-3));
+  z-index: 30;
+  padding: calc(var(--space-1) * 3.5) calc(var(--space-3) + var(--space-1));
+  border-radius: var(--radius-2);
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  font-size: var(--type-body-s-size);
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: var(--shadow-1);
+}
+.subject-ai-wrap:hover .subject-tooltip,
+.subject-ai-wrap:focus-within .subject-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 联系人操作 */
+.contact-actions {
+  display: flex;
+  gap: calc(var(--space-2) + var(--space-1));
+  margin-top: calc(var(--space-1) * 7);
+  padding-top: var(--space-4);
+  border-top: var(--writer-line) solid var(--color-border);
+}
+.contact-actions button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space-1) * 2.5);
+  height: var(--size-9);
+  padding: 0 calc(var(--space-1) * 2.5);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+  color: var(--color-text-brand);
+  font-size: var(--type-body-s-size);
+  white-space: nowrap;
+}
+.contact-actions button:hover {
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+}
+.contact-actions svg {
+  width: 15px;
+  height: 15px;
+}
+.contact-compose-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-neutral-dark-30);
+}
+.contact-compose-overlay[hidden] {
+  display: none;
+}
+.contact-compose-panel {
+  width: min(600px, 90vw);
+  height: min(480px, 82vh);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.contact-compose-title {
+  height: var(--size-13);
+  min-height: var(--size-13);
+  padding: 0 calc(var(--space-1) * 9) 0 calc(var(--space-1) * 11);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--writer-line) solid var(--color-border);
+  font-weight: var(--font-weight-500);
+}
+.contact-compose-title button {
+  font-size: var(--type-title-s-size);
+  color: var(--color-text-subtle);
+}
+.contact-compose-field {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 calc(var(--space-1) * 11);
+  border-bottom: var(--writer-line) solid var(--color-border);
+}
+.contact-compose-field label {
+  width: var(--size-12);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+  flex: none;
+}
+.contact-compose-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+}
+.contact-compose-recipient {
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-1);
+  font-size: var(--type-body-m-size);
+}
+.contact-compose-panel textarea {
+  flex: 1;
+  min-height: 0;
+  padding: calc(var(--space-1) * 9) calc(var(--space-1) * 11);
+  border: 0;
+  resize: none;
+  outline: 0;
+  line-height: 1.8;
+}
+.contact-compose-footer {
+  padding: calc(var(--space-3) + var(--space-1)) calc(var(--space-1) * 11);
+  border-top: var(--writer-line) solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-3) + var(--space-1));
+}
+.contact-compose-sender {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-subtle);
+}
+
+/* 账号切换与智能写信 */
+.compose-sender-wrap {
+  position: relative;
+  min-width: 0;
+}
+.compose-sender-button {
+  height: 30px;
+  max-width: 250px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 calc(var(--space-2) + var(--space-1));
+  border-radius: var(--radius-2);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+  font-weight: var(--font-weight-400);
+}
+.compose-sender-button:hover,
+.compose-sender-button[aria-expanded="true"] {
+  background: var(--state-layer-hover);
+}
+.compose-heading #composeSender {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.compose-sender-button svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.compose-sender-menu {
+  position: absolute;
+  left: 0;
+  top: calc(var(--space-1) * 17);
+  z-index: 32;
+  width: 215px;
+  background: var(--color-surface-raised);
+  padding: calc(var(--space-1) * 2.5);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.compose-sender-menu[hidden] {
+  display: none;
+}
+.compose-sender-menu button {
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius-1);
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-muted);
+  text-align: left;
+}
+.compose-sender-menu button:hover {
+  background: var(--state-layer-hover);
+}
+.compose-sender-menu button span {
+  visibility: hidden;
+  color: var(--color-text-brand);
+}
+.compose-sender-menu button[aria-checked="true"] span {
+  visibility: visible;
+}
+.editor-prompt #aiWrite {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 1.5);
+  padding: var(--space-1) calc(var(--space-1) * 2.5);
+  border-radius: var(--radius-1);
+  line-height: 1.5;
+  vertical-align: baseline;
+}
+.editor-prompt #aiWrite svg {
+  width: 14px;
+  height: 14px;
+}
+.editor-prompt #aiWrite:hover {
+  background: var(--state-layer-hover);
+  text-decoration: none;
+}
+.editor-prompt.smart-open {
+  visibility: hidden;
+}
+.smart-write-panel {
+  position: fixed;
+  z-index: 41;
+  max-width: calc(100vw - var(--size-5));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.smart-write-panel[hidden],
+.smart-preset-menu[hidden],
+.smart-result-panel[hidden] {
+  display: none;
+}
+.smart-write-row {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--space-3) + var(--space-1));
+  min-height: 52px;
+  padding: calc(var(--space-1) * 5.5) var(--space-4);
+}
+.smart-write-symbol {
+  width: var(--size-6);
+  height: var(--size-6);
+  margin-top: calc(var(--space-1) * 2.5);
+  flex: none;
+}
+.smart-write-input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--size-7);
+  max-height: 144px;
+  padding: var(--space-1) 0;
+  border: 0;
+  resize: none;
+  outline: 0;
+  line-height: var(--line-height-20);
+  color: var(--color-text);
+  background: transparent;
+  font-size: var(--type-body-m-size);
+  overflow: auto;
+}
+.smart-write-input::placeholder {
+  color: var(--color-text-subtle);
+}
+.smart-write-send {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-2);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-brand);
+  flex: none;
+}
+.smart-write-send:not(:disabled):hover {
+  background: var(--color-brand-10);
+}
+.smart-write-send:disabled {
+  opacity: var(--state-disabled-opacity);
+  cursor: not-allowed;
+}
+.smart-write-send svg {
+  width: 18px;
+  height: 18px;
+}
+.smart-preset-menu {
+  position: absolute;
+  top: calc(100% + calc(var(--space-1) * 2.5));
+  left: 0;
+  width: min(330px, 100%);
+  max-height: 280px;
+  overflow: auto;
+  padding: calc(var(--space-2) + var(--space-1));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.smart-preset-heading {
+  padding: calc(var(--space-1) * 3.5) calc(var(--space-1) * 4.5) calc(var(--space-1) * 2.5);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+}
+.smart-preset {
+  width: 100%;
+  min-height: 43px;
+  padding: calc(var(--space-1) * 2.5) var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 4.5);
+  border-radius: var(--radius-2);
+  text-align: left;
+}
+.smart-preset:hover,
+.smart-preset.active {
+  background: var(--state-layer-hover);
+}
+.smart-preset-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-2);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  color: var(--color-text-subtle);
+  flex: none;
+}
+.smart-preset-text {
+  font-size: var(--type-body-m-size);
+  color: var(--color-text-muted);
+}
+.smart-preset-text span,
+.smart-preset-text small {
+  display: block;
+}
+.smart-preset-text small {
+  color: var(--color-text-subtle);
+  font-size: var(--type-caption-m-size);
+  margin-top: var(--space-1);
+}
+.smart-result-panel {
+  border-top: var(--writer-line) solid var(--color-border);
+  padding: var(--space-4) calc(var(--space-1) * 7);
+}
+.smart-result-title {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-subtle);
+  margin-bottom: calc(var(--space-1) * 3.5);
+}
+.smart-result {
+  max-height: 230px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: var(--type-body-m-size);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+.smart-result-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--space-1) * 3.5);
+  margin-top: var(--space-4);
+}
+.smart-result-actions button {
+  padding: calc(var(--space-1) * 3.5) calc(var(--space-1) * 5.5);
+  border-radius: var(--radius-2);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  font-size: var(--type-body-s-size);
+}
+.smart-result-actions button:hover {
+  background: var(--state-layer-hover);
+}
+.smart-result-actions .smart-insert {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.smart-result-actions .smart-insert:hover {
+  background: var(--color-primary);
+}
+
+/* 智能写信交互状态 */
+.editor-prompt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.editor-prompt-copy {
+  min-width: 0;
+}
+#editorPrompt #aiWrite[hidden] {
+  display: none !important;
+}
+.editor-prompt #aiWrite {
+  vertical-align: middle;
+  opacity: calc(1 - var(--opacity-40));
+  transition: opacity 0.15s ease;
+}
+#bodyInput:focus + #editorPrompt #aiWrite,
+#editorPrompt #aiWrite:focus-visible {
+  opacity: 1;
+}
+.smart-write-panel {
+  border: var(--writer-line) solid var(--color-border);
+}
+.smart-write-panel.is-generating {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--color-surface-raised), var(--color-surface-raised)) padding-box,
+    linear-gradient(
+        110deg,
+        var(--color-primary),
+        var(--color-multi-01),
+        var(--color-multi-05),
+        var(--color-primary)
+      )
+      border-box;
+  background-size:
+    100% 100%,
+    300% 300%;
+  animation: smartFlow 2.4s linear infinite;
+}
+@keyframes smartFlow {
+  0% {
+    background-position:
+      0 0,
+      0% 50%;
+  }
+  100% {
+    background-position:
+      0 0,
+      200% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smart-write-panel.is-generating {
+    animation: none;
+  }
+}
+.smart-write-row {
+  align-items: center;
+}
+.smart-write-symbol {
+  margin-top: 0;
+}
+.smart-write-input:focus,
+.smart-write-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.smart-write-close {
+  width: 26px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-subtle);
+  border-radius: var(--radius-2);
+  flex: none;
+}
+.smart-write-close:hover {
+  background: var(--state-layer-hover);
+  color: var(--color-text-muted);
+}
+.smart-write-close svg {
+  width: 14px;
+  height: 14px;
+}
+.smart-result-panel {
+  position: absolute;
+  top: calc(100% + calc(var(--space-1) * 2.5));
+  left: 0;
+  width: 100%;
+  max-height: min(340px, calc(100vh - 100px));
+  overflow: visible;
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  padding: var(--space-4) calc(var(--space-1) * 7);
+}
+.smart-result-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.smart-result {
+  max-height: min(220px, calc(100vh - 190px));
+  overflow: auto;
+}
+.smart-result-actions {
+  justify-content: space-between;
+  align-items: center;
+}
+.smart-result-right {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 2.5);
+}
+.smart-result-actions button:disabled {
+  opacity: var(--state-disabled-opacity);
+  cursor: not-allowed;
+}
+.smart-result-actions .smart-feedback {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--color-text-subtle);
+}
+.smart-feedback svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+.smart-result-actions .smart-feedback[aria-pressed="true"] {
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+}
+.smart-adjust-wrap {
+  position: relative;
+}
+.smart-result-actions .smart-adjust-button {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 1.5);
+}
+.smart-adjust-button svg {
+  width: 13px;
+  height: 13px;
+}
+.smart-adjust-menu {
+  position: absolute;
+  bottom: calc(100% + calc(var(--space-1) * 2.5));
+  left: 0;
+  width: 132px;
+  padding: calc(var(--space-1) * 2.5);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  z-index: 2;
+}
+.smart-adjust-menu[hidden] {
+  display: none;
+}
+.smart-result-actions .smart-adjust-menu button {
+  display: block;
+  width: 100%;
+  padding: calc(var(--space-1) * 3.5) calc(var(--space-1) * 4.5);
+  text-align: left;
+  background: var(--color-surface-raised);
+}
+.smart-result-actions .smart-adjust-menu button:hover {
+  background: var(--state-layer-hover);
+}
+
+/* 智能写信：思考、动态描边与弃用确认 */
+@property --smart-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.smart-write-panel.is-generating {
+  --smart-border-angle: 0deg;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--color-surface-raised), var(--color-surface-raised)) padding-box,
+    conic-gradient(
+        from var(--smart-border-angle),
+        var(--color-primary),
+        var(--color-multi-01),
+        var(--color-multi-05),
+        var(--color-brand-50),
+        var(--color-primary)
+      )
+      border-box;
+  animation: smartBorderTurn 2s linear infinite;
+}
+@keyframes smartBorderTurn {
+  to {
+    --smart-border-angle: 360deg;
+  }
+}
+.smart-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.smart-input-wrap .smart-write-input {
+  width: 100%;
+  flex: none;
+}
+.smart-generating-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--type-body-m-size);
+  line-height: var(--line-height-20);
+  pointer-events: none;
+  color: var(--color-text-subtle);
+  background: linear-gradient(
+    100deg,
+    var(--color-neutral-dark-30) 15%,
+    var(--color-primary) 36%,
+    var(--color-brand-10) 50%,
+    var(--color-primary) 64%,
+    var(--color-neutral-dark-30) 85%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: smartShimmer 1.5s linear infinite;
+}
+.smart-generating-text[hidden] {
+  display: none;
+}
+.smart-write-panel.is-generating .smart-write-input {
+  opacity: 0;
+  caret-color: transparent;
+}
+@keyframes smartShimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+.smart-result-title-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.smart-result-close {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-1);
+  color: var(--color-text-subtle);
+}
+.smart-result-close:hover {
+  background: var(--state-layer-hover);
+  color: var(--color-text-muted);
+}
+.smart-result-close svg {
+  width: 14px;
+  height: 14px;
+}
+.smart-thought {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+  min-height: var(--size-8);
+}
+.smart-thought[hidden] {
+  display: none;
+}
+.smart-thought-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  animation: smartPulse 1.1s ease-in-out infinite;
+}
+@keyframes smartPulse {
+  50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+.smart-discard-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--color-neutral-dark-30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.smart-discard-backdrop[hidden] {
+  display: none;
+}
+.smart-discard-dialog {
+  width: 360px;
+  max-width: calc(100vw - var(--size-9));
+  padding: calc(var(--space-1) * 11);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-4);
+}
+.smart-discard-dialog h3 {
+  margin: 0;
+  font-size: var(--type-body-l-size);
+  color: var(--color-text);
+}
+.smart-discard-dialog p {
+  margin: var(--space-4) 0 calc(var(--space-5) + var(--space-2));
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+  line-height: 1.6;
+}
+.smart-discard-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-button-group);
+}
+.smart-discard-actions button {
+  padding: var(--space-3) calc(var(--space-1) * 6.5);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+.smart-discard-actions button:hover {
+  background: var(--state-layer-hover);
+}
+.smart-discard-actions .smart-discard-primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.smart-discard-actions .smart-discard-primary:hover {
+  background: var(--color-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .smart-write-panel.is-generating,
+  .smart-generating-text,
+  .smart-thought-dot {
+    animation: none;
+  }
+}
+
+.selection-toolbar {
+  position: fixed;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  max-width: calc(100vw - var(--size-5));
+  overflow-x: auto;
+}
+.selection-toolbar[hidden] {
+  display: none;
+}
+.selection-toolbar button,
+.selection-toolbar select,
+.selection-color {
+  height: 30px;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+}
+.selection-toolbar button {
+  min-width: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0 calc(var(--space-1) * 2.5);
+}
+.selection-toolbar button:hover,
+.selection-toolbar select:hover,
+.selection-color:hover {
+  background: var(--state-layer-hover);
+}
+.selection-toolbar select {
+  padding: 0 calc(var(--space-1) * 2.5);
+  max-width: 76px;
+  outline: none;
+}
+.selection-toolbar svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+.selection-toolbar .selection-ai svg {
+  width: 19px;
+  height: 19px;
+}
+.selection-divider {
+  width: var(--writer-line);
+  height: var(--size-6);
+  background: var(--color-surface-muted);
+  margin: 0 calc(var(--space-1) * 1.5);
+  flex: none;
+}
+.selection-color {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  flex: none;
+  cursor: pointer;
+}
+.selection-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.selection-color i {
+  position: absolute;
+  width: 15px;
+  height: 3px;
+  bottom: calc(var(--space-1) * 1.5);
+  border-radius: var(--radius-1);
+  background: var(--color);
+}
+.selection-color svg {
+  margin-top: calc(-1 * calc(var(--space-1) * 1.5));
+}
+.smart-result-left,
+.smart-result-right {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 2.5);
+}
+.smart-result-actions {
+  flex-wrap: wrap;
+}
+.smart-result-right [hidden] {
+  display: none;
+}
+
+.editor img.image-selected {
+  outline: var(--space-1) solid var(--color-focus-ring);
+  outline-offset: var(--space-1);
+}
+.image-toolbar {
+  position: fixed;
+  z-index: 46;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.image-toolbar[hidden],
+.image-popup[hidden],
+.image-crop-backdrop[hidden] {
+  display: none;
+}
+.image-toolbar button,
+.image-toolbar select {
+  height: 30px;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+}
+.image-toolbar button {
+  width: 30px;
+  display: grid;
+  place-items: center;
+}
+.image-toolbar button:hover,
+.image-toolbar select:hover {
+  background: var(--state-layer-hover);
+}
+.image-toolbar svg {
+  width: 17px;
+  height: 17px;
+}
+.image-toolbar .image-ai svg {
+  width: 19px;
+  height: 19px;
+}
+.image-toolbar select {
+  width: 62px;
+  padding: 0 calc(var(--space-1) * 1.5);
+}
+.image-popup {
+  position: fixed;
+  z-index: 47;
+  width: 224px;
+  padding: calc(var(--space-2) + var(--space-1));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-3);
+}
+.image-popup-title {
+  padding: calc(var(--space-1) * 3.5) calc(var(--space-1) * 4.5) calc(var(--space-1) * 2.5);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+}
+.image-popup button {
+  width: 100%;
+  min-height: 34px;
+  text-align: left;
+  padding: calc(var(--space-2) + var(--space-1)) calc(var(--space-1) * 4.5);
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+}
+.image-popup button:hover {
+  background: var(--state-layer-hover);
+}
+.image-popup .image-popup-note {
+  display: block;
+  font-size: var(--type-caption-m-size);
+  color: var(--color-text-subtle);
+  margin-top: calc(var(--space-1) * 1.5);
+}
+.image-popup-divider {
+  height: var(--writer-line);
+  background: var(--color-surface-muted);
+  margin: var(--space-2) calc(var(--space-1) * 2.5);
+}
+.image-crop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-neutral-dark-30);
+}
+.image-crop-dialog {
+  width: 420px;
+  max-width: calc(100vw - var(--size-9));
+  padding: calc(var(--space-5) + var(--space-2));
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-4);
+  box-shadow: var(--shadow-4);
+}
+.image-crop-dialog h3 {
+  font-size: var(--type-body-l-size);
+  margin: 0 0 calc(var(--space-1) * 7);
+}
+.image-crop-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: var(--radius-2);
+  margin: auto;
+}
+.image-crop-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.image-crop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: calc(var(--space-1) * 7);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+}
+.image-crop-row select {
+  border: var(--writer-line) solid var(--color-border);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-2);
+  padding: calc(var(--space-2) + var(--space-1)) var(--space-3);
+}
+.image-crop-note {
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+  margin: calc(var(--space-1) * 4.5) 0 0;
+}
+.image-crop-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-button-group);
+  margin-top: calc(var(--space-1) * 9);
+}
+.image-crop-actions button {
+  padding: calc(var(--space-1) * 3.5) calc(var(--space-1) * 6.5);
+  border-radius: var(--radius-2);
+  background: var(--color-surface-muted);
+}
+.image-crop-actions .confirm {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.icon-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--writer-line);
+  width: 42px;
+  height: var(--size-9);
+  border-radius: var(--radius-2);
+  flex: none;
+  color: var(--color-text-muted);
+  vertical-align: middle;
+}
+.icon-select:hover {
+  background: var(--state-layer-hover);
+}
+.icon-select > svg {
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+}
+.icon-select > .icon-select-arrow {
+  width: 11px;
+  height: 11px;
+  opacity: 0.7;
+}
+.icon-select > select,
+.selection-toolbar .icon-select > select,
+.image-toolbar .icon-select > select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.icon-select:focus-within {
+  outline: var(--space-1) solid var(--color-focus-ring);
+  outline-offset: var(--writer-line);
+}
+.selection-toolbar .icon-select {
+  height: 30px;
+  width: var(--size-11);
+}
+.image-toolbar .icon-select {
+  height: 30px;
+  width: var(--size-11);
+}
+
+#imageReset svg {
+  transform: scaleX(-1);
+}
+.editor td.table-selected-cell,
+.editor th.table-selected-cell {
+  box-shadow: inset 0 0 0 var(--space-1) var(--color-primary);
+  background-image: linear-gradient(var(--color-brand-10), var(--color-brand-10));
+}
+.table-toolbar {
+  position: fixed;
+  z-index: 46;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  max-width: calc(100vw - var(--size-5));
+  overflow-x: auto;
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.table-toolbar[hidden] {
+  display: none;
+}
+.table-toolbar button,
+.table-toolbar select,
+.table-color {
+  height: 30px;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+  flex: none;
+}
+.table-toolbar button {
+  min-width: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0 calc(var(--space-1) * 2.5);
+}
+.table-toolbar button:hover,
+.table-toolbar select:hover,
+.table-color:hover {
+  background: var(--state-layer-hover);
+}
+.table-toolbar select {
+  max-width: 88px;
+  padding: 0 var(--space-2);
+  cursor: pointer;
+}
+.table-toolbar svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+.table-toolbar .table-ai svg {
+  width: 19px;
+  height: 19px;
+}
+.table-color {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  cursor: pointer;
+}
+.table-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.table-color i {
+  position: absolute;
+  width: 15px;
+  height: 3px;
+  bottom: calc(var(--space-1) * 1.5);
+  border-radius: var(--radius-1);
+  background: var(--color);
+}
+.table-color svg {
+  margin-top: calc(-1 * calc(var(--space-1) * 1.5));
+}
+
+.table-toolbar .icon-select {
+  height: 30px;
+  width: 38px;
+}
+.table-toolbar .icon-select > select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.table-handle {
+  position: fixed;
+  z-index: 45;
+  width: var(--size-6);
+  height: var(--size-6);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-1);
+  background: var(--color-surface-raised);
+  color: var(--color-text-brand);
+  border: var(--writer-line) solid var(--color-border);
+  box-shadow: var(--shadow-3);
+}
+.table-handle:hover {
+  background: var(--color-brand-10);
+}
+.table-handle svg {
+  width: 14px;
+  height: 14px;
+}
+.table-handle[hidden],
+.table-style-menu[hidden] {
+  display: none;
+}
+.table-style-menu {
+  position: fixed;
+  z-index: 47;
+  width: 264px;
+  padding: calc(var(--space-1) * 4.5);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--space-1) * 2.5);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.table-style-menu button {
+  padding: calc(var(--space-1) * 2.5);
+  border-radius: var(--radius-2);
+  color: var(--color-text-muted);
+  font-size: var(--type-caption-m-size);
+  text-align: center;
+}
+.table-style-menu button:hover {
+  background: var(--state-layer-hover);
+}
+.table-style-menu small {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--type-caption-m-size);
+}
+.table-style-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 9px);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-1);
+  overflow: hidden;
+}
+.table-style-preview i {
+  border-right: var(--writer-line) solid var(--color-border);
+  border-bottom: var(--writer-line) solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+.table-style-preview.blue i:nth-child(-n + 3) {
+  background: var(--color-brand-10);
+}
+.table-style-preview.stripe i:nth-child(n + 4):nth-child(-n + 6) {
+  background: var(--color-surface-muted);
+}
+.table-style-preview.green i:nth-child(-n + 3) {
+  background: var(--color-success-subtle);
+}
+.table-style-preview.gray i:nth-child(-n + 3) {
+  background: var(--color-surface-muted);
+}
+.table-style-preview.indigo i:nth-child(-n + 3) {
+  background: var(--color-brand-10);
+}
+.table-style-preview.indigo i:nth-child(n + 4):nth-child(-n + 6) {
+  background: var(--color-surface);
+}
+.table-style-preview.teal i:nth-child(-n + 3) {
+  background: var(--color-success-subtle);
+}
+.table-style-preview.teal i:nth-child(n + 4):nth-child(-n + 6) {
+  background: var(--color-surface);
+}
+.table-style-preview.amber i:nth-child(-n + 3) {
+  background: var(--color-surface);
+}
+.table-style-preview.amber i:nth-child(n + 4):nth-child(-n + 6) {
+  background: var(--color-surface);
+}
+.table-style-preview.minimal {
+  border-color: transparent;
+}
+.table-style-preview.minimal i {
+  border-right: 0;
+  border-color: var(--color-border);
+}
+
+#aiWrite,
+#generateSubject {
+  color: var(--color-text);
+}
+#generateSubject:disabled {
+  color: var(--color-text);
+  opacity: var(--state-disabled-opacity);
+}
+.quick-name.quick-ai-name {
+  color: var(--color-text);
+}
+.table-handle {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.table-handle:hover {
+  background: var(--state-layer-hover);
+}
+.table-toolbar .table-font-size {
+  height: 30px;
+  width: 52px;
+  max-width: none;
+  padding: 0 calc(var(--space-1) * 1.5);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+  cursor: pointer;
+}
+.table-toolbar .table-font-size:hover {
+  background: var(--state-layer-hover);
+}
+
+.sample-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+.sample-picture {
+  min-width: 0;
+  padding: calc(var(--space-1) * 2.5);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  text-align: left;
+  background: var(--color-surface-raised);
+}
+.sample-picture:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--state-layer-hover);
+}
+.sample-picture:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.sample-picture img,
+.sample-picture .sample-placeholder {
+  display: block;
+  width: 100%;
+  height: 66px;
+  object-fit: cover;
+  border-radius: var(--radius-1);
+  background: var(--color-surface-muted);
+}
+.sample-picture-name,
+.sample-picture-meta {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sample-picture-name {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-muted);
+  margin-top: calc(var(--space-1) * 2.5);
+}
+.sample-picture-meta {
+  font-size: var(--type-caption-m-size);
+  color: var(--color-text-subtle);
+  margin-top: var(--space-1);
+}
+.sample-gallery-dialog .quick-dialog-actions {
+  margin-top: calc(var(--space-1) * 7);
+}
+
+.mail-date-group {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 2.5);
+  padding: 0 calc(var(--space-5) + var(--space-2));
+  color: var(--color-text-muted);
+  font-size: var(--type-body-s-size);
+  font-weight: var(--font-weight-500);
+  width: 100%;
+  text-align: left;
+}
+.mail-date-group:hover {
+  background: var(--state-layer-hover);
+}
+.mail-date-group svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+.mail-date-group[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+.toolbar-left {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.toolbar-left .tool {
+  flex: none;
+}
+.toolbar-left .tool {
+  padding-left: calc(var(--space-1) * 3.5);
+  padding-right: calc(var(--space-1) * 3.5);
+}
+.reading {
+  position: relative;
+}
+.read-find-panel {
+  position: absolute;
+  z-index: 15;
+  right: var(--size-5);
+  top: 60px;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 3.5);
+  padding: var(--space-3);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.read-find-panel[hidden] {
+  display: none;
+}
+.read-find-panel input {
+  width: 160px;
+  padding: calc(var(--space-2) + var(--space-1)) var(--space-3);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-1);
+  outline: none;
+}
+.read-find-panel button {
+  height: var(--size-8);
+  padding: 0 calc(var(--space-1) * 3.5);
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
+}
+.read-find-panel button:hover {
+  background: var(--state-layer-hover);
+}
+.read-find-count {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+.body-text mark.read-find-match {
+  background: var(--color-multi-08);
+  color: inherit;
+}
+.body-text mark.read-find-current {
+  background: var(--color-warning);
+}
+.format-overflow .format-sep {
+  height: var(--size-6);
+}
+.emoji-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space-2) + var(--space-1));
+  margin: var(--space-4) 0;
+}
+.emoji-palette button {
+  width: var(--size-icon-button);
+  height: var(--height-button);
+  border-radius: var(--radius-2);
+  font-size: var(--type-title-s-size);
+}
+.emoji-palette button:hover {
+  background: var(--state-layer-hover);
+}
+
+.mail-date-group {
+  margin-top: var(--space-3);
+}
+.reading .toolbar-left {
+  overflow: hidden;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.reading-more-wrap {
+  position: relative;
+  flex: none;
+  margin-right: var(--space-6);
+}
+.reading-more-wrap > .tool {
+  width: 34px;
+  min-width: 34px;
+  justify-content: center;
+  padding: 0;
+}
+.reading .window-controls {
+  margin-left: 0;
+}
+.reading-overflow {
+  position: absolute;
+  right: 0;
+  top: var(--size-11);
+  z-index: 25;
+  width: 180px;
+  max-height: min(420px, calc(100vh - 100px));
+  overflow-y: auto;
+  padding: calc(var(--space-2) + var(--space-1));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-3);
+}
+.reading-overflow[hidden],
+.toolbar-more-wrap[hidden] {
+  display: none;
+}
+.reading-overflow:empty:after {
+  content: "暂无更多操作";
+  display: block;
+  padding: calc(var(--space-1) * 4.5);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body-s-size);
+}
+.reading-overflow > .tool,
+.reading-overflow > .reading-move-wrap {
+  width: 100%;
+  justify-content: flex-start;
+}
+.reading-overflow .reading-move-wrap > .tool {
+  width: 100%;
+  justify-content: flex-start;
+}
+.reading-overflow .tool {
+  padding: 0 calc(var(--space-1) * 4.5);
+}
+.reading-overflow .tool span {
+  display: inline;
+}
+.reading-overflow .reading-move-menu {
+  z-index: 27;
+}
+.selection-toolbar .selection-color svg,
+.table-toolbar .table-color svg {
+  width: 17px;
+  height: 17px;
+}
+.selection-color i,
+.table-color i {
+  width: var(--size-6);
+  left: calc(var(--space-1) * 2.5);
+}
+
+.subject-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.subject-input-wrap input {
+  width: 100%;
+  min-width: 0;
+}
+.subject-input-wrap.is-generating input {
+  opacity: 0;
+  caret-color: transparent;
+}
+.subject-input-wrap .smart-generating-text {
+  right: auto;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.smart-direction-wrap {
+  position: relative;
+}
+.smart-direction-wrap[hidden] {
+  display: none;
+}
+.smart-result-actions .smart-adjust-menu #smartChangeReplyDirection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.smart-direction-wrap svg {
+  width: 13px;
+  height: 13px;
+}
+.smart-direction-submenu {
+  display: none;
+  position: absolute;
+  top: calc(-1 * calc(var(--space-1) * 2.5));
+  left: 100%;
+  width: 168px;
+  padding: calc(var(--space-1) * 2.5);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  z-index: 3;
+}
+.smart-direction-wrap:hover .smart-direction-submenu,
+.smart-direction-wrap.open .smart-direction-submenu {
+  display: block;
+}
+.smart-direction-wrap.open-left .smart-direction-submenu {
+  left: auto;
+  right: 100%;
+}
+.mail-filter-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.mail-filter-menu[hidden] {
+  display: none;
+}
+.mail-filter-menu {
+  position: absolute;
+  right: 0;
+  top: var(--size-11);
+  z-index: 35;
+  width: 190px;
+  padding: calc(var(--space-2) + var(--space-1));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.mail-filter-menu label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-3) + var(--space-1));
+  height: var(--size-10);
+  padding: 0 calc(var(--space-3) + var(--space-1));
+  border-radius: var(--radius-2);
+  font-size: var(--type-body-m-size);
+  color: var(--color-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mail-filter-menu label:hover,
+.mail-filter-clear:hover {
+  background: var(--state-layer-hover);
+}
+.mail-filter-menu input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+.mail-filter-clear {
+  width: 100%;
+  height: 35px;
+  padding: 0 calc(var(--space-3) + var(--space-1));
+  text-align: left;
+  border-top: var(--writer-line) solid var(--color-border);
+  border-radius: 0 0 var(--radius-2) var(--radius-2);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+}
+.mail-filter-clear:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.deadline-picker {
+  gap: calc(var(--space-1) * 2.5);
+  white-space: nowrap;
+}
+.deadline-picker input {
+  width: 125px;
+  max-width: 125px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.deadline-picker input:focus {
+  outline: var(--writer-line) solid var(--color-brand-40);
+  border-radius: var(--radius-1);
+}
+.deadline-picker.has-deadline {
+  color: var(--color-text-brand);
+}
+.deadline-notice {
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-2) 0 calc(var(--space-1) * 7);
+  background: var(--color-warning-subtle);
+  border-radius: var(--radius-2);
+  color: var(--color-warning);
+  font-size: var(--type-body-m-size);
+}
+.deadline-reminder-actions {
+  display: flex;
+  gap: var(--gap-button-group);
+  margin: calc(var(--space-1) * 9) 0;
+}
+.deadline-reminder-actions .deadline-primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary);
+}
+.mail-mark {
+  white-space: nowrap;
+  font-size: var(--type-caption-m-size);
+}
+.deadline-picker {
+  position: relative;
+}
+.deadline-picker input#composeDeadlineTime {
+  width: 85px;
+}
+.deadline-config-wrap {
+  position: relative;
+}
+.deadline-config-wrap > button {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-1);
+  padding: calc(var(--space-1) * 1.5) calc(var(--space-2) + var(--space-1));
+  cursor: pointer;
+}
+.deadline-config-wrap > button:hover {
+  background: var(--state-layer-hover);
+}
+.deadline-config[hidden],
+.deadline-warning-overlay[hidden] {
+  display: none;
+}
+.deadline-config {
+  position: absolute;
+  top: calc(var(--space-1) * 15);
+  left: 0;
+  z-index: 60;
+  width: 260px;
+  padding: calc(var(--space-1) * 7);
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-3);
+  display: grid;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-s-size);
+}
+.deadline-picker .deadline-config input {
+  width: 100%;
+  max-width: none;
+  border: var(--writer-line) solid var(--color-border);
+  padding: calc(var(--space-2) + var(--space-1));
+  border-radius: var(--radius-1);
+}
+.deadline-config small {
+  color: var(--color-text-subtle);
+  line-height: 1.5;
+}
+.deadline-review {
+  margin: calc(var(--space-1) * 9) 0;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+}
+.deadline-review-title {
+  font-size: var(--type-body-m-size);
+  font-weight: var(--font-weight-500);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+}
+.deadline-recipient {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin-bottom: var(--space-3);
+  font-size: var(--type-body-m-size);
+  color: var(--color-text);
+}
+.deadline-recipient input {
+  accent-color: var(--color-primary);
+}
+.deadline-recipient span {
+  flex: 1;
+}
+.deadline-recipient small,
+.deadline-hint {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-subtle);
+}
+.deadline-preview {
+  white-space: pre-wrap;
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-2);
+  padding: var(--space-4);
+  font-size: var(--type-body-m-size);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+.deadline-hint {
+  line-height: 1.5;
+}
+.deadline-reminder-actions {
+  flex-wrap: wrap;
+}
+.deadline-reminder-actions button:disabled {
+  opacity: var(--state-disabled-opacity);
+  cursor: default;
+}
+.deadline-warning-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-neutral-dark-30);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+}
+.deadline-warning-box {
+  width: var(--width-dialog);
+  max-width: calc(100vw - var(--size-11));
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-4);
+  padding: calc(var(--space-1) * 11);
+  box-shadow: var(--shadow-3);
+}
+.deadline-warning-box h3 {
+  margin: 0 0 calc(var(--space-3) + var(--space-1));
+  font-size: var(--type-body-l-size);
+}
+.deadline-warning-box p {
+  font-size: var(--type-body-m-size);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+.deadline-warning-actions {
+  display: flex;
+  gap: var(--gap-button-group);
+  justify-content: flex-end;
+}
+.deadline-warning-actions button {
+  border: 0;
+  border-radius: var(--radius-2);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+}
+.deadline-warning-actions .primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.deadline-picker .deadline-trigger {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 2.5);
+}
+.deadline-picker .deadline-chevron {
+  width: var(--size-4);
+  height: var(--size-4);
+}
+.deadline-picker.has-deadline .deadline-trigger {
+  color: var(--color-text-brand);
+}
+.deadline-config {
+  width: 320px;
+  left: 0;
+  gap: calc(var(--space-3) + var(--space-1));
+  font-size: var(--type-body-m-size);
+}
+.deadline-config strong {
+  font-size: var(--type-body-m-size);
+  color: var(--color-text);
+}
+.deadline-quick {
+  display: flex;
+  gap: calc(var(--space-1) * 2.5);
+}
+.deadline-quick button,
+.deadline-config-actions button {
+  border: 0;
+  border-radius: var(--radius-1);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  padding: calc(var(--space-2) + var(--space-1)) var(--space-3);
+  cursor: pointer;
+  font-size: var(--type-body-s-size);
+}
+.deadline-quick button:hover,
+.deadline-config-actions button:hover {
+  background: var(--state-layer-hover);
+}
+.deadline-quick button:disabled {
+  opacity: var(--state-disabled-opacity);
+  cursor: default;
+}
+.deadline-datetime {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--space-1) * 4.5);
+}
+.deadline-datetime label {
+  display: grid;
+  gap: calc(var(--space-1) * 2.5);
+}
+.deadline-picker .deadline-config input#composeDeadline,
+.deadline-picker .deadline-config input#composeDeadlineTime {
+  width: 100%;
+  max-width: none;
+}
+.deadline-config-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--space-2) + var(--space-1));
+}
+.deadline-config-actions .primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.sidebar-bottom {
+  position: relative;
+}
+.demo-settings-menu[hidden] {
+  display: none;
+}
+.demo-settings-menu {
+  position: absolute;
+  bottom: 58px;
+  right: calc(var(--space-3) + var(--space-1));
+  width: 225px;
+  background: var(--color-surface-raised);
+  padding: calc(var(--space-1) * 3.5);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  z-index: 50;
+}
+.demo-settings-title {
+  padding: calc(var(--space-1) * 3.5) calc(var(--space-1) * 4.5) calc(var(--space-1) * 2.5);
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-subtle);
+}
+.demo-settings-menu button {
+  width: 100%;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  text-align: left;
+  padding: calc(var(--space-1) * 4.5);
+  border: 0;
+  border-radius: var(--radius-2);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.demo-settings-menu button:hover {
+  background: var(--state-layer-hover);
+}
+.demo-settings-menu svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+.demo-settings-menu small {
+  display: block;
+  padding: calc(var(--space-1) * 1.5) calc(var(--space-1) * 4.5) calc(var(--space-1) * 3.5);
+  color: var(--color-text-subtle);
+  font-size: var(--type-caption-m-size);
+  line-height: 1.5;
+}
+.quick-date-form {
+  display: grid;
+  gap: calc(var(--space-1) * 3.5);
+}
+.quick-date-form label {
+  font-size: var(--type-body-m-size);
+  color: var(--color-text-muted);
+  margin-top: calc(var(--space-1) * 1.5);
+}
+.quick-date-form input {
+  width: 100%;
+  min-height: var(--size-10);
+}
+.deadline-table-scroll {
+  overflow-x: auto;
+}
+.deadline-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: var(--type-body-m-size);
+  color: var(--color-text-muted);
+}
+.deadline-table th,
+.deadline-table td {
+  padding: calc(var(--space-3) + var(--space-1)) var(--space-3);
+  border-bottom: var(--writer-line) solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.deadline-table th {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+.deadline-table td small {
+  display: block;
+  font-size: var(--type-caption-m-size);
+  color: var(--color-text-subtle);
+  margin-top: calc(var(--space-1) * 1.5);
+}
+.deadline-table td:nth-child(3) {
+  min-width: 140px;
+  overflow-wrap: anywhere;
+}
+.deadline-table td:nth-child(4),
+.deadline-table td:nth-child(5) {
+  white-space: nowrap;
+}
+.deadline-table input {
+  accent-color: var(--color-primary);
+}
+.deadline-table input:disabled {
+  opacity: calc(1 - var(--opacity-40));
+}
+.toast.has-undo {
+  pointer-events: auto;
+}
+.smart-toast-undo {
+  border: 0;
+  background: transparent;
+  color: var(--color-brand-50);
+  font: inherit;
+  font-weight: var(--font-weight-500);
+  margin-left: calc(var(--space-1) * 7);
+  cursor: pointer;
+  padding: var(--space-1) calc(var(--space-1) * 1.5);
+}
+.smart-toast-undo:hover {
+  text-decoration: underline;
+}
+.compose-more-wrap,
+.compose-importance-wrap {
+  position: relative;
+}
+.compose-more-menu[hidden],
+.compose-importance-menu[hidden] {
+  display: none;
+}
+.compose-more-menu,
+.compose-importance-menu {
+  position: absolute;
+  z-index: 55;
+  width: 190px;
+  padding: calc(var(--space-2) + var(--space-1));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.compose-more-menu {
+  right: 0;
+  top: calc(100% + calc(var(--space-1) * 2.5));
+}
+.compose-importance-menu {
+  right: 100%;
+  top: calc(-1 * var(--size-2));
+  width: 130px;
+}
+.compose-more-menu button,
+.compose-importance-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 4.5);
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-2);
+  background: var(--color-surface-raised);
+  text-align: left;
+  color: var(--color-text-muted);
+  font-size: var(--type-body-m-size);
+  cursor: pointer;
+}
+.compose-more-menu button:hover,
+.compose-importance-menu button:hover {
+  background: var(--state-layer-hover);
+}
+.compose-more-menu svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex: none;
+}
+.compose-more-menu button span:not(.compose-sub-arrow) {
+  flex: 1;
+}
+.compose-more-menu button small {
+  font-size: var(--type-caption-m-size);
+  color: var(--color-text-subtle);
+}
+.compose-importance-menu button > span {
+  margin-left: auto;
+  visibility: hidden;
+  color: var(--color-text-brand);
+}
+.compose-importance-menu button[aria-checked="true"] > span {
+  visibility: visible;
+}
+.compose-more-indicator {
+  position: absolute;
+  right: var(--size-1);
+  top: var(--size-1);
+  width: var(--size-2);
+  height: var(--size-2);
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.importance-high,
+.mail-importance.high {
+  color: var(--color-danger);
+}
+.importance-low,
+.mail-importance.low {
+  color: var(--color-text-brand);
+}
+.importance-normal {
+  color: var(--color-text-subtle);
+}
+.mail-importance {
+  font-size: var(--type-body-m-size);
+  font-weight: var(--font-weight-700);
+  line-height: 1;
+  align-self: center;
+}
+.scheduled-notice {
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-2) 0 calc(var(--space-1) * 7);
+  background: var(--color-surface);
+  border-radius: var(--radius-2);
+  color: var(--color-text-brand);
+  font-size: var(--type-body-m-size);
+}
+.scheduled-notice button {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-brand);
+  cursor: pointer;
+}
+.scheduled-notice button:hover {
+  text-decoration: underline;
+}
+.schedule-help {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+.schedule-label {
+  display: block;
+  margin: var(--space-3) 0;
+  font-size: var(--type-body-m-size);
+  color: var(--color-text-muted);
+}
+.schedule-presets {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: calc(var(--space-1) * 4.5);
+}
+.schedule-presets button {
+  border: 0;
+  border-radius: var(--radius-1);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  padding: calc(var(--space-2) + var(--space-1)) calc(var(--space-1) * 4.5);
+  cursor: pointer;
+}
+.schedule-presets button:hover {
+  background: var(--state-layer-hover);
+}
+
+/* 正文工具栏统一图标视觉尺寸，颜色条与下拉箭头保留各自的识别作用。 */
+.editor-toolbar .format-btn {
+  width: var(--size-9);
+  min-width: var(--size-9);
+  height: var(--size-9);
+  display: grid;
+  place-items: center;
+}
+
+.editor-toolbar .format-btn svg,
+.editor-toolbar .toolbar-color svg,
+.editor-toolbar .icon-select > svg:not(.icon-select-arrow) {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.editor-toolbar .icon-select > .icon-select-arrow {
+  width: 10px;
+  height: 10px;
+}
+
+.editor-toolbar .format-btn b,
+.editor-toolbar .format-btn i,
+.editor-toolbar .format-btn u,
+.editor-toolbar .format-btn s {
+  font-size: var(--type-body-l-size);
+  line-height: 1;
+  display: block;
+}
+
+.toolbar-color.color-text-control,
+.selection-color.color-text-control,
+.table-color.color-text-control {
+  position: relative;
+  width: var(--size-11);
+  min-width: var(--size-11);
+  height: var(--size-9);
+  display: block;
+  flex: none;
+}
+
+.toolbar-color.color-text-control .color-main,
+.selection-color.color-text-control .color-main,
+.table-color.color-text-control .color-main {
+  position: absolute;
+  width: var(--size-5);
+  height: var(--size-5);
+  left: var(--size-1);
+  top: calc(var(--space-1) * 2.5);
+  margin: 0;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.toolbar-color.color-text-control .color-caret,
+.selection-color.color-text-control .color-caret,
+.table-color.color-text-control .color-caret {
+  position: absolute;
+  right: calc(var(--space-1) * 1.5);
+  top: calc(var(--space-1) * 5.5);
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+
+.toolbar-color.color-text-control .color-swatch,
+.selection-color.color-text-control i,
+.table-color.color-text-control i {
+  position: absolute;
+  left: var(--size-1);
+  bottom: var(--size-1);
+  width: var(--size-5);
+  height: 3px;
+  border-radius: var(--radius-1);
+  background: var(--selected-color);
+  border: 0;
+}
+
+.toolbar-color.color-text-control input,
+.selection-color.color-text-control input,
+.table-color.color-text-control input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.color-text-control.color-highlight .color-swatch,
+.color-text-control.color-highlight i {
+  display: none;
+}
+
+.color-text-control .marker-fill {
+  fill: var(--selected-color);
+  stroke: none;
+}
+
+/* 紧凑颜色图标与一致的表格工具栏。 */
+.toolbar-color.color-text-control .color-main,
+.selection-color.color-text-control .color-main,
+.table-color.color-text-control .color-main {
+  left: var(--size-1);
+  top: var(--size-1);
+  width: var(--size-5);
+  height: var(--size-5);
+}
+
+.toolbar-color.color-text-control .color-swatch,
+.selection-color.color-text-control i,
+.table-color.color-text-control i {
+  left: var(--size-1);
+  top: calc(var(--space-1) * 9);
+  bottom: auto;
+  width: var(--size-5);
+  height: 3px;
+}
+
+.toolbar-color.color-text-control .color-caret,
+.selection-color.color-text-control .color-caret,
+.table-color.color-text-control .color-caret {
+  right: calc(var(--space-1) * 1.5);
+  top: calc(var(--space-3) + var(--space-1));
+  width: 10px;
+  height: 10px;
+}
+
+.table-toolbar button {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.table-toolbar button svg,
+.table-toolbar .table-color > svg:not(.color-caret),
+.table-toolbar .icon-select > svg:not(.icon-select-arrow),
+.table-toolbar .table-ai svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.table-toolbar .icon-select > .icon-select-arrow,
+.table-toolbar .table-color .color-caret {
+  width: 10px;
+  height: 10px;
+}
+
+.table-toolbar .icon-select {
+  width: 38px;
+  height: 30px;
+}
+.table-toolbar .table-color.color-text-control {
+  height: 30px;
+}
+.table-toolbar .table-font-size {
+  width: 52px;
+}
+
+/* 图片缩放控件在正文外层绘制，不写入邮件内容。 */
+.image-resize-layer {
+  position: fixed;
+  z-index: 48;
+  pointer-events: none;
+}
+.image-resize-layer[hidden],
+.image-resize-handle[hidden] {
+  display: none !important;
+}
+
+.image-resize-handle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.image-resize-handle::after {
+  content: "";
+  display: block;
+  width: var(--size-3);
+  height: var(--size-3);
+  margin: calc(var(--space-1) * 2.5);
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  border: 1.5px solid var(--color-primary);
+  box-shadow: 0 0 0 var(--writer-line) var(--color-white);
+}
+
+.image-resize-handle:hover::after,
+.image-resize-handle:focus-visible::after {
+  background: var(--color-brand-10);
+}
+
+.image-resize-handle[data-dir="nw"],
+.image-resize-handle[data-dir="se"] {
+  cursor: nwse-resize;
+}
+.image-resize-handle[data-dir="ne"],
+.image-resize-handle[data-dir="sw"] {
+  cursor: nesw-resize;
+}
+
+.image-resize-handle[data-dir="n"],
+.image-resize-handle[data-dir="s"] {
+  cursor: ns-resize;
+}
+.image-resize-handle[data-dir="e"],
+.image-resize-handle[data-dir="w"] {
+  cursor: ew-resize;
+}
+
+body.image-resizing {
+  user-select: none;
+}
+body.image-resizing * {
+  user-select: none !important;
+}
+
+/* 颜色主图形和颜色条作为一个整体在工具栏中垂直居中。 */
+.toolbar-color.color-text-control .color-main,
+.selection-color.color-text-control .color-main {
+  top: var(--size-2);
+}
+
+.toolbar-color.color-text-control .color-swatch,
+.selection-color.color-text-control i {
+  left: calc(var(--space-1) * 3.5);
+  top: var(--size-6);
+  width: 10px;
+  height: 3px;
+}
+
+.toolbar-color.color-text-control .color-caret,
+.selection-color.color-text-control .color-caret {
+  top: calc(var(--space-1) * 5.5);
+}
+
+.toolbar-color.color-text-control.color-highlight .color-main,
+.selection-color.color-text-control.color-highlight .color-main {
+  top: var(--size-3);
+}
+
+.table-color.color-text-control .color-main {
+  top: calc(var(--space-1) * 2.5);
+}
+
+.table-color.color-text-control i {
+  left: calc(var(--space-1) * 3.5);
+  top: calc(var(--space-1) * 9.5);
+  width: 10px;
+  height: 3px;
+}
+
+.table-color.color-text-control .color-caret {
+  top: calc(var(--space-3) + var(--space-1));
+}
+
+.table-color.color-text-control.color-highlight .color-main {
+  top: calc(var(--space-1) * 3.5);
+}
+
+/* 邮件排版美化 */
+.beautify-float .beautify-stop {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-brand);
+  border-radius: var(--radius-2);
+  flex: none;
+}
+.beautify-float .beautify-stop:hover {
+  background: var(--color-brand-10);
+}
+.beautify-stop svg {
+  width: 18px;
+  height: 18px;
+}
+
+#beautifyButton {
+  width: var(--size-9);
+  min-width: var(--size-9);
+  padding: 0;
+  color: var(--color-text-muted);
+}
+#beautifyButton svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.beautify-menu {
+  position: fixed;
+  z-index: 40;
+  width: max-content;
+  max-width: min(330px, calc(100vw - var(--size-7)));
+  padding: calc(var(--space-2) + var(--space-1));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+}
+.beautify-menu[hidden],
+.beautify-stage[hidden],
+.beautify-float[hidden] {
+  display: none !important;
+}
+.beautify-menu button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: var(--space-3) calc(var(--space-3) + var(--space-1));
+  border-radius: var(--radius-2);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.beautify-menu button:hover,
+.beautify-menu button:focus-visible {
+  background: var(--state-layer-hover);
+}
+.beautify-menu b {
+  display: block;
+  font-size: var(--type-body-m-size);
+  font-weight: var(--font-weight-500);
+}
+.beautify-menu small {
+  display: block;
+  margin-top: calc(var(--space-1) * 1.5);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-s-size);
+  line-height: 1.4;
+}
+
+.beautify-stage {
+  position: fixed;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-raised);
+  overflow: hidden;
+}
+.beautify-panes {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.beautify-stage .beautify-panes .beautify-pane {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overflow-anchor: none;
+}
+
+.beautify-stage.show-original .beautify-result,
+.beautify-stage:not(.show-original) .beautify-original {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.beautify-content {
+  min-height: 100%;
+  padding-bottom: calc(var(--space-1) * 110) !important;
+  overflow-wrap: anywhere;
+}
+
+.beautify-float {
+  position: fixed;
+  z-index: 20;
+  width: min(440px, calc(100vw - var(--size-13)));
+  padding: var(--writer-line);
+  border-radius: var(--radius-4);
+  background: linear-gradient(
+    105deg,
+    var(--color-brand-50),
+    var(--color-multi-05),
+    var(--color-multi-05),
+    var(--color-brand-50)
+  );
+  background-size: 250% 100%;
+  box-shadow: var(--shadow-2);
+}
+.beautify-float.generating {
+  animation: beautify-border 2s linear infinite;
+}
+.beautify-float-inner {
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-4);
+  padding: var(--space-4) calc(var(--space-1) * 7);
+}
+.beautify-top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 4.5);
+  font-size: var(--type-body-m-size);
+  font-weight: var(--font-weight-500);
+  color: var(--color-text);
+}
+.beautify-spark {
+  font-size: var(--type-subtitle-l-size);
+  line-height: 1;
+  color: var(--color-multi-05);
+}
+.beautify-message {
+  flex: 1;
+  min-width: 0;
+}
+.beautify-generating .beautify-message {
+  background: linear-gradient(
+    100deg,
+    var(--color-text) 25%,
+    var(--color-multi-01) 45%,
+    var(--color-text) 65%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: beautify-shimmer 1.8s linear infinite;
+}
+.beautify-float button {
+  border: 0;
+  border-radius: var(--radius-2);
+  padding: calc(var(--space-2) + var(--space-1)) var(--space-4);
+  color: var(--color-text);
+  background: transparent;
+  font-size: var(--type-body-m-size);
+  cursor: pointer;
+}
+.beautify-float button:hover {
+  background: var(--state-layer-hover);
+}
+.beautify-float .beautify-apply {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.beautify-float .beautify-apply:hover {
+  background: var(--color-primary);
+}
+.beautify-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-2) + var(--space-1));
+  margin-top: calc(var(--space-1) * 5.5);
+}
+.beautify-actions label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-2) + var(--space-1));
+  margin-right: auto;
+  font-size: var(--type-body-m-size);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.beautify-actions input {
+  accent-color: var(--color-primary);
+}
+.beautify-details {
+  font-size: var(--type-body-s-size);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  margin: calc(var(--space-2) + var(--space-1)) 0 0 calc(var(--space-1) * 13.5);
+}
+.beautify-locked #toolbarItems > :not(#beautifyButton),
+.beautify-locked #formatMore {
+  opacity: var(--state-disabled-opacity);
+  pointer-events: none;
+}
+@keyframes beautify-border {
+  to {
+    background-position: 250% 0;
+  }
+}
+@keyframes beautify-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Coremail compose · HarmonyOS PC */
+#modal .modal,
+.contact-compose-panel,
+.smart-discard-dialog,
+.quick-dialog {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-3);
+}
+
+#modal .modal:not(.maximized) {
+  border-radius: var(--radius-5);
+}
+
+#modal .modal.maximized {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#modal .modal-title {
+  height: var(--size-11);
+  min-height: var(--size-11);
+  padding: 0 var(--space-5) 0 var(--padding-modal-content-x);
+  border-bottom: var(--writer-line) solid var(--color-border);
+  font-size: var(--type-body-m-size);
+  font-weight: var(--font-weight-500);
+}
+
+#modal .compose-heading {
+  gap: var(--space-3);
+}
+
+#modal .compose-sender-button {
+  height: var(--size-8);
+  font-size: var(--type-body-m-size);
+  font-weight: var(--font-weight-400);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-3);
+  padding: 0 var(--space-3);
+}
+
+#modal .compose-window-controls {
+  gap: var(--space-2);
+}
+
+#modal .compose-window-controls button,
+#modal .toggle-fields {
+  height: var(--size-8);
+  width: var(--size-8);
+  border-radius: var(--radius-3);
+  color: var(--color-icon);
+}
+
+#modal .compose-actions {
+  padding: var(--space-4) calc(var(--space-5) + var(--space-2)) var(--space-4)
+    var(--padding-modal-content-x);
+  min-height: var(--size-15);
+  border-bottom: 0;
+  gap: var(--gap-button-group);
+}
+
+#modal .compose-group {
+  gap: var(--gap-button-group);
+}
+
+#modal
+  :is(.compose-action.is-on, .compose-action[aria-expanded="true"], #composeMore[aria-expanded="true"]) {
+  background: var(--color-brand-10);
+  color: var(--color-primary);
+}
+
+#modal .recipient-chip {
+  height: var(--height-tag);
+  border-radius: var(--radius-tag);
+  background: var(--state-layer-hover);
+  font-size: var(--type-body-m-size);
+}
+
+#modal .recipient-chip-name {
+  color: var(--color-text);
+  font-size: var(--type-body-m-size);
+}
+
+#modal .recipient-chip-remove {
+  color: var(--color-icon-muted);
+}
+
+#modal .recipient-chip:hover {
+  background: var(--state-layer-pressed);
+}
+
+#modal #generateSubject,
+#modal #aiWrite {
+  font: var(--font-weight-400) var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+  height: var(--size-8);
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-3);
+}
+
+#modal :is(#generateSubject, #aiWrite) svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+#modal .editor-toolbar {
+  padding: var(--space-2) var(--space-5);
+  min-height: 49px;
+  border-bottom-color: transparent;
+}
+
+#modal .field.subject-field,
+#modal .field-summary {
+  position: relative;
+  border-bottom-color: transparent;
+}
+
+#modal .editor-toolbar::before,
+#modal .field-summary::before {
+  content: "";
+  position: absolute;
+  left: var(--size-7);
+  right: var(--size-7);
+  bottom: calc(-1 * var(--writer-line));
+  height: var(--writer-line);
+  background: var(--color-border);
+  pointer-events: none;
+}
+
+#modal .toolbar-items {
+  gap: var(--space-2);
+}
+
+#modal .format-sep {
+  background: var(--color-divider);
+  height: var(--size-5);
+  margin: 0 var(--space-2);
+}
+
+#modal .editor-toolbar :is(.format-btn, .format-select, .icon-select, .toolbar-color) {
+  height: var(--size-8);
+  border-radius: var(--radius-button);
+  color: var(--color-icon);
+  font: var(--font-weight-400) var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+}
+
+#modal .editor-toolbar .format-btn {
+  width: var(--size-8);
+  min-width: var(--size-8);
+  padding: 0;
+}
+
+#modal .editor-toolbar .format-select:not(.toolbar-menu) {
+  padding-inline: var(--space-2);
+  max-width: 104px;
+}
+
+#modal .editor-toolbar .format-btn svg,
+#modal .editor-toolbar .icon-select > svg:not(.icon-select-arrow),
+:is(#selectionToolbar, #imageToolbar, #tableToolbar) button > svg:not(.color-caret) {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+:is(#modal, #selectionToolbar, #tableToolbar) .color-text-control .color-main {
+  top: var(--size-1);
+}
+
+:is(#modal, #selectionToolbar, #tableToolbar) .color-text-control.color-highlight .color-main {
+  top: var(--size-2);
+}
+
+:is(#modal, #selectionToolbar, #tableToolbar) .color-text-control :is(i, .color-swatch) {
+  top: calc(var(--space-1) * 9);
+}
+
+:is(#modal, #selectionToolbar, #tableToolbar) .color-text-control .color-caret {
+  top: calc(var(--space-1) * 4.5);
+}
+
+#modal
+  :is(
+    .compose-window-controls button,
+    .compose-sender-button,
+    .toggle-fields,
+    .format-btn,
+    .format-select,
+    .icon-select,
+    #generateSubject,
+    #aiWrite
+  ):hover:not(:disabled),
+:is(#selectionToolbar, #imageToolbar, #tableToolbar) :is(button, select, label):hover {
+  background: var(--state-layer-hover);
+}
+
+#modal :is(.format-btn.active, .format-btn[aria-expanded="true"], .format-btn[aria-pressed="true"]),
+:is(#selectionToolbar, #imageToolbar, #tableToolbar) button.active {
+  background: var(--color-brand-10);
+  color: var(--color-primary);
+}
+
+#modal #closeModal:hover {
+  background: var(--color-danger);
+  color: var(--color-text-inverse);
+}
+
+#modal :is(.format-btn, .toggle-fields, .compose-sender-button, .icon-select):active {
+  background: var(--state-layer-pressed);
+}
+
+#modal :is(button, select):focus-visible {
+  outline: var(--space-1) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--space-1));
+}
+
+#modal .signature-menu {
+  top: var(--size-12);
+}
+
+#modal .compose-sender-menu {
+  top: var(--size-9);
+  min-width: 244px;
+}
+
+#modal :is(.signature-menu, .compose-sender-menu, .compose-more-menu, .compose-importance-menu) {
+  padding: var(--padding-popup-menu);
+}
+
+#modal :is(.signature-menu, .compose-sender-menu, .compose-more-menu) button {
+  height: var(--height-menu-item);
+  font: var(--font-weight-400) var(--type-body-l-size)/var(--line-height-24) var(--font-sans);
+  color: var(--color-text);
+  padding: 0 var(--padding-menu-item-x);
+  border-radius: var(--radius-1);
+}
+
+#modal :is(.signature-menu, .compose-sender-menu, .compose-more-menu) button:hover {
+  background: var(--state-layer-hover);
+}
+
+#modal :is(.signature-menu, .compose-sender-menu, .compose-more-menu) button[aria-checked="true"] {
+  color: var(--color-primary);
+}
+
+body
+  :is(
+    .compose-sender-menu,
+    .signature-menu,
+    .compose-more-menu,
+    .compose-importance-menu,
+    .format-overflow,
+    .recipient-suggestions,
+    .quick-menu,
+    .template-submenu,
+    .smart-preset-menu,
+    .smart-result-panel,
+    .smart-adjust-menu,
+    .smart-direction-submenu,
+    .beautify-menu,
+    .image-popup,
+    .selection-toolbar,
+    .image-toolbar,
+    .table-toolbar,
+    .find-panel
+  ) {
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+body
+  :is(
+    .recipient-option,
+    .quick-item,
+    .smart-preset,
+    .beautify-menu button,
+    .template-submenu button,
+    .smart-adjust-menu button,
+    .image-popup button
+  ) {
+  border-radius: var(--radius-1);
+}
+
+body
+  :is(
+    .recipient-option,
+    .quick-item,
+    .smart-preset,
+    .beautify-menu button,
+    .template-submenu button,
+    .smart-adjust-menu button,
+    .image-popup button
+  ):hover {
+  background: var(--state-layer-hover);
+}
+
+body :is(.recipient-option, .quick-item, .smart-preset).active {
+  background: var(--color-brand-10);
+  color: var(--color-primary);
+}
+
+body :is(.quick-name, .recipient-name, .smart-preset-text) {
+  font-size: var(--type-body-m-size);
+  color: var(--color-text);
+}
+
+body :is(.recipient-email, .quick-sub, .quick-shortcut) {
+  color: var(--color-text-muted);
+}
+
+body
+  :is(
+    .smart-result-actions,
+    .smart-discard-actions,
+    .beautify-actions,
+    .quick-dialog-actions,
+    .find-buttons,
+    .image-crop-actions
+  )
+  button:not(.smart-feedback) {
+  border-radius: var(--radius-3);
+  font-family: var(--font-sans);
+  font-size: var(--type-body-m-size);
+  min-height: var(--size-8);
+}
+
+body
+  :is(
+    .smart-result-actions .smart-insert,
+    .smart-discard-primary,
+    .beautify-actions .beautify-apply,
+    .quick-dialog-actions .quick-primary
+  ) {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: 0;
+  padding-inline: var(--space-4);
+}
+
+body
+  :is(
+    .smart-result-actions .smart-insert,
+    .smart-discard-primary,
+    .beautify-actions .beautify-apply,
+    .quick-dialog-actions .quick-primary
+  ):hover {
+  background: linear-gradient(var(--state-layer-hover), var(--state-layer-hover)), var(--color-primary);
+}
+
+body
+  :is(.find-panel, .quick-dialog, .contact-compose-panel)
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="color"]) {
+  border: var(--writer-line) solid transparent;
+  border-radius: var(--radius-3);
+  background: var(--state-layer-hover);
+  font: var(--font-weight-400) var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+  padding: 0 var(--space-3);
+  min-height: var(--size-8);
+  color: var(--color-text);
+}
+
+body :is(.find-panel, .quick-dialog, .contact-compose-panel) input:focus {
+  outline: var(--space-1) solid var(--color-primary);
+  outline-offset: calc(-1 * var(--space-1));
+}
+
+#compose {
+  margin-block: calc(var(--space-1) * 1.5) calc(var(--space-1) * 2.5);
+  min-height: var(--size-11);
+  box-shadow: none;
+}
+
+#modal .editor-toolbar .format-select:not(.toolbar-menu) {
+  min-width: 54px;
+}
+
+#modal .editor-toolbar .icon-select select {
+  padding: 0;
+  min-width: 0;
+}
+
+#modal .compose-more-menu {
+  min-width: 208px;
+}
+
+#modal .compose-sender-menu button {
+  font-size: var(--type-body-m-size);
+}
+
+#modal #sendMail:disabled {
+  opacity: var(--state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+#modal .editor-toolbar .format-btn:disabled {
+  opacity: var(--state-disabled-opacity);
+}
+
+#modal .editor-toolbar .toolbar-items {
+  padding-block: 0;
+}
+
+#modal .editor-toolbar :is(.format-btn, .icon-select, .toolbar-color) {
+  width: var(--size-icon-button);
+  min-width: var(--size-icon-button);
+  height: var(--height-button);
+  padding: 0;
+}
+
+#modal .editor-toolbar .format-btn svg,
+#modal .editor-toolbar .icon-select > svg:not(.icon-select-arrow),
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color .color-main {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+#modal .editor-toolbar .format-btn :is(b, u, s, i) {
+  font-size: var(--type-title-m-size);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .color-main {
+  left: var(--space-1);
+  top: var(--size-2);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control.color-highlight .color-main {
+  top: var(--size-3);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .color-swatch {
+  left: calc(var(--space-1) * 3.5);
+  top: var(--size-8);
+  width: 14px;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .color-caret {
+  top: calc(var(--space-1) * 7.5);
+  right: var(--space-1);
+}
+
+#modal .editor-toolbar .format-overflow {
+  top: calc(100% + var(--size-1));
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+#modal .editor-toolbar .format-overflow {
+  gap: var(--space-2);
+}
+
+#modal .editor-toolbar .toolbar-more-wrap {
+  margin-left: var(--space-2);
+}
+
+#modal .compose-actions .compose-group {
+  flex: none;
+}
+
+#modal .editor-toolbar .format-btn[hidden] {
+  display: none;
+}
+
+#modal .editor-toolbar .format-select:not(.toolbar-menu):hover {
+  background-color: var(--state-layer-hover);
+}
+
+#modal .editor-prompt {
+  color: var(--color-text-subtle);
+}
+
+#smartWritePanel:not(.is-generating) {
+  border-color: var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-2);
+}
+
+#smartWriteInput {
+  font: var(--font-weight-400) var(--type-body-m-size)/var(--line-height-22) var(--font-sans);
+  color: var(--color-text);
+}
+
+#smartWriteSend {
+  border-radius: var(--radius-button);
+}
+
+#smartWriteSend:disabled {
+  opacity: var(--state-disabled-opacity);
+}
+
+#smartResultPanel
+  .smart-result-actions
+  :is(#smartAdjust, #smartRegenerate, #smartInsertBelow, #smartTableAbove, #smartInsert) {
+  padding: var(--space-2) var(--space-3);
+  line-height: var(--line-height-20);
+  height: var(--size-8);
+}
+
+#smartResultPanel :is(#smartAdjust, #smartRegenerate, #smartInsertBelow, #smartTableAbove) {
+  background: var(--state-layer-hover);
+  color: var(--color-text);
+}
+
+#smartResultPanel :is(#smartAdjust, #smartRegenerate, #smartInsertBelow, #smartTableAbove):hover {
+  background: var(--state-layer-pressed);
+}
+
+#modal .compose-sender-menu {
+  width: max-content;
+  max-width: 360px;
+}
+
+#modal .recipient-editor {
+  gap: var(--space-2);
+}
+
+#modal .field .recipient-chips {
+  gap: var(--space-2);
+}
+
+#modal :is(.subject-ai, .toggle-fields, .compose-sender-button)[hidden] {
+  display: none;
+}
+
+#modal #composeTemplate[hidden] {
+  display: none;
+}
+
+#modal .recipient-chips:empty {
+  display: none;
+}
+
+:is(body, #modal) .tui-titlebar__actions {
+  display: grid;
+  width: 120px;
+  min-width: 120px;
+  height: var(--size-11);
+  margin-inline-start: auto;
+  grid-template-columns: repeat(3, var(--size-11));
+  align-items: center;
+  flex: 0 0 120px;
+  gap: 0;
+}
+
+:is(body, #modal) .tui-titlebar__actions .tui-titlebar__action {
+  width: var(--size-11);
+  height: var(--size-11);
+  min-width: var(--size-11);
+  padding: 0;
+  color: var(--color-icon);
+  border-radius: var(--radius-button);
+  display: grid;
+  place-items: center;
+}
+
+:is(body, #modal) .tui-titlebar__actions .tui-titlebar__action:hover {
+  background: var(--state-layer-hover);
+}
+
+:is(body, #modal) .tui-titlebar__actions .tui-titlebar__action:active {
+  background: var(--state-layer-pressed);
+}
+
+:is(body, #modal) .tui-titlebar__actions .tui-titlebar__action svg {
+  display: block;
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  stroke: none;
+}
+
+#modal .modal-title #closeModal:hover {
+  background: var(--color-function-danger-100);
+  color: var(--color-text-inverse);
+}
+
+#modal .modal-title #closeModal:active {
+  background:
+    linear-gradient(var(--state-layer-pressed), var(--state-layer-pressed)),
+    var(--color-function-danger-100);
+  color: var(--color-text-inverse);
+}
+
+:is(#modal, body) .tui-advanced-menu__panel:not(.format-options):not([hidden]) {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 220px;
+  width: max-content;
+  padding: var(--padding-popup-menu);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-4);
+  background: linear-gradient(var(--color-neutral-light-10), var(--color-neutral-light-10))
+    var(--color-neutral-light-60);
+  -webkit-backdrop-filter: blur(120px);
+  backdrop-filter: blur(120px);
+  font: var(--font-weight-400) var(--type-body-l-size)/var(--line-height-24) var(--font-sans);
+  color: var(--color-text);
+}
+
+:is(#modal, body) .tui-advanced-menu__panel:not(.format-options):not([hidden]) button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--height-menu-item);
+  width: 100%;
+  padding: 0 var(--padding-menu-item-x);
+  border: 0;
+  border-radius: var(--radius-3);
+  text-align: start;
+  font: inherit;
+  color: var(--color-text);
+  background: transparent;
+  white-space: nowrap;
+}
+
+:is(#modal, body)
+  .tui-advanced-menu__panel:not(.format-options):not([hidden])
+  button:is(:hover, :focus-visible, .highlight) {
+  background: var(--state-layer-hover);
+  outline: none;
+}
+
+:is(#modal, body) .tui-advanced-menu__panel:not(.format-options):not([hidden]) button:active {
+  background: var(--state-layer-pressed);
+}
+
+:is(#modal, body)
+  .tui-advanced-menu__panel:not(.format-options):not([hidden])
+  button[aria-checked="true"] {
+  color: var(--color-primary);
+}
+
+#modal .compose-more-menu {
+  top: calc(100% + var(--size-1));
+}
+
+#modal .compose-importance-menu {
+  top: calc(-1 * calc(var(--space-1) * 2.5));
+}
+
+#modal .compose-more-menu svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+#composeOptions {
+  position: fixed;
+  z-index: 100000;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-width: calc(100vw - var(--size-5));
+}
+
+#composeOptions[hidden] {
+  display: none;
+}
+
+#modal :is(#composeSenderMenu, #signatureMenu, .compose-more-menu) {
+  top: calc(100% + var(--size-3));
+}
+
+#modal .compose-importance-menu {
+  left: auto;
+  right: calc(100% + var(--padding-popup-menu) + var(--writer-line) + var(--space-2));
+}
+
+#modal .compose-importance-menu:before {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: calc(var(--padding-popup-menu) + var(--writer-line) + var(--space-2));
+  top: 0;
+  height: 46px;
+}
+
+body .tui-advanced-menu__panel:not(.format-options) button,
+body .tui-advanced-menu__panel:not(.format-options) button b {
+  font-size: var(--type-body-l-size) !important;
+  font-weight: var(--font-weight-500) !important;
+}
+
+.tui-advanced-menu__panel:not(.format-options) svg[data-icon="checkmark"] {
+  width: var(--icon-size-lg) !important;
+  height: var(--icon-size-lg) !important;
+  display: block;
+  flex: none;
+  margin-left: auto;
+}
+
+#composeOptions button:disabled {
+  opacity: var(--state-disabled-opacity);
+  cursor: default;
+}
+
+#imageToolbar #imageAI,
+#imageToolbar #imageAI + .selection-divider,
+#imageToolbar #imageCompress,
+#tableToolbar #tableAI,
+#tableToolbar #tableAI + .selection-divider {
+  display: none !important;
+}
+
+#modal .modal-title {
+  height: var(--size-11);
+  flex: 0 0 var(--size-11);
+  padding: 0 var(--space-5) 0 var(--padding-modal-content-x);
+  border-bottom: none;
+  position: relative;
+  box-shadow: none;
+  align-items: center;
+  gap: var(--space-6);
+  overflow: visible;
+}
+
+#modal .modal-title::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--writer-line);
+  background: var(--color-divider);
+  transform-origin: bottom;
+  transform: scaleY(0.5);
+  pointer-events: none;
+}
+
+#modal .modal-title.multi {
+  padding-left: var(--space-5);
+}
+
+#modal .modal-title .compose-heading {
+  flex: 1;
+  min-width: 0;
+  gap: 0;
+}
+
+#modal .modal-title .compose-sender-wrap {
+  display: flex;
+  max-width: 220px;
+  flex: 0 1 auto;
+  align-items: center;
+}
+
+#modal .modal-title:not(.multi) :is(.compose-sender-wrap, .mail-title-divider) {
+  display: none;
+}
+
+#modal .mail-title-divider {
+  height: var(--size-5);
+  flex: 0 0 var(--writer-line);
+  background: var(--color-neutral-dark-10);
+  margin: 0 var(--space-5) 0 var(--space-3);
+}
+
+#modal #composeSenderButton {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: max-content;
+  max-width: 220px;
+  min-width: 0;
+  height: var(--size-8);
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border-radius: var(--radius-1);
+  gap: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: var(--font-weight-400) var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+  white-space: nowrap;
+}
+
+#modal #composeSenderButton:hover {
+  background: var(--state-layer-hover);
+}
+
+#modal #composeSenderButton:active {
+  background: var(--state-layer-pressed);
+}
+
+#modal #composeSenderButton #composeSender {
+  font: inherit;
+  color: var(--color-text);
+  min-width: 0;
+  max-width: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#modal #composeSenderButton svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  margin: 0 0 0 var(--space-2);
+  color: var(--color-text);
+  flex: none;
+}
+
+#modal #composeSenderMenu {
+  top: calc(100% + var(--size-3));
+  max-height: 344px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  grid-auto-rows: var(--size-11);
+  z-index: 100;
+}
+
+#modal #composeSenderMenu button {
+  min-width: 0;
+}
+
+#modal #composeSenderMenu button b {
+  font-weight: var(--font-weight-400);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#modal #modalTitle {
+  font: var(--font-weight-500) var(--type-body-l-size)/var(--line-height-22) var(--font-sans);
+  color: var(--color-text);
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+#modal #autoSavedAt {
+  margin-left: var(--space-3);
+  white-space: nowrap;
+  flex: none;
+  color: var(--color-text-muted);
+  font: var(--font-weight-400) var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+}
+
+#modal #autoSavedAt:empty {
+  display: none;
+}
+
+#modal .modal-title .compose-window-controls {
+  width: 112px;
+  min-width: 112px;
+  flex: 0 0 112px;
+  grid-template-columns: repeat(3, var(--size-9));
+  grid-template-rows: var(--size-9);
+  align-self: center;
+  gap: var(--space-3);
+  height: var(--size-9);
+  margin-block: var(--space-2);
+  padding: 0;
+}
+
+#modal .modal-title .compose-window-controls button.tui-titlebar__action {
+  box-sizing: border-box;
+  width: var(--size-9);
+  min-width: var(--size-9);
+  max-width: var(--size-9);
+  height: var(--size-9);
+  min-height: var(--size-9);
+  max-height: var(--size-9);
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-3);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 0;
+}
+
+#modal .modal-title .compose-window-controls button.tui-titlebar__action :is(svg, [data-slot="icon"]) {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  display: block;
+}
+
+#accountTest {
+  display: flex;
+  margin: calc(var(--space-1) * 1.5) var(--writer-line);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-3);
+  padding: calc(var(--space-1) * 1.5);
+}
+
+#accountTest button {
+  justify-content: center;
+  background: transparent;
+  padding: calc(var(--space-1) * 3.5) 0;
+  font-size: var(--type-body-m-size);
+  white-space: nowrap;
+}
+
+#accountTest button:hover {
+  background: var(--state-layer-hover);
+}
+
+#accountTest button[aria-pressed="true"] {
+  background: var(--color-surface-raised);
+  color: var(--color-text-brand);
+  font-weight: var(--font-weight-500);
+  box-shadow: var(--shadow-3);
+}
+
+#modal .modal .compose-actions {
+  padding: var(--space-4) var(--space-5);
+  gap: var(--gap-button-group);
+  flex-shrink: 0;
+  height: auto;
+}
+
+#modal .modal .compose-actions .compose-group {
+  gap: var(--gap-button-group);
+}
+
+#modal .compose-actions .compose-group:last-child {
+  margin-left: auto;
+}
+
+#modal .modal .compose-actions .compose-action[hidden],
+#modal #composeFields .field[hidden] {
+  display: none !important;
+}
+
+#modal .compose-more-wrap,
+#modal .signature-wrap {
+  display: flex;
+  height: var(--size-11);
+}
+
+#modal .modal .compose-actions #composeMore svg.mail-glyph,
+#modal .compose-actions svg.mail-glyph,
+#composeOptions svg.mail-glyph,
+#modal #composeSenderMenu svg.mail-glyph {
+  display: block;
+  flex: none;
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+#modal .modal .compose-actions svg.mail-glyph:is(.chevron-down, .sub-caret) {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+#modal #composeImportanceMenu {
+  min-width: 152px;
+  width: 152px;
+  z-index: 101;
+}
+
+#modal #composeImportanceMenu button[aria-checked="false"] svg {
+  visibility: hidden;
+}
+
+#modal #composeImportanceMenu button svg {
+  margin-left: auto;
+}
+
+#modal #composeMoreMenu {
+  left: auto;
+  right: 0;
+  overflow: visible;
+  z-index: 100;
+}
+
+#modal #composeImportanceAction .sub-caret {
+  order: 1;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+#modal .modal #composeMore > svg,
+#modal .modal #saveDraft > svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  stroke: none;
+}
+
+#modal #composeSenderButton svg,
+#modal .modal .compose-actions button > svg.chevron-down {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  stroke-width: 1.5;
+  flex: none;
+}
+
+#modal #signatureMenu:not([hidden]) {
+  display: grid;
+  grid-template-rows: var(--size-11) var(--size-11) auto var(--size-11);
+}
+
+#modal #signatureMenu button {
+  justify-content: space-between;
+}
+
+#modal #signatureMenu .signature-divider {
+  margin: var(--space-2) var(--space-4);
+  background: var(--color-neutral-dark-15);
+}
+
+#signatureFallback {
+  padding: 0;
+  border: 0;
+  width: min(var(--width-modal-lg), 92vw);
+  height: min(520px, 85vh);
+  border-radius: var(--radius-5);
+}
+
+#signatureFallback::backdrop {
+  background: var(--color-neutral-dark-20);
+}
+
+#signatureFallback iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#modal .modal button > svg.hm-arrow.sub-caret {
+  width: var(--icon-size-lg) !important;
+  height: var(--icon-size-lg) !important;
+  flex: none;
+  display: block;
+}
+
+#modal .modal button > svg.hm-arrow.chevron-down {
+  width: var(--icon-size-sm) !important;
+  height: var(--icon-size-sm) !important;
+  flex: none;
+  display: block;
+}
+
+#modal .modal #composeSenderButton[aria-expanded="true"] .hm-arrow {
+  transform: none;
+}
+
+#modal .modal :is(button:not(.toggle-fields), select)[aria-expanded="true"]:not(:disabled) {
+  background: var(--color-neutral-dark-10) !important;
+  box-shadow: none !important;
+}
+
+#modal .modal .compose-actions {
+  padding-bottom: var(--space-3);
+  min-height: 60px;
+}
+
+#modal #composeFields,
+#modal #fieldSummary {
+  flex: none;
+}
+
+#modal #composeFields .open-book,
+#modal .modal .toggle-fields,
+#modal #mailPriority {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--size-icon-button);
+  height: var(--height-button);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  border-radius: var(--radius-3);
+  cursor: pointer;
+}
+
+#modal #composeFields .open-book {
+  color: var(--color-text-brand);
+  display: none;
+}
+
+#modal #composeFields .field:has(input:focus) .open-book {
+  display: inline-flex;
+}
+
+#modal #composeFields .open-book svg,
+#modal #collapseFields svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+#modal #fieldSummary #summaryText {
+  min-width: 0;
+  font: var(--font-weight-400) var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+  color: var(--color-text-muted);
+}
+
+#modal #expandFields .expand-tile {
+  display: grid;
+  place-items: center;
+  width: var(--size-7);
+  height: var(--size-7);
+  border-radius: var(--radius-1);
+  background: var(--color-primary);
+}
+
+#modal #expandFields svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+#modal #mailPriority {
+  width: auto;
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  font: var(--font-weight-400) var(--type-body-l-size)/var(--line-height-24) var(--font-sans);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+#modal #composeFields .open-book:hover,
+#modal #mailPriority:hover,
+#modal .modal .toggle-fields:hover {
+  background: var(--state-layer-hover);
+}
+
+#modal #composeFields .open-book:active,
+#modal #mailPriority:active,
+#modal .modal .toggle-fields:active {
+  background: var(--state-layer-pressed);
+}
+
+#mailBookResults {
+  overflow: auto;
+  max-height: 42vh;
+}
+
+#mailBookResults button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  border-radius: var(--radius-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--type-body-l-size);
+}
+
+#mailBookResults button:hover {
+  background: var(--state-layer-hover);
+}
+
+#mailBookResults small {
+  color: var(--color-text-muted);
+}
+
+#modal #composeFields .subject-ai-wrap {
+  display: none !important;
+}
+
+#modal #mailPriority,
+#modal #mailPriority span {
+  font-weight: var(--font-weight-400);
+}
+
+body .recipient-suggestions:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 320px;
+  height: 580px;
+  max-height: none;
+  overflow: hidden;
+  border: none;
+  padding: var(--padding-popup-menu);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-sans);
+}
+
+.recipient-suggestions .recent-title {
+  display: flex;
+  align-items: end;
+  flex: none;
+  height: var(--size-11);
+  padding: 0 var(--space-4) var(--space-3);
+  font: var(--font-weight-500) var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+  color: var(--color-text-muted);
+}
+
+.recipient-scroll {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.recipient-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.recipient-scroll .recipient-empty {
+  box-sizing: border-box;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0 var(--space-4);
+  font: var(--font-weight-400) var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+  color: var(--color-text-muted);
+}
+
+.recent-row {
+  position: relative;
+  height: var(--size-16);
+}
+
+.recent-row + .recent-row {
+  margin-top: var(--space-1);
+}
+
+.recent-row .recipient-option {
+  box-sizing: border-box;
+}
+
+.recent-row:has(.remove-recent) .recipient-option {
+  padding-right: calc(var(--space-1) * 22);
+}
+
+.recent-row:hover .recipient-option:not(.active) {
+  background: var(--state-layer-hover);
+}
+
+.recent-row .remove-recent {
+  position: absolute;
+  top: var(--size-7);
+  right: var(--size-4);
+  width: var(--size-7);
+  height: var(--size-7);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
+  visibility: hidden;
+}
+
+.recent-row:hover .remove-recent,
+.recent-row:focus-within .remove-recent {
+  visibility: visible;
+}
+
+.remove-recent:hover {
+  background: var(--state-layer-hover);
+}
+
+.remove-recent svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.recipient-suggestions .float-thumb {
+  position: absolute;
+  right: 0;
+  width: var(--size-1);
+  background: var(--color-neutral-dark-30);
+  border-radius: var(--radius-1);
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.recipient-suggestions:hover .float-thumb,
+.recipient-suggestions .float-thumb.dragging {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.recipient-scroll .recipient-avatar svg {
+  width: var(--size-11);
+  height: var(--size-11);
+  stroke: none;
+  fill: none;
+  border-radius: 50%;
+}
+
+#modal #composeFields input.draw-caret:focus {
+  caret-color: transparent;
+  background-image: linear-gradient(var(--color-primary), var(--color-primary));
+  background-repeat: no-repeat;
+  background-position: var(--cursor-x) center;
+  background-origin: border-box;
+  animation: mailCaret 1.1s steps(1) infinite;
+}
+
+@keyframes mailCaret {
+  0%,
+  100% {
+    background-size: 1.5px var(--size-6);
+  }
+  50% {
+    background-size: 0 var(--size-6);
+  }
+}
+
+.recipient-suggestions .recipient-scroll .recipient-option.active {
+  background: var(--color-brand-10);
+}
+
+.recipient-suggestions .book-footer::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * calc(var(--space-1) * 2.5));
+  left: calc(-1 * var(--size-1));
+  right: calc(-1 * var(--size-1));
+  height: var(--writer-line);
+  transform-origin: bottom;
+  transform: scaleY(0.5);
+  background: var(--color-neutral-dark-10);
+  pointer-events: none;
+}
+
+.recipient-scroll .recipient-option {
+  height: var(--size-16);
+  border-radius: var(--radius-1);
+  padding: 0 var(--padding-menu-item-x);
+  gap: var(--space-4);
+}
+
+.recipient-scroll .recipient-avatar {
+  width: var(--size-11);
+  height: var(--size-11);
+  font-size: var(--type-body-l-size);
+}
+
+.recipient-scroll .recipient-detail {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.recipient-scroll .recipient-detail .recipient-name {
+  font: var(--font-weight-500) var(--type-body-l-size)/var(--line-height-22) var(--font-sans);
+  color: var(--color-text);
+}
+
+.recipient-scroll .recipient-detail .recipient-email {
+  font: var(--font-weight-400) var(--type-body-s-size)/var(--line-height-16) var(--font-sans);
+  color: var(--color-text-muted);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.recipient-suggestions .book-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 var(--space-4);
+  box-sizing: border-box;
+  border-radius: var(--radius-1);
+  width: 100%;
+  gap: var(--space-3);
+  flex: none;
+  position: relative;
+  overflow: visible;
+  margin-top: calc(var(--space-1) * 2.5);
+  height: var(--size-11);
+  font: var(--font-weight-500) var(--type-body-l-size)/var(--line-height-24) var(--font-sans);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+.book-footer:hover {
+  background: var(--state-layer-hover);
+}
+
+.recipient-suggestions .book-footer svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  color: inherit;
+}
+
+body .address-popup {
+  position: fixed;
+  z-index: 96;
+  padding: calc(var(--space-3) + var(--space-1)) calc(var(--space-1) * 7);
+  max-width: 340px;
+  width: max-content;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+  font: var(--font-weight-400) var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+  border-radius: var(--radius-3);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-3);
+}
+
+.address-popup.tip:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.address-popup.tip .tip-sub {
+  color: var(--color-text-subtle);
+}
+
+.address-popup.tip {
+  line-height: normal;
+  pointer-events: none;
+  text-align: left;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  width: max-content;
+  max-width: calc(100vw - var(--size-5));
+  height: auto;
+}
+
+.address-popup .secondary {
+  color: var(--color-text-subtle);
+  margin-top: var(--space-1);
+}
+
+.address-popup .address-heading {
+  font-weight: var(--font-weight-500);
+  margin-bottom: calc(var(--space-2) + var(--space-1));
+}
+
+.address-popup[hidden] {
+  display: none;
+}
+
+#modal #composeFields {
+  max-height: max(192px, calc(100% - 240px));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+#modal #composeFields .recipient-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  max-height: calc(5 * var(--height-tag) + 4 * var(--size-3));
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-dark-20) transparent;
+}
+
+#modal #composeFields .recipient-editor::-webkit-scrollbar {
+  display: block;
+  width: var(--size-1);
+}
+
+#modal #composeFields .recipient-editor::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-dark-20);
+  border-radius: var(--radius-1);
+}
+
+#modal #composeFields .recipient-chips {
+  display: contents;
+}
+
+/* The recipient row already shows focus with its underline. */
+#modal #composeFields .recipient-editor input:focus-visible {
+  outline: none;
+}
+
+#modal #composeFields .recipient-editor input {
+  height: var(--height-tag);
+  min-width: var(--size-9);
+  flex: 1 1 var(--size-9);
+  padding: 0;
+}
+
+#modal #subjectInput {
+  white-space: nowrap;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+#modal #bodyInput {
+  font-family: var(--font-sans);
+  font-size: var(--type-body-l-size);
+}
+
+#modal #toolbarItems {
+  gap: var(--space-2);
+}
+
+#modal
+  .editor-toolbar
+  :is(.format-btn, .icon-select, .toolbar-color)
+  > svg:not(.icon-select-arrow, .color-caret) {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  flex: none;
+  margin: 0;
+}
+
+#modal .editor-toolbar [data-command="bold"] svg.tool-vector {
+  stroke-width: 2;
+}
+
+#modal
+  .editor-toolbar
+  :is([data-command="underline"], [data-command="italic"], [data-command="strikeThrough"])
+  svg.tool-vector {
+  stroke-width: 2;
+}
+
+#modal
+  .editor-toolbar
+  .toolbar-color.color-text-control:is(.font-color-control, .highlight-color-control)
+  .color-main {
+  top: var(--size-3);
+  left: var(--space-1);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .color-swatch {
+  top: var(--size-8);
+  left: calc(var(--space-1) * 2.5);
+  width: 18px;
+  height: 3px;
+  border-radius: var(--radius-1);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .color-caret {
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+  right: var(--writer-line);
+  top: calc(var(--space-1) * 7);
+}
+
+#modal .editor-toolbar .script-tools {
+  border-radius: var(--radius-2);
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: var(--size-11);
+  width: var(--size-14);
+}
+
+#modal .editor-toolbar #scriptApply {
+  width: var(--size-11);
+  min-width: var(--size-11);
+}
+
+.script-pick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size-5);
+  height: var(--size-11);
+  border-radius: var(--radius-1);
+}
+
+.script-pick:hover,
+.script-pick:focus-within {
+  background: var(--state-layer-hover);
+}
+
+.script-pick svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#scriptChoice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#modal .editor-toolbar :is(.icon-select, .toolbar-color, .script-tools) {
+  width: var(--size-14);
+  min-width: var(--size-14);
+  flex: none;
+  height: var(--size-11);
+  gap: 0;
+}
+
+#modal .editor-toolbar .icon-select > svg:first-child {
+  position: absolute;
+  left: var(--size-3);
+  top: var(--size-3);
+}
+
+#modal .editor-toolbar .icon-select > .icon-select-arrow,
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .color-caret {
+  position: absolute;
+  inset: 50% 0 auto auto;
+  transform: translateY(-50%);
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  pointer-events: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 1;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control {
+  background: transparent;
+  display: block;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color .apply-color {
+  display: block;
+  position: relative;
+  width: var(--size-icon-button);
+  height: var(--height-button);
+  border-radius: var(--radius-3);
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .apply-color svg.color-main {
+  top: var(--size-3);
+  left: var(--size-3);
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color .apply-color .color-swatch {
+  left: calc(var(--space-1) * 5.5);
+  top: var(--size-8);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control input[type="color"] {
+  inset: 0 0 auto auto;
+  margin: 0;
+  width: var(--size-5);
+  height: var(--height-input);
+  opacity: 0;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--size-5);
+  height: var(--size-11);
+  pointer-events: none;
+  border-radius: var(--radius-1);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color:has(input:focus-visible)::after {
+  outline: var(--space-1) solid var(--color-focus-ring);
+}
+
+#modal .editor-toolbar {
+  position: relative;
+  z-index: 15;
+  overflow: visible;
+}
+
+#modal #formatOverflow[hidden],
+#modal #scriptOptions[hidden] {
+  display: none;
+}
+
+#modal #formatOverflow:not([hidden]) {
+  display: flex;
+  z-index: 16;
+}
+
+#modal .modal-title:has(#composeSenderMenu:not([hidden])),
+#modal .compose-actions:has(:is(#signatureMenu, #composeMoreMenu, #composeImportanceMenu):not([hidden])) {
+  position: relative;
+  overflow: visible;
+  z-index: 80;
+}
+
+#modal #signatureMenu {
+  left: auto;
+  right: 0;
+  z-index: 100;
+}
+
+/* Keep the parent blur off the submenu's ancestor. */
+#modal #composeMoreMenu:not([hidden]) {
+  background: transparent;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#modal #composeMoreMenu:not([hidden])::before,
+#modal #composeImportanceMenu:not([hidden]) {
+  background: linear-gradient(var(--color-neutral-light-10), var(--color-neutral-light-10))
+    var(--color-neutral-light-60);
+  -webkit-backdrop-filter: blur(120px);
+  backdrop-filter: blur(120px);
+}
+
+#modal #composeMoreMenu:not([hidden])::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--writer-line));
+  z-index: -1;
+  pointer-events: none;
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: inherit;
+}
+
+#modal #formatBrush > svg {
+  transform: scaleY(-1);
+}
+
+#modal .editor-toolbar #scriptApply {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--size-11);
+  height: var(--size-11);
+  border-radius: var(--radius-3);
+}
+
+#modal .editor-toolbar #scriptApply > svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  stroke-width: 1.8;
+}
+
+#modal .editor-toolbar .script-pick {
+  flex: 0 0 var(--size-5);
+  height: var(--size-11);
+}
+
+#modal .editor-toolbar #scriptChoice {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: var(--size-5);
+  min-width: var(--size-5);
+  height: var(--size-11);
+}
+
+#modal .editor-toolbar .script-pick:has(:focus-visible) {
+  outline: var(--space-1) solid var(--color-focus-ring);
+}
+
+/* Include the flex gap in the 8px on each side. */
+#modal #toolbarItems > .format-sep {
+  margin-inline: var(--space-2);
+}
+
+#modal #formatOverflow > .format-sep {
+  margin-inline: var(--space-2);
+}
+
+:is(.selection-toolbar, .image-toolbar, .table-toolbar) > .format-sep {
+  margin-inline: calc(var(--space-2) + var(--space-1));
+}
+
+#composeFields .tui-chip__label {
+  min-width: 0;
+  max-width: 290px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+#composeFields .tui-chip__label:focus-visible {
+  outline: var(--space-1) solid var(--color-focus-ring);
+}
+
+#composeFields .tui-chip__leading svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+#composeFields .tui-chip[data-kind="outside"] {
+  background: var(--color-function-success-20);
+  --tag-icon: var(--color-success);
+}
+
+#composeFields .tui-chip[data-kind="bad"] {
+  background: var(--color-danger-subtle);
+  --tag-icon: var(--color-danger);
+}
+
+#composeFields .tui-chip__leading {
+  color: var(--tag-icon);
+}
+
+#composeFields .tui-chip:is([data-kind="outside"], [data-kind="bad"]):hover {
+  box-shadow: inset 0 0 0 var(--size-11) var(--state-layer-hover);
+}
+
+#composeFields .tui-chip.selected {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  --tag-icon: var(--color-white);
+}
+
+#composeFields .tui-chip__close:hover {
+  background: var(--state-layer-hover);
+  border-radius: var(--radius-1);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) :is(.toolbar-color.color-text-control, .script-tools) {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 var(--size-14);
+  width: var(--size-14);
+  height: var(--size-11);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-3);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .apply-color {
+  position: absolute;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  width: var(--size-icon-button);
+  height: var(--height-button);
+  border-radius: var(--radius-3);
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .apply-color svg.color-main {
+  inset: var(--space-3) auto auto var(--space-3);
+  margin: 0;
+  pointer-events: none;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control .apply-color .color-swatch {
+  inset: calc(var(--space-6) + var(--space-2)) auto auto calc(var(--space-1) * 5.5);
+  margin: 0;
+  pointer-events: none;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control::after,
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .toolbar-color.color-text-control input[type="color"],
+#modal .editor-toolbar .script-tools .script-pick,
+#modal .editor-toolbar .script-tools #scriptChoice {
+  border-radius: var(--radius-3);
+}
+
+#recipientAlert {
+  margin: var(--space-2) var(--space-5) 0;
+  flex: none;
+}
+
+#recipientAlert[hidden] {
+  display: none;
+}
+
+#recipientAlert .tui-alert__message {
+  overflow-wrap: anywhere;
+  padding: var(--space-3) 0;
+  max-height: 76px;
+  overflow: auto;
+}
+
+.recipient-scroll .tui-avatar {
+  font-size: var(--type-body-l-size);
+  font-weight: var(--font-weight-500);
+}
+
+.recipient-scroll .tui-avatar img {
+  width: var(--size-11);
+  height: var(--size-11);
+  object-fit: cover;
+  display: block;
+}
+
+#draftDialog {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-5);
+  box-shadow: var(--shadow-3);
+  max-width: 96vw;
+  max-height: 94vh;
+}
+
+#draftDialog::backdrop {
+  background: var(--color-overlay);
+}
+
+#savedTip {
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 100005;
+}
+
+#savedTip[hidden],
+#mailPicker[hidden],
+#mailPicker [hidden] {
+  display: none !important;
+}
+
+#mailPicker {
+  position: fixed;
+  z-index: 100003;
+  width: 348px;
+  min-width: 0;
+  max-width: calc(100vw - var(--size-5));
+  min-height: 0;
+  max-height: calc(100vh - var(--size-5));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-5);
+  box-shadow: var(--shadow-3);
+  padding: var(--space-5);
+  gap: var(--space-4);
+  font: var(--type-body-m-size)/var(--line-height-20) var(--font-sans);
+}
+
+#mailPicker .cards {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: calc(var(--space-2) + var(--space-1));
+}
+
+#mailPicker .cards button,
+#mailPicker .tui-color-picker__favorite {
+  height: var(--size-8);
+  width: var(--size-8);
+  border-radius: var(--radius-2);
+  border: var(--writer-line) solid var(--color-neutral-dark-05);
+}
+
+#mailPicker [aria-pressed="true"] {
+  outline: var(--space-1) solid var(--color-focus-ring);
+  outline-offset: var(--writer-line);
+}
+
+#mailPicker canvas {
+  justify-self: center;
+  touch-action: none;
+  border-radius: 50%;
+  cursor: crosshair;
+}
+
+#mailPicker input[type="range"]::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+#mailPicker input[type="range"]::-moz-range-track {
+  background: transparent;
+}
+
+#mailPicker input[type="range"] {
+  border-radius: var(--radius-5);
+  cursor: pointer;
+}
+
+#mailPicker .tui-color-picker__eyedropper svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar, #imageToolbar) svg {
+  stroke-width: 1.5 !important;
+}
+
+:is(#modal .editor-toolbar, #selectionToolbar) [data-command="bold"] svg {
+  stroke-width: 2 !important;
+}
+
+#modal .editor-toolbar #toolbarItems,
+#modal .editor-toolbar #insertItems {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--space-2);
+  overflow: visible;
+}
+
+#modal .editor-toolbar #toolbarItems:empty {
+  display: none;
+}
+
+#modal .editor-toolbar #insertDivider {
+  margin: 0 var(--space-3);
+}
+
+#modal .editor-toolbar .toolbar-more-wrap {
+  margin: 0 0 0 var(--space-2);
+}
+
+#modal .editor-toolbar #toolbarItems:empty + .toolbar-more-wrap {
+  margin-left: 0;
+}
+
+#modal .editor-toolbar .format-overflow {
+  box-sizing: border-box;
+  z-index: 16;
+  max-width: calc(100vw - var(--size-5));
+  max-height: 40vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#modal .editor-toolbar .format-overflow {
+  flex-flow: row nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+#modal .editor-toolbar .format-overflow > * {
+  flex-shrink: 0;
+}
+
+#modal .editor-toolbar .format-overflow > .format-sep:first-child,
+#modal .editor-toolbar .format-overflow > .format-sep:last-child {
+  display: none;
+}
+
+.beautify-locked #insertItems,
+.beautify-locked #insertMore {
+  opacity: var(--state-disabled-opacity);
+  pointer-events: none;
+}
+
+#modal .editor-toolbar #beautifyButton svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  display: block;
+  margin: 0;
+}
+
+#modal .modal {
+  position: relative;
+  min-height: min(490px, 100vh);
+}
+
+#modal .modal.custom-size:not(.maximized) {
+  position: absolute;
+  left: var(--frame-left);
+  top: var(--frame-top);
+  width: var(--frame-width);
+  height: var(--frame-height);
+  max-width: 100vw;
+  max-height: 100vh;
+}
+
+#modal .modal.resizing {
+  user-select: none;
+  transition: none;
+}
+
+#modal .frame-grip {
+  position: absolute;
+  z-index: 150;
+  touch-action: none;
+  user-select: none;
+}
+
+#modal .maximized .frame-grip {
+  display: none;
+}
+
+.grip-n,
+.grip-s {
+  height: var(--size-2);
+  left: calc(var(--space-1) * 7);
+  right: calc(var(--space-1) * 7);
+}
+
+.grip-e,
+.grip-w {
+  width: var(--size-2);
+  top: calc(var(--space-1) * 7);
+  bottom: calc(var(--space-1) * 7);
+}
+
+.grip-ne,
+.grip-nw,
+.grip-se,
+.grip-sw {
+  width: 14px;
+  height: 14px;
+}
+
+.grip-n,
+.grip-ne,
+.grip-nw {
+  top: 0;
+}
+
+.grip-s,
+.grip-se,
+.grip-sw {
+  bottom: 0;
+}
+
+.grip-e,
+.grip-ne,
+.grip-se {
+  right: 0;
+}
+
+.grip-w,
+.grip-nw,
+.grip-sw {
+  left: 0;
+}
+
+#modal .editor-toolbar #toolbarItems > .format-sep {
+  flex: 0 0 var(--writer-line);
+  margin-inline: var(--space-2);
+}
+
+#modal .modal:not(.maximized) {
+  min-width: min(812px, 100vw);
+}
+
+#modal .modal .compose-actions {
+  flex-wrap: nowrap;
+}
+
+#modal .compose-actions > .compose-group {
+  width: max-content;
+}
+
+#modal .modal #composeMoreMenu :is(#checkRecipients, #signature) {
+  width: 100%;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-3);
+  background: transparent;
+}
+
+#modal #composeMoreMenu .signature-wrap {
+  width: 100%;
+}
+
+#modal .modal #composeMoreMenu #signature > [data-slot="trigger"] {
+  margin-left: auto;
+  transform: rotate(-90deg);
+  width: var(--size-5);
+  height: var(--size-5);
+}
+
+#modal #composeMoreMenu #signatureMenu {
+  top: calc(-1 * calc(var(--space-1) * 2.5));
+  right: calc(100% + var(--size-3));
+  left: auto;
+  z-index: 101;
+}
+
+#modal #composeMoreMenu #signatureMenu::before {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: 10px;
+  top: 0;
+  height: var(--size-13);
+}
+
+@media (max-width: 700px) {
+  #modal .modal .compose-actions .compose-group:first-child .compose-action {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+  #modal .compose-actions > .compose-group:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+#localFormatFloat {
+  z-index: 100010;
+  width: min(364px, calc(100vw - var(--size-7)));
+  font-family: var(--font-sans);
+}
+
+#localFormatFloat.generating {
+  width: min(300px, calc(100vw - var(--size-7)));
+}
+
+#localFormatFloat .local-spark,
+#localFormatFloat .local-spark svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+#localFormatFloat .beautify-message,
+#localFormatFloat button,
+#localFormatFloat label {
+  font-size: var(--type-body-m-size);
+}
+
+#localFormatFloat .beautify-actions {
+  margin-top: calc(var(--space-3) + var(--space-1));
+}
+
+#localFormatFloat .beautify-actions button {
+  height: var(--size-9);
+  padding: 0 calc(var(--space-1) * 7);
+  border-radius: var(--radius-3);
+}
+
+#localFormatFloat .beautify-top button {
+  color: var(--color-primary);
+}
+
+#localFormatFloat .beautify-actions input {
+  width: var(--size-5);
+  height: var(--size-5);
+  margin: 0;
+}
+
+#localFormatFloat .beautify-apply {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+#localFormatFloat .beautify-apply:hover {
+  background: var(--color-primary);
+}
+
+#localFormatFloat[hidden],
+#modal .lf-hidden,
+#modal .local-working #editorPrompt {
+  display: none !important;
+}
+
+#localPreview {
+  cursor: default;
+  user-select: none;
+}
+
+#modal .local-working {
+  overflow-anchor: none;
+}
+
+#smartPresetMenu [data-local-kind] .smart-preset-icon {
+  color: var(--color-text-brand);
+  background: var(--color-surface);
+}
+
+#smartPresetMenu [data-local-kind] svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#smartPresetMenu [data-local-kind] .smart-preset-text small {
+  display: block;
+  line-height: var(--line-height-16);
+  color: var(--color-text-muted);
+  font-size: var(--type-body-s-size);
+}
+
+#smartPresetMenu [data-local-kind] {
+  min-height: 52px;
+}
+
+#modal .editor-toolbar #beautifyButton {
+  display: inline-flex;
+  align-items: center;
+  width: var(--size-14);
+  min-width: var(--size-14);
+  height: var(--size-11);
+  flex: none;
+  gap: 0;
+  border-radius: var(--radius-3);
+  color: var(--color-text);
+}
+
+#beautifyButton button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--height-button);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-3);
+  background: transparent;
+  color: inherit;
+  font: var(--font-weight-500) var(--type-body-l-size)/var(--line-height-24) var(--font-sans);
+  cursor: pointer;
+}
+
+#beautifyButton.off {
+  opacity: var(--state-disabled-opacity);
+}
+
+#beautifyButton.off button {
+  cursor: default;
+}
+
+#beautifyButton:not(.off):hover,
+#beautifyButton button:enabled:hover,
+#beautifyButton button[aria-expanded="true"] {
+  background: var(--state-layer-hover);
+}
+
+#modal .editor-toolbar #gDefault {
+  width: var(--size-11);
+  min-width: var(--size-11);
+  flex: none;
+}
+
+#modal .editor-toolbar #gArrow {
+  width: var(--size-5);
+  min-width: var(--size-5);
+  flex: none;
+}
+
+#modal .editor-toolbar #gArrow svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+#modal .editor-toolbar #gDefault svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  stroke: currentColor;
+  fill: none;
+}
+
+#beautifyButton:has([aria-expanded="true"]),
+#beautifyButton button:enabled:active {
+  background: var(--color-surface-muted);
+}
+
+body .beautify-menu {
+  z-index: 100011;
+  max-height: calc(100vh - var(--size-5));
+  overflow: auto;
+}
+
+body .beautify-menu button[role="menuitemradio"] {
+  position: relative;
+  padding-right: calc(var(--space-1) * 15);
+}
+
+body .beautify-menu button[aria-checked="true"]::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--size-2));
+  right: calc(var(--space-1) * 6.5);
+  width: 5px;
+  height: 10px;
+  border: solid var(--color-primary);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+
+#globalFloat button[data-do="styles"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space-1) * 1.5);
+  line-height: var(--line-height-20);
+  padding: 0 calc(var(--space-3) + var(--space-1));
+}
+
+#globalFloat button[data-do="styles"] svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#globalFloat {
+  z-index: 100005;
+  transform: translateX(-50%);
+  height: 96px;
+  transition:
+    width 0.2s,
+    height 0.2s,
+    top 0.2s;
+  overflow: hidden;
+}
+
+#globalFloat.generating {
+  height: var(--size-13);
+}
+
+:is(#localFormatFloat, #globalFloat) .beautify-top button.smart-write-send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--radius-button);
+  color: var(--color-text-brand);
+  background: transparent;
+}
+
+:is(#localFormatFloat, #globalFloat) .beautify-top button.smart-write-send:hover {
+  background: var(--color-brand-10);
+}
+
+:is(#localFormatFloat, #globalFloat) .smart-write-send svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.beautify-float.generating:has(.is-paused) {
+  animation-play-state: paused;
+}
+
+.beautify-generating .beautify-message.is-paused {
+  animation: none;
+  background: none;
+  color: var(--color-text-muted);
+}
+
+#globalFloat .beautify-float-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 var(--space-5);
+}
+
+#globalFloat .beautify-actions {
+  margin-top: calc(var(--space-3) + var(--space-1));
+}
+
+#globalFloat .beautify-actions label {
+  margin-right: calc(var(--space-2) + var(--space-1));
+}
+
+#globalFloat svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+#globalFloat button,
+#globalFloat .beautify-message,
+#globalFloat label {
+  font-size: var(--type-body-m-size);
+}
+
+#globalFloat button {
+  padding: 0 calc(var(--space-1) * 7);
+  height: var(--size-9);
+  border-radius: var(--radius-3);
+}
+
+#globalFloat [data-do="styles"],
+#globalFloat [data-do="discard"] {
+  background: var(--color-surface-muted);
+}
+
+#globalFloat [data-do="styles"]:hover,
+#globalFloat [data-do="discard"]:hover {
+  background: var(--color-neutral-dark-10);
+}
+
+#globalFloat input {
+  width: var(--size-5);
+  height: var(--size-5);
+}
+
+body .beautify-stage {
+  z-index: 100004;
+}
+
+.beautify-stage .beautify-pane {
+  position: relative;
+  overscroll-behavior: contain;
+  flex: 1 1 0;
+}
+
+.beautify-stage .beautify-content {
+  font-family: var(--font-sans);
+  padding-bottom: calc(var(--space-1) * 113) !important;
+  user-select: text;
+}
+
+.beautify-stage .beautify-content img {
+  max-width: 100%;
+}
+
+#globalFloat .beautify-top > svg,
+#modal .editor-toolbar #gDefault svg {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+#modal .editor-toolbar #gDefault svg {
+  fill: none !important;
+}
+
+#demoSettingsMenu {
+  width: 254px;
+  max-height: calc(100vh - 85px);
+  overflow: auto;
+}
+
+#modal .editor-toolbar #fixedAIDivider {
+  flex: 0 0 var(--writer-line);
+  margin: 0 var(--space-3);
+  height: var(--size-5);
+  align-self: center;
+  pointer-events: none;
+}
+
+#modal .editor-toolbar #fixedAI {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-3);
+  flex: 0 0 var(--size-14);
+  width: var(--size-14);
+  height: var(--size-11);
+  padding: 0;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+#modal .editor-toolbar #fixedAI:hover,
+#modal .editor-toolbar #fixedAI[aria-expanded="true"] {
+  background: var(--state-layer-hover);
+}
+
+#modal #fixedAI svg:first-child {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+#modal #fixedAI svg:first-child path {
+  stroke: url(#fixedAIGradient) !important;
+}
+
+#modal #fixedAI svg:last-child {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+#fixedMenu {
+  position: fixed;
+  z-index: 100014;
+  width: 218px;
+  padding: calc(var(--space-2) + var(--space-1));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-4);
+  box-shadow: var(--shadow-3);
+  overflow: auto;
+}
+
+#fixedMenu[hidden] {
+  display: none;
+}
+
+#fixedMenu button {
+  display: flex;
+  width: 100%;
+  padding: calc(var(--space-1) * 4.5) var(--space-4);
+  align-items: center;
+  border: 0;
+  border-radius: var(--radius-2);
+  text-align: left;
+  font-size: var(--type-body-m-size);
+  cursor: pointer;
+  background: none;
+  color: var(--color-text);
+}
+
+#fixedMenu button:hover:enabled,
+#fixedMenu button:focus-visible {
+  background: var(--state-layer-hover);
+  color: var(--color-text-brand);
+}
+
+#fixedMenu button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+#fixedMenu small {
+  display: block;
+  color: var(--color-text-muted);
+  padding: calc(var(--space-1) * 3.5) var(--space-4) var(--space-2);
+}
+
+#fixedMenu hr {
+  margin: calc(var(--space-1) * 2.5) calc(var(--space-1) * 4.5);
+  border: 0;
+  border-top: var(--writer-line) solid var(--color-border);
+}
+
+#demoSettingsMenu {
+  position: fixed;
+  left: calc(var(--space-3) + var(--space-1));
+  right: auto;
+  bottom: 60px;
+  width: min(264px, calc(100vw - var(--size-6)));
+  max-height: calc(100vh - var(--size-16));
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  z-index: 100030;
+}
+
+#fixedMenu,
+#smartPresetMenu.edit-options {
+  width: min(348px, calc(100vw - var(--size-7)));
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+
+#smartPresetMenu.edit-options {
+  max-width: 100%;
+  max-height: min(540px, calc(100vh - 90px));
+}
+
+:is(#smartPresetMenu.edit-options, #fixedMenu) .smart-preset {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-3) + var(--space-1));
+  padding: calc(var(--space-1) * 2.5) calc(var(--space-3) + var(--space-1));
+  min-height: var(--size-10);
+  background: transparent;
+  border-radius: var(--radius-2);
+}
+
+:is(#smartPresetMenu.edit-options, #fixedMenu) .smart-preset-icon {
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+:is(#smartPresetMenu.edit-options, #fixedMenu) .smart-preset svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:is(#smartPresetMenu.edit-options, #fixedMenu) .smart-preset svg.tone-chevron {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  margin-left: auto;
+}
+
+:is(#smartPresetMenu.edit-options, #fixedMenu) .smart-preset[data-local-kind] {
+  min-height: 50px;
+}
+
+:is(#smartPresetMenu.edit-options, #fixedMenu) [data-local-kind] .smart-preset-icon {
+  color: var(--color-text-brand);
+}
+
+:is(#smartPresetMenu.edit-options, #fixedMenu) .smart-preset-text small {
+  padding: 0;
+  margin-top: var(--space-1);
+  font-size: var(--type-body-s-size);
+  line-height: var(--line-height-16);
+  color: var(--color-text-muted);
+}
+
+:is(#smartPresetMenu.edit-options, #fixedMenu) .smart-preset:is(:hover, .active, [aria-expanded="true"]),
+#toneFly button:is(:hover, .active) {
+  background: var(--color-brand-10);
+  color: var(--color-text-brand);
+}
+
+#toneFly {
+  position: fixed;
+  z-index: 100040;
+  width: min(160px, calc(100vw - var(--size-5)));
+  max-height: calc(100vh - var(--size-5));
+  overflow: auto;
+  padding: calc(var(--space-2) + var(--space-1));
+  background: var(--color-surface-raised);
+  border: var(--writer-line) solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-3);
+}
+
+#toneFly[hidden] {
+  display: none;
+}
+
+#toneFly button {
+  display: block;
+  width: 100%;
+  padding: calc(var(--space-1) * 4.5) var(--space-4);
+  font: inherit;
+  font-size: var(--type-body-m-size);
+  text-align: left;
+  border: 0;
+  border-radius: var(--radius-2);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+:root,
+body {
+  background: transparent !important;
+  min-width: 0;
+}
+#bodyInput {
+  overflow-wrap: anywhere;
+}
+#composeFields .subject-field {
+  position: relative;
+}
+#composeFields .subject-field::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--padding-modal-content-x);
+  bottom: 0;
+  width: calc(var(--size-13) + var(--space-5));
+  border-top: var(--layout-navigation-divider-width) solid var(--color-border);
+  pointer-events: none;
+}
+:is(#selectionToolbar, #tableToolbar, #imageToolbar) {
+  gap: var(--space-2);
+  box-sizing: border-box;
+  height: var(--size-13);
+  padding-block: 0;
+  max-width: calc(100vw - var(--space-5));
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+:is(#selectionToolbar, #tableToolbar, #imageToolbar) :is(button, select) {
+  flex: none;
+  height: var(--height-button);
+  border-radius: var(--radius-3);
+  color: var(--color-icon);
+  font: var(--font-weight-400) var(--type-body-l-size)/var(--line-height-20) var(--font-sans);
+}
+:is(#selectionToolbar, #tableToolbar, #imageToolbar) button {
+  width: var(--size-icon-button);
+  min-width: 0;
+  padding: 0;
+}
+:is(#selectionToolbar, #tableToolbar, #imageToolbar) button > svg:not(.color-caret) {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+:is(#selectionToolbar, #tableToolbar, #imageToolbar) .format-btn svg.tool-vector {
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+}
+:is(#selectionToolbar, #tableToolbar, #imageToolbar) #selectionBold svg.tool-vector {
+  stroke-width: 2;
+}
+.writer-split {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 var(--size-14);
+  width: var(--size-14);
+  height: var(--height-button);
+}
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar) .writer-split .writer-arrow {
+  display: grid;
+  place-items: center;
+  width: var(--size-5);
+  min-width: 0;
+  height: var(--height-button);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-3);
+  background: transparent;
+  color: var(--color-icon);
+  cursor: pointer;
+}
+/* All split tools share a group layer and a second layer on the active side.
+   The color picker uses a transparent native input over its arrow. */
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar)
+  :is(.toolbar-color.color-text-control, .writer-split, .script-tools) {
+  border-radius: var(--radius-3);
+}
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar)
+  :is(.toolbar-color.color-text-control, .writer-split, .script-tools):is(:hover, :has(> [aria-expanded="true"])) {
+  background: var(--state-layer-hover);
+}
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar)
+  :is(.toolbar-color, .writer-split, .script-tools)
+  > :is(.apply-color, .format-btn, .writer-arrow, #scriptApply, .script-pick):is(:hover, [aria-expanded="true"]),
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar)
+  .toolbar-color:has(> input:is(:hover, [aria-expanded="true"]))::after {
+  background: var(--state-layer-hover);
+}
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar)
+  :is(.toolbar-color, .writer-split, .script-tools)
+  > :is(.apply-color, .format-btn, .writer-arrow, #scriptApply, .script-pick):active,
+:is(#modal .editor-toolbar, #selectionToolbar, #tableToolbar)
+  .toolbar-color:has(> input:active)::after {
+  background: var(--state-layer-pressed);
+}
+.writer-field {
+  position: relative;
+  flex: none;
+}
+:is(#selectionToolbar, #tableToolbar) .writer-field select {
+  width: auto;
+  appearance: none;
+  padding: 0 var(--space-6) 0 var(--space-3);
+  max-width: none;
+  cursor: pointer;
+}
+.writer-field svg.color-caret {
+  position: absolute;
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+}
+:is(.writer-field,.writer-arrow) svg.color-caret {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+}
+body #writerChoices.tui-advanced-menu__panel:not([hidden]) {
+  position: fixed;
+  inset: auto;
+  z-index: 100001;
+  max-height: calc(100vh - var(--space-5));
+  overflow: auto;
+  min-width: var(--size-14);
+  width: max-content;
+}
+#writerChoices[hidden] { display: none; }
+#writerChoices button { min-width: calc(3 * var(--size-13)); }
+#writerChoices button:disabled { opacity: 0.4; }
+#writerChoices button[aria-checked="true"]::after {
+  content: "✓";
+  margin-left: auto;
+  color: var(--color-primary);
+}
+
+:is(#tableToolbar, #imageToolbar) .icon-select {
+  width: var(--size-14);
+  height: var(--height-button);
+  color: var(--color-icon);
+  padding: 0;
+  gap: 0;
+}
+:is(#tableToolbar, #imageToolbar) .icon-select > select {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  inset: 0;
+}
+:is(#tableToolbar, #imageToolbar) .icon-select > svg:first-child {
+  position: absolute;
+  left: var(--space-3);
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+:is(#tableToolbar, #imageToolbar) :is(.icon-select, button:not(.apply-color)) > svg:not(.color-caret) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin: 0;
+  pointer-events: none;
+}
+:is(#tableToolbar, #imageToolbar) .icon-select > svg.color-caret {
+  position: absolute;
+  right: 0;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+:is(#tableToolbar, #imageToolbar, #selectionToolbar) > .selection-divider {
+  flex: none;
+}
+:is(#selectionToolbar, #tableToolbar) .toolbar-color.color-text-control :is(.apply-color, svg) {
+  color: var(--color-icon);
+}
+#tableToolbar .toolbar-color .color-swatch {
+  background: var(--selected-color);
+}
+`
+
+Object.defineProperty(__exports,"theme",{enumerable:true,get:()=>theme});
+},
+115:(__exports,__require)=>{
+
+// Runs in the editor document. Only the mailbox adapter can update the parent application.
+function mountWriter(bridge, installOptions) {
+  const { accountConfig, activeAccount, quickContacts, quickMails, seed, source } = bridge
+  const {
+    quickEvents,
+    samplePictureDefs,
+    contactPortraits,
+    smartPresets,
+    smartReplyDirect,
+    smartReplyDirections,
+  } = bridge.samples
+  let composeAccount = activeAccount
+  const icon = (n) => `<svg><use href="#${n}"/></svg>`
+  const $ = (s) => document.querySelector(s)
+  function escapeHTML(s) {
+    return String(s ?? '').replace(
+      /[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+    )
+  }
+  function localStart(d) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate())
+  }
+  let toastTimer
+  function toast(t) {
+    $('#toast').classList.remove('has-undo')
+    $('#toast').textContent = t
+    $('#toast').classList.add('show')
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 2200)
+  }
+  let composeMode = 'new',
+    smartReplyContext = null,
+    composeThreadId = null,
+    composeImportance = 'normal',
+    composeScheduleAt = '',
+    beautyAppliedStyle = null
+  function openCompose(mode = 'new') {
+    if ($('#minimizedCompose').classList.contains('show')) {
+      $('#restoreCompose').click()
+      return
+    }
+    cancelSubjectGeneration()
+    composeAccount = activeAccount
+    closeSenderMenu()
+    resetSmartWrite()
+    subjectGenerated = false
+    $('#generateSubjectLabel').textContent = '生成主题'
+    $('#generateSubject').setAttribute('aria-label', '根据当前正文内容生成主题')
+    $('#composeSender').textContent = accountConfig[composeAccount].email
+    resetRecipients()
+    resetFormatTools()
+    activeQuickBlock = null
+    editorHasChosenFormat = false
+    activeSignature = 'none'
+    closeSignatureMenu()
+    resetRow()
+    setFieldsCollapsed(false)
+    $('#attachmentInput').value = ''
+    $('#fileList').textContent = ''
+    let m = source
+    beautyAppliedStyle = (mode === 'edit' && m?.beautyStyle) || null
+    composeImportance = (mode === 'edit' && m?.importance) || 'normal'
+    composeScheduleAt = (mode === 'edit' && m?.scheduledAt) || ''
+    closeComposeMore()
+    updateComposeOptions()
+    composeThreadId = (mode === 'reply' || mode === 'replyall') && m ? m.threadId || String(m.id) : null
+    composeMode = mode
+    smartReplyContext =
+      (mode === 'reply' || mode === 'replyall') && m
+        ? {
+            sender: m.sender,
+            subject: m.subject,
+            body: m.body,
+            cc: m.recipientAddresses?.cc || m.cc || '',
+            to: m.recipientAddresses?.to || m.to || '',
+            accountEmail: accountConfig[activeAccount].email,
+          }
+        : null
+    $('#smartEntryLabel').textContent = smartReplyContext ? '智能回复' : '智能写信'
+    $('#generateSubject').closest('.subject-ai-wrap').hidden =
+      mode === 'reply' || mode === 'replyall' || mode === 'forward'
+    $('#modalTitle').textContent = {
+      new: '新建邮件',
+      reply: '回复邮件',
+      replyall: '回复全部',
+      forward: '转发邮件',
+      edit: '再次编辑',
+    }[mode]
+    for (const key of ['to', 'cc', 'bcc']) {
+      recipientState[key] = seed[key].map((person) => ({ ...person }))
+      renderRecipientChips(key)
+    }
+    $('#subjectInput').value = seed.subject || ''
+    const editorBody = $('#bodyInput')
+    if (seed.html != null) editorBody.innerHTML = seed.html
+    else if (seed.quoted && m)
+      editorBody.textContent = `
+
+
+———— 原始邮件 ————
+发件人：${m.sender}
+主题：${m.subject}
+
+${m.body}`
+    else editorBody.textContent = seed.body || ''
+    if (seed.wasDraft || mode === 'edit') {
+      beautyAppliedStyle = seed.beautyStyle || null
+      activeSignature = seed.signature || 'none'
+      composeScheduleAt = seed.scheduledAt || ''
+      composeImportance = seed.importance || 'normal'
+      updateComposeOptions()
+    }
+    const enc = $('#encrypt')
+    enc.dataset.level = String(seed.level || 0)
+    enc.title = enc.dataset.labels.split('|')[seed.level || 0]
+    enc.classList.toggle('is-on', !!seed.level)
+    if (seed.files.length) {
+      const transfer = new DataTransfer()
+      seed.files.forEach((item) => transfer.items.add(item.file || new File([], item.name)))
+      $('#attachmentInput').files = transfer.files
+      $('#fileList').textContent = seed.files.map((file) => file.name).join('，')
+    }
+    updateSendMailState()
+    $('#modal').classList.add('open')
+    requestAnimationFrame(layoutToolbar)
+    hideRecipientMenu()
+    suppressRecipientFocusPopup = true
+    $('#to').focus()
+    suppressRecipientFocusPopup = false
+    updateEditorPrompt()
+    initComposeHistory()
+    startDraftSession(mode, m)
+  }
+  function closeModal() {
+    window.removeEventListener('resize', closeChoices)
+    window.removeEventListener('resize', hideTone)
+    window.removeEventListener('resize', hideFixed)
+    window.removeEventListener('resize', beautyPosition)
+    clearInterval(saveTimer)
+    document.removeEventListener('selectionchange', saveEditorSelection)
+    disposeOptions()
+    beautyReset()
+    closeComposeMore()
+    cancelSubjectGeneration()
+    stopComposeHistory()
+    clearTableSelection()
+    clearImageSelection()
+    $('#selectionToolbar').hidden = true
+    closeSenderMenu()
+    closeSmartWrite(false)
+    resetFormatTools()
+    closeSignatureMenu()
+    $('#modal').classList.remove('open')
+    $('#minimizedCompose').classList.remove('show')
+    quickClose()
+    quickOverlay.hidden = true
+    bridge.close()
+  }
+  function collapsedRecipientText() {
+    const parts = []
+    for (const [key, label] of [
+      ['to', '收件人'],
+      ['cc', '抄送人'],
+      ['bcc', '密送人'],
+    ]) {
+      const names = recipientState[key].map((c) => c.name || c.email).filter(Boolean)
+      for (const entry of $('#' + key).value.split(/[;；,，\n]/)) {
+        const raw = entry.trim()
+        if (!raw) continue
+        const match = raw.match(/^(.*?)<([^>]+)>$/)
+        names.push(match ? match[1].trim().replace(/^"|"$/g, '') || match[2] : raw)
+      }
+      if (names.length) parts.push(names.slice(0, 3).join('、') + '等' + names.length + '个' + label)
+    }
+    return parts.join('，') || '未填写收件人'
+  }
+  function setFieldsCollapsed(collapsed) {
+    $('#composeFields').hidden = collapsed
+    $('#fieldSummary').hidden = !collapsed
+    if (collapsed) {
+      const summary = $('#summaryText')
+      summary.textContent = collapsedRecipientText()
+      summary.title = summary.textContent
+    }
+  }
+  for (const [id, collapsed] of [
+    ['collapseFields', true],
+    ['expandFields', false],
+  ]) {
+    const toggle = $('#' + id)
+    toggle.addEventListener('mousedown', (e) => e.preventDefault())
+    toggle.onclick = (e) => {
+      hideRecipientMenu()
+      if ($('#composeFields').contains(document.activeElement)) document.activeElement.blur()
+      setFieldsCollapsed(collapsed)
+      if (e.detail === 0)
+        $(collapsed ? '#expandFields' : '#collapseFields').focus({ preventScroll: true })
+    }
+  }
+  $('#minimizeCompose').onclick = () => {
+    clearTableSelection()
+    clearImageSelection()
+    $('#selectionToolbar').hidden = true
+    closeSenderMenu()
+    if (!$('#smartWritePanel').hidden) closeSmartWrite(false)
+    $('#minimizedTitle').textContent = $('#modalTitle').textContent
+    $('#modal').classList.remove('open')
+    $('#minimizedCompose').classList.add('show')
+    bridge.minimize(true)
+  }
+  $('#restoreCompose').onclick = () => {
+    bridge.minimize(false)
+    $('#minimizedCompose').classList.remove('show')
+    $('#modal').classList.add('open')
+    requestAnimationFrame(layoutToolbar)
+  }
+  $('#closeMinimized').onclick = requestComposeClose
+  ;(() => {
+    const box = $('#modal .modal')
+    let drag = null,
+      custom = null
+    function fit(r) {
+      const w = Math.min(innerWidth, Math.max(812, r.width)),
+        h = Math.min(innerHeight, Math.max(490, r.height))
+      return {
+        left: Math.max(0, Math.min(r.left, innerWidth - w)),
+        top: Math.max(0, Math.min(r.top, innerHeight - h)),
+        width: w,
+        height: h,
+      }
+    }
+    function place(r) {
+      box.classList.add('custom-size')
+      for (const [name, value] of Object.entries(fit(r)))
+        box.style.setProperty('--frame-' + name, value + 'px')
+    }
+    function resized(start, dir, dx, dy) {
+      const minW = Math.min(812, innerWidth),
+        minH = Math.min(490, innerHeight)
+      let { left, top, right, bottom } = start
+      if (dir.includes('w')) left = Math.max(0, Math.min(right - minW, left + dx))
+      if (dir.includes('e')) right = Math.min(innerWidth, Math.max(left + minW, right + dx))
+      if (dir.includes('n')) top = Math.max(0, Math.min(bottom - minH, top + dy))
+      if (dir.includes('s')) bottom = Math.min(innerHeight, Math.max(top + minH, bottom + dy))
+      return { left, top, width: right - left, height: bottom - top }
+    }
+    const resizeCursors = {
+      n: 'ns-resize', s: 'ns-resize',
+      e: 'ew-resize', w: 'ew-resize',
+      nw: 'nwse-resize', ne: 'nesw-resize',
+      sw: 'nesw-resize', se: 'nwse-resize',
+    }
+    for (const [dir, cursor] of Object.entries(resizeCursors)) {
+      const handle = document.createElement('div')
+      handle.className = 'frame-grip grip-' + dir
+      handle.style.cursor = cursor
+      handle.setAttribute('aria-hidden', 'true')
+      box.append(handle)
+      handle.onpointerdown = (e) => {
+        if (e.button !== 0 || drag || box.classList.contains('maximized')) return
+        e.preventDefault()
+        e.stopPropagation()
+        closeToolMenus()
+        beautyCloseMenu()
+        hideRecipientMenu()
+        drag = { id: e.pointerId, start: box.getBoundingClientRect(), x: e.clientX, y: e.clientY }
+        handle.setPointerCapture(e.pointerId)
+        box.classList.add('resizing')
+      }
+      handle.onpointermove = (e) => {
+        if (drag?.id !== e.pointerId) return
+        custom = resized(drag.start, dir, e.clientX - drag.x, e.clientY - drag.y)
+        place(custom)
+      }
+      handle.onlostpointercapture = () => {
+        drag = null
+        box.classList.remove('resizing')
+        requestAnimationFrame(layoutToolbar)
+      }
+    }
+    window.addEventListener('resize', () => {
+      if (custom) place(custom)
+    })
+  })()
+
+  $('#maximizeCompose').onclick = () => {
+    let on = $('#modal .modal').classList.toggle('maximized')
+    let b = $('#maximizeCompose')
+    b.title = on ? '还原' : '最大化'
+    b.setAttribute('aria-label', b.title)
+    requestAnimationFrame(layoutToolbar)
+  }
+  let editorHasChosenFormat = false,
+    subjectGenerated = false,
+    subjectGenerating = false,
+    subjectGenerationTimer = null,
+    subjectGenerationRequest = null
+  function getSubjectSource() {
+    let clone = $('#bodyInput').cloneNode(true)
+    clone
+      .querySelectorAll('[data-compose-signature],blockquote,[data-attachment]')
+      .forEach((node) => node.remove())
+    let text = promptFragmentText(clone)
+      .replace(/[\u200b\u00a0\ufffc]/g, ' ')
+      .replace(/\r/g, '')
+    return text
+      .split('———— 原始邮件 ————')[0]
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim()
+  }
+  function promptFragmentText(node) {
+    if (node.nodeType === 3) return node.data
+    if (node.nodeType !== 1 && node.nodeType !== 11) return ''
+    let tag = node.nodeName
+    if (tag === 'BR') return '\n'
+    if (tag === 'IMG' || tag === 'HR') return '\ufffc'
+    let text = Array.from(node.childNodes || [])
+      .map(promptFragmentText)
+      .join('')
+    return /^(DIV|P|LI|H[1-6]|BLOCKQUOTE|TABLE|TR)$/.test(tag) ? '\n' + text + '\n' : text
+  }
+  // 只统计当前邮件中用户编写的内容；签名、附件容器和原邮件引用不计入。
+  function hasAuthoredComposeContent(root = $('#bodyInput')) {
+    let found = false,
+      quoted = false
+    function walk(node) {
+      if (found || quoted || !node) return
+      if (node.nodeType === 3) {
+        let value = node.data || '',
+          at = value.indexOf('———— 原始邮件 ————')
+        if (at >= 0) {
+          if (value.slice(0, at).replace(/[\s\u200b\u200c\u200d\ufeff\u00a0]/g, '')) found = true
+          quoted = true
+          return
+        }
+        if (value.replace(/[\s\u200b\u200c\u200d\ufeff\u00a0]/g, '')) found = true
+        return
+      }
+      if (node.nodeType !== 1 && node.nodeType !== 11) return
+      if (node.nodeType === 1) {
+        if (node.matches('[data-compose-signature],blockquote,[data-attachment]')) return
+        if (node.matches('img,table,hr,video,audio,.demo-file,[data-ref-kind],[data-quick-date]')) {
+          found = true
+          return
+        }
+      }
+      for (const child of node.childNodes || []) {
+        walk(child)
+        if (found || quoted) break
+      }
+    }
+    walk(root)
+    return found
+  }
+  function updatePromptSmartEntry(editor) {
+    let hasContent = hasAuthoredComposeContent(editor),
+      button = $('#aiWrite'),
+      copy = $('#editorPrompt .editor-prompt-copy'),
+      text = hasContent
+        ? '输入 / 唤起更多，输入 @ 设置提及'
+        : '输入 / 唤起更多，输入 @ 设置提及，或者直接使用'
+    button.hidden = hasContent
+    if (copy.textContent !== text) copy.textContent = text
+    return hasContent
+  }
+  function updateEditorPrompt() {
+    let editor = $('#bodyInput'),
+      prompt = $('#editorPrompt'),
+      selection = window.getSelection(),
+      anchor = selection?.anchorNode,
+      inside = !!(anchor && editor.contains(anchor)),
+      show = false
+    updatePromptSmartEntry(editor)
+    $('#generateSubject').disabled = subjectGenerating || !getSubjectSource()
+    if (!inside) {
+      show =
+        !editorHasChosenFormat &&
+        ((!editor.textContent.replace(/[\u200b\u00a0]/g, ' ').trim() &&
+          !editor.querySelector('img,table,hr')) ||
+          ((smartReplyContext || composeMode === 'forward') &&
+            /^\s*\n/.test(editor.textContent) &&
+            editor.textContent.includes('———— 原始邮件 ————')))
+      if (show) {
+        prompt.style.top = '16px'
+        prompt.style.left = '28px'
+      }
+      prompt.classList.toggle('hidden', !show)
+      return
+    }
+    if (!selection.rangeCount || !selection.isCollapsed) {
+      prompt.classList.add('hidden')
+      return
+    }
+    let element = anchor.nodeType === 1 ? anchor : anchor.parentElement
+    if (
+      element?.closest?.('td,th') ||
+      (typeof activeQuickBlock !== 'undefined' && activeQuickBlock?.target.contains(anchor)) ||
+      element?.closest?.('[data-quick-inline]')
+    ) {
+      prompt.classList.add('hidden')
+      return
+    }
+    try {
+      let block = element?.closest?.('p,div,li,h1,h2,h3,h4,h5,h6,blockquote') || editor
+      if (!editor.contains(block)) block = editor
+      let before = document.createRange(),
+        after = document.createRange()
+      before.selectNodeContents(block)
+      before.setEnd(anchor, selection.anchorOffset)
+      after.selectNodeContents(block)
+      after.setStart(anchor, selection.anchorOffset)
+      let left = promptFragmentText(before.cloneContents())
+          .split('\n')
+          .pop()
+          .replace(/[\u200b\u00a0]/g, '')
+          .trim(),
+        right = promptFragmentText(after.cloneContents())
+          .split('\n')[0]
+          .replace(/[\u200b\u00a0]/g, '')
+          .trim()
+      show = !left && !right
+      if (show) {
+        let area = document.querySelector('.editor-area'),
+          base = area.getBoundingClientRect(),
+          range = selection.getRangeAt(0).cloneRange()
+        range.collapse(true)
+        let caret = range.getBoundingClientRect()
+        let style = getComputedStyle(editor),
+          leading = (parseFloat(style.lineHeight) - parseFloat(style.fontSize)) / 2
+        if (!Number.isFinite(leading)) leading = 0
+        if (!caret.height) {
+          let br = element?.querySelector?.('br')
+          if (br) caret = br.getBoundingClientRect()
+          else if (block === editor)
+            caret = {
+              left: base.left + 28 - area.scrollLeft,
+              top: base.top + 16 + leading - area.scrollTop,
+            }
+          else caret = block.getBoundingClientRect()
+        }
+        prompt.style.left = Math.max(0, caret.left - base.left + area.scrollLeft) + 'px'
+        prompt.style.top = Math.max(0, caret.top - base.top + area.scrollTop - leading) + 'px'
+      }
+    } catch (error) {
+      show = !editor.textContent.replace(/[\u200b\u00a0]/g, ' ').trim() && !editorHasChosenFormat
+    }
+    prompt.classList.toggle('hidden', !show)
+  }
+  function subjectCleanPhrase(value) {
+    let text = String(value || '')
+      .replace(/\s+/g, ' ')
+      .replace(/^[\s：:，,、\-—]+|[\s：:，,、\-—]+$/g, '')
+      .replace(
+        /^(?:各位同事|大家|您好|你好|请问|请|现就|关于|有关|针对|本次|此次|我们|我想|我希望)\s*/,
+        '',
+      )
+      .trim()
+    if (
+      !text ||
+      /^(?:请填写|请补充|待补充|相关事项|具体内容|主题|附件|正文|大家好|您好|你好)$/.test(text) ||
+      /^[【\[].*[】\]]$/.test(text)
+    )
+      return ''
+    return Array.from(text).slice(0, 28).join('')
+  }
+  function subjectTopicFromBody(body) {
+    let text = String(body || '').replace(/\r/g, ''),
+      explicit = text.match(
+        /(?:邮件主题|会议主题|主题)\s*(?:是|为)?\s*[:：]\s*([^\n，。；;！？!?]{2,35})/,
+      )
+    return explicit ? subjectCleanPhrase(explicit[1]) : ''
+  }
+  function makeDemoSubject(body, previous = '') {
+    let raw = String(body || '').replace(/\r/g, ''),
+      pieces = raw
+        .split(/[\n。！？!?；;]+/)
+        .map((x) => x.replace(/\s+/g, ' ').trim())
+        .filter(Boolean),
+      scored = []
+    for (let i = 0; i < pieces.length; i++) {
+      let line = pieces[i]
+      if (
+        /^(?:各位|大家|您好|你好|尊敬的|亲爱的|谢谢|感谢|此致|敬礼|祝好|期待回复|林$)/.test(line) &&
+        line.length < 18
+      )
+        continue
+      if (/^(?:一|二|三|四|五|六|七|八|九|十)[、．.]/.test(line)) continue
+      let score =
+        Math.max(0, 40 - i * 6) +
+        (line.length >= 10 ? 8 : 0) +
+        (line.length <= 100 ? 4 : 0) +
+        (/(?:现将|汇报|汇总|同步|邀请|申请|确认|通知|安排|提交|反馈|计划|总结|评审|交付)/.test(line)
+          ? 12
+          : 0) +
+        (/(?:项目|年度|月度|本月|本年|会议|方案|客户|产品|合同|入职)/.test(line) ? 6 : 0) -
+        (/^(?:如有|如果|若有|欢迎|感谢|谢谢|针对)/.test(line) ? 16 : 0)
+      scored.push({ line, score })
+    }
+    scored.sort((a, b) => b.score - a.score)
+    let explicit = subjectTopicFromBody(raw),
+      line = scored[0]?.line || '',
+      core = explicit || line,
+      first = raw.slice(0, 300)
+    if (!explicit && /本年度/.test(first) && /下一年度规划/.test(first) && /工作成果/.test(first)) {
+      core = '本年度团队工作成果与下一年度规划'
+    } else if (!explicit && /欢迎加入/.test(first) && /入职/.test(first)) {
+      core = /第一周/.test(first) ? '新员工入职准备与第一周安排' : '新员工入职准备与相关安排'
+    } else if (!explicit && /召开/.test(line) && /会议|例会|评审会/.test(line)) {
+      let meeting = line.match(/召开(?:一场|一次|一个)?([^，,。]{2,20}?(?:会议|例会|评审会(?!议)))/)
+      if (meeting) core = meeting[1] + '安排'
+    }
+    core = core
+      .replace(/^(?:各位同事|大家|您好|你好|尊敬的[^，,]{0,10}[，,]?)[，,\s]*/, '')
+      .replace(
+        /^(?:现将|现就|现把|以下同步|向您汇报|向大家汇报|为方便大家|我想|我希望|我们希望|请协助|烦请|麻烦|请)\s*/,
+        '',
+      )
+      .replace(
+        /(?:进行汇报|汇总如下|总结如下|同步如下|整理如下|安排如下|汇报如下|供(?:大家|您).*$|请(?:大家|各位|您).*$|欢迎.*$|如有.*$|如果.*$|谢谢.*$)/,
+        '',
+      )
+      .replace(/[，,、：:\s]+$/, '')
+      .trim()
+      .replace(/^于(?=下周|本周|明天|今天|\d)/, '')
+    if (!core) core = subjectCleanPhrase(scored[0]?.line || '邮件内容沟通')
+    let coreParts = core
+      .split(/[，,]/)
+      .map((x) => x.trim())
+      .filter(Boolean)
+    if (coreParts.length > 1 && coreParts[0].length >= 8) core = coreParts[0]
+    core = Array.from(core)
+      .slice(0, 30)
+      .join('')
+      .replace(/[，,、：:\s]+$/, '')
+    let alternate = core.startsWith('关于') ? core : '关于' + core
+    let third = /汇报|总结|进展|计划|安排|通知|邀请|申请|确认/.test(core)
+      ? core + '（内容摘要）'
+      : core + '相关事项'
+    let candidates = [...new Set([core, alternate, third].filter(Boolean))]
+    let index = candidates.indexOf(String(previous || '').trim())
+    return candidates[index >= 0 ? (index + 1) % candidates.length : 0]
+  }
+  function setSubjectGenerating(on) {
+    subjectGenerating = on
+    $('#subjectInputWrap').classList.toggle('is-generating', on)
+    $('#subjectGeneratingText').hidden = !on
+    $('#subjectInput').readOnly = on
+    $('#subjectInput').setAttribute('aria-busy', String(on))
+    $('#generateSubject').disabled = on || !getSubjectSource()
+  }
+  function cancelSubjectGeneration() {
+    if (subjectGenerationTimer !== null) clearTimeout(subjectGenerationTimer)
+    subjectGenerationTimer = null
+    subjectGenerationRequest = null
+    setSubjectGenerating(false)
+  }
+  function finishSubjectGeneration() {
+    if (!subjectGenerating || !subjectGenerationRequest) return
+    let request = subjectGenerationRequest
+    if (subjectGenerationTimer !== null) clearTimeout(subjectGenerationTimer)
+    subjectGenerationTimer = null
+    subjectGenerationRequest = null
+    let field = $('#subjectInput'),
+      currentBody = getSubjectSource()
+    if (!currentBody) {
+      setSubjectGenerating(false)
+      toast('请先输入邮件正文')
+      return
+    }
+    field.value = makeDemoSubject(currentBody, field.value)
+    syncTitleBar()
+    subjectGenerated = true
+    $('#generateSubjectLabel').textContent = '重新生成'
+    $('#generateSubject').setAttribute('aria-label', '根据当前正文内容重新生成主题')
+    setSubjectGenerating(false)
+    if ($('#composeFields').hidden) setFieldsCollapsed(true)
+    if (
+      $('#modal').classList.contains('open') &&
+      (document.activeElement === $('#generateSubject') ||
+        document.activeElement === field ||
+        document.activeElement === document.body)
+    ) {
+      field.focus()
+      field.setSelectionRange(field.value.length, field.value.length)
+    }
+    scheduleComposeHistory()
+    toast(request.again ? '已根据当前正文重新生成主题（演示）' : '已根据正文生成主题（演示）')
+  }
+  $('#generateSubject').onclick = () => {
+    let body = getSubjectSource()
+    if (!body || subjectGenerating) return
+    commitComposeHistory()
+    subjectGenerationRequest = { body, again: subjectGenerated }
+    setSubjectGenerating(true)
+    subjectGenerationTimer = setTimeout(finishSubjectGeneration, 2000)
+  }
+  $('#bodyInput').addEventListener('input', updateEditorPrompt)
+  let promptUpdateFrame = 0
+  function scheduleEditorPromptUpdate() {
+    if (promptUpdateFrame) cancelAnimationFrame(promptUpdateFrame)
+    promptUpdateFrame = requestAnimationFrame(() => {
+      promptUpdateFrame = 0
+      updateEditorPrompt()
+    })
+  }
+  document.addEventListener('selectionchange', scheduleEditorPromptUpdate)
+  $('#bodyInput').addEventListener('keyup', scheduleEditorPromptUpdate)
+  $('#bodyInput').addEventListener('click', scheduleEditorPromptUpdate)
+  $('#bodyInput').addEventListener('compositionend', scheduleEditorPromptUpdate)
+  document.querySelector('.editor-area').addEventListener('scroll', scheduleEditorPromptUpdate)
+  $('#editorPrompt').addEventListener('click', (e) => {
+    if (!e.target.closest('#aiWrite')) $('#bodyInput').focus()
+  })
+  $('#attachmentInput').onchange = () => {
+    $('#fileList').textContent = Array.from($('#attachmentInput').files)
+      .map((f) => f.name)
+      .join('，')
+    if ($('#attachmentInput').files.length) toast('已添加附件（演示）')
+  }
+  $('#checkRecipients').onclick = checkAllAddresses
+  const signatureOptions = { harmony: '鸿蒙电脑办公' }
+  let activeSignature = 'none'
+  function closeSignatureMenu() {
+    $('#signatureMenu').hidden = true
+    $('#signature').setAttribute('aria-expanded', 'false')
+  }
+  function refreshSignatureMenu() {
+    document
+      .querySelectorAll('[data-signature]')
+      .forEach((btn) =>
+        btn.setAttribute('aria-checked', String(btn.dataset.signature === activeSignature)),
+      )
+  }
+  $('#signature').onclick = () => {
+    let menu = $('#signatureMenu')
+    menu.hidden = !menu.hidden
+    $('#signature').setAttribute('aria-expanded', String(!menu.hidden))
+    if (!menu.hidden) refreshSignatureMenu()
+  }
+  $('#signatureMenu').addEventListener('click', (e) => {
+    let btn = e.target.closest('[data-signature]')
+    if (!btn) return
+    activeSignature = btn.dataset.signature
+    let editor = $('#bodyInput'),
+      old = editor.querySelector('[data-compose-signature]')
+    if (old) old.remove()
+    if (activeSignature !== 'none') {
+      let block = document.createElement('div')
+      block.dataset.composeSignature = 'true'
+      block.className = 'compose-signature'
+      block.style.whiteSpace = 'pre-wrap'
+      block.textContent = '\n\n' + signatureOptions[activeSignature]
+      editor.appendChild(block)
+    }
+    refreshSignatureMenu()
+    closeSignatureMenu()
+    updateEditorPrompt()
+  })
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.signature-wrap')) closeSignatureMenu()
+  })
+  function closeComposeMore() {
+    if ($('#composeMoreMenu').contains($('#signature'))) closeSignatureMenu()
+    $('#composeMoreMenu').hidden = true
+    $('#composeImportanceMenu').hidden = true
+    $('#composeMore').setAttribute('aria-expanded', 'false')
+    $('#composeImportanceAction').setAttribute('aria-expanded', 'false')
+  }
+  function updateComposeOptions() {
+    let labels = { high: '高', normal: '普通', low: '低' }
+    $('#composeScheduleMark').textContent = composeScheduleAt ? '已设置' : ''
+    $('#composeMoreIndicator').hidden = !composeScheduleAt
+    $('#composeMore').title = composeScheduleAt ? '更多 · 已设置定时发送' : '更多'
+    $('#mailPriority span').textContent =
+      composeImportance === 'normal' ? '重要性' : '重要性：' + labels[composeImportance]
+    $('#sendMail [data-slot=label]').textContent = composeScheduleAt ? '定时发送' : '发送'
+  }
+  $('#composeMore').onclick = () => {
+    let menu = $('#composeMoreMenu')
+    if (!menu.hidden) {
+      closeComposeMore()
+      return
+    }
+    updateComposeOptions()
+    menu.hidden = false
+    $('#composeMore').setAttribute('aria-expanded', 'true')
+  }
+
+  const fieldMenu = $('#composeImportanceMenu'),
+    fieldTrigger = $('#composeImportanceAction')
+  function showHeaderFields(on) {
+    fieldMenu.hidden = !on
+    fieldTrigger.setAttribute('aria-expanded', String(on))
+  }
+  fieldTrigger.onclick = () => showHeaderFields(true)
+  fieldTrigger.onmouseenter = () => showHeaderFields(true)
+  $('#composeScheduleAction').onmouseenter = () => showHeaderFields(false)
+  fieldTrigger.parentElement.onmouseleave = () => showHeaderFields(false)
+  ;(() => {
+    const bar = $('#modal .compose-actions'),
+      left = bar.firstElementChild,
+      right = bar.lastElementChild
+    const menu = $('#composeMoreMenu'),
+      check = $('#checkRecipients'),
+      signature = $('#signature'),
+      wrap = signature.parentElement,
+      more = $('#composeMore').parentElement
+    function arrangeHeader() {
+      if (!bar.clientWidth) return
+      const wasCompact = check.parentElement === menu
+      if (wasCompact) more.before(check, wrap)
+      const style = getComputedStyle(bar)
+      const room = bar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      const required =
+        left.getBoundingClientRect().width +
+        right.getBoundingClientRect().width +
+        parseFloat(style.columnGap)
+      const compact = required > room
+      if (compact) menu.prepend(check, wrap)
+      for (const button of [check, signature]) {
+        if (compact) button.setAttribute('role', 'menuitem')
+        else button.removeAttribute('role')
+      }
+      if (wasCompact !== compact) {
+        closeSignatureMenu()
+        closeComposeMore()
+      }
+    }
+    new ResizeObserver(arrangeHeader).observe(bar)
+    document.fonts.ready.then(arrangeHeader)
+    check.addEventListener('click', () => {
+      if (menu.contains(check)) closeComposeMore()
+    })
+    function openSignatures() {
+      if (!menu.contains(wrap)) return
+      showHeaderFields(false)
+      refreshSignatureMenu()
+      $('#signatureMenu').hidden = false
+      signature.setAttribute('aria-expanded', 'true')
+    }
+    signature.addEventListener('mouseenter', openSignatures)
+    signature.addEventListener(
+      'click',
+      (e) => {
+        if (menu.contains(wrap)) {
+          e.stopImmediatePropagation()
+          openSignatures()
+        }
+      },
+      true,
+    )
+    wrap.addEventListener('mouseleave', () => {
+      if (menu.contains(wrap)) closeSignatureMenu()
+    })
+    for (const el of [check, fieldTrigger, $('#composeScheduleAction')])
+      el.addEventListener('mouseenter', () => {
+        if (menu.contains(wrap)) closeSignatureMenu()
+      })
+    $('#signatureMenu').addEventListener('click', (e) => {
+      if (menu.contains(wrap) && e.target.closest('button')) closeComposeMore()
+    })
+  })()
+  fieldMenu.onclick = (e) => {
+    const b = e.target.closest('[data-field]')
+    if (!b) return
+    const key = b.dataset.field,
+      hide = b.getAttribute('aria-checked') === 'true'
+    if (hide && getRecipientValue(key)) {
+      toast('请先清空' + (key === 'cc' ? '抄送' : '密送') + '收件人')
+      return
+    }
+    b.setAttribute('aria-checked', String(!hide))
+    $('#' + key).closest('.field').hidden = hide
+  }
+  function resetRow() {
+    for (const b of fieldMenu.children) {
+      b.setAttribute('aria-checked', 'true')
+      $('#' + b.dataset.field).closest('.field').hidden = false
+    }
+    const enc = $('#encrypt')
+    enc.dataset.level = '0'
+    enc.title = '无限制访问'
+    enc.classList.remove('is-on')
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.compose-more-wrap')) closeComposeMore()
+  })
+  $('#composeScheduleAction').onclick = () => {
+    closeComposeMore()
+    let current = composeScheduleAt || '',
+      when = current ? new Date(current) : null,
+      local =
+        when && !isNaN(when)
+          ? new Date(when.getTime() - when.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+          : ''
+    quickDialog(
+      '定时发送',
+      `<p class="schedule-help">选择发送时间。邮件将在演示页面打开期间模拟发送。</p><label class="schedule-label" for="scheduleInput">发送时间</label><input id="scheduleInput" type="datetime-local" value="${escapeHTML(local)}" step="60"><div class="schedule-presets"><button type="button" data-schedule-preset="tomorrow">明天 09:00</button><button type="button" data-schedule-preset="hour">1 小时后</button></div><div class="quick-dialog-actions"><button type="button" id="scheduleClear">不定时</button><button type="button" data-quick-cancel>取消</button><button type="button" class="quick-primary" id="scheduleSave">确定</button></div>`,
+      () => {
+        $('#scheduleSave').onclick = () => {
+          let value = $('#scheduleInput').value,
+            at = new Date(value)
+          if (!value || isNaN(at) || at.getTime() <= Date.now()) {
+            toast('请选择未来的发送时间')
+            return
+          }
+          composeScheduleAt = at.toISOString()
+          quickDialogClose()
+          updateComposeOptions()
+          toast('已设置定时发送')
+        }
+        $('#scheduleClear').onclick = () => {
+          composeScheduleAt = ''
+          quickDialogClose()
+          updateComposeOptions()
+          toast('已取消定时发送')
+        }
+        document.querySelectorAll('[data-schedule-preset]').forEach(
+          (btn) =>
+            (btn.onclick = () => {
+              let d = new Date()
+              if (btn.dataset.schedulePreset === 'tomorrow') {
+                d.setDate(d.getDate() + 1)
+                d.setHours(9, 0, 0, 0)
+              } else d.setTime(d.getTime() + 3600000)
+              $('#scheduleInput').value = new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+                .toISOString()
+                .slice(0, 16)
+            }),
+        )
+      },
+    )
+  } // 把超出宽度的工具依次放进“更多”，扩大窗口时再放回。
+  // Share the rendered glyphs and keep each split control together in overflow.
+  const floatingBar = $('#selectionToolbar')
+  const colorControl = (source, id) => {
+    const control = $('#' + source).parentElement.cloneNode(true)
+    control.querySelector('input').id = id
+    return control
+  }
+  for (const [source, id, cellId] of [
+    ['fontColor', 'selectionColor', 'tableTextColor'],
+    ['highlightColor', 'selectionHighlight', 'tableTextHighlight'],
+  ]) {
+    floatingBar.append(colorControl(source, id))
+    $('#cellColors').before(colorControl(source, cellId))
+    const inputs = [source, id, cellId].map(key => $('#' + key))
+    for (const from of inputs) {
+      from.addEventListener('input', () => {
+        const [r, g, b] = from.value.slice(1).match(/../g).map(v => parseInt(v, 16))
+        for (const to of inputs) {
+          to.value = to.dataset.paint = from.value
+          to.parentElement.style.setProperty('--selected-color', from.value)
+          if (source === 'highlightColor') {
+            const dark = r * 0.299 + g * 0.587 + b * 0.114 < 140
+            to.parentElement.style.setProperty('--letter-ink', dark ? 'var(--color-text-inverse)' : 'var(--color-text)')
+          }
+        }
+      })
+    }
+  }
+  $('#cellColors').remove()
+  for (const [id, title, color, glyph] of [
+    ['tableFill', '单元格填充', '#eaf1ff',
+      '<path d="M4 2l7 7M3 11l7-7 7 7-7 7z"/><path d="M3 11h14l-7 7z" fill="currentColor" opacity=".25" stroke="none"/><path d="M20 11s-2 2.5-2 4a2 2 0 0 0 4 0c0-1.5-2-4-2-4" fill="currentColor" stroke="none"/>'],
+    ['tableBorder', '表格描边', '#aeb8c6',
+      '<rect x="4" y="3" width="16" height="14" rx="1.5"/><path d="M12 3v14M4 10h16" stroke-dasharray="2 3" stroke-width="1.3"/>'],
+  ]) {
+    const control = colorControl('fontColor', id)
+    const input = control.querySelector('input')
+    const button = control.querySelector('button')
+    delete button.dataset.colorCommand
+    control.title = title
+    input.setAttribute('aria-label', title)
+    button.title = '应用当前' + title + '色'
+    button.setAttribute('aria-label', button.title)
+    control.querySelector('.color-main').innerHTML = glyph
+    input.value = color
+    control.style.setProperty('--selected-color', color)
+    $('#cellPaint').before(control)
+  }
+  $('#cellPaint').remove()
+  $('#imageLink').append($('#insertLink svg').cloneNode(true))
+  for (const select of document.querySelectorAll('#tableToolbar .icon-select select, #imageAlign')) {
+    const wrap = select.parentElement
+    if (!wrap.querySelector('svg')) select.before($('#textAlign').parentElement.firstElementChild.cloneNode(true))
+    select.before($('.font-color-control .color-caret').cloneNode(true))
+  }
+  for (const select of document.querySelectorAll('#selectionToolbar select, #tableFontSize')) {
+    const wrap = document.createElement('span')
+    wrap.className = 'writer-field'
+    select.replaceWith(wrap)
+    wrap.append(select, $('.font-color-control .color-caret').cloneNode(true))
+  }
+  const boldCopy = $('[data-command="bold"]').cloneNode(true)
+  boldCopy.id = 'selectionBold'
+  floatingBar.append(boldCopy)
+  for (const [kind, selector, label] of [
+    ['ol', '[data-command="insertOrderedList"]', '有序列表'],
+    ['ul', '[data-command="insertUnorderedList"]', '无序列表'],
+    ['link', '#insertLink', '超链接'],
+  ]) {
+    const main = $(selector)
+    const group = document.createElement('span')
+    group.className = 'writer-split'
+    group.dataset.split = kind
+    main.replaceWith(group)
+    const arrow = document.createElement('button')
+    arrow.type = 'button'
+    arrow.className = 'writer-arrow'
+    arrow.title = label + (kind === 'link' ? '选项' : '样式')
+    arrow.setAttribute('aria-label', arrow.title)
+    arrow.setAttribute('aria-haspopup', 'menu')
+    arrow.setAttribute('aria-expanded', 'false')
+    arrow.setAttribute('aria-controls', 'writerChoices')
+    arrow.append($('.font-color-control .color-caret').cloneNode(true))
+    group.append(main, arrow)
+    const copy = group.cloneNode(true)
+    if (kind === 'link') copy.firstElementChild.id = 'selectionLink'
+    floatingBar.append(copy)
+  }
+
+  const toolbarItems = $('#toolbarItems'),
+    formatOverflow = $('#formatOverflow')
+  const insertItems = $('#insertItems'),
+    insertOverflow = $('#insertOverflow')
+  const textTools = [...toolbarItems.children],
+    insertTools = [...insertItems.children]
+  const moreGroups = [
+    [toolbarItems, $('#formatMore'), formatOverflow],
+    [insertItems, $('#insertMore'), insertOverflow],
+  ]
+  let savedRange = null,
+    brushStyle = null,
+    formatTool = null
+  function saveEditorSelection() {
+    let sel = window.getSelection()
+    if (sel.rangeCount && $('#bodyInput').contains(sel.anchorNode))
+      savedRange = sel.getRangeAt(0).cloneRange()
+  }
+  function restoreEditorSelection() {
+    let editor = $('#bodyInput')
+    editor.focus()
+    if (savedRange) {
+      let sel = window.getSelection()
+      sel.removeAllRanges()
+      sel.addRange(savedRange)
+    }
+  }
+  document.addEventListener('selectionchange', saveEditorSelection)
+  function runCommand(command, value = null) {
+    if (command === 'undo' || command === 'redo') {
+      stepComposeHistory(command === 'undo' ? -1 : 1)
+      return
+    }
+    restoreEditorSelection()
+    document.execCommand(command, false, value)
+    saveEditorSelection()
+    updateEditorPrompt()
+  }
+  function closeToolMenus() {
+    for (const [, button, panel] of moreGroups) {
+      button.setAttribute('aria-expanded', 'false')
+      panel.hidden = true
+    }
+  }
+  function toolbarPlan(available, text, insert, dividers) {
+    // Each width includes its own horizontal margins. Both groups use 4px gaps.
+    const span = (items, n) =>
+      items.slice(0, n).reduce((sum, w) => sum + w, 0) +
+      4 * Math.max(0, n - 1) +
+      (n < items.length ? (n ? 44 : 40) : 0)
+    let t = text.length,
+      i = insert.length
+    const fits = () => span(text, t) + 17 + span(insert, i) <= available
+    while (i > 2 && !fits()) i--
+    while (t > 0 && !fits()) {
+      t--
+      while (t > 0 && dividers[t - 1]) t--
+    }
+    return [t, i]
+  }
+  function layoutToolbar() {
+    if (!$('#modal').classList.contains('open')) return
+    toolbarItems.dispatchEvent(new Event('format-resize'))
+    closeToolMenus()
+    const bar = toolbarItems.parentElement,
+      style = getComputedStyle(bar)
+    const ai = document.getElementById('fixedAI')
+    const aiWidth = ai ? ai.getBoundingClientRect().width + 17 : 0
+    const available =
+      bar.clientWidth - aiWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+    if (available <= 0) return
+    toolbarItems.append(...textTools)
+    insertItems.append(...insertTools)
+    const measure = (el) => {
+      const st = getComputedStyle(el)
+      return el.getBoundingClientRect().width + parseFloat(st.marginLeft) + parseFloat(st.marginRight)
+    }
+
+    const counts = toolbarPlan(
+      available,
+      textTools.map(measure),
+      insertTools.map(measure),
+      textTools.map((el) => el.classList.contains('format-sep')),
+    )
+    bar.style.flexWrap = available < 229 ? 'wrap' : 'nowrap'
+    moreGroups.forEach(([row, button, panel], idx) => {
+      const rest = [textTools, insertTools][idx].slice(counts[idx])
+      while (rest[0]?.classList.contains('format-sep')) rest.shift().remove()
+      panel.replaceChildren(...rest)
+      button.parentElement.hidden = !rest.length
+    })
+  }
+  let lastToolbarWidth = -1
+  new ResizeObserver(([entry]) => {
+    const width = entry.contentRect.width
+    if (width === lastToolbarWidth) return
+    lastToolbarWidth = width
+    if (width) requestAnimationFrame(layoutToolbar)
+  }).observe(toolbarItems.parentElement)
+  for (const [, button, panel] of moreGroups) {
+    button.setAttribute('aria-controls', panel.id)
+    button.onmousedown = (e) => e.preventDefault()
+    button.onclick = () => {
+      const open = panel.hidden
+      closeToolMenus()
+      if (!open) return
+      panel.hidden = false
+      button.setAttribute('aria-expanded', 'true')
+      const bounds = $('#modal .modal').getBoundingClientRect()
+      const minX = Math.max(0, bounds.left) + 8,
+        maxX = Math.min(innerWidth, bounds.right) - 8
+      panel.style.maxWidth = Math.max(0, maxX - minX) + 'px'
+      panel.scrollLeft = panel.scrollTop = 0
+      panel.style.maxHeight = '40vh'
+      panel.style.right = '0px'
+      panel.style.top = 'calc(100% + 4px)'
+      const rect = panel.getBoundingClientRect(),
+        box = button.getBoundingClientRect()
+      const left = Math.max(minX, Math.min(rect.left, maxX - rect.width))
+      panel.style.right = rect.left - left + 'px'
+      const below = bounds.bottom - box.bottom - 12,
+        above = box.top - bounds.top - 12
+      const upward = below < rect.height && above > below
+      panel.style.maxHeight = Math.min(innerHeight * 0.4, Math.max(48, upward ? above : below)) + 'px'
+      if (upward) panel.style.top = -panel.offsetHeight - 4 + 'px'
+    }
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.toolbar-more-wrap,#mailPicker')) closeToolMenus()
+  })
+  for (const btn of document.querySelectorAll('[data-command]')) {
+    btn.addEventListener('mousedown', (e) => e.preventDefault())
+    btn.onclick = () => runCommand(btn.dataset.command)
+  }
+  $('#clearFormat').onmousedown = (e) => e.preventDefault()
+  $('#clearFormat').onclick = () => {
+    if (formatTool === 'eraser') {
+      resetFormatTools()
+      return
+    }
+    setFormatTool('eraser')
+    let sel = window.getSelection()
+    if (sel.rangeCount && !sel.isCollapsed && $('#bodyInput').contains(sel.anchorNode))
+      runCommand('removeFormat')
+    else toast('请选择需要清除格式的文字')
+  }
+  const scriptGlyphs = {
+    superscript:
+      '<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10 12M12 9 2 21M15 5a3.1 3.1 0 0 1 6.1.7c0 2-2.3 3.1-6.1 6.3h6.5"/></svg>',
+    subscript:
+      '<svg class="tool-vector" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l10 12M12 4 2 16M15 14a3.1 3.1 0 0 1 6.1.7c0 2-2.3 3.1-6.1 6.3h6.5"/></svg>',
+  }
+  $('#scriptChoice').onchange = (e) => {
+    const kind = e.target.value,
+      btn = $('#scriptApply'),
+      label = e.target.selectedOptions[0].textContent
+    btn.dataset.command = kind
+    btn.title = label
+    btn.setAttribute('aria-label', label)
+    btn.innerHTML = scriptGlyphs[kind]
+    runCommand(kind)
+  }
+  let pendingTextSize = null
+  const defaultSize = parseFloat(getComputedStyle($('#bodyInput')).fontSize)
+  let displayedSize = defaultSize
+  bridge.bindFields(toolbarItems, $('#bodyInput'), (command, value) => {
+    document.execCommand(command, false, value)
+    saveEditorSelection()
+    updateEditorPrompt()
+  }, n => {
+    saveEditorSelection()
+    applyTextSize(n)
+  })
+  function setSizeDisplay(n) {
+    displayedSize = n
+    $('#selectionSize').value = String(n)
+    toolbarItems.dispatchEvent(new CustomEvent('format-size', { detail: n }))
+  }
+  function currentTextSize() {
+    const node = savedRange?.startContainer,
+      editor = $('#bodyInput')
+    if (!node || !editor.contains(node)) return defaultSize
+    const el = node.nodeType === 1 ? node : node.parentElement
+    return Math.max(10, Math.min(48, Math.round(parseFloat(getComputedStyle(el).fontSize) || defaultSize)))
+  }
+  function syncTextSize() {
+    const sel = window.getSelection()
+    if (!sel.rangeCount || !$('#bodyInput').contains(sel.anchorNode)) return
+    if (
+      pendingTextSize &&
+      sel.isCollapsed &&
+      sel.anchorNode === pendingTextSize.node &&
+      sel.anchorOffset === pendingTextSize.offset
+    )
+      return
+    pendingTextSize = null
+    setSizeDisplay(currentTextSize())
+  }
+  document.addEventListener('selectionchange', syncTextSize)
+  function applyTextSize(n) {
+    n = Math.max(10, Math.min(48, Number(n)))
+    restoreEditorSelection()
+    const sel = window.getSelection(),
+      editor = $('#bodyInput')
+    if (!sel.rangeCount || !editor.contains(sel.anchorNode)) {
+      const r = document.createRange()
+      r.selectNodeContents(editor)
+      r.collapse(false)
+      sel.removeAllRanges()
+      sel.addRange(r)
+    }
+    commitComposeHistory()
+    const existing = new Set(editor.querySelectorAll('font[size="7"]'))
+    pendingTextSize = { n, existing, node: sel.anchorNode, offset: sel.anchorOffset }
+    document.execCommand('fontSize', false, '7')
+    normalizePixelSize()
+    saveEditorSelection()
+    setSizeDisplay(n)
+    updateEditorPrompt()
+    if (!sel.isCollapsed) {
+      pendingTextSize = null
+      commitComposeHistory()
+    }
+  }
+  function normalizePixelSize() {
+    const pending = pendingTextSize
+    if (!pending) return
+    for (const el of $('#bodyInput').querySelectorAll('font[size="7"]')) {
+      if (pending.existing.has(el)) continue
+      el.removeAttribute('size')
+      el.style.fontSize = pending.n + 'px'
+      pendingTextSize = null
+    }
+  }
+  $('#bodyInput').addEventListener('input', normalizePixelSize, true)
+  for (const [id, step] of [
+    ['increaseSize', 1],
+    ['decreaseSize', -1],
+  ]) {
+    const button = $('#' + id)
+    button.onmousedown = (e) => e.preventDefault()
+    button.onclick = () => applyTextSize(displayedSize + step)
+  }
+
+  for (const btn of document.querySelectorAll('.editor-toolbar .apply-color, #selectionToolbar .apply-color')) {
+    const picker = btn.parentElement.querySelector('input[type=color]')
+    btn.onmousedown = (e) => e.preventDefault()
+    btn.onclick = () => runCommand(btn.dataset.colorCommand, picker.dataset.paint || picker.value)
+    picker.addEventListener('input', () =>
+      picker.parentElement.style.setProperty('--selected-color', picker.value),
+    )
+  }
+  $('#fontColor').onchange = (e) => {
+    e.target.parentElement.style.setProperty('--selected-color', e.target.value)
+    runCommand('foreColor', e.target.value)
+  }
+  $('#highlightColor').onchange = (e) => {
+    e.target.parentElement.style.setProperty('--selected-color', e.target.value)
+    runCommand('hiliteColor', e.target.value)
+  }
+  ;(() => {
+    const panel = $('#mailPicker'),
+      q = (s) => panel.querySelector(s),
+      all = (s) => Array.from(panel.querySelectorAll(s))
+    const hex = q('[data-color-picker-hex]'),
+      tabs = all('[role=tab]'),
+      tracks = all('input[type=range]'),
+      mode = q('[data-color-picker-mode]'),
+      disc = q('canvas'),
+      grid = q('.cards'),
+      favorites = q('.tui-color-picker__favorites-grid')
+    let target = null,
+      bookmark = null,
+      rgb = [0, 0, 0],
+      hsb = [0, 0, 0],
+      tab = 0,
+      useRGB = false,
+      saved = []
+    const palette =
+      'FFFFFF E1E4EA ADB4BF 737B88 444B57 242B36 16191F 080808 000000 FFD6D9 FFE2CE FFF08A DAF6C9 BEF1EC CBE7FF D3DFFF EAD8FF FFD9EC FF8D95 FFB679 FFDA4D 94DA72 5DD6C3 69B9FF 819EFF BE91FF F88AC4 E84026 F78122 FFC400 47B04B 00AA95 008FF5 0A59F7 8644DD E83288 A41625 A24B0A 926000 207330 00695C 00588B 123698 57248F 9F1B61'.split(
+        ' ',
+      )
+    const fromHSV = ([h, s, v]) =>
+      [5, 3, 1].map((n) => {
+        let k = (n + h / 60) % 6
+        return Math.round(2.55 * v * (1 - (s / 100) * Math.max(0, Math.min(k, 4 - k, 1))))
+      })
+    function toHSV([r, g, b]) {
+      const v = Math.max(r, g, b),
+        d = v - Math.min(r, g, b)
+      return [
+        d ? ((v === r ? (g - b) / d : v === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360 : 0,
+        v ? (100 * d) / v : 0,
+        (100 * v) / 255,
+      ]
+    }
+    const code = () =>
+      rgb
+        .map((v) => v.toString(16).padStart(2, '0'))
+        .join('')
+        .toUpperCase()
+    function read(v) {
+      rgb = v
+        .replace('#', '')
+        .match(/../g)
+        .map((x) => parseInt(x, 16))
+      hsb = toHSV(rgb)
+    }
+    function close() {
+      panel.hidden = true
+      target?.setAttribute('aria-expanded', 'false')
+      target = null
+    }
+    function apply(keepOpen = false) {
+      if (!target) return
+      const input = target,
+        range = bookmark
+      input.value = '#' + code()
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+      const value = input.value
+      input.dataset.paint = value
+      input.parentElement.style.setProperty('--selected-color', value)
+      const focus = keepOpen && document.activeElement
+      const caret = focus === hex ? hex.selectionStart : null
+      if (!keepOpen) close()
+      savedRange = range
+      input.parentElement.style.setProperty('--color', value)
+      if (input.closest('#tableToolbar')) input.dispatchEvent(new Event('change'))
+      else {
+        runCommand(
+          ['fontColor', 'selectionColor'].includes(input.id) ? 'foreColor' : 'hiliteColor',
+          value,
+        )
+        bookmark = savedRange?.cloneRange() || null
+        if (focus && panel.contains(focus)) {
+          focus.focus({ preventScroll: true })
+          if (focus === hex) hex.setSelectionRange(caret, caret)
+        }
+      }
+    }
+    function paint() {
+      panel.style.setProperty('--tui-color-picker-color', '#' + code())
+      hex.value = code()
+      hex.removeAttribute('aria-invalid')
+      all('[data-shade]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.shade === code())),
+      )
+      tabs.forEach((b, i) => {
+        b.setAttribute('aria-selected', String(i === tab))
+        b.classList.toggle('is-selected', i === tab)
+      })
+      grid.hidden = tab !== 0
+      disc.hidden = tab !== 2
+      mode.hidden = tab !== 1
+      q('[data-slot=mode]').textContent = useRGB ? 'RGB' : 'HSB'
+      const raw = useRGB && tab === 1,
+        values = raw ? rgb : hsb
+      tracks.forEach((t, i) => {
+        let row = t.closest('label'),
+          name = (raw ? ['红', '绿', '蓝'] : ['色相', '饱和度', '亮度'])[i]
+        row.hidden = tab === 0 || (tab === 2 && i < 2)
+        row.querySelector('.tui-color-picker__field-label').textContent = name
+        t.setAttribute('aria-label', name)
+        t.max = raw ? 255 : i === 0 ? 360 : 100
+        t.value = Math.round(values[i])
+        row.querySelector('output').textContent = t.value + (!raw && i > 0 ? '%' : '')
+        let stops = Array.from({ length: 7 }, (_, j) => {
+          let a = values.slice()
+          a[i] = (j * t.max) / 6
+          return 'rgb(' + (raw ? a : fromHSV(a)).join(',') + ')'
+        })
+        t.style.background = 'linear-gradient(90deg,' + stops.join(',') + ')'
+      })
+      if (tab === 2) {
+        let ctx = disc.getContext('2d'),
+          im = ctx.createImageData(176, 176)
+        for (let i = 0; i < 176 * 176; i++) {
+          let x = (i % 176) - 88,
+            y = Math.floor(i / 176) - 88,
+            r = Math.hypot(x, y)
+          if (r <= 88)
+            im.data.set(
+              [
+                ...fromHSV([((Math.atan2(y, x) * 180) / Math.PI + 360) % 360, (100 * r) / 88, hsb[2]]),
+                255,
+              ],
+              4 * i,
+            )
+        }
+        ctx.putImageData(im, 0, 0)
+        let a = (hsb[0] * Math.PI) / 180
+        ctx.beginPath()
+        ctx.arc(88 + 0.84 * hsb[1] * Math.cos(a), 88 + 0.84 * hsb[1] * Math.sin(a), 5, 0, 2 * Math.PI)
+        ctx.strokeStyle = '#fff'
+        ctx.lineWidth = 3
+        ctx.stroke()
+        ctx.lineWidth = 1
+        ctx.strokeStyle = '#333'
+        ctx.stroke()
+      }
+    }
+    function chip(v) {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.className = 'tui-color-picker__favorite'
+      b.dataset.shade = v
+      b.style.background = '#' + v
+      b.title = '#' + v
+      b.setAttribute('aria-label', b.title)
+      b.onclick = () => {
+        read(v)
+        paint()
+        apply()
+      }
+      return b
+    }
+    grid.replaceChildren(...palette.map(chip))
+    const add = q('[data-color-picker-add]')
+    favorites.replaceChildren(add)
+    add.onclick = () => {
+      saved = [code(), ...saved.filter((x) => x !== code())].slice(0, 8)
+      favorites.replaceChildren(add, ...saved.map(chip))
+      paint()
+    }
+    tabs.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          tab = i
+          paint()
+        }),
+    )
+    mode.onclick = () => {
+      useRGB = !useRGB
+      paint()
+    }
+    tracks.forEach(
+      (t, i) =>
+        (t.oninput = () => {
+          if (useRGB && tab === 1) {
+            rgb[i] = +t.value
+            hsb = toHSV(rgb)
+          } else {
+            hsb[i] = +t.value
+            rgb = fromHSV(hsb)
+          }
+          paint()
+          apply(true)
+        }),
+    )
+    function point(e) {
+      const r = disc.getBoundingClientRect(),
+        x = e.clientX - r.left - 88,
+        y = e.clientY - r.top - 88
+      hsb = [
+        ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360,
+        Math.min(100, Math.hypot(x, y) / 0.88),
+        hsb[2] || 100,
+      ]
+      rgb = fromHSV(hsb)
+      paint()
+      apply(true)
+    }
+    disc.onpointerdown = (e) => {
+      disc.setPointerCapture(e.pointerId)
+      point(e)
+    }
+    disc.onpointermove = (e) => {
+      if (disc.hasPointerCapture(e.pointerId)) point(e)
+    }
+    function submit() {
+      if (!/^[0-9a-f]{6}$/i.test(hex.value)) {
+        hex.setAttribute('aria-invalid', 'true')
+        hex.focus()
+        hex.select()
+        return
+      }
+      close()
+      restoreEditorSelection()
+    }
+    hex.oninput = () => {
+      if (/^[0-9a-f]{6}$/i.test(hex.value)) {
+        read(hex.value)
+        paint()
+        apply(true)
+      }
+    }
+    hex.onkeydown = (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        submit()
+      }
+    }
+
+    const eye = q('[data-slot=eyedropper]')
+    eye.hidden = !window.EyeDropper
+    eye.onclick = async () => {
+      try {
+        const c = await new EyeDropper().open()
+        read(c.sRGBHex)
+        paint()
+        apply()
+      } catch {}
+    }
+    for (const input of [
+      $('#fontColor'),
+      $('#highlightColor'),
+      $('#selectionColor'),
+      $('#selectionHighlight'),
+      $('#tableTextColor'),
+      $('#tableTextHighlight'),
+      $('#tableFill'),
+      $('#tableBorder'),
+    ]) {
+      input.setAttribute('aria-haspopup', 'dialog')
+      input.setAttribute('aria-expanded', 'false')
+      input.onmousedown = (e) => {
+        saveEditorSelection()
+        e.preventDefault()
+      }
+      input.onclick = (e) => {
+        e.preventDefault()
+        if (target === input) {
+          close()
+          return
+        }
+        close()
+        target = input
+        bookmark = savedRange?.cloneRange() || null
+        input.setAttribute('aria-expanded', 'true')
+        q('h3').textContent = input.getAttribute('aria-label')
+        read(input.value)
+        tab = 0
+        panel.hidden = false
+        paint()
+        const r = input.parentElement.getBoundingClientRect()
+        panel.style.left = Math.max(8, Math.min(innerWidth - panel.offsetWidth - 8, r.left)) + 'px'
+        panel.style.top =
+          Math.max(8, Math.min(innerHeight - panel.offsetHeight - 8, r.bottom + 4)) + 'px'
+      }
+    }
+    panel.addEventListener('mousedown', (e) => e.stopPropagation())
+    panel.addEventListener('click', (e) => e.stopPropagation())
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (target && !panel.contains(e.target) && e.target !== target) close()
+      },
+      true,
+    )
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (!target) return
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          e.stopImmediatePropagation()
+          close()
+          restoreEditorSelection()
+        }
+      },
+      true,
+    )
+    window.addEventListener('resize', close)
+    new ResizeObserver(() => {
+      if (target)
+        panel.style.top =
+          Math.max(
+            8,
+            Math.min(
+              innerHeight - panel.offsetHeight - 8,
+              target.parentElement.getBoundingClientRect().bottom + 4,
+            ),
+          ) + 'px'
+    }).observe(panel)
+  })()
+  $('#textAlign').onchange = (e) => {
+    if (e.target.value) runCommand(e.target.value)
+    e.target.value = ''
+  }
+  $('#lineHeight').onchange = (e) => {
+    restoreEditorSelection()
+    let sel = window.getSelection(),
+      node = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement
+    let block = node?.closest('p,div,h1,h2,h3,h4,h5,h6,li')
+    if (!block || block === $('#bodyInput')) {
+      document.execCommand('formatBlock', false, 'p')
+      node = window.getSelection().anchorNode
+      block = (node?.nodeType === 1 ? node : node?.parentElement)?.closest('p,div,h1,h2,h3,h4,h5,h6,li')
+    }
+    if (block) block.style.lineHeight = e.target.value
+    e.target.value = ''
+    saveEditorSelection()
+  }
+  function setFormatTool(tool) {
+    formatTool = tool
+    brushStyle = null
+    $('#formatBrush').classList.toggle('active', tool === 'brush')
+    $('#clearFormat').classList.toggle('active', tool === 'eraser')
+    $('#formatBrush').setAttribute('aria-pressed', String(tool === 'brush'))
+    $('#clearFormat').setAttribute('aria-pressed', String(tool === 'eraser'))
+    $('#bodyInput').classList.toggle('format-brush-mode', tool === 'brush')
+    $('#bodyInput').classList.toggle('format-eraser-mode', tool === 'eraser')
+  }
+  function resetFormatTools() {
+    setFormatTool(null)
+  }
+  function captureBrushStyle(sel) {
+    let el = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement
+    if (!el) return false
+    let st = getComputedStyle(el)
+    brushStyle = {
+      fontFamily: st.fontFamily,
+      fontSize: st.fontSize,
+      color: st.color,
+      backgroundColor: st.backgroundColor,
+      fontWeight: st.fontWeight,
+      fontStyle: st.fontStyle,
+      textDecoration: st.textDecorationLine,
+    }
+    return true
+  }
+  $('#formatBrush').onmousedown = (e) => e.preventDefault()
+  $('#formatBrush').onclick = () => {
+    if (formatTool === 'brush') {
+      resetFormatTools()
+      return
+    }
+    let sel = window.getSelection()
+    setFormatTool('brush')
+    if (
+      sel.rangeCount &&
+      !sel.isCollapsed &&
+      $('#bodyInput').contains(sel.anchorNode) &&
+      captureBrushStyle(sel)
+    )
+      toast('请选择需要应用格式的文字')
+    else toast('请先选择要复制格式的文字')
+  }
+  $('#bodyInput').addEventListener('mouseup', () => {
+    if (!formatTool) return
+    let sel = window.getSelection()
+    if (!sel.rangeCount || sel.isCollapsed || !$('#bodyInput').contains(sel.anchorNode)) return
+    if (formatTool === 'eraser') {
+      saveEditorSelection()
+      runCommand('removeFormat')
+      return
+    }
+    if (!brushStyle) {
+      if (captureBrushStyle(sel)) toast('请选择需要应用格式的文字')
+      return
+    }
+    let range = sel.getRangeAt(0),
+      span = document.createElement('span')
+    Object.assign(span.style, brushStyle)
+    span.appendChild(range.extractContents())
+    range.insertNode(span)
+    saveEditorSelection()
+    updateEditorPrompt()
+  })
+  $('#insertEmoji').onmousedown = (e) => e.preventDefault()
+  $('#insertEmoji').onclick = () => {
+    if (savedRange) quickInsertRange = savedRange.cloneRange()
+    quickDialog(
+      '插入表情',
+      '<div class="emoji-palette">' +
+        ['😀', '😊', '👍', '🎉', '❤️', '🙏', '✅', '📌', '☀️', '🌟', '💡', '👋']
+          .map(
+            (emoji, i) =>
+              `<button type="button" data-emoji-index="${i}" aria-label="插入 ${emoji}">${emoji}</button>`,
+          )
+          .join('') +
+        '</div><div class="quick-dialog-actions"><button data-quick-cancel>取消</button></div>',
+      () => {
+        quickOverlay.querySelectorAll('[data-emoji-index]').forEach(
+          (button) =>
+            (button.onclick = () => {
+              let emoji = button.textContent
+              quickDialogClose()
+              quickInsert(escapeHTML(emoji))
+            }),
+        )
+      },
+    )
+  }
+  $('#insertCode').onmousedown = (e) => e.preventDefault()
+  $('#insertCode').onclick = () => {
+    restoreEditorSelection()
+    let selection = window.getSelection(),
+      text = selection.toString() || '代码'
+    document.execCommand(
+      'insertHTML',
+      false,
+      '<code style="background:#f2f4f7;padding:1px 4px;border-radius:3px">' +
+        escapeHTML(text) +
+        '</code>',
+    )
+    saveEditorSelection()
+    updateEditorPrompt()
+  }
+  const choices = $('#writerChoices')
+  const listStyles = {
+    ol: [['decimal', '1.　2.　3.'], ['lower-alpha', 'a.　b.　c.'], ['upper-alpha', 'A.　B.　C.'],
+      ['lower-roman', 'i.　ii.　iii.'], ['upper-roman', 'I.　II.　III.']],
+    ul: [['disc', '●　实心圆'], ['circle', '○　空心圆'], ['square', '■　实心方块']],
+  }
+  let activeArrow = null
+  function closeChoices() {
+    activeArrow?.setAttribute('aria-expanded', 'false')
+    activeArrow = null
+    choices.hidden = true
+  }
+  function enclosing(tag) {
+    const node = savedRange?.startContainer
+    const el = node?.nodeType === 1 ? node : node?.parentElement
+    const parent = el?.closest(tag)
+    if (parent || !savedRange || savedRange.collapsed) return parent
+    // Select-all can place both endpoints on the editor instead of the link or list.
+    const hits = [...$('#bodyInput').querySelectorAll(tag)].filter(node => savedRange.intersectsNode(node))
+    return hits.length === 1 && hits[0].textContent.trim() === savedRange.toString().trim() ? hits[0] : null
+  }
+  function applyList(kind, style) {
+    restoreEditorSelection()
+    if (!enclosing(kind)) runCommand(kind === 'ol' ? 'insertOrderedList' : 'insertUnorderedList')
+    const list = enclosing(kind)
+    if (list) list.style.listStyleType = style
+    $('#bodyInput').dispatchEvent(new Event('input', { bubbles: true }))
+  }
+  function editWriterLink(action) {
+    restoreEditorSelection()
+    saveEditorSelection()
+    const link = enclosing('a')
+    if (link) savedRange.selectNodeContents(link)
+    if (action === 'unlink') return runCommand('unlink')
+    quickInsertRange = savedRange?.cloneRange() || null
+    const oldText = savedRange?.toString() || ''
+    quickDialog(link ? '编辑超链接' : '插入超链接',
+      '<input id="writerLinkText" placeholder="显示文字"><input id="writerLinkUrl" type="url" placeholder="链接地址，例如 https://example.com"><div class="quick-dialog-actions"><button data-quick-cancel>取消</button><button class="quick-primary" id="writerLinkApply">确定</button></div>',
+      () => {
+        const text = $('#writerLinkText'), url = $('#writerLinkUrl')
+        text.value = oldText
+        url.value = link?.getAttribute('href') || ''
+        $('#writerLinkApply').onclick = () => {
+          const href = url.value.trim()
+          if (!/^https?:\/\/[^\s]+$/i.test(href)) return toast('请输入以 http:// 或 https:// 开头的链接')
+          const label = text.value.trim() || href
+          quickDialogClose()
+          saveEditorSelection()
+          if (label === oldText) runCommand('createLink', href)
+          else {
+            if (link) savedRange.selectNode(link)
+            runCommand('insertHTML', '<a href="' + escapeHTML(href) + '">' + escapeHTML(label) + '</a>')
+          }
+        }
+        url.onkeydown = e => { if (e.key === 'Enter') $('#writerLinkApply').click() }
+      })
+    $('#writerLinkUrl').focus()
+  }
+  for (const group of document.querySelectorAll('.writer-split')) {
+    const kind = group.dataset.split
+    const [main, arrow] = group.children
+    group.onmousedown = e => e.preventDefault()
+    if (kind === 'link') main.onclick = () => editWriterLink('insert')
+    arrow.onclick = () => {
+      if (activeArrow === arrow) return closeChoices()
+      closeChoices()
+      saveEditorSelection()
+      activeArrow = arrow
+      arrow.setAttribute('aria-expanded', 'true')
+      const linked = enclosing('a')
+      const rows = listStyles[kind] || [[linked ? 'edit' : 'insert', linked ? '编辑超链接' : '插入超链接'], ['unlink', '移除超链接']]
+      choices.replaceChildren()
+      choices.setAttribute('aria-label', arrow.title)
+      for (const [value, label] of rows) {
+        const option = document.createElement('button')
+        option.type = 'button'
+        option.className = 'tui-advanced-menu__item'
+        option.textContent = label
+        option.disabled = value === 'unlink' && !linked
+        option.setAttribute('role', kind === 'link' ? 'menuitem' : 'menuitemradio')
+        if (kind !== 'link') {
+          const list = enclosing(kind)
+          option.setAttribute('aria-checked', String(!!list && getComputedStyle(list).listStyleType === value))
+        }
+        option.onmousedown = e => e.preventDefault()
+        option.onclick = () => {
+          closeChoices()
+          if (kind === 'link') editWriterLink(value)
+          else applyList(kind, value)
+        }
+        choices.append(option)
+      }
+      const box = group.getBoundingClientRect()
+      choices.hidden = false
+      const bounds = $('#modal .modal').getBoundingClientRect()
+      const right = Math.min(innerWidth, Math.max(bounds.right, box.right)) - 8
+      choices.style.left = Math.max(8, Math.min(box.left, right - choices.offsetWidth)) + 'px'
+      const h = choices.offsetHeight
+      choices.style.top = Math.max(8, box.bottom + h + 12 <= innerHeight ? box.bottom + 4 : box.top - h - 4) + 'px'
+    }
+  }
+  document.addEventListener('pointerdown', e => {
+    if (!choices.contains(e.target) && !activeArrow?.contains(e.target)) closeChoices()
+  }, true)
+  document.addEventListener('keydown', e => {
+    if (activeArrow && e.key === 'Escape') {
+      e.stopImmediatePropagation()
+      closeChoices()
+    }
+  }, true)
+  window.addEventListener('resize', closeChoices)
+  document.addEventListener('scroll', e => {
+    if (activeArrow && !choices.contains(e.target)) closeChoices()
+  }, true)
+  $('#insertImage').onclick = () => $('#imageInput').click()
+  $('#imageInput').onchange = (e) => {
+    let file = e.target.files[0]
+    if (!file) return
+    let reader = new FileReader()
+    reader.onload = () => runCommand('insertImage', reader.result)
+    reader.readAsDataURL(file)
+    e.target.value = ''
+  }
+  $('#insertTable').onclick = () =>
+    runCommand(
+      'insertHTML',
+      '<table><tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table><p><br></p>',
+    )
+  $('#insertRule').onclick = () => runCommand('insertHorizontalRule')
+  $('#findReplace').onclick = () => {
+    $('#findPanel').hidden = false
+    $('#findText').focus()
+  }
+  $('#closeFind').onclick = () => {
+    $('#findPanel').hidden = true
+  }
+  $('#findNext').onclick = () => {
+    let text = $('#findText').value
+    if (!text) return
+    $('#bodyInput').focus()
+    if (!window.find(text, false, false, true)) toast('未找到相关内容')
+    else saveEditorSelection()
+  }
+  $('#replaceOne').onclick = () => {
+    let text = $('#findText').value
+    if (!text) return
+    let sel = window.getSelection()
+    if (sel.toString() !== text) {
+      $('#findNext').click()
+      sel = window.getSelection()
+    }
+    if (sel.toString() === text) {
+      document.execCommand('insertText', false, $('#replaceText').value)
+      saveEditorSelection()
+      updateEditorPrompt()
+    }
+  }
+  $('#replaceAll').onclick = () => {
+    let text = $('#findText').value
+    if (!text) return
+    let count = 0
+    $('#bodyInput').focus()
+    let walker = document.createTreeWalker($('#bodyInput'), NodeFilter.SHOW_TEXT)
+    let nodes = []
+    while (walker.nextNode()) nodes.push(walker.currentNode)
+    for (const node of nodes) {
+      let parts = node.nodeValue.split(text)
+      count += parts.length - 1
+      if (parts.length > 1) node.nodeValue = parts.join($('#replaceText').value)
+    }
+    updateEditorPrompt()
+    toast(count ? '已替换 ' + count + ' 处' : '未找到相关内容')
+  }
+  $('#closeModal').onclick = requestComposeClose
+  $('#modal').onclick = (e) => {
+    if (e.target === $('#modal')) requestComposeClose()
+  }
+  function sanitizeComposeBody(keepBeautyMetadata = false) {
+    let clone = $('#bodyInput').cloneNode(true)
+    // Inspector metadata belongs to the prototype, never to outgoing mail.
+    clone.querySelectorAll('[data-custom-asset]').forEach(node => {
+      for (const key of ['customAsset', 'assetName', 'assetCategory', 'assetReason']) delete node.dataset[key]
+    })
+    if (!keepBeautyMetadata)
+      clone.querySelectorAll('[data-beauty-owned],[data-beauty-emphasis]').forEach((el) => {
+        el.removeAttribute('data-beauty-owned')
+        el.removeAttribute('data-beauty-emphasis')
+      })
+    clone.querySelectorAll('.table-selected-cell').forEach((cell) => {
+      cell.classList.remove('table-selected-cell')
+      if (!cell.className) cell.removeAttribute('class')
+    })
+    clone.querySelectorAll('img.image-selected').forEach((img) => {
+      img.classList.remove('image-selected')
+      if (!img.className) img.removeAttribute('class')
+    })
+    clone
+      .querySelectorAll(
+        'script,style,iframe,object,embed,form,input,button,link,meta,base,svg,math,template,textarea,select,video,audio',
+      )
+      .forEach((el) => el.remove())
+    clone.querySelectorAll('*').forEach((el) => {
+      for (const attr of Array.from(el.attributes)) {
+        let name = attr.name.toLowerCase(),
+          value = attr.value.trim()
+        if (
+          name.startsWith('on') ||
+          [
+            'id',
+            'name',
+            'srcset',
+            'srcdoc',
+            'formaction',
+            'autofocus',
+            'popover',
+            'data-op',
+            'data-quick',
+            'data-hover-action',
+            'data-action',
+            'data-component',
+            'data-message-id',
+          ].includes(name) ||
+          (name === 'href' && !/^(https?:|mailto:|#)/i.test(value)) ||
+          (name === 'src' && !/^(https?:|data:image\/(?:png|jpe?g|gif|webp|svg\+xml)[;,])/i.test(value))
+        )
+          el.removeAttribute(attr.name)
+      }
+    })
+    return clone.innerHTML
+  }
+  function formatScheduledAt(value) {
+    let d = new Date(value)
+    return isNaN(d)
+      ? '未设置'
+      : `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  }
+  $('#sendMail').onclick = () => {
+    for (const k of ['to', 'cc', 'bcc']) commitAddresses($('#' + k))
+    syncMentionRecipients()
+    if (
+      !hasValidRecipient() ||
+      ['to', 'cc', 'bcc'].some((key) => recipientState[key].some((c) => !isDeliverable(c)))
+    ) {
+      setFieldsCollapsed(false)
+      refreshRecipientAlert(true)
+      return
+    }
+    if (subjectGenerating) finishSubjectGeneration()
+    if (composeScheduleAt && new Date(composeScheduleAt).getTime() <= Date.now()) {
+      toast('定时发送时间已过，请重新选择')
+      return
+    }
+    let subject = $('#subjectInput').value.trim() || '（无主题）',
+      body = ($('#bodyInput').innerText || '').replace(/\u200b/g, '').trim(),
+      to = deliveryValue('to', true),
+      cc = deliveryValue('cc', true),
+      bcc = deliveryValue('bcc', true),
+      recipientAddresses = {
+        to: deliveryValue('to'),
+        cc: deliveryValue('cc'),
+        bcc: deliveryValue('bcc'),
+      },
+      attachment = Array.from($('#attachmentInput').files)
+        .map((f) => f.name)
+        .join('，'),
+      bodyHtml = sanitizeComposeBody(),
+      mentions = Array.from(
+        $('#bodyInput').querySelectorAll('[data-ref-kind="contact"][data-ref-index]'),
+      )
+        .map((el) => quickContacts[Number(el.dataset.refIndex)]?.email)
+        .filter(Boolean),
+      now = Date.now(),
+      sender = accountConfig[composeAccount],
+      info = detectDeadlineFromMail(subject, body),
+      assignments = collectDeadlineAssignments($('#bodyInput'), subject, info),
+      deadline = info?.date || assignments[0]?.deadline || '',
+      deadlineTime = info?.time || assignments[0]?.deadlineTime || '',
+      threadId = composeThreadId || String(now)
+    let sent = {
+      id: now,
+      threadId,
+      deadline,
+      deadlineTime,
+      deadlineCustomReminder: '',
+      assignments,
+      account: composeAccount,
+      folder: '已发送',
+      sender: '我',
+      email: sender.email,
+      to,
+      cc,
+      bcc,
+      recipientAddresses,
+      attachment,
+      mentions,
+      importance: composeImportance,
+      subject,
+      time: '刚刚',
+      date: '今天 刚刚',
+      snippet: body || '无正文',
+      body: body || '（无正文）',
+      bodyHtml,
+      color: '#7f9ce4',
+      unread: false,
+      flag: false,
+    }
+    bridge.send({ ...snapshotForMailbox(), ...sent, scheduledAt: composeScheduleAt })
+    closeModal()
+  }
+  function snapshotForMailbox() {
+    const level = Number($('#encrypt').dataset.level || 0)
+    const files = Array.from($('#attachmentInput').files, (file) => {
+      const inherited = seed.files.find(
+        (item) => item.name === file.name && (item.file === file || !file.size),
+      )
+      return inherited || { file, name: file.name, size: Number((file.size / 1048576).toFixed(3)) }
+    })
+    for (const node of $('#bodyInput').querySelectorAll('[data-mail-copy]')) {
+      const data = bridge.readMailCopy(node)
+      if (data) files.push(bridge.mailFile(data))
+    }
+    return {
+      fields: Object.fromEntries(
+        ['to', 'cc', 'bcc'].map((key) => {
+          const people = recipientState[key].map((person) => ({ ...person }))
+          const typed = $('#' + key)
+            .value.split(/[;；,，\n]/)
+            .filter((item) => item.trim())
+            .map(classifyAddress)
+          return [key, [...people, ...typed]]
+        }),
+      ),
+      files,
+      level,
+      policy: $('#encrypt').dataset.labels.split('|')[level],
+      signature: activeSignature,
+      scheduledAt: composeScheduleAt,
+      rawSubject: $('#subjectInput').value,
+      references: quickMails.map((mail) => mail.messageId),
+      directory: quickContacts.map((person) => person.email),
+    }
+  }
+  let currentDraftId = null,
+    saveTimer = null,
+    emptyTitle = '新建邮件'
+  function syncTitleBar() {
+    const label = $('#subjectInput').value.trim() || emptyTitle
+    $('#modalTitle').textContent = label
+    $('#modalTitle').title = label
+    $('#minimizedTitle').textContent = label
+  }
+  $('#subjectInput').addEventListener('input', syncTitleBar)
+  function orderedSenders(current) {
+    return Object.entries(accountConfig).sort(
+      ([a], [b]) => Number(b === current) - Number(a === current),
+    )
+  }
+  function startDraftSession(mode, m) {
+    savedRange = null
+    pendingTextSize = null
+    setSizeDisplay(defaultSize)
+    clearInterval(saveTimer)
+    currentDraftId = seed.mailId || null
+    emptyTitle = $('#modalTitle').textContent
+    syncTitleBar()
+    $('#autoSavedAt').textContent = ''
+    refreshSenders()
+    draftBaseline = draftKey()
+    saveTip.hidden = true
+    saveTimer = setInterval(() => {
+      if (beautyState.phase === 'idle' && !draftDialog.open && draftKey() !== draftBaseline)
+        saveComposeDraft(true)
+    }, 180000)
+  }
+  function refreshSenders() {
+    const accounts = orderedSenders(composeAccount)
+    $('#modal .modal-title').classList.toggle('multi', accounts.length > 1)
+    $('#composeSenderMenu').innerHTML = accounts
+      .map(
+        ([key, a]) =>
+          '<button type="button" role="menuitemradio" data-sender-account="' +
+          escapeHTML(key) +
+          '" title="' +
+          escapeHTML(a.email) +
+          '"><b>' +
+          escapeHTML(a.email) +
+          '</b><span><svg data-icon="checkmark" class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>',
+      )
+      .join('')
+    updateSenderMenu()
+  }
+  function makeComposeDraft() {
+    let s = $('#subjectInput').value.trim() || '（无主题）',
+      b = ($('#bodyInput').innerText || '').replace(/\u200b/g, '').trim()
+    return {
+      id: currentDraftId ?? Date.now(),
+      created: Date.now(),
+      attachment: Array.from($('#attachmentInput').files, (f) => f.name).join('，'),
+      folder: '草稿箱',
+      account: composeAccount,
+      sender: '我',
+      email: accountConfig[composeAccount].email,
+      subject: s,
+      time: '刚刚',
+      date: '今天 刚刚',
+      snippet: b || '无正文',
+      body: b || '（无正文）',
+      bodyHtml: sanitizeComposeBody(true),
+      beautyStyle: beautyAppliedStyle,
+      to: getRecipientValue('to', true),
+      cc: getRecipientValue('cc', true),
+      bcc: getRecipientValue('bcc', true),
+      recipientAddresses: {
+        to: getRecipientValue('to'),
+        cc: getRecipientValue('cc'),
+        bcc: getRecipientValue('bcc'),
+      },
+      importance: composeImportance,
+      deadline: detectDeadlineFromMail(s, b)?.date || '',
+      deadlineTime: detectDeadlineFromMail(s, b)?.time || '',
+      color: '#7f9ce4',
+      unread: false,
+      flag: false,
+    }
+  }
+  function saveComposeDraft(auto) {
+    const d = makeComposeDraft()
+    if (
+      auto &&
+      !$('#subjectInput').value.trim() &&
+      !d.to &&
+      !d.cc &&
+      !d.bcc &&
+      !d.attachment &&
+      !$('#bodyInput')
+        .textContent.replace(/\u200b/g, '')
+        .trim() &&
+      !$('#bodyInput').querySelector('img,table,hr')
+    )
+      return
+
+    currentDraftId = bridge.save({ ...d, ...snapshotForMailbox() })
+    draftBaseline = draftKey()
+    if (auto) $('#autoSavedAt').textContent = new Date().toTimeString().slice(0, 8) + ' 自动保存'
+  }
+  let draftBaseline = '',
+    saveTipTimer
+  const draftDialog = $('#draftDialog'),
+    saveTip = $('#savedTip')
+  function draftKey() {
+    const state = composeHistorySnapshot().state
+    delete state.chosenFormat
+    delete state.subjectGenerated
+    if (
+      !$('#bodyInput').textContent.replace(/[\u200b\s]/g, '') &&
+      !$('#bodyInput').querySelector('img,table,hr,blockquote,a')
+    )
+      state.html = ''
+    return JSON.stringify([state, composeImportance, composeScheduleAt])
+  }
+  function requestComposeClose() {
+    if (draftDialog.open) return
+    if (draftBaseline === draftKey()) {
+      closeModal()
+      return
+    }
+    if ($('#minimizedCompose').classList.contains('show')) $('#restoreCompose').click()
+    hideRecipientMenu()
+    closeAddressPopup()
+    draftDialog.showModal()
+  }
+  function manualDraftSave(exit = false) {
+    if (subjectGenerating) finishSubjectGeneration()
+    saveComposeDraft(false)
+    $('#autoSavedAt').textContent = ''
+    const box = $('#modal .modal').getBoundingClientRect()
+    if (exit) {
+      closeModal()
+      return
+    }
+    clearTimeout(saveTipTimer)
+    saveTip.style.left = box.left + box.width / 2 + 'px'
+    saveTip.style.bottom = innerHeight - box.bottom + 80 + 'px'
+    saveTip.hidden = false
+    saveTipTimer = setTimeout(() => (saveTip.hidden = true), 2000)
+  }
+  $('#saveDraft').onclick = () => manualDraftSave()
+  draftDialog.onclick = (e) => {
+    const action = e.target.closest('[data-overlay-action]')?.dataset.overlayAction
+    if (!action) return
+    draftDialog.close()
+    if (action === 'confirm') manualDraftSave(true)
+    else if (action === 'third') closeModal()
+  }
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (!draftDialog.open) return
+      e.stopImmediatePropagation()
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        draftDialog.close()
+      }
+    },
+    true,
+  )
+
+  document.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return
+    if (e.key === 'Escape' && !$('#imageCropPanel').hidden) {
+      $('#imageCropPanel').hidden = true
+      e.preventDefault()
+      return
+    }
+    if (e.key === 'Escape' && !$('#imageAIMenu').hidden) {
+      $('#imageAIMenu').hidden = true
+      e.preventDefault()
+      return
+    }
+    if (e.key === 'Escape' && !$('#imageSizeMenu').hidden) {
+      $('#imageSizeMenu').hidden = true
+      $('#imageSize').setAttribute('aria-expanded', 'false')
+      e.preventDefault()
+      return
+    }
+    if (e.key === 'Escape' && selectedImage && $('#smartWritePanel').hidden) {
+      clearImageSelection()
+      e.preventDefault()
+      return
+    }
+    if (e.key === 'Escape' && activeTable) {
+      clearTableSelection()
+      e.preventDefault()
+      return
+    }
+    if (e.key === 'Escape' && !$('#composeSenderMenu').hidden) {
+      closeSenderMenu()
+      return
+    }
+    if (e.key === 'Escape' && !$('#smartWritePanel').hidden) {
+      requestCloseSmartWrite()
+      return
+    }
+    if (e.key === 'Escape' && !$('#composeMoreMenu').hidden) {
+      closeComposeMore()
+      e.preventDefault()
+      return
+    }
+    if (e.key === 'Escape' && !$('#signatureMenu').hidden) {
+      closeSignatureMenu()
+      return
+    }
+    if (e.key === 'Escape' && formatTool) {
+      resetFormatTools()
+      return
+    }
+    if (e.key === 'Escape' && !$('#findPanel').hidden) {
+      $('#findPanel').hidden = true
+      return
+    }
+    if (e.key === 'Escape' && (!formatOverflow.hidden || !insertOverflow.hidden)) {
+      closeToolMenus()
+      return
+    }
+    if (e.key === 'Escape' && $('#modal').classList.contains('open')) requestComposeClose()
+  })
+  // / 命令与 @ 引用
+  const quickEditor = $('#bodyInput'),
+    quickMenu = document.createElement('div'),
+    quickOverlay = document.createElement('div')
+  quickMenu.className = 'quick-menu'
+  quickMenu.hidden = true
+  quickMenu.setAttribute('role', 'listbox')
+  document.body.appendChild(quickMenu)
+  quickOverlay.className = 'quick-overlay'
+  quickOverlay.hidden = true
+  document.body.appendChild(quickOverlay)
+  const quickCommands = [
+    { group: '基础', name: '文本', key: 'text', icon: 'T', action: 'p' },
+    ...['一', '二', '三', '四', '五', '六'].map((n, i) => ({
+      group: '基础',
+      name: n + '级标题',
+      key: 'h' + (i + 1),
+      icon: 'H' + (i + 1),
+      action: 'h' + (i + 1),
+    })),
+    { group: '基础', name: '有序列表', key: 'ordered', icon: '1.', action: 'ordered' },
+    { group: '基础', name: '无序列表', key: 'bullet', icon: '•', action: 'bullet' },
+    { group: '插入', name: '图片', key: 'image', icon: '▧', action: 'image' },
+    { group: '插入', name: '表格', key: 'table', icon: '▦', action: 'table' },
+    { group: '插入', name: '超链接', key: 'link', icon: '↗', action: 'link' },
+    { group: '插入', name: '文件', key: 'file', icon: '▤', action: 'file' },
+    { group: '插入', name: '分割线', key: 'divider', icon: '―', action: 'divider' },
+    { group: '插入', name: '插入模板', key: 'template', icon: '▣', action: 'template', aliases: '模板' },
+    { group: 'AI 辅助', name: '智能写信', key: 'ai', icon: '✦', action: 'ai' },
+  ]
+  let quickState = null,
+    quickItems = [],
+    quickIndex = 0,
+    quickComposing = false,
+    quickInsertRange = null,
+    recipientDetailsReturn = null,
+    activeContactCard = null,
+    contactComposeRecipient = null,
+    contactComposeAccount = activeAccount
+  function localDate(offset) {
+    let d = new Date()
+    d.setHours(12, 0, 0, 0)
+    d.setDate(d.getDate() + offset)
+    return d
+  }
+  function formatDate(d) {
+    return `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`
+  }
+  function quickClose() {
+    closeTemplateMenus()
+    quickMenu.hidden = true
+    quickState = null
+    quickItems = []
+  }
+  function quickSelection() {
+    const s = window.getSelection()
+    return s.rangeCount ? s.getRangeAt(0) : null
+  }
+  function quickDetect() {
+    if (quickComposing) return
+    const s = window.getSelection()
+    if (!s.isCollapsed || !s.rangeCount || !quickEditor.contains(s.anchorNode)) {
+      quickClose()
+      return
+    }
+    let node = s.anchorNode,
+      offset = s.anchorOffset
+    if (node.nodeType === 1 && offset > 0) {
+      node = node.childNodes[offset - 1]
+      while (node && node.nodeType === 1 && node.lastChild) node = node.lastChild
+      if (node?.nodeType === 3) offset = node.data.length
+    }
+    if (!node || node.nodeType !== 3 || !quickEditor.contains(node)) {
+      quickClose()
+      return
+    }
+    const before = node.data.slice(0, offset)
+    const match = before.match(/(?:^|[\s\u00a0]|[：:（(，,\u4e00-\u9fff](?=@))([/@])([^\s\u00a0/@]*)$/)
+    if (!match) {
+      quickClose()
+      return
+    }
+    const start = offset - match[1].length - match[2].length
+    let same =
+        quickState &&
+        quickState.node === node &&
+        quickState.start === start &&
+        quickState.type === match[1],
+      previous = same ? quickState : null
+    quickState = {
+      node,
+      start,
+      end: offset,
+      type: match[1],
+      query: match[2],
+      mode: previous ? previous.mode : null,
+      noMatchSeen: previous?.noMatchSeen || false,
+      noMatchSuppressed: previous?.noMatchSuppressed || false,
+    }
+    quickIndex = 0
+    if (quickState.type === '/') {
+      let hasResults = quickResults().length > 0
+      if (!hasResults) {
+        if (
+          previous?.noMatchSeen &&
+          (previous.noMatchSuppressed || quickState.query.length > previous.query.length)
+        )
+          quickState.noMatchSuppressed = true
+        quickState.noMatchSeen = true
+        if (quickState.noMatchSuppressed) {
+          closeTemplateMenus()
+          quickMenu.hidden = true
+          quickItems = []
+          return
+        }
+      } else {
+        quickState.noMatchSeen = false
+        quickState.noMatchSuppressed = false
+      }
+    }
+    quickRender()
+  }
+  function quickDateItems() {
+    return ['今天', '明天', '后天'].map((name, i) => ({
+      group: '日期',
+      name,
+      sub: formatDate(localDate(i)),
+      icon: '◷',
+      kind: 'date',
+      offset: i,
+    }))
+  }
+  function quickResults() {
+    let q = quickState.query.toLowerCase()
+    if (quickState.type === '/')
+      return quickCommands
+        .map((x) =>
+          x.action === 'ai'
+            ? { ...x, name: smartReplyContext ? '智能回复' : '智能写信', aliases: '智能写信 智能回复' }
+            : x,
+        )
+        .filter((x) => !q || [x.name, x.key, x.aliases || ''].some((v) => v.toLowerCase().includes(q)))
+        .map((x) => ({ ...x, kind: 'command', sub: '', shortcut: x.key }))
+    let c = quickContacts
+      .filter((x) => !q || `${x.name} ${x.dept} ${x.email}`.toLowerCase().includes(q))
+      .map((x) => ({
+        group: '最近联系人',
+        name: x.name,
+        sub: x.dept + ' · ' + x.email,
+        icon: x.name[0],
+        kind: 'contact',
+        data: x,
+      }))
+    let m = quickMails
+      .filter(
+        (x) =>
+          (x.account || 'lin') === composeAccount &&
+          (!q || `${x.subject} ${x.sender} ${x.body}`.toLowerCase().includes(q)),
+      )
+      .sort((a, b) => (b.created || 0) - (a.created || 0))
+      .map((x) => ({
+        group: '邮件',
+        name: x.subject,
+        sub: x.sender + ' · ' + x.date + ' · 作为附件插入',
+        icon: '✉',
+        kind: 'mail',
+        data: x,
+      }))
+    let ev = quickEvents
+      .filter((x) => !q || `${x.subject} ${x.date} ${x.body}`.toLowerCase().includes(q))
+      .map((x) => ({
+        group: '日期',
+        name: x.subject,
+        sub: x.date.replace(/\s+\d{1,2}:\d{2}/, ''),
+        icon: '◷',
+        kind: 'eventDate',
+        data: x,
+      }))
+    let d = quickDateItems()
+      .filter((x) => !q || `${x.name} ${x.sub}`.toLowerCase().includes(q))
+      .map((x) => ({ ...x, group: '日期' }))
+    if (quickState.mode === 'contacts') return c
+    if (quickState.mode === 'mail') return q ? m : m.slice(0, 8)
+    if (quickState.mode === 'date')
+      return [
+        ...ev,
+        ...d,
+        ...(!q ? [{ group: '日期', name: '选择日期', icon: '◷', kind: 'datePicker' }] : []),
+      ]
+    if (!q)
+      return [
+        ...c.slice(0, 10),
+        ...m.slice(0, 8),
+        ...ev,
+        ...d,
+        { group: '日期', name: '选择日期', icon: '◷', kind: 'datePicker' },
+      ]
+    return [...c, ...m, ...ev, ...d]
+  }
+
+  function quickPosition() {
+    let r = quickSelection()
+    if (!r) return
+    let rect = r.getBoundingClientRect()
+    if (!rect.height && r.startContainer.parentElement)
+      rect = r.startContainer.parentElement.getBoundingClientRect()
+    let w = quickMenu.offsetWidth,
+      h = quickMenu.offsetHeight
+    let left = Math.max(8, Math.min(rect.left, innerWidth - w - 8))
+    let top = rect.bottom + 7
+    if (top + h > innerHeight - 8) top = Math.max(8, rect.top - h - 7)
+    quickMenu.style.left = left + 'px'
+    quickMenu.style.top = top + 'px'
+  }
+  const quickCommandIcons = {
+    ordered: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 5l2-1v4M3 13c0-2 3-2 3 0 0 1-3 2-3 3h3"/></svg>`,
+    bullet: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r=".85"/><circle cx="4" cy="12" r=".85"/><circle cx="4" cy="18" r=".85"/></svg>`,
+    image: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`,
+    table: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>`,
+    link: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2.1-2.1a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.1 2.1a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg>`,
+    file: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h6"/></svg>`,
+    divider: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg>`,
+    template: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`,
+    ai: `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="quickAiGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4b8fff"/><stop offset="100%" stop-color="#a564ef"/></linearGradient></defs><path stroke="url(#quickAiGradient)" d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>`,
+  }
+  function quickItemIcon(item) {
+    return item.kind === 'command' && quickCommandIcons[item.action]
+      ? quickCommandIcons[item.action]
+      : escapeHTML(item.icon)
+  }
+  function quickRender() {
+    if (!quickState) return
+    closeTemplateMenus()
+    quickItems = quickResults()
+    quickIndex = Math.min(quickIndex, Math.max(0, quickItems.length - 1))
+    let html = ''
+    if (quickState.type === '@') {
+      const tabs = [
+        ['all', '全部'],
+        ['contacts', '最近联系人'],
+        ['mail', '邮件'],
+        ['date', '日期'],
+      ]
+      let mode = quickState.mode || 'all'
+      html += `<div class="quick-tabs" role="tablist" aria-label="引用类型">${tabs.map(([key, label]) => `<button type="button" role="tab" class="quick-tab ${mode === key ? 'active' : ''}" aria-selected="${mode === key}" data-quick-tab="${key}">${label}</button>`).join('')}</div>`
+    }
+    let last = '',
+      inGrid = false
+    for (let i = 0; i < quickItems.length; i++) {
+      let x = quickItems[i]
+      if (x.group !== last) {
+        if (inGrid) {
+          html += '</div>'
+          inGrid = false
+        }
+        html +=
+          x.group === '最近联系人' && quickState.mode !== 'contacts' && !quickState.query
+            ? `<div class="quick-group-header"><div class="quick-group">最近联系人</div><button type="button" class="quick-more" data-quick-tab="contacts">查看更多</button></div>`
+            : `<div class="quick-group">${escapeHTML(x.group)}</div>`
+        last = x.group
+        if (quickState.type === '/' && x.group === '基础') {
+          html += '<div class="quick-grid">'
+          inGrid = true
+        }
+      }
+      html += `<button type="button" role="option" aria-selected="${i === quickIndex}" class="quick-item ${i === quickIndex ? 'active' : ''}" data-quick-index="${i}" ${x.action === 'template' ? 'data-template-trigger aria-haspopup="menu"' : ''} title="${escapeHTML(x.name)}${x.shortcut ? ' · ' + escapeHTML(x.shortcut) : ''}"><span class="quick-icon">${quickItemIcon(x)}</span><span class="quick-main"><span class="quick-name ${x.action === 'ai' ? 'quick-ai-name' : ''}">${escapeHTML(x.name)}</span>${x.sub ? `<span class="quick-sub">${escapeHTML(x.sub)}</span>` : ''}</span>${x.shortcut ? `<span class="quick-shortcut">${escapeHTML(x.shortcut)}</span>` : ''}${x.action === 'template' ? '<span class="template-trigger-arrow">›</span>' : ''}</button>`
+    }
+    if (inGrid) html += '</div>'
+    if (!quickItems.length) {
+      let empty =
+        quickState.type === '/'
+          ? '未找到相关功能'
+          : { contacts: '未找到相关联系人', mail: '未找到相关邮件', date: '未找到相关日期' }[
+              quickState.mode
+            ] || '未找到相关联系人、邮件或日期'
+      html += `<div class="quick-empty">${empty}</div>`
+    }
+    quickMenu.innerHTML = html
+    quickMenu.classList.toggle('mention-menu', quickState.type === '@')
+    quickMenu.hidden = false
+    quickPosition()
+  }
+
+  function quickHighlight() {
+    quickMenu.querySelectorAll('.quick-item').forEach((x, i) => {
+      x.classList.toggle('active', i === quickIndex)
+      x.setAttribute('aria-selected', String(i === quickIndex))
+    })
+    quickMenu.querySelector('.quick-item.active')?.scrollIntoView({ block: 'nearest' })
+  }
+  function quickRemoveTrigger() {
+    let r = document.createRange()
+    try {
+      r.setStart(quickState.node, quickState.start)
+      r.setEnd(quickState.node, quickState.end)
+      r.deleteContents()
+      r.collapse(true)
+      quickEditor.focus()
+      let s = window.getSelection()
+      s.removeAllRanges()
+      s.addRange(r)
+      quickInsertRange = r.cloneRange()
+      return true
+    } catch (e) {
+      quickClose()
+      return false
+    }
+  }
+  function quickRestore() {
+    quickEditor.focus()
+    if (quickInsertRange) {
+      let s = window.getSelection()
+      s.removeAllRanges()
+      s.addRange(quickInsertRange)
+    }
+  }
+  function quickInsert(html) {
+    quickRestore()
+    document.execCommand('insertHTML', false, html)
+    let r = quickSelection()
+    if (r) quickInsertRange = r.cloneRange()
+    updateEditorPrompt()
+    saveEditorSelection()
+  }
+  function quickDialog(title, html, setup) {
+    quickOverlay.innerHTML = `<div class="quick-dialog" role="dialog" aria-modal="true"><h3>${escapeHTML(title)}</h3>${html}</div>`
+    quickOverlay.hidden = false
+    setup?.()
+    quickOverlay.querySelector('input,textarea,button')?.focus()
+  }
+  const samplePictureCache = []
+  let samplePictureToken = 0
+  function makeSamplePicture(spec) {
+    let canvas = document.createElement('canvas')
+    canvas.width = spec.width
+    canvas.height = spec.height
+    let g = canvas.getContext('2d'),
+      pixels = g.createImageData(spec.width, spec.height),
+      data = pixels.data,
+      seed = spec.seed >>> 0
+    for (let y = 0; y < spec.height; y++)
+      for (let x = 0; x < spec.width; x++) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+        let grain = ((seed >>> 24) - 128) * 0.64,
+          sky = y / spec.height,
+          idx = (y * spec.width + x) * 4
+        data[idx] = Math.max(0, Math.min(255, spec.base[0] + grain + sky * 35))
+        data[idx + 1] = Math.max(0, Math.min(255, spec.base[1] + grain + sky * 28))
+        data[idx + 2] = Math.max(0, Math.min(255, spec.base[2] + grain + sky * 22))
+        data[idx + 3] = 255
+      }
+    g.putImageData(pixels, 0, 0)
+    g.fillStyle = 'rgba(255,255,255,.5)'
+    g.beginPath()
+    g.arc(spec.width * 0.76, spec.height * 0.25, Math.max(8, spec.width * 0.055), 0, Math.PI * 2)
+    g.fill()
+    g.fillStyle = 'rgba(30,55,82,.30)'
+    g.beginPath()
+    g.moveTo(0, spec.height * 0.83)
+    g.lineTo(spec.width * 0.24, spec.height * 0.48)
+    g.lineTo(spec.width * 0.43, spec.height * 0.77)
+    g.lineTo(spec.width * 0.62, spec.height * 0.52)
+    g.lineTo(spec.width, spec.height * 0.91)
+    g.lineTo(spec.width, spec.height)
+    g.lineTo(0, spec.height)
+    g.closePath()
+    g.fill()
+    return canvas.toDataURL('image/jpeg', spec.quality)
+  }
+  function openSamplePictureGallery() {
+    let token = ++samplePictureToken
+    quickDialog(
+      '插入图片',
+      '<p>选择一张示例图片，尺寸和文件大小各不相同。</p><div class="sample-gallery" id="sampleGallery"></div><div class="quick-dialog-actions"><button data-quick-cancel>取消</button></div>',
+      () => {
+        let gallery = $('#sampleGallery')
+        samplePictureDefs.forEach((item, index) => {
+          let button = document.createElement('button')
+          button.type = 'button'
+          button.className = 'sample-picture'
+          button.disabled = true
+          button.innerHTML =
+            '<span class="sample-placeholder"></span><span class="sample-picture-name">' +
+            escapeHTML(item.name) +
+            '</span><span class="sample-picture-meta">正在准备图片…</span>'
+          gallery.appendChild(button)
+          button.onclick = () => {
+            let src = samplePictureCache[index]
+            if (!src) return
+            quickDialogClose()
+            quickInsert(
+              '<img alt="' +
+                escapeHTML(item.name) +
+                '" style="max-width:100%;height:auto" src="' +
+                src +
+                '"><br>',
+            )
+          }
+          setTimeout(() => {
+            if (token !== samplePictureToken || quickOverlay.hidden || !gallery.isConnected) return
+            try {
+              let src =
+                  samplePictureCache[index] || (samplePictureCache[index] = makeSamplePicture(item)),
+                img = document.createElement('img')
+              img.src = src
+              img.alt = ''
+              button.replaceChild(img, button.firstElementChild)
+              button.querySelector('.sample-picture-meta').textContent =
+                item.width + ' × ' + item.height + ' · ' + formatImageBytes(imageDataBytes(src))
+              button.disabled = false
+            } catch (error) {
+              button.querySelector('.sample-picture-meta').textContent = '示例图片生成失败'
+            }
+          }, index * 15)
+        })
+      },
+    )
+  }
+  function quickDialogClose() {
+    quickOverlay.hidden = true
+    quickOverlay.innerHTML = ''
+    if (recipientDetailsReturn) {
+      let input = recipientDetailsReturn
+      recipientDetailsReturn = null
+      input.focus()
+    } else quickRestore()
+  }
+  quickOverlay.addEventListener('click', (e) => {
+    if (e.target === quickOverlay || e.target.closest('[data-quick-cancel]')) quickDialogClose()
+  })
+  quickOverlay.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      quickDialogClose()
+    }
+  })
+  function viewAttachedMail(e) {
+    const node = e.target.closest('[data-mail-copy]')
+    if (!node || (e.type === 'keydown' && !['Enter', ' '].includes(e.key))) return
+    e.preventDefault()
+    e.stopPropagation()
+    bridge.previewMailCopy(document, bridge.readMailCopy(node))
+  }
+  quickEditor.addEventListener('click', viewAttachedMail)
+  quickEditor.addEventListener('keydown', viewAttachedMail)
+  function insertQuickReference(kind, index, label, attachment) {
+    quickRestore()
+    let sel = window.getSelection()
+    if (!sel.rangeCount) return
+    let range = sel.getRangeAt(0),
+      start = range.startContainer,
+      element = start.nodeType === 1 ? start : start.parentElement,
+      cell = element?.closest('td,th')
+    const chip = document.createElement('span')
+    chip.setAttribute('contenteditable', 'false')
+    if (attachment) {
+      chip.className = 'mail-copy-chip'
+      chip.dataset.attachment = 'eml'
+      chip.dataset.mailCopy = JSON.stringify(attachment)
+      chip.tabIndex = 0
+      chip.setAttribute('role', 'button')
+      chip.title = '查看邮件附件'
+      const title = document.createElement('span')
+      title.textContent = attachment.subject
+      chip.append(title, '.eml')
+    } else {
+      chip.className = 'reference-chip'
+      chip.dataset.refKind = kind
+      chip.dataset.refIndex = String(index)
+      chip.textContent = label
+    }
+    if (!cell || !quickEditor.contains(cell)) {
+      quickInsert(chip.outerHTML + '&nbsp;')
+      return
+    }
+    range.deleteContents()
+    range.insertNode(chip)
+    let space = document.createTextNode('\u00a0')
+    chip.parentNode.insertBefore(space, chip.nextSibling)
+    let caret = document.createRange()
+    caret.setStartAfter(space)
+    caret.collapse(true)
+    sel.removeAllRanges()
+    sel.addRange(caret)
+    quickInsertRange = caret.cloneRange()
+    updateEditorPrompt()
+    saveEditorSelection()
+  }
+  let activeQuickBlock = null
+  function makeQuickBlock(action) {
+    let wrapper = document.createElement('span'),
+      target = document.createElement('span')
+    wrapper.dataset.quickInline = action
+    if (/^h[1-6]$/.test(action)) {
+      wrapper.setAttribute('role', 'heading')
+      wrapper.setAttribute('aria-level', action.slice(1))
+    }
+    if (action === 'ordered' || action === 'bullet') {
+      wrapper.setAttribute('role', 'list')
+      let marker = document.createElement('span')
+      marker.className = 'quick-list-marker'
+      marker.setAttribute('contenteditable', 'false')
+      marker.setAttribute('aria-hidden', 'true')
+      marker.textContent = action === 'ordered' ? '1.' : '•'
+      wrapper.appendChild(marker)
+      target.setAttribute('role', 'listitem')
+    }
+    target.appendChild(document.createTextNode('\u200b'))
+    wrapper.appendChild(target)
+    return { wrapper, target }
+  }
+  function setEditorCaret(target) {
+    let range = document.createRange()
+    range.setStart(target, 0)
+    range.collapse(true)
+    let sel = window.getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    quickInsertRange = range.cloneRange()
+    saveEditorSelection()
+    $('#bodyInput').focus()
+  }
+  function applyQuickBlock(action) {
+    quickRestore()
+    let editor = $('#bodyInput'),
+      sel = window.getSelection()
+    if (!sel.rangeCount) return
+    let range = sel.getRangeAt(0).cloneRange()
+    let { wrapper, target } = makeQuickBlock(action)
+    editorHasChosenFormat = true
+    range.insertNode(wrapper)
+    activeQuickBlock = { wrapper, target }
+    setEditorCaret(target)
+    updateEditorPrompt()
+  }
+  function finishQuickBlockLine() {
+    if (!activeQuickBlock) return false
+    let sel = window.getSelection(),
+      { wrapper, target } = activeQuickBlock
+    if (!sel.rangeCount || !target.contains(sel.anchorNode) || !wrapper.parentNode) return false
+    let tail = document.createRange()
+    tail.selectNodeContents(target)
+    tail.setStart(sel.anchorNode, sel.anchorOffset)
+    let trailing = tail.extractContents(),
+      lineBreak = document.createElement('br'),
+      next = document.createElement('span')
+    next.dataset.quickPlain = 'true'
+    if (trailing.textContent.replace(/\u200b/g, '').length || trailing.querySelector?.('img,table,hr'))
+      next.appendChild(trailing)
+    else next.appendChild(document.createTextNode('\u200b'))
+    let parent = wrapper.parentNode
+    parent.insertBefore(lineBreak, wrapper.nextSibling)
+    parent.insertBefore(next, lineBreak.nextSibling)
+    activeQuickBlock = null
+    setEditorCaret(next)
+    updateEditorPrompt()
+    return true
+  }
+
+  function insertQuickDateTime(date) {
+    let iso = deadlineISO(date),
+      label = formatDate(date)
+    quickInsert(
+      `<span class="reference-chip quick-date" contenteditable="false" data-quick-date="${iso}" title="点击修改日期">${escapeHTML(label)}</span>&nbsp;`,
+    )
+  }
+  function quickEventDate(value) {
+    let text = String(value || ''),
+      base = localDate(0),
+      time = (text.match(/\b(\d{1,2}:\d{2})\b/) || [])[1] || '',
+      offset = 0
+    if (text.includes('明天')) offset = 1
+    else if (text.includes('后天')) offset = 2
+    else {
+      let day = text.match(/(?:本周|下周|周|星期)([一二三四五六日天])/)
+      if (day) {
+        let target = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7 }[day[1]],
+          today = base.getDay() || 7
+        offset = target - today + (text.includes('下周') ? 7 : 0)
+        if (offset < 0 && !text.includes('本周')) offset += 7
+      } else if (!text.includes('今天')) return null
+    }
+    base.setDate(base.getDate() + offset)
+    return { date: base, time }
+  }
+  function openQuickDatePicker(chip = null) {
+    quickDialog(
+      chip ? '修改日期' : '选择日期',
+      '<div class="quick-date-form"><label for="quickDateInput">日期</label><input type="date" id="quickDateInput"></div><div class="quick-dialog-actions"><button data-quick-cancel>取消</button><button class="quick-primary" id="quickDateConfirm">确定</button></div>',
+      () => {
+        if (chip) $('#quickDateInput').value = chip.dataset.quickDate || ''
+        $('#quickDateConfirm').onclick = () => {
+          let value = $('#quickDateInput').value
+          if (!value) {
+            toast('请选择日期')
+            return
+          }
+          let [y, m, d] = value.split('-').map(Number),
+            date = new Date(y, m - 1, d)
+          if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) {
+            toast('请选择有效日期')
+            return
+          }
+          quickDialogClose()
+          if (chip && quickEditor.contains(chip)) {
+            commitComposeHistory()
+            chip.dataset.quickDate = deadlineISO(date)
+            chip.textContent = formatDate(date)
+            let selection = window.getSelection(),
+              range = document.createRange()
+            range.setStartAfter(chip)
+            range.collapse(true)
+            quickEditor.focus()
+            selection.removeAllRanges()
+            selection.addRange(range)
+            quickInsertRange = range.cloneRange()
+            saveEditorSelection()
+            commitComposeHistory()
+            updateEditorPrompt()
+          } else insertQuickDateTime(date)
+        }
+      },
+    )
+  }
+  function quickChoose(item) {
+    if (!item) return
+    if (item.kind === 'command' && item.action === 'template') {
+      if (templateMenu.hidden) {
+        templateIndex = -1
+        openTemplateMenu()
+      }
+      return
+    }
+    if (item.kind === 'mailEntry' || item.kind === 'dateEntry') {
+      quickState.mode = item.kind === 'mailEntry' ? 'mail' : 'date'
+      quickState.query = ''
+      quickIndex = 0
+      quickRender()
+      return
+    }
+    if (!quickRemoveTrigger()) return
+    quickClose()
+    if (item.kind === 'contact') {
+      insertQuickReference('contact', quickContacts.indexOf(item.data), '@' + item.data.name)
+      addMentionRecipient(item.data)
+      return
+    }
+    if (item.kind === 'mail') {
+      const m = item.data
+      const copy = {
+        subject: m.subject || '无主题',
+        sender: m.sender || '未知发件人',
+        email: m.email || '',
+        date: m.date || '',
+        body: m.body || '（无正文）',
+      }
+      insertQuickReference('mail', null, null, copy)
+      bridge.refreshAssets()
+      return
+    }
+    if (item.kind === 'event') {
+      insertQuickReference('event', quickEvents.indexOf(item.data), '◷ ' + item.data.subject)
+      return
+    }
+    if (item.kind === 'date') {
+      insertQuickDateTime(localDate(item.offset))
+      return
+    }
+    if (item.kind === 'eventDate') {
+      let d = quickEventDate(item.data.date)
+      if (!d) {
+        toast('无法识别该日程的日期')
+        return
+      }
+      insertQuickDateTime(d.date)
+      return
+    }
+    if (item.kind === 'datePicker') {
+      openQuickDatePicker()
+      return
+    }
+    let action = item.action
+    if (/^h[1-6]$/.test(action) || action === 'p' || action === 'ordered' || action === 'bullet') {
+      applyQuickBlock(action)
+      return
+    }
+    if (action === 'table') {
+      quickInsert(
+        '<table><tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table><p><br></p>',
+      )
+      return
+    }
+    if (action === 'divider') {
+      quickRestore()
+      document.execCommand('insertHorizontalRule')
+      updateEditorPrompt()
+      return
+    }
+    if (action === 'link') {
+      quickDialog(
+        '插入超链接',
+        '<input id="quickLinkText" placeholder="显示文字"><input id="quickLinkUrl" type="url" placeholder="链接地址，例如 https://example.com"><div class="quick-dialog-actions"><button data-quick-cancel>取消</button><button class="quick-primary" id="quickLinkConfirm">插入链接</button></div>',
+        () => {
+          $('#quickLinkConfirm').onclick = () => {
+            let text = $('#quickLinkText').value.trim(),
+              url = $('#quickLinkUrl').value.trim()
+            if (!/^https?:\/\//i.test(url)) {
+              toast('请输入以 http:// 或 https:// 开头的链接')
+              return
+            }
+            quickDialogClose()
+            quickInsert(
+              `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text || url)}</a>&nbsp;`,
+            )
+          }
+        },
+      )
+      return
+    }
+    if (action === 'ai') {
+      openSmartWrite(true)
+      return
+    }
+    if (action === 'image') {
+      openSamplePictureGallery()
+      return
+    }
+    if (action === 'file') {
+      quickDialog(
+        '插入文件',
+        '<p>选择一个示例文件插入正文。</p><button class="quick-choice" id="quickSampleFile">📄 项目计划.pdf</button><div class="quick-dialog-actions"><button data-quick-cancel>取消</button></div>',
+        () => {
+          $('#quickSampleFile').onclick = () => {
+            quickDialogClose()
+            quickInsert('<span class="demo-file" contenteditable="false">📄 项目计划.pdf</span>&nbsp;')
+          }
+        },
+      )
+      return
+    }
+  }
+  quickMenu.addEventListener('mousedown', (e) => e.preventDefault())
+  quickMenu.addEventListener('click', (e) => {
+    let tab = e.target.closest('[data-quick-tab]')
+    if (tab) {
+      quickState.mode = tab.dataset.quickTab
+      quickIndex = 0
+      quickRender()
+      return
+    }
+    let b = e.target.closest('[data-quick-index]')
+    if (b) quickChoose(quickItems[Number(b.dataset.quickIndex)])
+  })
+  quickEditor.addEventListener('compositionstart', () => {
+    quickComposing = true
+  })
+  quickEditor.addEventListener('compositionend', () => {
+    quickComposing = false
+    requestAnimationFrame(quickDetect)
+  })
+  quickEditor.addEventListener('input', () => {
+    if (!quickComposing) quickDetect()
+  })
+  function removePreviousEditorAtomic() {
+    let editor = $('#bodyInput'),
+      selection = window.getSelection()
+    if (!selection.rangeCount || !selection.isCollapsed || !editor.contains(selection.anchorNode))
+      return false
+    let range = selection.getRangeAt(0),
+      node = range.startContainer,
+      offset = range.startOffset,
+      element = node.nodeType === 1 ? node : node.parentElement,
+      block = element?.closest?.('[data-quick-inline]')
+    if (
+      block &&
+      editor.contains(block) &&
+      !block.textContent.replace(/[\u200b\u00a0\s•]/g, '').replace(/^1\.$/, '') &&
+      !block.querySelector('img,table,hr')
+    ) {
+      let parent = block.parentNode,
+        at = Array.prototype.indexOf.call(parent.childNodes, block)
+      commitComposeHistory()
+      block.remove()
+      let caret = document.createRange()
+      caret.setStart(parent, Math.min(at, parent.childNodes.length))
+      caret.collapse(true)
+      selection.removeAllRanges()
+      selection.addRange(caret)
+      activeQuickBlock = null
+      editorHasChosenFormat = false
+      saveEditorSelection()
+      updateEditorPrompt()
+      scheduleComposeHistory()
+      return true
+    }
+    if (node.nodeType === 3 && offset > 0 && node.data.slice(0, offset).replace(/\u200b/g, ''))
+      return false
+    let candidate = node.nodeType === 1 && offset > 0 ? node.childNodes[offset - 1] : null,
+      current = node
+    while (!candidate && current && current !== editor) {
+      if (current.previousSibling) candidate = current.previousSibling
+      else {
+        if (current.nodeType === 1 && current.matches?.('td,th')) return false
+        current = current.parentNode
+      }
+    }
+    if (!candidate) return false
+    let atomic =
+      candidate.nodeType === 1 &&
+      (candidate.matches('img,table,hr,[contenteditable="false"]') ||
+        (candidate.tagName === 'A' &&
+          candidate.children.length === 1 &&
+          candidate.firstElementChild?.tagName === 'IMG'))
+    if (!atomic) return false
+    commitComposeHistory()
+    let caret = document.createRange()
+    caret.setStartBefore(candidate)
+    caret.collapse(true)
+    candidate.remove()
+    selection.removeAllRanges()
+    selection.addRange(caret)
+    clearImageSelection()
+    clearTableSelection()
+    saveEditorSelection()
+    updateEditorPrompt()
+    scheduleComposeHistory()
+    return true
+  }
+  quickEditor.addEventListener('keydown', (e) => {
+    if (
+      e.key !== 'Backspace' ||
+      e.isComposing ||
+      quickComposing ||
+      e.keyCode === 229 ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey
+    )
+      return
+    if (removePreviousEditorAtomic()) {
+      e.preventDefault()
+      e.stopPropagation()
+    }
+  })
+  quickEditor.addEventListener('keydown', (e) => {
+    if (
+      selectedImage &&
+      e.key !== 'Backspace' &&
+      (e.key.startsWith('Arrow') || (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.length === 1))
+    )
+      clearImageSelection()
+  })
+  document.addEventListener('keydown', (e) => {
+    if (
+      e.key !== 'Backspace' ||
+      e.isComposing ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      !selectedImage ||
+      !$('#modal').classList.contains('open')
+    )
+      return
+    if (e.target !== quickEditor && !imageToolbar.contains(e.target)) return
+    e.preventDefault()
+    commitComposeHistory()
+    $('#imageDelete').click()
+    quickEditor.focus()
+    scheduleComposeHistory()
+  })
+  quickEditor.addEventListener('keydown', (e) => {
+    if (e.isComposing || quickComposing || e.keyCode === 229 || e.key !== 'Enter' || !quickMenu.hidden)
+      return
+    if (finishQuickBlockLine()) {
+      e.preventDefault()
+      e.stopPropagation()
+    }
+  })
+  quickEditor.addEventListener('keydown', (e) => {
+    if (e.isComposing || quickComposing || e.keyCode === 229) return
+    if (quickMenu.hidden) return
+    if (!templateMenu.hidden) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault()
+        templateIndex =
+          templateIndex < 0
+            ? e.key === 'ArrowDown'
+              ? 0
+              : mailTemplates.length - 1
+            : (templateIndex + (e.key === 'ArrowDown' ? 1 : -1) + mailTemplates.length) %
+              mailTemplates.length
+        showTemplatePreview(templateIndex)
+        templateMenu
+          .querySelector('[data-template-index=\"' + templateIndex + '\"]')
+          ?.scrollIntoView({ block: 'nearest' })
+        return
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        e.stopPropagation()
+        if (templateIndex >= 0) selectTemplate(templateIndex)
+        return
+      }
+      if (e.key === 'Escape' || e.key === 'ArrowLeft') {
+        e.preventDefault()
+        e.stopPropagation()
+        closeTemplateMenus()
+        return
+      }
+    }
+    if (e.key === 'ArrowRight' && quickItems[quickIndex]?.action === 'template') {
+      e.preventDefault()
+      openTemplateMenu()
+      return
+    }
+    if (e.key === 'Tab' && quickState?.type === '@') {
+      e.preventDefault()
+      const tabs = ['all', 'contacts', 'mail', 'date']
+      let current = tabs.indexOf(quickState.mode || 'all')
+      quickState.mode = tabs[(current + (e.shiftKey ? -1 : 1) + tabs.length) % tabs.length]
+      quickIndex = 0
+      quickRender()
+      return
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      if (quickItems.length) {
+        quickIndex =
+          (quickIndex + (e.key === 'ArrowDown' ? 1 : -1) + quickItems.length) % quickItems.length
+        quickHighlight()
+      }
+    } else if (e.key === 'Enter' && quickItems.length) {
+      e.preventDefault()
+      e.stopPropagation()
+      quickChoose(quickItems[quickIndex])
+    } else if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      quickClose()
+    } else if (e.key === ' ') {
+      quickClose()
+    }
+  })
+  document.addEventListener('mousedown', (e) => {
+    if (
+      !quickMenu.hidden &&
+      !quickMenu.contains(e.target) &&
+      !templateMenu.contains(e.target) &&
+      !templatePreview.contains(e.target)
+    )
+      quickClose()
+  })
+  quickEditor.addEventListener('click', (e) => {
+    let dateChip = e.target.closest('.quick-date[data-quick-date]')
+    if (dateChip && quickEditor.contains(dateChip)) {
+      e.preventDefault()
+      openQuickDatePicker(dateChip)
+      return
+    }
+    let chip = e.target.closest('[data-ref-kind]')
+    if (!chip) return
+    let index = Number(chip.dataset.refIndex)
+    if (chip.dataset.refKind === 'contact') {
+      let c = quickContacts[index]
+      activeContactCard = c
+      quickDialog(
+        '联系人',
+        `<p><strong>${escapeHTML(c.name)}</strong> · ${escapeHTML(c.dept)}<br>${escapeHTML(c.email)}</p><p>正文中提及的联系人会自动加入收件人。</p>${contactActionsHTML()}<div class="quick-dialog-actions"><button data-quick-cancel>关闭</button></div>`,
+      )
+    } else if (chip.dataset.refKind === 'event') {
+      let ev = quickEvents[index]
+      quickDialog(
+        '日程预览',
+        `<p><strong>${escapeHTML(ev.subject)}</strong><br>时间：${escapeHTML(ev.date)}</p><div class="quick-result">${escapeHTML(ev.body)}</div><div class="quick-dialog-actions"><button data-quick-cancel>关闭</button></div>`,
+      )
+    } else {
+      let m = quickMails[index]
+      quickDialog(
+        '邮件预览',
+        `<p><strong>${escapeHTML(m.subject)}</strong><br>发件人：${escapeHTML(m.sender)}　·　${escapeHTML(m.date)}</p><div class="quick-result">${escapeHTML(m.body)}</div><div class="quick-dialog-actions"><button data-quick-cancel>关闭</button></div>`,
+      )
+    }
+  })
+
+  const recipientMenu = document.createElement('div')
+  recipientMenu.className = 'recipient-suggestions'
+  recipientMenu.id = 'writer-contact-options'
+  recipientMenu.setAttribute('role', 'listbox')
+  recipientMenu.hidden = true
+  document.body.appendChild(recipientMenu)
+  let recipientInput = null,
+    recipientMatches = [],
+    recipientIndex = 0,
+    suppressRecipientFocusPopup = false
+  function hideRecipientMenu() {
+    recipientInput?.setAttribute('aria-expanded', 'false')
+    recipientMenu.hidden = true
+    recipientInput = null
+  }
+  const hiddenRecent = new Set(),
+    measureContact = document.createElement('canvas').getContext('2d')
+  function mailCursor(input) {
+    const r = input.getBoundingClientRect(),
+      style = getComputedStyle(input)
+    measureContact.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily
+    const x = Math.min(
+      r.width - 2,
+      Math.max(
+        0,
+        input.clientLeft +
+          parseFloat(style.paddingLeft) +
+          measureContact.measureText(input.value.slice(0, input.selectionStart)).width -
+          input.scrollLeft,
+      ),
+    )
+    input.style.setProperty('--cursor-x', x + 'px')
+    input.classList.toggle(
+      'draw-caret',
+      input.selectionStart === input.selectionEnd &&
+        !input.matches(':placeholder-shown') &&
+        !input.dataset.composing,
+    )
+    return { x: r.left + x, y: r.top + r.height / 2 }
+  }
+  for (const el of document.querySelectorAll('#composeFields input:is(#to,#cc,#bcc,#subjectInput)')) {
+    const update = () => {
+      if (document.activeElement !== el) return
+      const pos = mailCursor(el)
+      if (recipientInput === el && !recipientMenu.hidden)
+        recipientMenu.style.left = Math.max(8, Math.min(pos.x, innerWidth - 328)) + 'px'
+    }
+    for (const event of ['focus', 'click', 'input', 'selectionchange', 'keyup', 'scroll'])
+      el.addEventListener(event, update)
+    el.addEventListener('compositionstart', () => {
+      el.dataset.composing = '1'
+      update()
+    })
+    el.addEventListener('compositionend', () => {
+      delete el.dataset.composing
+      update()
+    })
+  }
+  function renderRecipientMenu(input) {
+    recipientInput = input
+    const query = input.value.split(/[;；]/).pop().trim().toLowerCase()
+    const staffId = (c) => String(10000001 + quickContacts.indexOf(c))
+    recipientMatches = quickContacts.filter((c, i) =>
+      query
+        ? [c.name, c.dept, c.email, staffId(c)].join(' ').toLowerCase().includes(query)
+        : i < 10 && !hiddenRecent.has(c.email),
+    )
+    recipientIndex = Math.min(recipientIndex, Math.max(0, recipientMatches.length - 1))
+    const book = document.querySelector('.open-book[data-book="' + input.id + '"]')
+    const avatar = (c) => {
+      const face = [0, 1, 4, 7].indexOf(quickContacts.indexOf(c))
+      const name = c.name.trim(),
+        letters = Array.from(name)
+      const initial = /\p{Script=Han}/u.test(name) ? letters.at(-1) : letters[0]?.toUpperCase()
+      return `<span class="tui-component tui-avatar" data-component="avatar" data-renderer-key="avatar" data-logical-component="Avatar/40/Fallback" data-variant="size-40" data-state="default" data-framework="html" data-size="40" aria-hidden="true" data-typography-role="body-s">${face >= 0 ? '<img alt="" src="' + contactPortraits[face] + '">' : escapeHTML(initial || '?')}</span>`
+    }
+    const rows = recipientMatches
+      .map(
+        (c, i) =>
+          `<div class="recent-row"><button type="button" class="recipient-option ${i === recipientIndex ? 'active' : ''}" data-recipient-index="${i}">${avatar(c)}<span class="recipient-detail"><span class="recipient-name">${escapeHTML(c.name)} ${staffId(c)}</span><span class="recipient-email">${escapeHTML(c.dept)}</span><span class="recipient-email">${escapeHTML(c.email)}</span></span></button>${query ? '' : `<button class="remove-recent" type="button" aria-label="从最近联系人移除${escapeHTML(c.name)}" data-remove-recent="${i}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>`}</div>`,
+      )
+      .join('')
+    recipientMenu.innerHTML =
+      (query ? '' : '<div class="recent-title">最近联系人</div>') +
+      '<div class="recipient-scroll">' +
+      (rows ||
+        '<div class="recipient-empty">' + (query ? '未搜索到相关联系人' : '暂无最近联系人') + '</div>') +
+      '</div><div class="float-thumb"></div><button type="button" class="book-footer">' +
+      book.querySelector('svg').outerHTML +
+      '从通讯录选择</button>'
+    recipientMenu.querySelector('.book-footer').onclick = () => book.click()
+    const container = input.closest('.recipient-editor')
+    if (container) container.scrollTop = container.scrollHeight
+    const { x, y } = mailCursor(input),
+      n = recipientMatches.length
+    const desired = Math.min(580, 53 + (query ? 0 : 40) + (n ? n * 74 - 2 : 48))
+    const above = innerHeight - y - 22 < Math.min(180, desired) && y > innerHeight / 2
+    const h = Math.min(desired, (above ? y : innerHeight - y) - 22)
+    Object.assign(recipientMenu.style, {
+      left: Math.max(8, Math.min(x, innerWidth - 328)) + 'px',
+      top: (above ? y - h - 14 : y + 14) + 'px',
+      height: h + 'px',
+    })
+    input.setAttribute('aria-expanded', 'true')
+    recipientMenu.hidden = false
+    const list = recipientMenu.querySelector('.recipient-scroll'),
+      thumb = recipientMenu.querySelector('.float-thumb')
+    const max = list.scrollHeight - list.clientHeight,
+      size = Math.max(24, list.clientHeight ** 2 / list.scrollHeight),
+      travel = list.clientHeight - size
+    thumb.hidden = max <= 0
+    if (max > 0) {
+      const sync = () => {
+        thumb.style.height = size + 'px'
+        thumb.style.top = list.offsetTop + (travel * list.scrollTop) / max + 'px'
+      }
+      list.onscroll = sync
+      thumb.onpointerdown = (e) => {
+        const start = e.clientY,
+          offset = list.scrollTop
+        thumb.setPointerCapture(e.pointerId)
+        thumb.classList.add('dragging')
+        thumb.onpointermove = (ev) => (list.scrollTop = offset + ((ev.clientY - start) * max) / travel)
+        thumb.onlostpointercapture = () => {
+          thumb.onpointermove = null
+          thumb.classList.remove('dragging')
+        }
+      }
+      list.scrollTop = Math.max(0, recipientIndex * 74 + 72 - list.clientHeight)
+      sync()
+    }
+    recipientMenu.querySelectorAll('[data-remove-recent]').forEach(
+      (btn) =>
+        (btn.onclick = (e) => {
+          e.stopPropagation()
+          const old = list.scrollTop
+          hiddenRecent.add(recipientMatches[Number(btn.dataset.removeRecent)].email)
+          renderRecipientMenu(input)
+          recipientMenu.querySelector('.recipient-scroll').scrollTop = old
+        }),
+    )
+  }
+  const recipientState = { to: [], cc: [], bcc: [] }
+  function refreshRecipientAlert(checked = false) {
+    const host = $('#recipientAlert')
+    const contacts = ['to', 'cc', 'bcc'].flatMap((k) => recipientState[k].map(tagPerson))
+    const bad = [...new Set(contacts.filter((c) => c.kind === 'bad').map((c) => c.name || c.email))]
+    const key = JSON.stringify(bad)
+    if (!checked && bad.length && host.dataset.errors === key) return
+    host.dataset.errors = key
+    if (!bad.length && (!checked || !contacts.length)) {
+      host.hidden = true
+      host.replaceChildren()
+      return
+    }
+    const labels = bad.slice(0, 3).map((v) => v.replace(/^([^<>]+)<[^<>]*>$/, '$1').trim() || v)
+    const message = bad.length
+      ? '发现有' +
+        labels.join('、') +
+        (bad.length > 3 ? '等' + bad.length + '人' : '') +
+        '的邮箱地址错误或无效，发送时将跳过这些地址'
+      : '已检查 ' + contacts.length + ' 个邮箱地址，未发现格式错误'
+    host.replaceChildren(bridge.recipientAlert(document, bad.length ? 'danger' : 'success', message))
+    host.querySelector('[data-slot="close"]').onclick = () => {
+      host.hidden = true
+    }
+    host.hidden = false
+  }
+  function checkAllAddresses() {
+    for (const k of ['to', 'cc', 'bcc']) commitAddresses($('#' + k))
+    hideRecipientMenu()
+    refreshRecipientAlert(true)
+  }
+  function isDeliverable(entry) {
+    const person = tagPerson(entry)
+    return person.kind !== 'bad' && !!person.email
+  }
+  function hasValidRecipient() {
+    return ['to', 'cc', 'bcc'].some(
+      (k) =>
+        recipientState[k].some(isDeliverable) ||
+        $('#' + k)
+          .value.split(/[;；,，\n]/)
+          .some((v) => v.trim() && isDeliverable(classifyAddress(v))),
+    )
+  }
+  function deliveryValue(k, display = false) {
+    return recipientState[k]
+      .filter(isDeliverable)
+      .map(tagPerson)
+      .map((c) =>
+        display ? c.name : c.name && c.name !== c.email ? c.name + ' <' + c.email + '>' : c.email,
+      )
+      .join('; ')
+  }
+  function updateSendMailState() {
+    refreshRecipientAlert()
+    $('#checkRecipients').disabled = !['to', 'cc', 'bcc'].some((k) => getRecipientValue(k))
+    $('#sendMail').disabled = !hasValidRecipient()
+  }
+
+  function classifyAddress(raw) {
+    const text = raw.trim(),
+      match = text.match(/^([^<>]*)<([^<>]+)>$/)
+    const addr = (match ? match[2] : text).trim(),
+      key = addr.toLowerCase()
+    const person = quickContacts.find(
+      (c, i) =>
+        c.email.toLowerCase() === key ||
+        (!match && (c.name.toLowerCase() === key || String(10000001 + i) === key)),
+    )
+    if (person) return person
+    const valid =
+      addr.length <= 254 &&
+      addr.split('@')[0].length <= 64 &&
+      /^[a-z0-9!#$%&'*+/=?^_\x60{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_\x60{|}~-]+)*@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(
+        addr,
+      )
+    return valid
+      ? { name: match?.[1].trim() || addr, email: addr, kind: 'outside' }
+      : { name: text, email: '', kind: 'bad' }
+  }
+  function tagPerson(c) {
+    if (c.kind) return c
+    const person = classifyAddress(c.email || c.name)
+    return person.kind === 'outside' && c.name ? { ...person, name: c.name } : person
+  }
+  const addressPopup = document.createElement('div')
+  addressPopup.hidden = true
+  document.body.append(addressPopup)
+  addressPopup.addEventListener('mousedown', (e) => e.preventDefault())
+  let selectedTag = null,
+    tipTimer
+  function closeAddressPopup(keepSelection = false) {
+    clearTimeout(tipTimer)
+    addressPopup.hidden = true
+    if (keepSelection === true) return
+    selectedTag?.classList.remove('selected')
+    selectedTag = null
+  }
+  function showAddress(tag, detail) {
+    const btn = tag.querySelector('[data-chip-details]'),
+      c = tagPerson(recipientState[btn.dataset.chipDetails][+btn.dataset.chipIndex])
+    closeAddressPopup(!detail && selectedTag === tag && c.kind === 'bad')
+    const bad = c.kind === 'bad',
+      secondary = c.kind === 'outside' ? '外部联系人' : c.dept
+    if (detail) {
+      selectedTag = tag
+      tag.classList.add('selected')
+      if (bad) return
+      activeContactCard = c
+    }
+    addressPopup.className = 'address-popup ' + (detail ? 'card' : 'tip')
+    addressPopup.setAttribute('role', detail ? 'dialog' : 'tooltip')
+    addressPopup.innerHTML =
+      (detail ? '<div class="address-heading">' + escapeHTML(c.name) + '</div>' : '') +
+      (bad
+        ? '格式错误或邮箱地址不存在'
+        : !detail
+          ? '<div>' +
+            escapeHTML(c.kind === 'outside' ? c.email : c.name) +
+            '</div>' +
+            (secondary ? '<div class="tip-sub">' + escapeHTML(secondary) + '</div>' : '')
+          : escapeHTML(c.email) + '<div class="secondary">' + escapeHTML(secondary || '') + '</div>') +
+      (detail && !bad ? contactActionsHTML() : '')
+    addressPopup.hidden = false
+    const r = tag.getBoundingClientRect(),
+      h = addressPopup.offsetHeight
+    addressPopup.style.left =
+      Math.max(8, Math.min(r.left, innerWidth - addressPopup.offsetWidth - 8)) + 'px'
+    addressPopup.style.top =
+      Math.max(8, r.bottom + 6 + h < innerHeight ? r.bottom + 6 : r.top - h - 6) + 'px'
+  }
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (!addressPopup.contains(e.target) && !selectedTag?.contains(e.target)) closeAddressPopup()
+    },
+    true,
+  )
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Escape' && (!addressPopup.hidden || selectedTag)) {
+        closeAddressPopup()
+        e.stopPropagation()
+      }
+    },
+    true,
+  )
+  addressPopup.addEventListener('click', (e) => {
+    if (e.target.closest('[data-contact-action="mail"]')) closeAddressPopup()
+  })
+  window.addEventListener('resize', closeAddressPopup)
+  $('#composeFields').addEventListener('keydown', (e) => {
+    if (e.target.matches('[data-chip-details]') && ['Enter', ' '].includes(e.key)) {
+      e.preventDefault()
+      e.stopPropagation()
+      e.target.click()
+    }
+  })
+  function renderRecipientChips(id) {
+    closeAddressPopup()
+    const group = $('#' + id + 'Chips')
+    const svg = (path) => '<svg aria-hidden="true" viewBox="0 0 16 16">' + path + '</svg>'
+    const globe = svg(
+      '<circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="3" ry="6.5"/><path d="M1.5 8h13"/>',
+    )
+    const warn = svg('<circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11.3v.1"/>')
+    const chips = recipientState[id].map((entry, index) => {
+      const person = tagPerson(entry)
+      const symbol = person.kind === 'outside' ? globe : person.kind === 'bad' ? warn : ''
+      return bridge.recipientChip(document, person, id, index, symbol)
+    })
+    group.replaceChildren(...chips)
+    const editor = group.closest('.recipient-editor')
+    if (editor) editor.scrollTop = editor.scrollHeight
+    group.querySelectorAll('.tui-chip').forEach((tag) => {
+      const canTip = () => !selectedTag || (tag.dataset.kind === 'bad' && tag === selectedTag)
+      tag.onmouseenter = () => {
+        if (canTip())
+          tipTimer = setTimeout(() => {
+            if (tag.isConnected && tag.matches(':hover') && canTip()) showAddress(tag, false)
+          }, 350)
+      }
+      tag.onmouseleave = () => {
+        if (canTip()) closeAddressPopup(tag === selectedTag)
+      }
+    })
+    updateSendMailState()
+  }
+  function commitAddresses(input) {
+    if (!input.value.trim()) return
+    const values = recipientState[input.id]
+    for (const chunk of input.value.split(/[;；,，\n]/)) {
+      if (!chunk.trim()) continue
+      const c = classifyAddress(chunk)
+      if (!values.some((v) => (v.email || v.name).toLowerCase() === (c.email || c.name).toLowerCase()))
+        values.push(c)
+    }
+    input.value = ''
+    renderRecipientChips(input.id)
+    hideRecipientMenu()
+  }
+  for (const box of document.querySelectorAll('#composeFields .recipient-editor')) {
+    box.addEventListener('scroll', () => {
+      if (!selectedTag || box.contains(selectedTag)) closeAddressPopup()
+      if (
+        recipientInput &&
+        box.contains(recipientInput) &&
+        box.scrollTop + box.clientHeight < box.scrollHeight - 1
+      )
+        hideRecipientMenu()
+    })
+    box.addEventListener('click', (e) => {
+      if (e.target === box) {
+        const input = box.querySelector('input')
+        input.focus()
+        input.click()
+      }
+    })
+  }
+  function resetRecipients() {
+    for (const id of ['to', 'cc', 'bcc']) {
+      recipientState[id] = []
+      $('#' + id).value = ''
+      renderRecipientChips(id)
+    }
+    hideRecipientMenu()
+  }
+  function getRecipientValue(id, display = false) {
+    let tokens = recipientState[id].map((c) =>
+      display ? c.name : c.email ? `${c.name} <${c.email}>` : c.name,
+    )
+    let raw = $('#' + id)
+      .value.trim()
+      .replace(/[;；]+$/, '')
+      .trim()
+    if (raw) tokens.push(raw)
+    return tokens.join('; ')
+  }
+  function chooseRecipient(i) {
+    let c = recipientMatches[i],
+      input = recipientInput
+    if (!c || !input) return
+    let id = input.id
+    if (!recipientState[id].some((x) => x.email === c.email)) recipientState[id].push(c)
+    input.value = ''
+    renderRecipientChips(id)
+    hideRecipientMenu()
+    input.focus()
+  }
+  for (const id of ['to', 'cc', 'bcc']) {
+    $('#' + id + 'Chips').addEventListener('click', (e) => {
+      let remove = e.target.closest('[data-chip-remove]')
+      if (remove) {
+        let c = recipientState[id][Number(remove.dataset.chipIndex)]
+        if (
+          id === 'to' &&
+          c &&
+          mentionedContacts().some((x) => x.email?.toLowerCase() === c.email?.toLowerCase())
+        ) {
+          toast('请先删除正文中对该联系人的提及')
+          return
+        }
+        recipientState[id].splice(Number(remove.dataset.chipIndex), 1)
+        renderRecipientChips(id)
+        return
+      }
+      const tag = e.target.closest('.tui-chip')
+      if (tag) {
+        hideRecipientMenu()
+        if (tag === selectedTag) closeAddressPopup()
+        else showAddress(tag, true)
+      }
+    })
+  }
+
+  for (const id of ['to', 'cc', 'bcc']) {
+    const input = $('#' + id)
+    let navigated = false
+    input.addEventListener('input', (e) => {
+      closeAddressPopup()
+      navigated = false
+      recipientIndex = 0
+      if (!e.isComposing && !input.dataset.composing && /[;；,，]/.test(input.value)) {
+        commitAddresses(input)
+        return
+      }
+      updateSendMailState()
+      renderRecipientMenu(input)
+    })
+    input.addEventListener('focus', () => {
+      closeAddressPopup()
+      if (!suppressRecipientFocusPopup && input.value.trim()) renderRecipientMenu(input)
+    })
+    input.addEventListener('click', () => {
+      recipientIndex = 0
+      navigated = false
+      renderRecipientMenu(input)
+    })
+    input.addEventListener('blur', (e) => {
+      if (input.value.trim()) {
+        if (e.relatedTarget?.closest('#' + id + 'Chips')) {
+          const group = $('#' + id + 'Chips')
+          group.addEventListener(
+            'focusout',
+            (ev) => {
+              if (!group.contains(ev.relatedTarget) && ev.relatedTarget !== input && input.value.trim())
+                commitAddresses(input)
+            },
+            { once: true },
+          )
+        } else commitAddresses(input)
+      }
+      if (recipientInput === input) hideRecipientMenu()
+    })
+    input.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return
+      const open = !recipientMenu.hidden && recipientInput === input
+      if (e.key === 'Enter' && (open || input.value.trim())) {
+        e.preventDefault()
+        e.stopPropagation()
+        if (open && recipientMatches.length && (navigated || !input.value.trim()))
+          chooseRecipient(recipientIndex)
+        else commitAddresses(input)
+      } else if (open && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
+        e.preventDefault()
+        navigated = true
+        if (recipientMatches.length) {
+          recipientIndex =
+            (recipientIndex + (e.key === 'ArrowDown' ? 1 : -1) + recipientMatches.length) %
+            recipientMatches.length
+          renderRecipientMenu(input)
+        }
+      } else if (open && e.key === 'Escape') {
+        e.preventDefault()
+        e.stopPropagation()
+        hideRecipientMenu()
+      }
+    })
+  }
+  recipientMenu.addEventListener('mousedown', (e) => e.preventDefault())
+  recipientMenu.addEventListener('click', (e) => {
+    let item = e.target.closest('[data-recipient-index]')
+    if (item) chooseRecipient(Number(item.dataset.recipientIndex))
+  })
+  document.addEventListener('mousedown', (e) => {
+    if (!recipientMenu.hidden && !recipientMenu.contains(e.target) && e.target !== recipientInput)
+      hideRecipientMenu()
+  })
+
+  window.addEventListener('resize', () => {
+    if (!quickMenu.hidden) quickPosition()
+    if (!templateMenu.hidden) positionTemplatePanels()
+    if (recipientInput) renderRecipientMenu(recipientInput)
+  })
+  document.querySelector('.editor-area').addEventListener('scroll', () => {
+    if (!quickMenu.hidden) quickPosition()
+  })
+
+  // 插入模板：二级菜单与悬停预览
+  const templateMenu = document.createElement('div'),
+    templatePreview = document.createElement('div')
+  templateMenu.className = 'template-submenu'
+  templateMenu.hidden = true
+  templateMenu.setAttribute('role', 'menu')
+  templatePreview.className = 'template-preview'
+  templatePreview.hidden = true
+  document.body.appendChild(templateMenu)
+  document.body.appendChild(templatePreview)
+  function templateBanner(title, subtitle) {
+    let pic = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="150" viewBox="0 0 600 150"><rect width="600" height="150" rx="12" fill="#edf3ff"/><circle cx="500" cy="35" r="62" fill="#d8e5ff"/><circle cx="550" cy="120" r="52" fill="#c8d9fc"/><path d="M390 130 470 55l48 43 35-32 47 45v39H390z" fill="#a9c3f9"/><text x="32" y="63" fill="#3059a7" font-family="Arial, sans-serif" font-size="24" font-weight="bold">${title}</text><text x="32" y="94" fill="#7187ae" font-family="Arial, sans-serif" font-size="14">${subtitle}</text></svg>`
+    return `<p><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(pic)}" alt="${title} 示例图片" style="width:100%;max-width:600px;height:auto;border-radius:8px"></p>`
+  }
+  const tplTable = (headers, rows) =>
+    `<table style="border-collapse:collapse;width:100%;max-width:660px;font-size:14px"><thead><tr>${headers.map((h) => `<th style="border:1px solid #dbe3ef;background:#f2f6fc;padding:8px;text-align:left">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td style="border:1px solid #dbe3ef;padding:8px">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+  const mailTemplates = [
+    {
+      name: '会议纪要',
+      group: '工作模板',
+      desc: '会议要点、决议与待办',
+      html: `<h2>会议纪要</h2><p><strong>会议主题：</strong>【填写主题】<br><strong>会议时间：</strong>【填写时间】<br><strong>参会人员：</strong>【填写人员】</p><h3>一、讨论要点</h3><p>1. 【填写讨论内容】<br>2. 【填写讨论内容】</p><h3>二、决议与待办</h3>${tplTable(
+        ['待办事项', '负责人', '截止时间'],
+        [
+          ['【事项一】', '【姓名】', '【日期】'],
+          ['【事项二】', '【姓名】', '【日期】'],
+        ],
+      )}<p>以上内容请查收，如有补充欢迎回复。</p>`,
+    },
+    {
+      name: '工作周报',
+      group: '工作模板',
+      desc: '本周进展与下周计划',
+      html: `<h2>工作周报</h2><p><strong>汇报人：</strong>【姓名】　<strong>周期：</strong>【日期范围】</p><h3>一、本周工作进展</h3>${tplTable(
+        ['工作事项', '完成情况', '备注'],
+        [
+          ['【项目一】', '【已完成 / 进行中】', '【说明】'],
+          ['【项目二】', '【已完成 / 进行中】', '【说明】'],
+        ],
+      )}<h3>二、下周计划</h3><p>1. 【计划事项】<br>2. 【计划事项】</p><h3>三、需要支持</h3><p>【填写需要协调的事项】</p>`,
+    },
+    {
+      name: '工作月报',
+      group: '工作模板',
+      desc: '月度成果、数据与下月重点',
+      html: `${templateBanner('MONTHLY REPORT', 'Summary and next steps')}<h2>月度工作汇报</h2><p><strong>汇报人：</strong>【姓名】　<strong>月份：</strong>【月份】</p><h3>一、本月重点成果</h3>${tplTable(
+        ['重点工作', '目标', '完成情况'],
+        [
+          ['【项目一】', '【目标】', '【进展】'],
+          ['【项目二】', '【目标】', '【进展】'],
+        ],
+      )}<h3>二、问题与改进</h3><p>【问题及改进措施】</p><h3>三、下月工作计划</h3><p>【重点计划】</p>`,
+    },
+    {
+      name: '新员工入职引导',
+      group: '工作模板',
+      desc: '欢迎、入职事项与联系人',
+      html: `${templateBanner('WELCOME ABOARD', 'Your first steps with us')}<h2>欢迎加入团队！</h2><p>亲爱的【姓名】：</p><p>欢迎加入【团队名称】！为了帮助你顺利开展工作，请参考以下入职安排。</p>${tplTable(
+        ['事项', '时间 / 地点', '联系人'],
+        [
+          ['入职报到', '【时间和地点】', '【姓名】'],
+          ['账号与设备', '【办理方式】', '【姓名】'],
+          ['团队介绍', '【时间】', '【姓名】'],
+        ],
+      )}<h3>入职前准备</h3><p>请准备【相关材料】，如有疑问欢迎随时联系【联系人】。</p><p>期待与你一起共事！</p>`,
+    },
+    {
+      name: '职业认证报名通知',
+      group: '工作模板',
+      desc: '报名时间、条件和流程',
+      html: `${templateBanner('CERTIFICATION', 'Registration information')}<h2>职业认证报名通知</h2><p>各位同事：</p><p>【认证名称】报名即将开始，相关信息如下：</p>${tplTable(
+        ['项目', '具体安排'],
+        [
+          ['报名时间', '【开始时间】至【结束时间】'],
+          ['报名对象', '【适用人员 / 报名条件】'],
+          ['考试时间', '【日期和地点】'],
+          ['报名方式', '【报名链接或操作步骤】'],
+        ],
+      )}<h3>注意事项</h3><p>请在截止时间前完成报名，并准备【相关材料】。如有疑问，请联系【姓名 / 邮箱】。</p>`,
+    },
+    {
+      name: '会议邀请',
+      group: '工作模板',
+      desc: '会议时间、地点与议题',
+      html: `<h2>会议邀请</h2><p>各位同事，大家好：</p><p>诚邀大家参加【会议名称】，相关安排如下：</p>${tplTable(['时间', '地点', '会议议题'], [['【日期及时间】', '【会议室 / 链接】', '【会议议题】']])}<p>请提前安排时间，谢谢！</p>`,
+    },
+    {
+      name: '工作进度跟进',
+      group: '工作模板',
+      desc: '跟进事项及反馈时间',
+      html: `<h2>工作进度跟进</h2><p>你好，【姓名】：</p><p>想与你跟进【事项名称】的进展，请方便时同步当前情况。</p>${tplTable(['跟进事项', '当前进度', '需要协助'], [['【事项】', '【进度】', '【需要的支持】']])}<p>烦请于【日期】前回复，谢谢！</p>`,
+    },
+    {
+      name: '感谢邮件',
+      group: '个人模板',
+      desc: '表达感谢与后续期待',
+      html: `<h2>感谢与致意</h2><p>你好，【姓名】：</p><p>感谢你在【项目 / 事情】中给予的支持与帮助。你的建议和付出对我很有帮助。</p><p>期待后续继续合作，再次感谢！</p><p>【你的姓名】</p>`,
+    },
+    {
+      name: '个人活动邀请',
+      group: '个人模板',
+      desc: '聚会或活动邀请',
+      html: `${templateBanner('YOU ARE INVITED', 'Looking forward to seeing you')}<h2>诚挚邀请</h2><p>你好，【姓名】：</p><p>想邀请你参加【活动名称】，一起度过愉快的时光。</p>${tplTable(['时间', '地点', '活动内容'], [['【日期和时间】', '【地址】', '【活动安排】']])}<p>期待你的回复！</p>`,
+    },
+    {
+      name: '个人请假申请',
+      group: '个人模板',
+      desc: '请假时间与工作交接',
+      html: `<h2>请假申请</h2><p>你好，【姓名】：</p><p>因【请假事由】，计划于【开始时间】至【结束时间】请假。</p>${tplTable(['工作事项', '交接人', '备注'], [['【事项】', '【姓名】', '【说明】']])}<p>请假期间如有紧急事项，可通过【联系方式】联系我。感谢理解！</p>`,
+    },
+    {
+      name: '节日祝福',
+      group: '个人模板',
+      desc: '简洁的节日问候',
+      html: `${templateBanner('BEST WISHES', 'A little note for you')}<h2>节日快乐</h2><p>亲爱的【姓名】：</p><p>值此【节日名称】之际，祝你和家人平安喜乐、万事顺意！</p><p>感谢一直以来的关心与支持，期待下次相聚。</p><p>【你的姓名】</p>`,
+    },
+  ]
+  let templateIndex = -1,
+    templateCloseTimer = null,
+    templateFromToolbar = false
+  function closeTemplateMenus() {
+    clearTimeout(templateCloseTimer)
+    templateMenu.hidden = true
+    templatePreview.hidden = true
+    templateIndex = -1
+    templateFromToolbar = false
+    $('#composeTemplate').setAttribute('aria-expanded', 'false')
+  }
+  function scheduleTemplateClose() {
+    clearTimeout(templateCloseTimer)
+    templateCloseTimer = setTimeout(closeTemplateMenus, 220)
+  }
+  function showTemplatePreview(index) {
+    templateIndex = Math.max(0, Math.min(index, mailTemplates.length - 1))
+    let item = mailTemplates[templateIndex]
+    templateMenu.querySelectorAll('[data-template-index]').forEach((btn, i) => {
+      btn.classList.toggle('active', i === templateIndex)
+      btn.setAttribute('aria-selected', String(i === templateIndex))
+    })
+    templatePreview.innerHTML = `<div class="template-preview-head">模板预览 <span>${escapeHTML(item.name)}</span></div><div class="template-preview-body">${item.html}</div>`
+    templatePreview.hidden = false
+    positionTemplatePanels()
+  }
+  function positionTemplatePanels() {
+    if (templateMenu.hidden) return
+    let source = templateFromToolbar
+      ? $('#composeTemplate')
+      : quickMenu.querySelector('[data-template-trigger]')
+    if (!source) return
+    let q = templateFromToolbar ? source.getBoundingClientRect() : quickMenu.getBoundingClientRect(),
+      a = source.getBoundingClientRect(),
+      w = templateMenu.offsetWidth,
+      h = templateMenu.offsetHeight
+    let roomRight = innerWidth - q.right,
+      roomLeft = q.left
+    let right = roomRight >= w + 8 || roomRight >= roomLeft
+    let x = templateFromToolbar ? a.left : right ? q.right - 1 : q.left - w + 1
+    x = Math.max(8, Math.min(x, innerWidth - w - 8))
+    let y = Math.max(8, Math.min(templateFromToolbar ? a.bottom + 5 : a.top, innerHeight - h - 8))
+    templateMenu.style.left = x + 'px'
+    templateMenu.style.top = y + 'px'
+    if (!templatePreview.hidden) {
+      let pw = templatePreview.offsetWidth,
+        ph = templatePreview.offsetHeight
+      let px = right ? x + w - 1 : x - pw + 1
+      if (px < 8 || px + pw > innerWidth - 8) {
+        let alt = right ? x - pw + 1 : x + w - 1
+        px =
+          alt >= 8 && alt + pw <= innerWidth - 8
+            ? alt
+            : Math.max(8, Math.min(x + w - 1, innerWidth - pw - 8))
+      }
+      templatePreview.style.left = px + 'px'
+      templatePreview.style.top = Math.max(8, Math.min(y, innerHeight - ph - 8)) + 'px'
+    }
+  }
+  function openTemplateMenu() {
+    if (!templateFromToolbar && (!quickState || quickState.type !== '/')) return
+    clearTimeout(templateCloseTimer)
+    let groups = ''
+    let last = ''
+    mailTemplates.forEach((t, i) => {
+      if (t.group !== last) {
+        groups += `<div class="template-group">${escapeHTML(t.group)}</div>`
+        last = t.group
+      }
+      groups += `<button type="button" role="menuitem" class="template-option ${i === templateIndex ? 'active' : ''}" data-template-index="${i}"><span class="template-option-icon">▤</span><span class="template-option-text"><span>${escapeHTML(t.name)}</span><small>${escapeHTML(t.desc)}</small></span><span class="template-chevron">›</span></button>`
+    })
+    templateMenu.innerHTML = groups
+    templateMenu.hidden = false
+    templatePreview.hidden = true
+    positionTemplatePanels()
+  }
+  function selectTemplate(index) {
+    let item = mailTemplates[index]
+    if (!item) return
+    if (templateFromToolbar) {
+      closeTemplateMenus()
+      quickInsert(item.html + '<p><br></p>')
+      return
+    }
+    if (!quickState || !quickRemoveTrigger()) return
+    quickClose()
+    quickInsert(item.html + '<p><br></p>')
+  }
+  $('#composeTemplate').addEventListener('mousedown', (e) => {
+    e.preventDefault()
+    let sel = window.getSelection(),
+      editor = $('#bodyInput')
+    if (sel.rangeCount && editor.contains(sel.anchorNode))
+      quickInsertRange = sel.getRangeAt(0).cloneRange()
+    else if (!quickInsertRange || !editor.contains(quickInsertRange.startContainer)) {
+      let range = document.createRange()
+      range.selectNodeContents(editor)
+      range.collapse(false)
+      quickInsertRange = range.cloneRange()
+    }
+  })
+  $('#composeTemplate').onclick = () => {
+    if (templateFromToolbar && !templateMenu.hidden) {
+      closeTemplateMenus()
+      return
+    }
+    quickClose()
+    templateFromToolbar = true
+    templateIndex = -1
+    openTemplateMenu()
+    $('#composeTemplate').setAttribute('aria-expanded', 'true')
+  }
+  document.addEventListener('mousedown', (e) => {
+    if (
+      templateFromToolbar &&
+      !e.target.closest('#composeTemplate') &&
+      !templateMenu.contains(e.target) &&
+      !templatePreview.contains(e.target)
+    )
+      closeTemplateMenus()
+  })
+  templateMenu.addEventListener('mousedown', (e) => e.preventDefault())
+  templateMenu.addEventListener('mouseover', (e) => {
+    clearTimeout(templateCloseTimer)
+    let b = e.target.closest('[data-template-index]')
+    if (b) showTemplatePreview(Number(b.dataset.templateIndex))
+  })
+  templateMenu.addEventListener('mouseleave', (e) => {
+    if (!templatePreview.contains(e.relatedTarget) && !quickMenu.contains(e.relatedTarget))
+      scheduleTemplateClose()
+  })
+  templateMenu.addEventListener('click', (e) => {
+    let b = e.target.closest('[data-template-index]')
+    if (b) selectTemplate(Number(b.dataset.templateIndex))
+  })
+  templatePreview.setAttribute('role', 'button')
+  templatePreview.setAttribute('aria-label', '应用当前模板')
+  templatePreview.addEventListener('mousedown', (e) => e.preventDefault())
+  templatePreview.addEventListener('click', () => {
+    if (templateIndex >= 0) selectTemplate(templateIndex)
+  })
+  templatePreview.addEventListener('mouseenter', () => clearTimeout(templateCloseTimer))
+  templatePreview.addEventListener('mouseleave', (e) => {
+    if (!templateMenu.contains(e.relatedTarget) && !quickMenu.contains(e.relatedTarget))
+      scheduleTemplateClose()
+  })
+  quickMenu.addEventListener('mouseover', (e) => {
+    let b = e.target.closest('[data-quick-index]')
+    if (!b) return
+    let i = Number(b.dataset.quickIndex)
+    if (quickItems[i]?.action === 'template') {
+      if (templateMenu.hidden) {
+        templateIndex = -1
+        openTemplateMenu()
+      } else clearTimeout(templateCloseTimer)
+    } else if (!templateMenu.hidden) closeTemplateMenus()
+  })
+  quickMenu.addEventListener('mouseleave', (e) => {
+    if (!templateMenu.contains(e.relatedTarget) && !templatePreview.contains(e.relatedTarget))
+      scheduleTemplateClose()
+  })
+  quickMenu.addEventListener('scroll', () => {
+    if (!templateMenu.hidden) positionTemplatePanels()
+  })
+
+  // 阅读已发送邮件时可查看引用卡片，双击邮件引用打开原邮件。
+  const readingReferenceCard = document.createElement('div')
+  readingReferenceCard.className = 'reading-reference-card'
+  readingReferenceCard.hidden = true
+  document.body.appendChild(readingReferenceCard)
+  function closeReadingReferenceCard() {
+    readingReferenceCard.hidden = true
+    readingReferenceCard.innerHTML = ''
+  }
+  function showReadingReferenceCard(chip) {
+    let idx = Number(chip.dataset.refIndex)
+    if (!Number.isInteger(idx) || idx < 0) return
+    let data, body
+    if (chip.dataset.refKind === 'contact') {
+      data = quickContacts[idx]
+      if (!data) return
+      activeContactCard = data
+      body = `<div class="reading-card-title">${escapeHTML(data.name)}</div><div class="reading-card-meta">${escapeHTML(data.dept)}<br>${escapeHTML(data.email)}</div>${contactActionsHTML()}`
+    } else if (chip.dataset.refKind === 'mail') {
+      data = quickMails[idx]
+      if (!data) return
+      body = `<div class="reading-card-title">${escapeHTML(data.subject)}</div><div class="reading-card-meta">${escapeHTML(data.sender)} · ${escapeHTML(data.date)}</div><div class="reading-card-body">${escapeHTML(data.body)}</div><div class="reading-card-hint">双击邮件引用可打开邮件</div>`
+    } else return
+    readingReferenceCard.innerHTML = body
+    readingReferenceCard.hidden = false
+    let rect = chip.getBoundingClientRect(),
+      w = readingReferenceCard.offsetWidth,
+      h = readingReferenceCard.offsetHeight
+    readingReferenceCard.style.left = Math.max(8, Math.min(rect.left, innerWidth - w - 8)) + 'px'
+    let y = rect.bottom + 8
+    if (y + h > innerHeight - 8) y = rect.top - h - 8
+    readingReferenceCard.style.top = Math.max(8, y) + 'px'
+  }
+  function openReferencedMail(index) {
+    let data = quickMails[index]
+    if (!data) return
+    let m = data || {
+      subject: data.subject,
+      sender: data.sender,
+      email: '',
+      date: data.date,
+      body: data.body,
+      bodyHtml: data.bodyHtml,
+    }
+    openMailDetail(m)
+  }
+  function openMailDetail(m) {
+    if (!m) return
+    closeReadingReferenceCard()
+    let subject = escapeHTML(m.subject || ''),
+      sender = escapeHTML(m.sender || ''),
+      email = escapeHTML(m.email || ''),
+      date = escapeHTML(m.date || ''),
+      body = m.bodyHtml || escapeHTML(m.body || '')
+    let popup = null
+    try {
+      popup = window.open('', '_blank', 'width=900,height=720,resizable=yes,scrollbars=yes')
+    } catch (error) {}
+    if (popup) {
+      popup.document.open()
+      popup.document.write(
+        `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${subject}</title><style>body{margin:0;font:14px "HarmonyOS Sans","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#344054;background:#fff}.head{padding:18px 28px;border-bottom:1px solid #edf0f4;color:#7b8797}.content{max-width:820px;margin:auto;padding:38px 48px}h1{font-size:22px;color:#202938;margin:0 0 24px}.meta{color:#8794a5;font-size:12px;line-height:1.9;border-bottom:1px solid #edf0f4;padding-bottom:20px}.body{white-space:pre-wrap;line-height:2;padding-top:20px}table{border-collapse:collapse}td,th{border:1px solid #dbe3ef;padding:6px}.reference-chip{background:#edf3ff;color:#0a59f7;padding:2px 4px;border-radius:4px}img{max-width:100%}</style></head><body><div class="head">Coremail　·　邮件详情</div><article class="content"><h1>${subject}</h1><div class="meta">发件人：${sender}${email ? ' &lt;' + email + '&gt;' : ''}<br>时间：${date}</div><div class="body">${body}</div></article></body></html>`,
+      )
+      popup.document.close()
+      popup.focus()
+      return
+    }
+    $('#referenceWindowTitle').textContent = m.subject
+    $('#referenceWindowSubject').textContent = m.subject
+    $('#referenceWindowMeta').textContent =
+      `发件人：${m.sender}${m.email ? ' <' + m.email + '>' : ''}　·　${m.date}`
+    $('#referenceWindowText').innerHTML = body
+    $('#referenceWindow').classList.add('open')
+  }
+  document.addEventListener('mousedown', (e) => {
+    if (
+      !readingReferenceCard.hidden &&
+      !readingReferenceCard.contains(e.target) &&
+      !e.target.closest('[data-ref-kind]')
+    )
+      closeReadingReferenceCard()
+  })
+  $('#closeReference').onclick = () => $('#referenceWindow').classList.remove('open')
+  $('#minReference').onclick = () => {
+    $('#referenceWindow').classList.remove('open')
+    $('#referenceMinimized').classList.add('show')
+  }
+  $('#restoreReference').onclick = () => {
+    $('#referenceMinimized').classList.remove('show')
+    $('#referenceWindow').classList.add('open')
+  }
+  $('#maxReference').onclick = () => {
+    let on = $('#referenceWindowPanel').classList.toggle('maximized')
+    $('#maxReference').title = on ? '还原' : '最大化'
+    $('#maxReference').setAttribute('aria-label', on ? '还原' : '最大化')
+  }
+
+  // 联系人卡片的三个操作；消息和呼叫为演示入口。
+  function contactActionsHTML() {
+    return `<div class="contact-actions"><button type="button" data-contact-action="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>发邮件</button><button type="button" data-contact-action="message"><svg viewBox="0 0 24 24"><path d="M20 11a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-5A7.5 7.5 0 1 1 20 11z"/></svg>发消息</button><button type="button" data-contact-action="call"><svg viewBox="0 0 24 24"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5C3 13.6 10.4 21 19.5 21a1.5 1.5 0 0 0 1.5-1.5V17l-4.5-2-2 2a14 14 0 0 1-7.5-7.5l2-2z"/></svg>呼叫</button></div>`
+  }
+  function closeContactCompose() {
+    $('#contactCompose').hidden = true
+    if ($('#modal').classList.contains('open')) $('#bodyInput').focus()
+  }
+  function openContactCompose(contact) {
+    contactComposeRecipient = contact
+    contactComposeAccount =
+      $('#modal').classList.contains('open') || $('#minimizedCompose').classList.contains('show')
+        ? composeAccount
+        : activeAccount
+    $('#contactComposeRecipient').textContent = contact.name
+    $('#contactComposeSender').textContent = '发件人：' + accountConfig[contactComposeAccount].email
+    $('#contactComposeSubject').value = ''
+    $('#contactComposeBody').value = ''
+    $('#contactCompose').hidden = false
+    $('#contactComposeSubject').focus()
+  }
+  document.addEventListener('click', (e) => {
+    let action = e.target.closest('[data-contact-action]')
+    if (!action || !activeContactCard) return
+    let contact = activeContactCard,
+      kind = action.dataset.contactAction
+    if (kind === 'mail') {
+      if (!contact.email) {
+        toast('该联系人没有邮箱地址')
+        return
+      }
+      if (!quickOverlay.hidden) quickDialogClose()
+      closeReadingReferenceCard()
+      openContactCompose(contact)
+    } else if (kind === 'message') toast('发消息为演示入口')
+    else if (kind === 'call') toast('呼叫为演示入口')
+  })
+  $('#closeContactCompose').onclick = closeContactCompose
+  $('#contactCompose').addEventListener('click', (e) => {
+    if (e.target === $('#contactCompose')) closeContactCompose()
+  })
+  $('#contactCompose').addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      closeContactCompose()
+    }
+  })
+  $('#sendContactMail').onclick = () => {
+    let contact = contactComposeRecipient
+    if (!contact?.email) return
+    let sender = accountConfig[contactComposeAccount],
+      subject = $('#contactComposeSubject').value.trim() || '（无主题）',
+      body = $('#contactComposeBody').value.trim(),
+      html = escapeHTML(body || '（无正文）').replace(/\n/g, '<br>'),
+      now = Date.now(),
+      sent = {
+        id: now,
+        account: contactComposeAccount,
+        folder: '已发送',
+        sender: '我',
+        email: sender.email,
+        to: contact.name,
+        cc: '',
+        bcc: '',
+        recipientAddresses: { to: contact.email, cc: '', bcc: '' },
+        subject,
+        time: '刚刚',
+        date: '今天 刚刚',
+        snippet: body || '无正文',
+        body: body || '（无正文）',
+        bodyHtml: html,
+        color: '#7f9ce4',
+        unread: false,
+        flag: false,
+      }
+    bridge.sendContact(sent)
+    closeContactCompose()
+    toast('邮件发送成功')
+  }
+  function smartReplyScenario(context) {
+    let text = ((context.subject || '') + ' ' + (context.body || '')).toLowerCase()
+    if (/投诉|不满|影响.{0,12}使用|至今.{0,10}(未|没)|一直.{0,8}(未|没)|无法使用/.test(text))
+      return 'complaint'
+    if (/请假|休假|调休|事假|病假/.test(text)) {
+      let email = (context.accountEmail || '').toLowerCase(),
+        to = (context.to || '').toLowerCase(),
+        cc = (context.cc || '').toLowerCase(),
+        copied = !!email && cc.includes(email) && !to.includes(email)
+      return copied ? 'generic' : 'leave'
+    }
+    if (/周报|月报|工作汇报|工作总结|本周.{0,8}(工作|进展)|本月.{0,8}(工作|进展)/.test(text))
+      return 'report'
+    if (/会议|开会|参会|会议邀请|议程|评审会|例会/.test(text)) return 'meeting'
+    if (
+      /交付|提供.{0,12}(方案|资料)|(方案|资料).{0,12}(提供|发给)|能否.{0,15}(完成|提供|交付)|延期/.test(
+        text,
+      )
+    )
+      return 'delivery'
+    return 'generic'
+  }
+  function getSmartReplyPresets() {
+    let scenario = smartReplyScenario(smartReplyContext || {})
+    return [
+      smartReplyDirect,
+      ...smartReplyDirections[scenario].map(([name, desc]) => ({
+        name,
+        desc,
+        prompt: '按“' + name + '”方向回复',
+        direct: true,
+      })),
+    ]
+  }
+
+  // Only explicit, current status statements qualify for a warning card.
+  function localRiskStatus(text) {
+    const inactive =
+      /已(?:经)?(?:全部|完全|基本)?(?:解除|排除|解决|消除|恢复|修复|关闭|清零|处理完|化解|整改|回归正常)|风险可控|已得到控制|已消失|已受控|已缓解|恢复正常|误报|不再存在/
+    const uncertain =
+      /是否|有没有|会不会|可能|或许|预计|疑似|待确认|尚待|不确定|假如|假设|如果|一旦|若|如遇|如有|如出现|如发生|如存在|如已|如确认|或将|有无|能否|如何|请检查|请核实|请判断|请问|请反馈|曾|原先|之前|担心|不等于|并不是|未能确认|未曾|不应|未有|未再|无证据|尚不能|未必|不一定|无须|如发现|万一|请确认|请关注|以免|防止|避免|预防|历史|此前|上次|举例|示例|演练|模拟|培训|议题|讨论|排查|评估|预案|排除|未发现|未出现|未发生|未检测|未确认|没有|暂无|并无|并非|不存在|尚无|无明显|无任何|不涉及|不会|不代表|并未|尚未|无需|未见/
+    const status =
+      /(?:存在|面临|发现|已确认|出现|检测到|发生|暴露出|仍有)(?:了)?(?:一定的?|较大的?|严重的?|明显的?|重大|较高的?|潜在的?|高|安全|交付|上线|项目|进度|延期|延误|逾期|违约|数据泄露|资金|质量|合规|系统|接口|服务|故障|中断|超时|无法按时交付|的){0,4}(?:风险|异常|隐患)(?!评估|管理|清单|报告|提示|提醒|项名称|处理|监控|分析|排查|预警|演练|培训|问题的)/
+    const actual =
+      /(?:已(?:经)?|已确认|已确定|实际|正在|仍然|目前|当前|状态[:：])(?:发生|出现|处于|严重|持续)?(?:延期|逾期|延误|异常|中断|超期|阻塞|超时|停机|故障|无法按期交付)(?!申请|审批|处理|通知|流程|记录|说明|风险|至|到)|(?:风险等级|风险级别|风险状态|风险)[：:为是](?:高风险|高危|严重|重大|高)$|(?:项目|订单|任务|交付|进度|付款|工期)(?:已)?(?:逾期|延期|延误)\d+(?:天|周|小时)/
+    for (const sentence of text.replace(/[ \t\u00a0]/g, '').split(/[。！!；;\n]+/)) {
+      if (/[?？]|吗$|^(?:如果|若|如遇|如出现|如有|如发现|如发生|如存在|一旦|假设|万一)/.test(sentence))
+        continue
+      let active = false
+      for (const clause of sentence.split(/[，,]|但是|然而|不过/)) {
+        if (inactive.test(clause)) {
+          active = false
+          continue
+        }
+        if (
+          uncertain.test(clause) ||
+          /(?:无|未|不|非)(?:已|存在|发现|确认|发生|出现|面临|高风险|异常|延期|逾期)|(?:风险|隐患|异常)(?:为零|不存在|已消失|已受控)/.test(
+            clause,
+          )
+        )
+          continue
+        if (status.test(clause) || actual.test(clause)) active = true
+      }
+      if (active) return true
+    }
+    return false
+  }
+  function localRiskText(root) {
+    const copy = root.cloneNode(true)
+    copy.querySelectorAll('del,s,strike,code,pre,blockquote,[data-ref-kind]').forEach((e) => e.remove())
+    copy.querySelectorAll('br,p,div,li').forEach((e) => e.after('\n'))
+    return copy.textContent
+  }
+  function infoCardHTML(content, risk) {
+    return (
+      '<span data-info-card="' +
+      (risk ? 'risk' : 'normal') +
+      '" style="display:block;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;text-align:left;text-indent:0;font-weight:400;margin:12px 0;padding:12px 16px;border-radius:6px;line-height:1.6;background:' +
+      (risk ? '#FFF7ED' : '#F2F7FF') +
+      '">' +
+      content +
+      '</span>'
+    )
+  }
+  function selectedInfo(t, card, mark, bold) {
+    const risk = card && localRiskStatus(t)
+    const row = (k, v) =>
+      '<span style="display:block;margin-top:6px;padding-left:6em;text-indent:-6em"><strong style="display:inline-block;width:6em;text-indent:0;font-weight:600;vertical-align:top">' +
+      escapeHTML(k) +
+      '</strong><span style="font-weight:400">' +
+      (/时间|截止|金额|完成率|预算|数量|指标|费用/.test(k) ? mark(v) : escapeHTML(v)) +
+      '</span></span>'
+    const keys = [
+      ...t.matchAll(
+        /(?:^|[，,；;。\n\s])((?:会议|提交|完成|反馈|截止|开始|结束|培训|活动|报名|交付)?时间|(?:会议|培训|活动)?地点|参会人(?:员)?|会议主题|联系人|责任人|负责人|截止日期|报名方式|行动事项|具体事项|任务|事项|金额|数量|指标|预算|完成率|费用|收入|成本|订单量|销售额|参与人数|增长率|转化率|核心结论|结论|风险提醒|风险|处理要求|注意事项|备注|地址|主题)\s*[:：][ \t]*/g,
+      ),
+    ]
+    const meeting = t.match(
+      /^(.{0,45}?(?:会议|评审会|讨论会|例会|沟通会|启动会))定于(.+?)在(.+?)(举行|召开|进行)[，,]请(.+?)(准时|按时)?(参加|出席)([。！!]?)([\s\S]*)$/,
+    )
+    let html = ''
+    if (meeting) {
+      const [, name, time, where, verb, who, when, join, punct, rest] = meeting
+      html =
+        bold(name) +
+        row('会议时间', time) +
+        row('会议地点', where) +
+        row('参会人员', who) +
+        '<span style="display:block;margin-top:6px">' +
+        escapeHTML('请' + (when || '') + join + punct) +
+        mark(rest) +
+        '</span>'
+    } else if (keys.length) {
+      html =
+        mark(t.slice(0, keys[0].index)) +
+        keys
+          .map((k, i) => row(k[1], t.slice(k.index + k[0].length, keys[i + 1]?.index ?? t.length)))
+          .join('')
+    } else if (card) {
+      const decision = /评审结论|最终决定|最终确认|核心结论|决定采用|评审通过/.test(t)
+      const title = risk ? '风险提醒' : decision ? (/评审/.test(t) ? '评审结论' : '核心结论') : ''
+      html =
+        (title && !t.startsWith(title)
+          ? '<span style="display:block;margin-bottom:6px">' + bold(title) + '</span>'
+          : '') + mark(t)
+    }
+    return card ? infoCardHTML(html, risk) : html
+  }
+  function localRich(text, mode, block) {
+    const esc = escapeHTML
+    const raw = text,
+      spaceClean = text
+        .replace(/[ \t\u00a0]{2,}/g, ' ')
+        .replace(/\r\n?/g, '\n')
+        .replace(/\n(?:[ \t]*\n){2,}/g, '\n\n')
+        .replace(
+          /([\u4e00-\u9fa5])\n(?=(?:的|了|和|与|并|以及|完成|进行|提交|方案|工作|内容|要求|需要|相关))/g,
+          '$1',
+        )
+    const t = spaceClean.trim(),
+      head = spaceClean.slice(0, spaceClean.indexOf(t)),
+      tail = spaceClean.slice(head.length + t.length)
+    if (!t) return null
+    const bold = (x) => '<strong style="font-weight:600">' + esc(x) + '</strong>'
+    const hot =
+      /(?:\d{4}年)?\d{1,2}月\d{1,2}日(?:上午|下午|晚上)?(?:\s*\d{1,2}[:：]\d{2}(?:[至–-]\d{1,2}[:：]\d{2})?)?(?:之前|前|起|截止)?|(?:今天|明天|本周[一二三四五六日]|周[一二三四五六日])(?:上午|下午|晚上)?(?:\d{1,2}点(?:半)?|\d{1,2}:\d{2})?前?|\d{1,2}:\d\d(?:[–至-]\d{1,2}:\d\d)?|(?:[￥¥$])?[\d,]+(?:\.\d+)?(?:亿元|万元|元|%|％|人次|人|件|份|万|个|台)|(?:延期|交付|安全|进度|项目)风险|严重异常|逾期|方案[甲乙丙一二三四五六七八九十A-Z0-9]+|暂缓上线|评审通过|禁止发布/g
+    const neutralCard = mode === 'focus' && !localRiskStatus(t)
+    const mark = (s) => {
+      let out = '',
+        i = 0
+      for (const m of s.matchAll(hot)) {
+        if (neutralCard && /风险|异常|逾期/.test(m[0])) continue
+        out += esc(s.slice(i, m.index)) + bold(m[0])
+        i = m.index + m[0].length
+      }
+      return out + esc(s.slice(i))
+    }
+    const line = (s, style = '') => '<span style="display:block;' + style + '">' + s + '</span>'
+    if (mode === 'focus') return esc(head) + selectedInfo(t, true, mark, bold) + esc(tail)
+    if (block && !/^(?:注意事项|任务|事项)[:：].*[；;]/.test(t)) {
+      const fields = selectedInfo(t, false, mark, bold)
+      if (fields) return esc(head) + fields + esc(tail)
+    }
+    let out = esc(t)
+    if (mode === 'tidy' && block) {
+      const role =
+        /(?:^|[，,。；;：:\n])\s*((?:产品|设计|开发|研发|测试|运营|销售|市场|技术|法务|财务|商务|交互|视觉|项目|客户|后端|前端)(?:侧|组|部|团队)?|[\u4e00-\u9fa5]{2,4}(?=负责(?!人)))(?=需要|负责|需|[:：])/g
+      const hits = [...t.matchAll(role)]
+      const list = (items, ordered = false) =>
+        '<span role="list" style="display:block;margin:6px 0">' +
+        items
+          .map(
+            (item, i) =>
+              '<span role="listitem" style="display:flex;align-items:baseline;margin:4px 0;gap:6px"><span style="min-width:1.35em;text-align:right">' +
+              (ordered ? i + 1 + '.' : '•') +
+              '</span><span style="min-width:0">' +
+              item +
+              '</span></span>',
+          )
+          .join('') +
+        '</span>'
+      if (hits.length > 1) {
+        const intro = t.slice(0, hits[0].index)
+        let end = ''
+        const items = hits.map((m, i) => {
+          let v = t.slice(m.index + m[0].length, hits[i + 1]?.index ?? t.length)
+          if (i === hits.length - 1) {
+            let cut = v.search(/[，。；\n](?=所有|以上|如有|其他|大家|请各|有问题|请及时|如需)/)
+            if (cut >= 0) {
+              end = v.slice(cut + 1)
+              v = v.slice(0, cut)
+            }
+          }
+          return (
+            bold(m[1]) +
+            '：' +
+            esc(v.replace(/^(?:需要|需|[:：])\s*/, '').replace(/[，,；;。]$/, '')) +
+            '。'
+          )
+        })
+        out = (intro ? line(esc(intro) + '：') : '') + list(items) + (end ? line(esc(end)) : '')
+      } else {
+        const numbered = t
+          .replace(/([，；。;])\s*(?=(?:\d{1,2}[、.)）](?!\d)|第[一二三四五六七八九十]+步))/g, '$1\n')
+          .split(/\n/)
+        const seq = /^\s*(?:\d{1,2}[、.)）](?!\d)|[（(]\d+[)）])\s*/
+        const bullet = /^\s*[-•●·▪*]\s*/
+        const clauses = t.split(/[；;]/).filter(Boolean)
+        const steps = t.split(/(?<=，|。|；|\n)(?=首先|然后|其次|接着|最后|第[一二三四五六七八九十]+步)/)
+        if (numbered.filter((x) => seq.test(x) || bullet.test(x)).length >= 2) {
+          let group = [],
+            ordered = false
+          const flush = () => {
+            if (group.length) out += list(group, ordered)
+            group = []
+          }
+          out = ''
+          for (let v of numbered) {
+            if (!seq.test(v) && !bullet.test(v)) {
+              flush()
+              if (v.trim()) out += line(esc(v))
+              continue
+            }
+            if (/^\s{1,}/.test(v) && group.length) {
+              group[group.length - 1] += line(
+                '◦ ' + esc(v.replace(seq, '').replace(bullet, '')),
+                'margin:4px 0 0 1em',
+              )
+              continue
+            }
+            if (group.length && ordered !== seq.test(v)) flush()
+            ordered = seq.test(v)
+            group.push(esc(v.replace(seq, '').replace(bullet, '')))
+          }
+          flush()
+          if (
+            t === spaceClean &&
+            numbered.join('\n') === t &&
+            numbered.every((v, i) => v.startsWith(i + 1 + '. ')) &&
+            raw === spaceClean
+          )
+            out = esc(t)
+        } else if (
+          numbered.length >= 3 &&
+          numbered.filter((v) => v.trim()).length >= 3 &&
+          numbered.slice(1).every((v) => v.length <= 65) &&
+          /事项|清单|要求|安排|内容|工作|需求|步骤|流程/.test(numbered[0]) &&
+          /[：:]$/.test(numbered[0])
+        ) {
+          out =
+            line(esc(numbered[0])) +
+            list(
+              numbered
+                .slice(1)
+                .filter((v) => v.trim())
+                .map((v) => mark(v.trim())),
+              /步骤|流程/.test(numbered[0]),
+            )
+        } else if (steps.length >= 3) out = list(steps.map(esc), true)
+        else if (clauses.length >= 3) {
+          const intro = clauses[0].match(/^([^：]{1,26}：)(.+)/)
+          if (intro) clauses[0] = intro[2]
+          out =
+            (intro ? line(esc(intro[1])) : '') +
+            list(
+              clauses.map((v) => mark(v.trim())),
+              /步骤|流程|顺序/.test(t),
+            )
+        } else if (
+          (
+            t.match(
+              /(?:项目进展|下周计划|本周进展|风险提醒|注意事项|工作安排|待办事项|下一步|需求说明|背景|目标)[：:]/g,
+            ) || []
+          ).length > 1
+        ) {
+          out = t
+            .split(
+              /(?=(?:项目进展|下周计划|本周进展|风险提醒|注意事项|工作安排|待办事项|下一步|需求说明|背景|目标)[：:])/,
+            )
+            .map((s) => {
+              const a = s.match(/^([^：:]{1,8}[:：])([\s\S]*)/)
+              return a ? line(bold(a[1]), 'margin-top:8px') + line(esc(a[2])) : esc(s)
+            })
+            .join('')
+        } else if (t.length > 82 && !t.includes('\n') && /[。！？]./.test(t)) {
+          let parts = ['']
+          for (const v of t.split(/(?<=[。！？])/)) {
+            if (parts.at(-1).length >= 45 || /^(?:另外|此外|接下来|同时|关于|请各)/.test(v))
+              parts.push('')
+            parts[parts.length - 1] += v
+          }
+          if (parts.filter(Boolean).length > 1)
+            out = parts
+              .filter(Boolean)
+              .map((v) => line(esc(v), 'margin:6px 0'))
+              .join('')
+        }
+      }
+    }
+    if (out === esc(t)) {
+      out = mark(t)
+      if (out === esc(t) && /最终决定|评审结论|核心结论/.test(t)) {
+        const match = t.match(/(?:最终决定|评审结论|核心结论)[：:]?[^，。；\n]{1,26}/)
+        if (match)
+          out =
+            esc(t.slice(0, match.index)) + bold(match[0]) + esc(t.slice(match.index + match[0].length))
+      }
+    } else if (/截止|日前|提交|反馈/.test(t)) {
+      out = out.replace(
+        /(<strong[^>]*>[\s\S]*?<\/strong>|<[^>]+>)|((?:\d{4}年)?\d{1,2}月\d{1,2}日(?:\d{1,2}:\d{2})?前?)/g,
+        (v, tag, date) => tag || bold(date),
+      )
+    }
+    if (out === esc(t) && spaceClean === raw) return null
+    return esc(head) + out + esc(tail)
+  }
+  const localEditor = $('#bodyInput'),
+    localArea = localEditor.parentElement
+
+  const localFence =
+    '[data-compose-signature],blockquote,[data-attachment],[data-encrypted],[data-compose-encrypted],.demo-file,[contenteditable="false"],pre,code,kbd,samp,del,s,strike,a,[data-ref-kind],h1,h2,h3,h4,h5,h6'
+  function localSegments(range) {
+    const result = [],
+      walker = document.createTreeWalker(localEditor, NodeFilter.SHOW_TEXT)
+    if (!range || !localEditor.contains(range.commonAncestorContainer)) return result
+    let node
+    while ((node = walker.nextNode())) {
+      const stop = node.data.indexOf('———— 原始邮件 ————')
+      if (range.intersectsNode(node) && !node.parentElement.closest(localFence)) {
+        const start = node === range.startContainer ? range.startOffset : 0
+        const end = Math.min(
+          node === range.endContainer ? range.endOffset : node.length,
+          stop < 0 ? node.length : stop,
+        )
+        if (end > start && node.data.slice(start, end).replace(/[\s\u200b]/g, ''))
+          result.push({ node, start, end })
+      }
+      if (stop >= 0) break
+    }
+    return result
+  }
+  function localEligible(range) {
+    const nodes = localSegments(range)
+    if (nodes.some((x) => !x.node.parentElement.closest('table'))) return true
+    const cell = nodes[0]?.node.parentElement.closest('td,th')
+    return !!cell && cell.contains(range.commonAncestorContainer) && nodes.length > 0
+  }
+  function localContext(range) {
+    const editor = localEditor,
+      base = getComputedStyle(editor),
+      root = range.startContainer
+    const current = (root.nodeType === 3 ? root.parentElement : root).closest('p,div,li,td,th')
+    const usable = (e) =>
+      e &&
+      !e.closest(localFence + ',table,[data-local-layout],.special-emphasis') &&
+      e.textContent.trim() &&
+      !e.textContent.includes('原始邮件')
+    const options = [...editor.querySelectorAll('p,div,li')].filter(
+      (e) => usable(e) && !e.querySelector('p,div,li,table') && !range.intersectsNode(e),
+    )
+    const above = options.filter((e) => range.comparePoint(e, 0) === -1).at(-1)
+    const below = options.find((e) => range.comparePoint(e, 0) === 1)
+    const partial =
+      current &&
+      current !== editor &&
+      usable(current) &&
+      !current.style.backgroundColor &&
+      current.textContent.trim() !== range.toString().trim() &&
+      current.contains(range.endContainer)
+    const counts = new Map()
+    for (const e of options) {
+      const st = getComputedStyle(e),
+        key = st.fontFamily + st.fontSize + st.lineHeight
+      let record = counts.get(key) || { e, n: 0 }
+      record.n += e.textContent.length
+      counts.set(key, record)
+    }
+    const main = [...counts.values()].sort((a, b) => b.n - a.n)[0]?.e
+    const ref = partial ? current : above || below || main || editor
+    const style = getComputedStyle(ref)
+    return {
+      fontFamily: style.fontFamily || base.fontFamily,
+      fontSize: style.fontSize || base.fontSize,
+      lineHeight: style.lineHeight || base.lineHeight,
+      textAlign: style.textAlign || 'start',
+      color: style.color || base.color,
+    }
+  }
+  function localPrepare(range, mode, scheme = null) {
+    const ctx = localContext(range),
+      editor = localEditor,
+      clone = editor.cloneNode(true),
+      pairs = new Map(),
+      ops = [],
+      targets = [],
+      applied = []
+    function map(a, b) {
+      pairs.set(a, b)
+      for (let i = 0; i < a.childNodes.length; i++) map(a.childNodes[i], b.childNodes[i])
+    }
+    map(editor, clone)
+    clone.id = 'localPreview'
+    clone.setAttribute('contenteditable', 'false')
+    clone.removeAttribute('role')
+    clone.style.fontFamily = getComputedStyle(editor).fontFamily
+    const marker = editor.textContent.indexOf('———— 原始邮件 ————')
+    function complete(el) {
+      if (el.closest(localFence) || el.closest('[data-local-layout]')) return false
+      const r = document.createRange()
+      r.selectNode(el)
+      if (marker >= 0) {
+        let pre = document.createRange()
+        pre.selectNodeContents(editor)
+        pre.setEndBefore(el)
+        if (pre.toString().length >= marker) return false
+      }
+      return (
+        range.compareBoundaryPoints(Range.START_TO_START, r) <= 0 &&
+        range.compareBoundaryPoints(Range.END_TO_END, r) >= 0
+      )
+    }
+    function style(el, values) {
+      const copy = pairs.get(el)
+      if (!copy) return
+      const before = copy.getAttribute('style')
+      Object.assign(copy.style, values)
+      if (copy.getAttribute('style') === before) return
+      ops.push(() => Object.assign(el.style, values))
+      targets.push(copy)
+    }
+    function finishLayout() {
+      if (mode === 'focus') {
+        for (const card of targets.flatMap((t) => [...t.querySelectorAll('[data-info-card]')])) {
+          if (scheme === 'fresh') {
+            card.style.backgroundColor = '#F2F7FF'
+            card.style.color = '#17448c'
+          }
+          const auto = card.parentElement.closest('[data-g="decision"],[data-g="fields"],[data-g="p"]')
+          if (auto && auto.style.backgroundColor) {
+            const original = [...pairs].find((x) => x[1] === auto)?.[0]
+            const removeBox = (e) => {
+              e.style.removeProperty('background')
+              e.style.removeProperty('background-color')
+              e.style.removeProperty('padding')
+              e.style.removeProperty('border-radius')
+            }
+            removeBox(auto)
+            if (original) ops.push(() => removeBox(original))
+          }
+        }
+      }
+      return { clone, ops, targets, applied }
+    }
+    const selected = localSegments(range)
+    const singleCell = selected[0]?.node.parentElement.closest('td,th')
+    const insideCell = singleCell?.contains(range.commonAncestorContainer)
+    // Consecutive selected paragraphs share one card. Keep links, mentions and code as DOM nodes.
+    if (
+      mode === 'focus' &&
+      selected.length &&
+      (selected.length > 1 || range.cloneContents().querySelector('a,[data-ref-kind],code,del,s,strike'))
+    ) {
+      const first = selected[0],
+        last = selected.at(-1),
+        slice = range.cloneRange()
+      const partialProtected = [...editor.querySelectorAll('a,[data-ref-kind],code,del,s,strike')].some(
+        (e) => range.intersectsNode(e) && !range.cloneContents().textContent.includes(e.textContent),
+      )
+      const contents = range.cloneContents()
+      const protectedBlock =
+        contents.querySelector(
+          '[data-compose-signature],blockquote,table,img,[data-info-card],pre,[data-attachment],h1,h2,h3,h4,h5,h6',
+        ) ||
+        selected.some((x) =>
+          x.node.parentElement.closest('[data-info-card],[data-local-layout="focus"]'),
+        )
+      if (
+        (gs.scope || selected.length <= 4) &&
+        contents.textContent.length <= 260 &&
+        !protectedBlock &&
+        !partialProtected &&
+        !contents.textContent.includes('———— 原始邮件 ————') &&
+        (!first.node.parentElement.closest('table') || insideCell)
+      ) {
+        const fragment = document.createElement('span')
+        fragment.dataset.localLayout = 'focus'
+        Object.assign(fragment.style, {
+          display: 'block',
+          fontFamily: ctx.fontFamily,
+          fontSize: ctx.fontSize,
+          color: ctx.color,
+        })
+        const root = document.createElement('div')
+        root.append(contents)
+        if (
+          !root.querySelector(
+            'a,[data-ref-kind],code,del,s,strike,[contenteditable=false],ol,ul,mark,b,strong,em,i,u,[data-status],[style*="color"]',
+          )
+        ) {
+          root.querySelectorAll('br').forEach((e) => e.replaceWith('\n'))
+          root
+            .querySelectorAll('p,div,[data-g],span[style*="display:block"]')
+            .forEach((e) => e.append('\n'))
+          fragment.innerHTML = localRich(root.textContent.trim(), 'focus', true)
+        } else {
+          fragment.innerHTML = infoCardHTML('', localRiskStatus(localRiskText(root)))
+          const box = fragment.firstElementChild
+          for (const e of root.querySelectorAll('span,p,div,font')) {
+            if (
+              e.closest('a,[data-ref-kind],code,del,s,strike,[contenteditable=false],mark,[data-status]')
+            )
+              continue
+            for (const k of [
+              'background',
+              'background-color',
+              'font-family',
+              'font-size',
+              'text-indent',
+              'padding',
+              'margin',
+              'line-height',
+            ])
+              e.style.removeProperty(k)
+            if (e.matches('p,div')) {
+              const line = document.createElement('span')
+              line.style.cssText = 'display:block;margin:6px 0'
+              line.append(...e.childNodes)
+              e.replaceWith(line)
+            }
+          }
+          box.append(...root.childNodes)
+        }
+        const previewRange = document.createRange()
+        previewRange.setStart(pairs.get(slice.startContainer), slice.startOffset)
+        previewRange.setEnd(pairs.get(slice.endContainer), slice.endOffset)
+        const place = (r, node) => {
+          r.deleteContents()
+          r.insertNode(node)
+        }
+        place(previewRange, fragment)
+        targets.push(fragment)
+        ops.push(() => {
+          const final = fragment.cloneNode(true)
+          place(slice, final)
+          applied.push(final)
+        })
+        return finishLayout()
+      }
+    }
+    const styled = new Set()
+    for (const { node, start, end } of selected) {
+      const parent = node.parentElement
+      if (parent.closest('table') && !insideCell) continue
+      if (
+        parent.closest('[data-local-layout="focus"],[data-info-card]') ||
+        (!scheme && parent.closest('[data-local-layout="' + mode + '"]'))
+      )
+        continue
+      const text = node.data.slice(start, end),
+        source = node.data
+      const p = parent.closest('p,div,li,td,th') || editor
+      const inline = !!parent.closest('li,td,th,b,strong,em,i,u,mark,[data-local-layout]')
+      const before = document.createRange(),
+        after = document.createRange()
+      before.selectNodeContents(p)
+      before.setEnd(node, start)
+      after.selectNodeContents(p)
+      after.setStart(node, end)
+      const full =
+        !before.toString().split('\n').at(-1).trim() && !after.toString().split('\n')[0].trim()
+      const st = getComputedStyle(parent),
+        colors = st.color.match(/\d+/g)?.map(Number) || []
+      const meaningful =
+        parent.closest('mark,[data-status],[data-priority],[data-color-role]') ||
+        (colors[0] > 150 && colors[0] > colors[1] * 1.35) ||
+        (colors[1] > colors[0] * 1.5 && colors[1] > colors[2]) ||
+        /风险|异常|警告|重要|通过|成功|失败/.test(text)
+      const clean = {}
+      if (st.fontFamily !== ctx.fontFamily) clean.fontFamily = ctx.fontFamily
+      if (st.fontSize !== ctx.fontSize) clean.fontSize = ctx.fontSize
+      if (st.lineHeight !== ctx.lineHeight) clean.lineHeight = ctx.lineHeight
+      if (!meaningful && st.color !== ctx.color && parent.closest('font[color],[style*="color"]'))
+        clean.color = ctx.color
+      for (let e = parent; e && e !== editor && e !== singleCell; e = e.parentElement) {
+        if (e.closest('[data-local-layout]')) break
+        const whole =
+          full &&
+          e.textContent.trim() === text.trim() &&
+          !e.querySelector('img,table,a,code,br,[data-ref-kind]')
+        if (whole && !styled.has(e)) {
+          styled.add(e)
+          const reset = {}
+          if (e.style.backgroundColor && !meaningful) reset.backgroundColor = ''
+          if (e.style.backgroundImage && e.style.backgroundImage !== 'none' && !meaningful)
+            reset.backgroundImage = ''
+          if (e.matches('div,p')) {
+            if (e.style.textIndent) reset.textIndent = ''
+            if (e.style.marginLeft) reset.marginLeft = ''
+            if (e.style.paddingLeft) reset.paddingLeft = ''
+            if (e.style.textAlign) reset.textAlign = ctx.textAlign
+            if (e.style.lineHeight) reset.lineHeight = ctx.lineHeight
+            if (e.style.marginTop || e.style.marginBottom) reset.marginBlock = '6px'
+          }
+          if (Object.keys(reset).length) style(e, reset)
+        } else if (!whole && e.style.backgroundColor && !meaningful) clean.backgroundColor = '#fff'
+        if (e === p) break
+      }
+      if (scheme && mode === 'tidy') {
+        const theme = gStyles[scheme]
+        clean.lineHeight = String(theme[4])
+        if (full && !inline) {
+          clean.display = 'block'
+          clean.marginBlock = theme[5] + 'px'
+          if (scheme === 'fresh' && !meaningful)
+            Object.assign(clean, {
+              backgroundColor: '#eff6ff',
+              padding: '8px 12px',
+              borderRadius: '7px',
+              color: '#17448c',
+            })
+          if (scheme === 'formal') clean.textIndent = '2em'
+          if (scheme === 'business') clean.letterSpacing = '.2px'
+        } else if (scheme === 'fresh' && !meaningful) clean.backgroundColor = '#eaf3ff'
+      }
+      const cardText = mode === 'focus' && selected.length > 1
+      const effective =
+        cardText &&
+        !/时间|地点|主题|会议室|风险|提醒|截止|注意|决定|结论|负责人|日期|任务|要求|参会|安排|议程|[0-9]+[:：][0-9]+/.test(
+          text,
+        )
+          ? 'tidy'
+          : mode
+      let html = localRich(text, effective, full && !inline)
+      if (
+        mode === 'tidy' &&
+        full &&
+        !inline &&
+        p !== editor &&
+        p.matches('div,p') &&
+        p.textContent.trim() === text.trim()
+      ) {
+        const sequence = /^\s*(?:\d{1,2}[、.)）](?!\d)|[（(]\d+[)）])\s*/
+        const item = /^\s*[-•●·▪*]\s*/
+        const pattern = sequence.test(text) ? sequence : item.test(text) ? item : null
+        if (pattern) {
+          const peer = (el) =>
+            el &&
+            el.matches('p,div') &&
+            !el.closest(localFence) &&
+            pattern.test(el.textContent) &&
+            range.intersectsNode(el) &&
+            selected.some((x) => el.contains(x.node) && x.start === 0 && x.end === x.node.length)
+          let n = 1
+          for (let e = p.previousElementSibling; peer(e); e = e.previousElementSibling) n++
+          if (n > 1 || peer(p.nextElementSibling)) {
+            const revised =
+              (pattern === sequence ? n + '. ' : '• ') +
+              text.replace(pattern, '').replace(/[ \t]{2,}/g, ' ')
+            if (revised !== text) html = escapeHTML(revised)
+          }
+        }
+      }
+      if (mode === 'tidy' && parent.closest('strong,b') && html)
+        html = html.replace(/<\/?strong[^>]*>/g, '')
+      if ((!html || html === escapeHTML(text)) && !Object.keys(clean).length) continue
+      const fragment = document.createElement('span')
+      fragment.dataset.localLayout = mode
+      Object.assign(fragment.style, clean)
+      if (html) fragment.innerHTML = html
+      else fragment.textContent = text
+      if (scheme || beautyAppliedStyle) {
+        const theme = gStyles[scheme || beautyAppliedStyle]
+        fragment.style.lineHeight = String(theme[4])
+        for (const e of fragment.querySelectorAll('span,strong')) {
+          if (e.closest('[data-info-card]')) continue
+
+          if (e.tagName === 'STRONG' && (scheme || beautyAppliedStyle) === 'fresh')
+            e.style.color = '#0A59F7'
+          if (e.getAttribute('role') === 'listitem') e.style.marginBlock = theme[8] + 'px'
+        }
+      }
+      if (fragment.querySelector('[style*="display:block"]')) {
+        fragment.style.display = 'block'
+        fragment.style.textAlign = ctx.textAlign
+        fragment.style.textIndent = '0'
+      }
+      function replace(n, f) {
+        const siblings = []
+        if (start) siblings.push(source.slice(0, start))
+        siblings.push(f)
+        if (end < source.length) siblings.push(source.slice(end))
+        n.replaceWith(...siblings)
+      }
+      replace(pairs.get(node), fragment)
+      targets.push(fragment)
+      ops.push(() => {
+        const final = fragment.cloneNode(true)
+        replace(node, final)
+        applied.push(final)
+      })
+    }
+    if (!insideCell) {
+      for (const el of editor.querySelectorAll('img,table,ol,ul')) {
+        if (!complete(el) || el.parentElement.closest('table')) continue
+        if (el.matches('ol,ul')) {
+          const depth = el.parentElement.closest('ul,ol') ? 2 : 1
+          style(el, { paddingInlineStart: depth === 2 ? '1.3em' : '1.6em', marginBlock: '6px' })
+          continue
+        }
+        if (el.matches('img')) {
+          const boundary = (x, prev) =>
+            !x ||
+            x.nodeName === 'BR' ||
+            x.nodeName === 'IMG' ||
+            (x.nodeType === 3 && (prev ? /\n\s*$/ : /^\s*\n/).test(x.data)) ||
+            (x.nodeType === 1 && x.matches('p,div,table,ul,ol'))
+          const solo =
+            (boundary(el.previousSibling, true) && boundary(el.nextSibling, false)) ||
+            getComputedStyle(el).display === 'block'
+          let values = { maxWidth: '100%' }
+          if (
+            el.getBoundingClientRect().width > editor.clientWidth - 48 ||
+            el.naturalWidth > editor.clientWidth - 48
+          )
+            values.height = 'auto'
+          if (solo)
+            Object.assign(values, {
+              display: 'block',
+              marginBlock: '10px',
+              marginInline:
+                ctx.textAlign === 'center' ? 'auto' : ctx.textAlign === 'right' ? 'auto 0' : '0 auto',
+            })
+          style(el, values)
+        } else {
+          style(el, {
+            marginBlock: '10px',
+            maxWidth: '100%',
+            marginInline:
+              ctx.textAlign === 'center' ? 'auto' : ctx.textAlign === 'right' ? 'auto 0' : '0 auto',
+          })
+          for (const cell of el.querySelectorAll('td,th')) {
+            const v = {}
+            if (!cell.style.padding && !el.hasAttribute('cellpadding')) v.padding = '6px 10px'
+            if (!cell.style.fontSize && !el.style.fontSize && !cell.closest('tr').style.fontSize)
+              v.fontSize = ctx.fontSize
+            if (!cell.style.fontFamily && !el.style.fontFamily && !cell.closest('tr').style.fontFamily)
+              v.fontFamily = ctx.fontFamily
+            if (Object.keys(v).length) style(cell, v)
+          }
+        }
+      }
+    }
+    return finishLayout()
+  }
+  function localSelect(range) {
+    localEditor.focus({ preventScroll: true })
+    const sel = getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    savedRange = range.cloneRange()
+    quickInsertRange = savedRange.cloneRange()
+    captureComposeBookmark()
+  }
+  const smartEditPresets = [
+    '润色',
+    '续写',
+    '缩写',
+    '扩写',
+    '更正式',
+    '更专业',
+    '简单易懂',
+    '口语化',
+    '友好',
+    '总结',
+    '纠错',
+  ].map((name) => ({ name, desc: '基于选中文字' + name, prompt: name, direct: true }))
+  const menuIcons = [
+    'M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3M5 5h5M7.5 2.5v5',
+    'M4 6h16M4 12h12M4 18h7M15 18h6M18 15l3 3-3 3',
+    'M4 5h16M4 12h16M4 19h9M16 16l-3 3 3 3',
+    'M4 5h16M4 12h16M4 19h17M18 16l3 3-3 3',
+    'M4 5h16v12H9l-5 4zM8 9h8M8 13h5',
+    'M4 5h16M4 10h10M4 15h6M17 12l1.4 3.6L22 17l-3.6 1.4L17 22l-1.4-3.6L12 17l3.6-1.4z',
+    'M4 7h16v13H4zM9 7V4h6v3M4 12h16M11 12v2h2v-2',
+    'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',
+    'M4 5h16M4 9h16M4 13h16M4 17h16M4 21h11',
+    'M3 5h18v14H3zM7 9h10M7 13h6',
+  ]
+  const toneOptions = smartEditPresets.slice(4, 9)
+  function editChoices(allowLayout) {
+    const choices = [...smartEditPresets.slice(0, 4), { name: '更换语气', tone: true }]
+    if (allowLayout)
+      for (const [local, [name, desc]] of Object.entries(gStyles)) choices.push({ local, name, desc })
+    return choices
+  }
+  function editRows(items, enabled = true, heading = '智能编辑') {
+    return (
+      '<div class="smart-preset-heading">' +
+      heading +
+      '</div>' +
+      items
+        .map(
+          (p, i) =>
+            (i === 5
+              ? '<div class="smart-preset-divider"></div><div class="smart-preset-heading">排版优化</div>'
+              : '') +
+            '<button type="button" class="smart-preset' +
+            (i === smartPresetIndex ? ' active' : '') +
+            '" data-smart-preset="' +
+            i +
+            '" ' +
+            (enabled ? '' : 'disabled ') +
+            (p.local ? 'data-local-kind="' + p.local + '" ' : '') +
+            (p.tone ? 'data-tone-parent aria-haspopup="menu" aria-expanded="false" ' : '') +
+            'role="option" aria-selected="' +
+            (i === smartPresetIndex) +
+            '"><span class="smart-preset-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+            menuIcons[i] +
+            '"/></svg></span><span class="smart-preset-text"><span>' +
+            p.name +
+            '</span>' +
+            (p.local ? '<small>' + p.desc + '</small>' : '') +
+            '</span>' +
+            (p.tone
+              ? '<svg class="tone-chevron" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg>'
+              : '') +
+            '</button>',
+        )
+        .join('')
+    )
+  }
+  const toneFly = document.createElement('div')
+  toneFly.id = 'toneFly'
+  toneFly.hidden = true
+  toneFly.setAttribute('role', 'menu')
+  toneFly.setAttribute('aria-label', '更换语气')
+  toneFly.innerHTML = toneOptions
+    .map(
+      (p, i) =>
+        '<button type="button" data-tone-index="' + i + '" role="menuitem">' + p.name + '</button>',
+    )
+    .join('')
+  document.body.append(toneFly)
+  let toneAnchor = null,
+    toneIndex = -1,
+    toneTimer
+  function hideTone() {
+    clearTimeout(toneTimer)
+    toneFly.hidden = true
+    toneIndex = -1
+    toneAnchor?.setAttribute('aria-expanded', 'false')
+    toneAnchor = null
+  }
+  function toneFocus(i) {
+    toneIndex = (i + toneOptions.length) % toneOptions.length
+    ;[...toneFly.children].forEach((b, j) => b.classList.toggle('active', j === toneIndex))
+    if (i >= 0) toneFly.children[toneIndex].scrollIntoView({ block: 'nearest' })
+  }
+  function openTone(button, keys = false) {
+    if (!button || button.disabled) return
+    hideTone()
+    toneAnchor = button
+    button.setAttribute('aria-expanded', 'true')
+    toneFly.hidden = false
+    const box = button.getBoundingClientRect(),
+      w = toneFly.offsetWidth,
+      h = toneFly.offsetHeight
+    toneFly.style.left =
+      Math.max(
+        8,
+        Math.min(
+          innerWidth - w - 8,
+          box.right + w + 10 <= innerWidth ? box.right + 2 : box.left - w - 2,
+        ),
+      ) + 'px'
+    toneFly.style.top = Math.max(8, Math.min(box.top - 6, innerHeight - h - 8)) + 'px'
+    if (keys) toneFocus(0)
+    else [...toneFly.children].forEach((b) => b.classList.remove('active'))
+  }
+  function chooseTone(i) {
+    const fixed = toneAnchor?.closest('#fixedMenu')
+    hideTone()
+    if (fixed) fixedCommand(toneOptions[i])
+    else useEditChoice(toneOptions[i])
+  }
+  function bindTones(menu) {
+    menu.addEventListener('mouseover', (e) => {
+      const b = e.target.closest('button')
+      if (!b) return
+      if (b.hasAttribute('data-tone-parent')) {
+        clearTimeout(toneTimer)
+        if (toneAnchor !== b) openTone(b)
+      } else hideTone()
+    })
+    menu.addEventListener('mouseleave', () => {
+      toneTimer = setTimeout(hideTone, 210)
+    })
+    menu.addEventListener('scroll', hideTone)
+    new MutationObserver(() => {
+      if (menu.hidden && toneAnchor && menu.contains(toneAnchor)) hideTone()
+    }).observe(menu, { attributes: true, attributeFilter: ['hidden'] })
+  }
+  toneFly.onmouseenter = () => clearTimeout(toneTimer)
+  toneFly.onmouseleave = () => {
+    toneTimer = setTimeout(hideTone, 180)
+  }
+  toneFly.onmousedown = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+  }
+  toneFly.onclick = (e) => {
+    const b = e.target.closest('button')
+    if (b) chooseTone(+b.dataset.toneIndex)
+  }
+  bindTones($('#smartPresetMenu'))
+  window.addEventListener('resize', hideTone)
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.isComposing) return
+      const row =
+        document.activeElement?.closest('[data-tone-parent]') ||
+        $('#smartPresetMenu .active[data-tone-parent]')
+      if (toneFly.hidden && row && row.offsetWidth && e.key === 'ArrowRight') {
+        e.stopImmediatePropagation()
+        e.preventDefault()
+        openTone(row, true)
+        return
+      }
+      if (
+        toneFly.hidden ||
+        !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Escape', 'Enter'].includes(e.key)
+      )
+        return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      if (['ArrowLeft', 'Escape'].includes(e.key)) hideTone()
+      else if (e.key === 'Enter') chooseTone(Math.max(0, toneIndex))
+      else
+        toneFocus(
+          toneIndex < 0
+            ? e.key === 'ArrowUp'
+              ? toneOptions.length - 1
+              : 0
+            : toneIndex + (e.key === 'ArrowUp' ? -1 : 1),
+        )
+    },
+    true,
+  )
+
+  let smartEditRange = null,
+    smartEditSource = '',
+    smartTableContext = null,
+    smartImageContext = null,
+    smartActionPlan = null,
+    smartUnsupported = false,
+    smartAutoApplied = false,
+    smartInfoOnly = false
+  const smartTablePresets = [
+    { name: '总结表格', desc: '根据表格内容生成摘要', prompt: '总结表格', direct: true },
+    { name: '智能美化', desc: '优化表格配色与边框', prompt: '智能美化', direct: true },
+  ]
+  const smartImagePresets = [
+    { name: '智能压缩', desc: '优化图片大小，尽量保留清晰度', prompt: '智能压缩图片', direct: true },
+  ]
+  function activeSmartPresets() {
+    return smartImageContext
+      ? smartImagePresets
+      : smartTableContext
+        ? smartTablePresets
+        : smartEditRange
+          ? editChoices(localEligible(smartEditRange))
+          : smartReplyContext
+            ? getSmartReplyPresets()
+            : smartPresets
+  }
+  let smartPresetIndex = -1,
+    smartGeneratedText = '',
+    smartHasResult = false,
+    smartPanelResetting = false,
+    smartPhase = 'idle',
+    smartStreamTimer = null,
+    smartFeedback = null,
+    smartThinking = false,
+    smartThinkingTimers = [],
+    smartRunToken = 0,
+    smartPresetName = ''
+  const smartFeedbackHistory = []
+  function closeSenderMenu() {
+    $('#composeSenderMenu').hidden = true
+    $('#composeSenderButton').setAttribute('aria-expanded', 'false')
+  }
+  function updateSenderMenu() {
+    $('#composeSenderButton').title = accountConfig[composeAccount].email
+    document
+      .querySelectorAll('[data-sender-account]')
+      .forEach((b) => b.setAttribute('aria-checked', String(b.dataset.senderAccount === composeAccount)))
+  }
+  $('#composeSenderButton').onclick = () => {
+    let menu = $('#composeSenderMenu')
+    menu.hidden = !menu.hidden
+    $('#composeSenderButton').setAttribute('aria-expanded', String(!menu.hidden))
+    if (!menu.hidden) updateSenderMenu()
+  }
+  $('#composeSenderMenu').addEventListener('click', (e) => {
+    let choice = e.target.closest('[data-sender-account]')
+    if (!choice) return
+    composeAccount = choice.dataset.senderAccount
+    $('#composeSender').textContent = accountConfig[composeAccount].email
+    updateSenderMenu()
+    closeSenderMenu()
+  })
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.compose-sender-wrap')) closeSenderMenu()
+  })
+  function positionSmartWrite() {
+    let panel = $('#smartWritePanel'),
+      modal = document.querySelector('#modal .modal'),
+      editor = $('#bodyInput'),
+      width = Math.max(280, Math.min(660, modal.getBoundingClientRect().width - 48, innerWidth - 24))
+    panel.style.width = width + 'px'
+    let anchorRect
+    try {
+      anchorRect =
+        smartImageContext?.image?.getBoundingClientRect() ||
+        smartTableContext?.table?.getBoundingClientRect() ||
+        quickInsertRange?.getBoundingClientRect()
+    } catch (error) {}
+    if (!anchorRect || !anchorRect.height) {
+      let hint = $('#editorPrompt').getBoundingClientRect()
+      anchorRect = hint.height ? hint : editor.getBoundingClientRect()
+    }
+    let box = modal.getBoundingClientRect(),
+      x = Math.max(box.left + 12, Math.min(anchorRect.left, box.right - width - 12))
+    x = Math.max(8, Math.min(x, innerWidth - width - 8))
+    let extra = !$('#smartPresetMenu').hidden
+        ? $('#smartPresetMenu').offsetHeight
+        : !$('#smartResultPanel').hidden
+          ? Math.min(340, innerHeight - 100)
+          : 0,
+      desired = anchorRect.bottom + 8,
+      estimate = panel.offsetHeight + (extra ? extra + 5 : 0)
+    let y = desired + estimate <= innerHeight - 12 ? desired : Math.max(8, anchorRect.top - estimate - 8)
+    if (smartEditRange && !$('#smartPresetMenu').hidden) {
+      const m = $('#smartPresetMenu')
+      m.style.maxHeight = Math.max(60, Math.min(558, innerHeight - panel.offsetHeight - 30)) + 'px'
+      const size = panel.offsetHeight + m.offsetHeight + 6
+      y = Math.max(8, Math.min(desired, innerHeight - size - 10))
+      if (desired + size > innerHeight - 10 && anchorRect.top > size + 18) y = anchorRect.top - size - 8
+    }
+    panel.style.left = x + 'px'
+    panel.style.top = y + 'px'
+  }
+  function updateSmartSend() {
+    let input = $('#smartWriteInput'),
+      btn = $('#smartWriteSend')
+    btn.disabled = smartPhase === 'generating' ? false : !input.value.trim()
+    input.style.height = 'auto'
+    input.style.height = Math.min(144, Math.max(24, input.scrollHeight)) + 'px'
+  }
+  function renderSmartPresets() {
+    let menu = $('#smartPresetMenu'),
+      presets = activeSmartPresets()
+    hideTone()
+    menu.classList.toggle('edit-options', !!smartEditRange)
+    if (!smartEditRange) menu.style.maxHeight = ''
+    if (smartEditRange) {
+      menu.innerHTML = editRows(presets)
+      return
+    }
+    menu.innerHTML =
+      (smartImageContext
+        ? '<div class="smart-preset-heading">图片 AI</div>'
+        : smartTableContext
+          ? '<div class="smart-preset-heading">表格 AI</div>'
+          : smartEditRange
+            ? '<div class="smart-preset-heading">' + (presets[0]?.local ? '排版' : '智能编辑') + '</div>'
+            : smartReplyContext
+              ? ''
+              : '<div class="smart-preset-heading">快捷场景</div>') +
+      presets
+        .map(
+          (p, i) =>
+            `${presets[i - 1]?.local && !p.local ? '<div class="smart-preset-divider"></div><div class="smart-preset-heading">智能编辑</div>' : ''}${!smartImageContext && !smartTableContext && !smartEditRange && smartReplyContext && i === 1 ? '<div class="smart-preset-divider"></div><div class="smart-preset-heading">根据邮件内容推荐回复方向</div>' : ''}<button type="button" class="smart-preset ${i === smartPresetIndex ? 'active' : ''}" data-smart-preset="${i}" ${p.local ? 'data-local-kind="' + p.local + '" title="' + p.desc + '"' : ''} role="option" aria-selected="${i === smartPresetIndex}"><span class="smart-preset-icon">${p.local ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + p.svg + '</svg>' : '✦'}</span><span class="smart-preset-text"><span>${escapeHTML(p.name)}</span><small>${escapeHTML(p.desc)}</small></span></button>`,
+        )
+        .join('')
+  }
+  function openSmartWrite(preserveCommandRange = false, editMode = false) {
+    if (!editMode) {
+      smartEditRange = null
+      smartEditSource = ''
+      smartTableContext = null
+      smartImageContext = null
+      smartActionPlan = null
+      smartUnsupported = false
+      smartAutoApplied = false
+    }
+    let editor = $('#bodyInput'),
+      sel = window.getSelection()
+    if (!preserveCommandRange) {
+      if (sel.rangeCount && editor.contains(sel.anchorNode))
+        quickInsertRange = sel.getRangeAt(0).cloneRange()
+      else {
+        let range = document.createRange()
+        range.selectNodeContents(editor)
+        range.collapse(
+          composeMode === 'forward' &&
+            /^\s*\n/.test(editor.textContent) &&
+            editor.textContent.includes('———— 原始邮件 ————'),
+        )
+        quickInsertRange = range.cloneRange()
+      }
+    }
+    smartPresetIndex = -1
+    $('#smartWriteInput').placeholder = smartImageContext
+      ? '描述如何调整图片，例如“裁切为圆形”'
+      : smartTableContext
+        ? '描述如何调整表格，例如“将当前列填充为浅蓝色”'
+        : !smartEditRange && hasAuthoredComposeContent(editor)
+          ? '描述你想在此处添加的内容'
+          : smartReplyContext && !smartEditRange
+            ? '输入其他回复要求，例如“感谢邀请，但这周没有时间”'
+            : '告诉我你想写什么…'
+    $('#smartWritePanel').hidden = false
+    $('#editorPrompt').classList.add('smart-open')
+    $('#smartPresetMenu').hidden =
+      !!smartImageContext ||
+      !!smartTableContext ||
+      !!$('#smartWriteInput').value.trim() ||
+      smartHasResult
+    renderSmartPresets()
+    updateSmartSend()
+    positionSmartWrite()
+    $('#smartWriteInput').focus()
+    positionSmartWrite()
+  }
+  function closeSmartWrite(restoreFocus = false) {
+    hideTone()
+    if (smartPhase === 'generating') pauseSmartDraft()
+    if (smartImageContext && isCurrentImage()) {
+      imageToolbar.hidden = false
+      requestAnimationFrame(positionImageToolbar)
+    }
+    $('#smartAdjustMenu').hidden = true
+    $('#smartAdjust').setAttribute('aria-expanded', 'false')
+    $('#smartWritePanel').hidden = true
+    $('#smartPresetMenu').hidden = true
+    $('#editorPrompt').classList.remove('smart-open')
+    smartPresetIndex = -1
+    if (restoreFocus && $('#modal').classList.contains('open')) quickRestore()
+    updateEditorPrompt()
+  }
+  function resetSmartWrite() {
+    hideTone()
+    cancelSmartTimers()
+    smartThinking = false
+    smartPresetName = ''
+    $('#smartThought').hidden = true
+    $('#smartDiscardConfirm').hidden = true
+    smartPanelResetting = true
+    smartPhase = 'idle'
+    smartFeedback = null
+    $('#smartWriteInput').value = ''
+    $('#smartWriteResult').textContent = ''
+    $('#smartResultPanel').hidden = true
+    $('#smartPresetMenu').hidden = true
+    $('#smartAdjustMenu').hidden = true
+    $('#smartAdjust').setAttribute('aria-expanded', 'false')
+    $('#smartWritePanel').hidden = true
+    $('#editorPrompt').classList.remove('smart-open')
+    smartPresetIndex = -1
+    smartGeneratedText = ''
+    smartHasResult = false
+    smartEditRange = null
+    smartEditSource = ''
+    smartTableContext = null
+    smartImageContext = null
+    smartActionPlan = null
+    smartUnsupported = false
+    smartAutoApplied = false
+    smartInfoOnly = false
+    syncSmartControls()
+    smartPanelResetting = false
+  }
+
+  function selectSmartPreset(index) {
+    let preset = activeSmartPresets()[index]
+    if (!preset) return
+    if (preset.tone) {
+      openTone($('#smartPresetMenu [data-tone-parent]'), true)
+      return
+    }
+    if (preset.local) {
+      runLayout(smartEditRange, preset.local)
+      return
+    }
+    useEditChoice(preset)
+  }
+  function useEditChoice(preset) {
+    hideTone()
+    let input = $('#smartWriteInput')
+    smartPresetName = preset.name
+    input.value = preset.prompt
+    $('#smartPresetMenu').hidden = true
+    $('#smartResultPanel').hidden = true
+    smartHasResult = false
+    smartPresetIndex = -1
+    updateSmartSend()
+    input.focus()
+    input.setSelectionRange(input.value.length, input.value.length)
+    positionSmartWrite()
+    if (preset.direct) generateSmartDraft()
+  }
+  function makeSmartDemoText(prompt) {
+    let request = prompt.trim(),
+      detail = request.replace(/^[^：:\n]{0,30}[：:]/, '').trim(),
+      topic = detail || '【请补充主题或具体内容】'
+    if (/会议|议程/.test(request))
+      return `各位同事，大家好：\n\n现就${topic}召开会议，相关安排如下：\n\n会议时间：【请填写】\n会议地点：【请填写】\n参会人员：【请填写】\n\n会议议程：\n1. 介绍会议背景与目标；\n2. 讨论重点事项及待解决问题；\n3. 确认后续分工与时间安排。\n\n请大家提前安排时间，如有问题请及时反馈。谢谢！`
+    if (/周报|汇报/.test(request))
+      return `各位同事，大家好：\n\n现将本阶段工作情况汇报如下：\n\n一、工作进展\n${topic}\n\n二、后续计划\n【请补充下一步工作及时间安排】\n\n三、需要支持\n【请补充需要协调的事项】\n\n如有问题，欢迎随时沟通。谢谢！`
+    if (/催办|跟进/.test(request))
+      return `你好：\n\n想与您跟进一下${topic}的进展。方便的话，烦请同步目前的处理情况及预计完成时间。\n\n如有需要我协助的地方，也请随时告诉我。感谢支持！`
+    if (/感谢/.test(request))
+      return `你好：\n\n感谢你在${topic}方面给予的支持与帮助。你的协助让我受益良多，也让相关工作更加顺利。\n\n再次表示感谢，期待后续继续合作！`
+    return `你好：\n\n关于${topic}，现将相关内容和后续安排同步如下：\n\n【请补充具体事项】\n\n如有疑问或需要补充的内容，欢迎随时联系我。\n\n谢谢！`
+  }
+  const smartSendIcon = '<svg viewBox="0 0 24 24"><path d="m3 4 18 8-18 8 3-8-3-8Zm3 8h15"/></svg>',
+    smartPauseIcon = '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.5"/></svg>'
+  function syncSmartControls() {
+    let busy = smartPhase === 'generating',
+      send = $('#smartWriteSend'),
+      hasText = !!$('#smartWriteResult').textContent.trim()
+    $('#smartWritePanel').classList.toggle('is-generating', busy)
+    $('#smartDirectionWrap').hidden = !(
+      smartReplyContext &&
+      !smartEditRange &&
+      !smartImageContext &&
+      !smartTableContext
+    )
+    $('#smartChangeReplyDirection').disabled = busy
+    send.innerHTML = busy ? smartPauseIcon : smartSendIcon
+    send.title = busy ? '暂停生成' : '生成邮件内容'
+    send.setAttribute('aria-label', send.title)
+    $('#smartResultStatus').textContent = busy
+      ? smartThinking
+        ? '思考中…'
+        : '正在生成…'
+      : smartPhase === 'paused'
+        ? '已暂停'
+        : ''
+    $('#smartWriteInput').readOnly = busy
+    $('#smartGeneratingText').hidden = !busy
+    $('#smartInsert').hidden = smartAutoApplied || smartInfoOnly
+    $('#smartInsert').textContent = smartActionPlan
+      ? smartImageContext
+        ? '应用到图片'
+        : '应用到表格'
+      : smartEditRange
+        ? '替换原文'
+        : smartTableContext
+          ? '插入下方'
+          : '插入正文'
+    $('#smartTableAbove').hidden =
+      !smartTableContext || !!smartActionPlan || smartUnsupported || !hasText
+    $('#smartTableAbove').disabled = busy || !hasText
+    $('#smartInsertBelow').hidden = !smartEditRange
+    $('#smartInsertBelow').disabled = busy || !hasText
+    $('#smartRegenerate').disabled = busy || !$('#smartWriteInput').value.trim()
+    $('#smartAdjust').disabled =
+      busy || !hasText || !!smartActionPlan || smartUnsupported || smartAutoApplied
+    $('#smartInsert').disabled = busy || !hasText || smartUnsupported
+    $('#smartLike').disabled = busy || !hasText
+    $('#smartDislike').disabled = busy || !hasText
+    $('#smartLike').setAttribute('aria-pressed', String(smartFeedback === 'like'))
+    $('#smartDislike').setAttribute('aria-pressed', String(smartFeedback === 'dislike'))
+    updateSmartSend()
+  }
+  function cancelSmartTimers() {
+    smartRunToken++
+    if (smartStreamTimer !== null) {
+      clearInterval(smartStreamTimer)
+      smartStreamTimer = null
+    }
+    smartThinkingTimers.forEach(clearTimeout)
+    smartThinkingTimers = []
+  }
+  function pauseSmartDraft() {
+    cancelSmartTimers()
+    if (smartPhase === 'generating') smartPhase = 'paused'
+    smartThinking = false
+    $('#smartThought').hidden = true
+    smartGeneratedText = $('#smartWriteResult').textContent
+    syncSmartControls()
+  }
+  function startSmartStream(text, stageLabel = '正在整理邮件结构…') {
+    $('#smartGeneratingText').textContent = '正在生成中...'
+    cancelSmartTimers()
+    let run = smartRunToken
+    smartGeneratedText = text
+    smartHasResult = true
+    smartFeedback = null
+    smartPhase = 'generating'
+    smartThinking = true
+    $('#smartWriteResult').textContent = ''
+    $('#smartResultPanel').hidden = false
+    $('#smartPresetMenu').hidden = true
+    $('#smartAdjustMenu').hidden = true
+    $('#smartAdjust').setAttribute('aria-expanded', 'false')
+    $('#smartThought').hidden = false
+    $('#smartThoughtText').textContent = '正在理解写信需求…'
+    syncSmartControls()
+    positionSmartWrite()
+    smartThinkingTimers.push(
+      setTimeout(() => {
+        if (run === smartRunToken) $('#smartThoughtText').textContent = stageLabel
+      }, 800),
+    )
+    smartThinkingTimers.push(
+      setTimeout(() => {
+        if (run === smartRunToken) $('#smartThoughtText').textContent = '正在组织邮件内容…'
+      }, 1600),
+    )
+    smartThinkingTimers.push(
+      setTimeout(() => {
+        if (run !== smartRunToken) return
+        smartThinking = false
+        $('#smartThought').hidden = true
+        syncSmartControls()
+        let cursor = 0
+        smartStreamTimer = setInterval(() => {
+          if (run !== smartRunToken) return
+          cursor = Math.min(text.length, cursor + 3)
+          let result = $('#smartWriteResult')
+          result.textContent = text.slice(0, cursor)
+          result.scrollTop = result.scrollHeight
+          if (cursor >= text.length) {
+            clearInterval(smartStreamTimer)
+            smartStreamTimer = null
+            smartPhase = 'complete'
+            smartGeneratedText = text
+            syncSmartControls()
+          }
+        }, 28)
+      }, 2400),
+    )
+  }
+  function makeSmartReplyText(prompt) {
+    let original = smartReplyContext || {},
+      subject = (original.subject || '相关事项').replace(/^(?:re|回复)\s*[:：]\s*/i, ''),
+      sender = original.sender || '您好',
+      body = original.body || '',
+      direction = (prompt.match(/^按“(.+?)”方向回复$/) || [])[1],
+      response = ''
+    const intro = `关于“${subject}”，`
+    const replies = {
+      确认参加: '感谢邀请，我确认参加本次会议。请将会议的具体安排同步给我，谢谢。',
+      无法参加: '感谢邀请。很抱歉，我无法参加本次会议。烦请会后同步会议纪要或相关结论，谢谢。',
+      建议调整时间: '感谢邀请。会议时间对我来说不太方便，请问是否可以协调其他时间？',
+      询问详情:
+        smartReplyScenario(original) === 'meeting'
+          ? '感谢邀请。请问方便补充会议议程、地点或参会方式吗？'
+          : `${intro}为便于进一步了解，烦请补充相关信息。`,
+      确认按时提供: `${intro}我确认可以按照邮件中提到的时间提供相关内容。`,
+      申请延期: `${intro}目前需要适当延期。新的提供时间还需进一步确认，确认后会及时与您沟通。`,
+      确认后答复: `${intro}已收到您的邮件，我会先确认相关安排，再尽快回复您。`,
+      询问具体需求: `${intro}为便于准备，烦请补充具体的范围和要求。`,
+      同意申请: '已收到您的请假申请，同意此次申请。请提前安排好工作交接，谢谢。',
+      暂不同意: '已收到您的请假申请。目前暂时无法同意该安排，建议我们进一步沟通协调。',
+      需要补充信息: '已收到您的申请。为便于确认安排，烦请补充请假期间的工作交接情况，谢谢。',
+      确认收到: `${intro}已收到，谢谢您的同步。我会查看相关内容。`,
+      肯定工作: '感谢您整理并同步工作情况，辛苦了。相关内容我会进一步查看。',
+      询问进展: '感谢您同步工作情况。方便的话，请进一步说明相关事项的后续进展和安排。',
+      要求补充: '感谢您同步工作情况。为便于了解，烦请补充相关事项的进展和后续安排。',
+      致歉并跟进: '很抱歉给您带来不便。您反馈的问题已收到，我会跟进了解并及时与您沟通。',
+      询问问题详情: '很抱歉给您带来不便。为便于进一步了解，烦请补充问题出现的具体情况及影响范围。',
+      同步处理进展:
+        '感谢您反馈问题。关于目前的处理进展：【请补充已确认的进展】。后续情况会及时与您同步。',
+      约定沟通: '感谢您反馈问题。为便于进一步了解情况，建议我们另行沟通，具体时间可以再协调。',
+      感谢告知: `${intro}感谢您的告知和同步，我会查看相关内容。`,
+      稍后回复: `${intro}已收到您的邮件，我会确认相关情况后尽快回复。`,
+    }
+    if (direction) response = replies[direction] || `${intro}已收到，我会进一步确认后回复您。`
+    else if (prompt === '基于当前邮件内容生成回复')
+      response = `${intro}已收到您的邮件，谢谢告知。我会查看相关内容，并在确认后与您沟通。`
+    else {
+      let request = prompt
+        .replace(/^(?:请|帮我|请帮我|写一封|生成一封|回复邮件|回复|请回复)\s*/g, '')
+        .trim()
+      if (/感谢/.test(request) && /(没|没有|无法|不便|不能).{0,8}(时间|参加|出席)/.test(request))
+        response = '感谢您的邀请。很抱歉，我目前没有合适的时间参加，后续如有机会希望再与您沟通。'
+      else if (/感谢/.test(request))
+        response = `${intro}感谢您的来信与沟通。${request.replace(/^.*?感谢[^，。；;]*[，,。]?/, '').trim() || '我会进一步查看相关内容。'}`
+      else if (/拒绝|婉拒|不参加|无法参加/.test(request))
+        response = `感谢您就“${subject}”与我沟通。很抱歉，目前无法配合，具体情况可以进一步沟通。`
+      else if (/稍后|确认后|再回复/.test(request))
+        response = `${intro}已收到您的邮件，我会确认相关情况后尽快回复。`
+      else
+        response = `${intro}已收到您的邮件。\n\n【请根据您的要求补充具体回复：${request || '补充回复内容'}】`
+    }
+    return `${sender}，您好：\n\n${response}\n\n谢谢！`
+  }
+
+  function makeSmartEditText(text, prompt) {
+    let clean = text.trim(),
+      kind = smartEditPresets.find((p) => prompt.includes(p.name))?.name
+    if (kind === '润色')
+      return clean
+        .replace(/大家好[，,]?/g, '各位好，')
+        .replace(/麻烦大家/g, '请大家')
+        .replace(/尽快回复/g, '烦请及时回复')
+        .replace(/谢谢[！!]?$/, '感谢您的支持与配合。')
+        .replace(/[ \t]+([，。！？])/g, '$1')
+        .replace(/([^，。！？!?.])$/, '$1。')
+    if (kind === '续写') return '接下来，我们可以进一步明确具体安排，并及时沟通后续进展。'
+    if (kind === '总结') {
+      let first = clean
+        .split(/[。！？\n]/)
+        .map((x) => x.trim())
+        .filter(Boolean)
+        .slice(0, 2)
+        .join('；')
+      return '摘要：' + first + (first ? '。' : '')
+    }
+    if (kind === '纠错') return clean.replace(/的的/g, '的').replace(/\s+([，。！？；：])/g, '$1')
+    if (kind) return adjustSmartDemoText(clean, kind)
+    return clean + '\n\n【请根据“' + prompt + '”进一步调整】'
+  }
+  function makeSmartTableSummary(table) {
+    let rows = Array.from(table.rows).map((row) =>
+        Array.from(row.cells).map((cell) =>
+          (cell.innerText || cell.textContent || '').replace(/\s+/g, ' ').trim(),
+        ),
+      ),
+      filled = rows.map((row, i) => ({ row, i })).filter((item) => item.row.some(Boolean))
+    if (!filled.length) return '表格共有 ' + rows.length + ' 行，目前尚无可总结的内容。'
+    let columns = Math.max(...rows.map((row) => row.length)),
+      lines = filled
+        .slice(0, 5)
+        .map(({ row, i }) => '第 ' + (i + 1) + ' 行：' + row.filter(Boolean).join('；'))
+    return (
+      '表格摘要\n\n该表格共有 ' +
+      rows.length +
+      ' 行、最多 ' +
+      columns +
+      ' 列，' +
+      filled.length +
+      ' 行包含内容。\n\n' +
+      lines.join('\n') +
+      (filled.length > 5 ? '\n其余内容请查看原表格。' : '')
+    )
+  }
+  function imageInstructionPlan(prompt) {
+    let ops = [],
+      notes = []
+    if (/正方形|方形/.test(prompt) && !/圆角矩形/.test(prompt)) {
+      ops.push({ type: 'squareCrop' })
+      notes.push('以图片中心裁切为正方形')
+    } else if (/圆形|圆图|圆头像/.test(prompt)) {
+      ops.push({ type: 'circle' })
+      notes.push('调整为圆形显示')
+    } else if (/圆角/.test(prompt)) {
+      let n = prompt.match(/圆角\s*(\d+)\s*(?:px|像素)/i)
+      ops.push({ type: 'radius', value: n ? Math.min(200, Number(n[1])) : 12 })
+      notes.push('调整为圆角矩形')
+    }
+    if (/压缩|减小.{0,3}(体积|文件)|缩小.{0,3}体积/.test(prompt)) {
+      ops.push({ type: 'compress' })
+      notes.push('压缩图片')
+    }
+    let fitVerb =
+        '(?:填满|铺满|撑满|占满|充满|填充|铺开|铺到|扩展到|拉伸到|适应|匹配|贴合|跟随|同宽|一样宽|等宽)',
+      fitArea = '(?:写邮件|写信|撰写|邮件|编辑|正文|窗口|页面|屏幕|版面|宽度|区域)',
+      fitNegated =
+        /(?:不要|不用|无需|不必|不需要|别|禁止)[^，,。；;\n]{0,8}(?:自适应|适应|填满|铺满|撑满|占满|填充|扩展|拉伸(?:到|至)|跟随)/.test(
+          prompt,
+        ),
+      wantsFit =
+        !fitNegated &&
+        (/自适应|适应正文|适应宽度|铺满宽度/.test(prompt) ||
+          new RegExp(fitVerb + '.{0,24}' + fitArea).test(prompt) ||
+          new RegExp(fitArea + '.{0,24}' + fitVerb).test(prompt) ||
+          /(?:调整|缩放).{0,8}(?:到|为).{0,8}(?:窗口|编辑区|正文|页面)(?:的)?(?:大小|宽度)/.test(
+            prompt,
+          ) ||
+          /(?:图片|照片|图像).{0,12}(?:全屏|整屏|全宽|填满|铺满|撑满|占满|充满)/.test(prompt))
+    if (wantsFit) {
+      ops.push({ type: 'fit' })
+      notes.push('按正文区域宽度自适应，保持图片原始比例')
+    }
+    let pair = prompt.match(/(\d{1,4})\s*[x×＊*]\s*(\d{1,4})\s*(?:px|像素)?/i),
+      wide = prompt.match(
+        /宽(?:度)?\s*(?:调整为|设置为|设为|改为|为|是|[:：])?\s*(\d{1,4})\s*(?:px|像素)?/i,
+      ),
+      high = prompt.match(
+        /高(?:度)?\s*(?:调整为|设置为|设为|改为|为|是|[:：])?\s*(\d{1,4})\s*(?:px|像素)?/i,
+      )
+    if (wide && /宽(?:度)?[^，。；;]*?\d+\s*[%％]/.test(prompt)) wide = null
+    if (high && /高(?:度)?[^，。；;]*?\d+\s*[%％]/.test(prompt)) high = null
+    if (pair || wide || high) {
+      let w = pair ? Number(pair[1]) : wide ? Number(wide[1]) : null,
+        h = pair ? Number(pair[2]) : high ? Number(high[1]) : null
+      if ((w && w <= 4096) || (h && h <= 4096)) {
+        ops.push({
+          type: 'size',
+          width: w ? Math.min(4096, w) : null,
+          height: h ? Math.min(4096, h) : null,
+        })
+        notes.push(
+          '调整图片尺寸' +
+            (w ? '，宽 ' + Math.min(4096, w) + 'px' : '') +
+            (h ? '，高 ' + Math.min(4096, h) + 'px' : ''),
+        )
+      }
+    }
+    let percent = prompt.match(/(\d{1,3})\s*[%％]/)
+    if (percent && !/圆角/.test(prompt) && !(wantsFit && Number(percent[1]) === 100)) {
+      ops.push({ type: 'percent', value: Math.max(1, Math.min(300, Number(percent[1]))) })
+      notes.push('图片宽度调整为原图的 ' + percent[1] + '%')
+    }
+    if (/黑白|灰度/.test(prompt)) {
+      ops.push({ type: 'gray' })
+      notes.push('调整为黑白')
+    }
+    if (/旋转/.test(prompt)) {
+      let angle = prompt.match(/(?:旋转|转)(?:到|为)?\s*(\d+)\s*(?:度|°)/),
+        left = /逆时针|向左|左转/.test(prompt),
+        deg = angle ? Number(angle[1]) : 90
+      if (left) deg = (360 - deg) % 360
+      if ([90, 180, 270].includes(deg)) {
+        ops.push({ type: 'rotate', value: deg })
+        notes.push('旋转图片 ' + deg + '°')
+      }
+    }
+    if (/重置图片|恢复原图|恢复原始|还原图片/.test(prompt)) {
+      ops.push({ type: 'reset' })
+      notes.push('恢复图片原始状态')
+    }
+    let align = /左对齐|靠左|居左/.test(prompt)
+      ? 'left'
+      : /右对齐|靠右|居右/.test(prompt)
+        ? 'right'
+        : /居中|居中对齐/.test(prompt)
+          ? 'center'
+          : ''
+    if (align) {
+      ops.push({ type: 'align', value: align })
+      notes.push('图片' + { left: '左对齐', right: '右对齐', center: '居中' }[align])
+    }
+    return { ops, notes }
+  }
+  function recommendTableStyle(table, round = 0) {
+    let rows = table?.rows ? Array.from(table.rows) : [],
+      text = rows
+        .map((row) =>
+          Array.from(row.cells)
+            .map((cell) => (cell.innerText || cell.textContent || '').trim())
+            .join(' '),
+        )
+        .join(' '),
+      items = rows
+        .flatMap((row) =>
+          Array.from(row.cells).map((cell) => (cell.innerText || cell.textContent || '').trim()),
+        )
+        .filter(Boolean),
+      numeric = items.filter((x) => /^[¥￥$€]?[-+\d,.]+[%％万千]?$/.test(x)).length
+    let choices, reason
+    if (
+      /金额|预算|财务|费用|销售|利润|收入|支出/.test(text) ||
+      (items.length && numeric / items.length > 0.35)
+    ) {
+      choices = [
+        ['slate', '数据灰蓝'],
+        ['amber', '暖金数据'],
+        ['stripe', '清晰条纹'],
+      ]
+      reason = '根据表格中的数据内容'
+    } else if (/姓名|员工|入职|团队|人员|联系人/.test(text)) {
+      choices = [
+        ['teal', '清新青绿'],
+        ['green', '清新绿'],
+        ['indigo', '柔和靛蓝'],
+      ]
+      reason = '根据表格中的人员信息'
+    } else if (/日期|时间|会议|项目|进度|计划|任务/.test(text)) {
+      choices = [
+        ['indigo', '柔和靛蓝'],
+        ['blue', '蓝色标题'],
+        ['teal', '清新青绿'],
+      ]
+      reason = '根据表格中的计划或进度信息'
+    } else {
+      choices = [
+        ['indigo', '柔和靛蓝'],
+        ['teal', '清新青绿'],
+        ['amber', '暖金数据'],
+        ['minimal', '简约留白'],
+      ]
+      reason = items.length ? '根据表格内容与结构' : '根据表格结构'
+    }
+    let [key, name] = choices[round % choices.length]
+    return { key, name, reason }
+  }
+  function chineseTableOrdinal(value) {
+    if (/^\d+$/.test(value)) return Number(value)
+    let d = { 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 }
+    if (value === '十') return 10
+    if (value.includes('十')) {
+      let [a, b] = value.split('十')
+      return (a ? d[a] || 0 : 1) * 10 + (b ? d[b] || 0 : 0)
+    }
+    return d[value] || 0
+  }
+  function tableInstructionPlan(prompt) {
+    if (/(?:删除|合并|拆分)/.test(prompt)) return { ops: [], notes: [] }
+    if (/表格样式|(?:样式|风格).{0,8}(?:表格|设为|改为|调整为|换成)/.test(prompt)) {
+      let style = /蓝色标题|蓝色/.test(prompt)
+        ? ['blue', '蓝色标题']
+        : /隔行|斑马/.test(prompt)
+          ? ['stripe', '隔行底色']
+          : /清新绿|绿色/.test(prompt)
+            ? ['green', '清新绿']
+            : /商务灰|灰色/.test(prompt)
+              ? ['gray', '商务灰']
+              : /淡紫|紫色/.test(prompt)
+                ? ['indigo', '淡紫']
+                : /青绿/.test(prompt)
+                  ? ['teal', '青绿']
+                  : /暖橙|橙色/.test(prompt)
+                    ? ['amber', '暖橙']
+                    : /无边框/.test(prompt)
+                      ? ['minimal', '无边框']
+                      : /简约/.test(prompt)
+                        ? ['simple', '简约']
+                        : null
+      return style
+        ? { ops: [{ type: 'style', value: style[0] }], notes: ['应用“' + style[1] + '”表格样式'] }
+        : { ops: [], notes: [] }
+    }
+    if (/智能美化|美化表格|美化一下/.test(prompt)) {
+      let table = smartTableContext?.table,
+        rec = recommendTableStyle(table, smartTableContext?.beautifyCount || 0)
+      if (smartTableContext) smartTableContext.beautifyCount = (smartTableContext.beautifyCount || 0) + 1
+      return {
+        ops: [{ type: 'style', value: rec.key }],
+        notes: [rec.reason + '，推荐“' + rec.name + '”样式'],
+      }
+    }
+    let ops = [],
+      notes = [],
+      ordinal = prompt.match(/第\s*(\d{1,2}|[一二三四五六七八九十两]+)\s*([行列])/),
+      targetIndex = ordinal ? chineseTableOrdinal(ordinal[1]) - 1 : null,
+      scope = ordinal
+        ? ordinal[2] === '列'
+          ? 'columnIndex'
+          : 'rowIndex'
+        : /这一列|当前列|该列|这列|本列/.test(prompt)
+          ? 'column'
+          : /这一行|当前行|该行|这行|本行/.test(prompt)
+            ? 'row'
+            : /选中|所选/.test(prompt)
+              ? 'selected'
+              : /表头|首行/.test(prompt)
+                ? 'header'
+                : 'table'
+    if (!ordinal && scope === 'table' && /列/.test(prompt) && smartTableContext?.table?.rows?.length) {
+      let g = tableGrid(smartTableContext.table),
+        header = Array.from(smartTableContext.table.rows[0].cells).find((cell) => {
+          let t = (cell.innerText || cell.textContent || '').trim()
+          return t.length >= 2 && prompt.includes(t)
+        })
+      if (header) {
+        scope = 'columnIndex'
+        targetIndex = g.origin.get(header)?.col ?? 0
+      }
+    }
+    let scopeLabel = {
+        column: '当前列',
+        row: '当前行',
+        selected: '所选单元格',
+        header: '第一行',
+        table: '整个表格',
+        columnIndex: '第 ' + (targetIndex + 1) + ' 列',
+        rowIndex: '第 ' + (targetIndex + 1) + ' 行',
+      }[scope],
+      hex = prompt.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/i),
+      color = hex
+        ? hex[0]
+        : /[浅淡](?:蓝色|蓝)/.test(prompt)
+          ? '#e8f0ff'
+          : /[浅淡](?:灰色|灰)/.test(prompt)
+            ? '#f2f3f5'
+            : /[浅淡](?:绿色|绿)/.test(prompt)
+              ? '#e5f5eb'
+              : /[浅淡](?:红色|红|粉色|粉)/.test(prompt)
+                ? '#ffe8e8'
+                : /[浅淡](?:黄色|黄)/.test(prompt)
+                  ? '#fff4d6'
+                  : /[浅淡](?:紫色|紫)/.test(prompt)
+                    ? '#f1eaff'
+                    : /黑色|黑底/.test(prompt)
+                      ? '#000000'
+                      : /白色|白底/.test(prompt)
+                        ? '#ffffff'
+                        : /蓝色|蓝底/.test(prompt)
+                          ? '#0a59f7'
+                          : /绿色|绿底/.test(prompt)
+                            ? '#159d68'
+                            : /灰色|灰底/.test(prompt)
+                              ? '#8a94a3'
+                              : /红色|红底/.test(prompt)
+                                ? '#e45454'
+                                : /黄色|黄底/.test(prompt)
+                                  ? '#f4ce45'
+                                  : null
+    if (/隔行|斑马/.test(prompt)) {
+      ops.push({ type: 'style', value: 'stripe' })
+      notes.push('应用隔行底色')
+    }
+    let border = /描边|边框|边线/.test(prompt),
+      fill = /底色|背景|填充|蓝底|黑底|白底|红底|绿底|黄底|灰底/.test(prompt)
+    if (color && border) {
+      ops.push({ type: 'border', scope, index: targetIndex, value: color })
+      notes.push(scopeLabel + '描边改为 ' + color)
+    }
+    let textColor =
+      /文字颜色|字体颜色|文本颜色|(?:文字|字体|文本).{0,8}(?:改|变|设).{0,8}色/.test(prompt) &&
+      !/文字背景|字体背景|文本背景/.test(prompt)
+    if (color && textColor) {
+      ops.push({ type: 'textColor', scope, index: targetIndex, value: color })
+      notes.push(scopeLabel + '文字颜色改为 ' + color)
+    } else if (color && (fill || !border)) {
+      ops.push({ type: 'fill', scope, index: targetIndex, value: color })
+      notes.push(scopeLabel + '底色改为 ' + color)
+    }
+    if (/加粗|粗体/.test(prompt)) {
+      let normal = /取消加粗|不加粗|取消粗体/.test(prompt)
+      ops.push({ type: 'bold', scope, index: targetIndex, value: normal ? 'normal' : '700' })
+      notes.push(scopeLabel + (normal ? '取消加粗' : '文字加粗'))
+    }
+    let align = /垂直居中|上下居中/.test(prompt)
+      ? 'middle'
+      : /顶部对齐|靠上对齐/.test(prompt)
+        ? 'top'
+        : /底部对齐|靠下对齐/.test(prompt)
+          ? 'bottom'
+          : /左对齐|靠左|居左/.test(prompt)
+            ? 'left'
+            : /右对齐|靠右|居右/.test(prompt)
+              ? 'right'
+              : /居中/.test(prompt)
+                ? 'center'
+                : ''
+    if (align) {
+      ops.push({ type: 'align', scope, index: targetIndex, value: align })
+      notes.push(
+        scopeLabel +
+          '内容' +
+          {
+            left: '左对齐',
+            right: '右对齐',
+            center: '水平居中',
+            top: '顶部对齐',
+            middle: '垂直居中',
+            bottom: '底部对齐',
+          }[align],
+      )
+    }
+    let tableFitNegated =
+        /(?:不要|不用|无需|不必|不需要|别|禁止)[^，,。；;\n]{0,8}(?:自适应|适应|填满|铺满|撑满|占满|填充|扩展|拉伸(?:到|至)|跟随)/.test(
+          prompt,
+        ),
+      tableFitVerb =
+        '(?:填满|铺满|撑满|占满|充满|填充|铺开|扩展到|拉伸到|适应|匹配|贴合|跟随|同宽|一样宽|等宽)',
+      tableFitArea = '(?:写邮件|写信|撰写|邮件|编辑|正文|窗口|页面|屏幕|版面|宽度|区域)',
+      tableWantsFit =
+        !tableFitNegated &&
+        (/自适应|适应正文|自适应宽度/.test(prompt) ||
+          new RegExp(tableFitVerb + '.{0,24}' + tableFitArea).test(prompt) ||
+          new RegExp(tableFitArea + '.{0,24}' + tableFitVerb).test(prompt) ||
+          /(?:表格|表).{0,10}(?:全宽|填满|铺满|撑满|占满|充满)(?:\s*$|[，,。；;])/.test(prompt) ||
+          /(?:表格|表).{0,12}宽度.{0,18}(?:和|与|跟|等于|匹配).{0,12}(?:正文|窗口|编辑|邮件).{0,12}(?:一致|相同|一样|宽)?/.test(
+            prompt,
+          ))
+    if (tableWantsFit) {
+      ops.push({ type: 'fit' })
+      notes.push('将表格宽度自适应到正文区域')
+    }
+    let font = prompt.match(/(?:字号|字体大小)(?:调整为|设置为|设为|改为|为|是)?\s*(\d{1,2})/)
+    if (font) {
+      ops.push({
+        type: 'font',
+        scope,
+        index: targetIndex,
+        value: Math.max(8, Math.min(72, Number(font[1]))),
+      })
+      notes.push(scopeLabel + '字号调整为 ' + font[1])
+    }
+    if (/添加|增加|插入|新增/.test(prompt)) {
+      let unit = prompt.match(/(?:添加|增加|插入|新增)\s*(?:\d{1,2}|一|二|两|三)?\s*([行列])/),
+        kind = unit
+          ? unit[1] === '列'
+            ? 'column'
+            : 'row'
+          : /列/.test(prompt)
+            ? 'column'
+            : /行/.test(prompt)
+              ? 'row'
+              : null
+      if (kind) {
+        let n = prompt.match(/(?:添加|增加|插入|新增)\s*(\d{1,2}|一|二|两|三)?\s*[行列]/),
+          nums = { 一: 1, 二: 2, 两: 2, 三: 3 },
+          count = n && n[1] ? nums[n[1]] || Number(n[1]) || 1 : 1
+        count = Math.max(1, Math.min(count, 10))
+        let before = /上方|上面|之前|前面|左侧|左边/.test(prompt)
+        ops.push({ type: 'insert', kind, count, before })
+        notes.push(
+          (before ? (kind === 'row' ? '上方' : '左侧') : kind === 'row' ? '下方' : '右侧') +
+            '增加 ' +
+            count +
+            (kind === 'row' ? ' 行' : ' 列'),
+        )
+      }
+    }
+    return { ops, notes }
+  }
+  function isSmartObjectQuestion(prompt) {
+    return /(?:什么意思|是什么|有什么|哪些|有何|为什么|如何|怎么|怎样|介绍|解释|区别|作用|能做什么|能不能介绍|可以介绍)/.test(
+      prompt,
+    )
+  }
+  function smartObjectAnswer(prompt) {
+    if (smartImageContext) {
+      if (/压缩/.test(prompt))
+        return '图片压缩会尝试减小文件体积；您可以使用图片工具栏中的智能压缩按钮。'
+      if (/自适应|铺满|宽度|填满/.test(prompt))
+        return '图片自适应会按正文区域宽度调整图片，并保持原始比例。'
+      if (/裁切|圆形/.test(prompt))
+        return '裁切用于调整图片可见范围；您可以指定正方形、圆形或使用裁切工具。'
+      return '您可以描述想要的图片调整，例如“铺满正文宽度”或“裁切为圆形”。'
+    }
+    if (/自适应|铺满|宽度|填满/.test(prompt))
+      return '表格自适应会调整表格宽度以适应正文区域，不会修改表格中的内容。'
+    if (/填充|颜色|底色/.test(prompt))
+      return '您可以选择单元格、行或列，然后描述需要修改的文字颜色或底色。'
+    return '您可以描述想要的表格调整，例如“将当前列底色改为浅蓝色”或“填满正文宽度”。'
+  }
+  function showSmartObjectMessage(message) {
+    smartActionPlan = null
+    smartUnsupported = true
+    smartInfoOnly = true
+    smartAutoApplied = false
+    startSmartStream(message, '正在理解您的问题…')
+  }
+  function showSmartActionUndo(message, expectedKey) {
+    toast(message)
+    let box = $('#toast')
+    if (!expectedKey) return
+    box.classList.add('has-undo')
+    let button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'smart-toast-undo'
+    button.textContent = '撤销'
+    button.onclick = () => {
+      commitComposeHistory()
+      if (composeHistory[composeHistoryIndex]?.key !== expectedKey) {
+        toast('内容已发生变化，可使用 Ctrl+Z 撤销')
+        return
+      }
+      stepComposeHistory(-1)
+      toast('已撤销调整')
+    }
+    box.appendChild(button)
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => box.classList.remove('show', 'has-undo'), 5000)
+  }
+  function restoreSmartTableSelection(context) {
+    let table = context?.table
+    if (!table || !$('#bodyInput').contains(table)) return
+    let cells = (context.cells || []).filter((cell) => table.contains(cell)),
+      anchor =
+        context.anchorCell && table.contains(context.anchorCell)
+          ? context.anchorCell
+          : cells[0] || table.rows?.[0]?.cells?.[0]
+    if (!anchor) return
+    activeTable = table
+    activeTableCell = anchor
+    tableAnchor = anchor
+    tableSelectionMode = context.mode || 'cell'
+    updateTableMarks(cells.length ? cells : [anchor])
+    tableToolbar.hidden = false
+    requestAnimationFrame(positionTableToolbar)
+  }
+  function startSmartAutoAction(plan) {
+    cancelSmartTimers()
+    let run = smartRunToken,
+      kind = smartImageContext ? 'image' : 'table',
+      tableContext = smartTableContext
+    smartActionPlan = plan
+    smartUnsupported = false
+    smartInfoOnly = false
+    smartAutoApplied = false
+    smartHasResult = false
+    smartPhase = 'generating'
+    smartThinking = true
+    $('#smartResultPanel').hidden = true
+    $('#smartPresetMenu').hidden = true
+    $('#smartAdjustMenu').hidden = true
+    $('#smartGeneratingText').textContent = '正在调整中...'
+    syncSmartControls()
+    positionSmartWrite()
+    smartThinkingTimers.push(
+      setTimeout(() => {
+        if (run !== smartRunToken) return
+        smartThinking = false
+        if (!composeHistoryReady) {
+          smartPhase = 'complete'
+          showSmartObjectMessage('编辑器尚未准备好，请重新选择图片或表格后再试。')
+          return
+        }
+        if (
+          kind === 'table' &&
+          plan.ops.some((op) => ['row', 'column', 'selected'].includes(op.scope)) &&
+          !(tableContext?.cells || []).some((cell) => tableContext.table.contains(cell))
+        ) {
+          smartPhase = 'complete'
+          showSmartObjectMessage('请先选择需要调整的单元格、行或列，再重新输入指令。')
+          return
+        }
+        commitComposeHistory()
+        let before = composeHistory[composeHistoryIndex]?.key || '',
+          success = false,
+          reason = ''
+        try {
+          success = applySmartActionPlan()
+          if (!success)
+            reason = $('#toast').textContent || '调整未完成，请检查操作对象或修改指令后重试。'
+        } catch (error) {
+          reason = '调整未完成，请检查图片或表格后重试。'
+        }
+        if (!success) {
+          smartPhase = 'complete'
+          showSmartObjectMessage(reason)
+          return
+        }
+        commitComposeHistory()
+        let current = composeHistory[composeHistoryIndex]?.key || '',
+          changed = !!current && current !== before
+        smartPhase = 'complete'
+        smartAutoApplied = true
+        closeSmartWrite(false)
+        if (kind === 'table') restoreSmartTableSelection(tableContext)
+        resetSmartWrite()
+        showSmartActionUndo(
+          changed
+            ? kind === 'image'
+              ? '图片已调整'
+              : '表格已调整'
+            : kind === 'image'
+              ? '图片无需调整'
+              : '表格已是该状态',
+          changed ? current : null,
+        )
+      }, 1800),
+    )
+  }
+  function generateSmartDraft() {
+    let prompt = $('#smartWriteInput').value.trim()
+    if (!prompt) return
+    smartActionPlan = null
+    smartUnsupported = false
+    smartInfoOnly = false
+    smartAutoApplied = false
+    let text, stage
+    if (smartImageContext || smartTableContext) {
+      if (isSmartObjectQuestion(prompt)) {
+        showSmartObjectMessage(smartObjectAnswer(prompt))
+        return
+      }
+      if (smartTableContext && /^(总结表格|表格总结)$/.test(prompt)) {
+        text = makeSmartTableSummary(smartTableContext.table)
+        stage = '正在读取并整理表格内容…'
+        startSmartStream(text, stage)
+        return
+      }
+      if (/删除|移除|合并|拆分/.test(prompt)) {
+        showSmartObjectMessage('请先明确选择需要操作的范围，再使用悬浮工具栏完成删除、合并或拆分。')
+        return
+      }
+      if (/美化|好看|漂亮|优化样式/.test(prompt)) {
+        showSmartObjectMessage(
+          smartImageContext
+            ? '请描述具体图片效果，例如尺寸、裁切形状或对齐方式。'
+            : '请选择具体表格样式，或描述希望调整的颜色、边框等细节。',
+        )
+        return
+      }
+      if (
+        /(?:不要|不用|无需|不必|不需要|别|禁止)[^，,。；;\n]{0,6}(?:压缩|裁切|旋转|加粗|居中|对齐)/.test(
+          prompt,
+        )
+      ) {
+        showSmartObjectMessage('请描述希望保留或调整的具体效果，我不会执行被否定的操作。')
+        return
+      }
+      let plan = smartImageContext ? imageInstructionPlan(prompt) : tableInstructionPlan(prompt)
+      if (!plan.ops.length) {
+        showSmartObjectMessage(
+          smartImageContext
+            ? '暂未理解具体调整。可以试试“铺满正文宽度”“裁切为圆形”或“旋转90度”。'
+            : '暂未理解具体调整。可以试试“填满正文区域”或“当前列底色改为浅蓝色”。',
+        )
+        return
+      }
+      let extra = prompt.replace(
+        /(?:并且|并|且|同时)?\s*(?:保持|保留)(?:图片|表格)?(?:原始)?(?:比例|内容不变|原有内容)/g,
+        '',
+      )
+      if (plan.ops.length > 1 || /(?:并且|并|且|然后|同时|以及|顺便|再将|再把)/.test(extra)) {
+        showSmartObjectMessage('为了准确应用，请一次描述一个具体调整。')
+        return
+      }
+      if (
+        smartTableContext &&
+        plan.ops.some((op) => op.scope === 'table') &&
+        /(?:某一|某些|某|几|两|多|部分|若干)\s*(?:个)?(?:行|列|单元格)/.test(prompt) &&
+        !/(?:选中|所选|当前|这一|该|第)/.test(prompt)
+      ) {
+        showSmartObjectMessage('请先选择需要调整的单元格、行或列，再重新输入指令。')
+        return
+      }
+      startSmartAutoAction(plan)
+      return
+    }
+    stage = smartEditRange
+      ? `正在根据选中文字${smartPresetName || '调整内容'}…`
+      : smartReplyContext
+        ? smartPresetName && smartPresetName !== '基于原邮件生成回复'
+          ? `正在结合原邮件和「${smartPresetName}」方向…`
+          : '正在阅读当前邮件内容…'
+        : smartPresetName
+          ? `正在参考「${smartPresetName}」模板…`
+          : '正在梳理邮件结构…'
+    text = smartEditRange
+      ? makeSmartEditText(smartEditSource, prompt)
+      : smartReplyContext
+        ? makeSmartReplyText(prompt)
+        : makeSmartDemoText(prompt)
+    startSmartStream(text, stage)
+  }
+  function tablePlanCells(context, scope, index) {
+    let grid = tableGrid(context.table).grid
+    if (scope === 'columnIndex') return [...new Set(grid.map((row) => row[index]).filter(Boolean))]
+    if (scope === 'rowIndex') return [...new Set((grid[index] || []).filter(Boolean))]
+    if (scope === 'selected') return context.cells.filter((cell) => context.table.contains(cell))
+    if (scope === 'column') return [...new Set(grid.map((row) => row[context.col]).filter(Boolean))]
+    if (scope === 'row') return [...new Set((grid[context.row] || []).filter(Boolean))]
+    if (scope === 'header') return [...new Set((grid[0] || []).filter(Boolean))]
+    return [...new Set(grid.flat().filter(Boolean))]
+  }
+  function applySmartActionPlan() {
+    let plan = smartActionPlan
+    if (!plan) return false
+    if (smartImageContext) {
+      let image = smartImageContext.image
+      if (!$('#bodyInput').contains(image)) {
+        toast('原图片已不存在')
+        return false
+      }
+      if (selectedImage && selectedImage !== image) selectedImage.classList.remove('image-selected')
+      selectedImage = image
+      rememberImage(image)
+      image.classList.add('image-selected')
+      if (plan.ops.some((op) => op.type === 'compress') && !$('#imageCompress').onclick()) return false
+      if (plan.ops.some((op) => op.type === 'squareCrop')) {
+        try {
+          let canvas = imageCanvas(image, 1)
+          image.onload = () => {
+            if (selectedImage === image) positionImageToolbar()
+          }
+          image.src = canvas.toDataURL('image/png')
+        } catch (e) {
+          toast('无法裁切该图片，请使用本地图片')
+          return false
+        }
+      }
+      for (const op of plan.ops) {
+        if (op.type === 'circle') {
+          let w = Math.min(image.getBoundingClientRect().width || image.naturalWidth, 600)
+          image.style.width = w + 'px'
+          image.style.height = w + 'px'
+          image.style.maxWidth = '100%'
+          image.style.objectFit = 'cover'
+          image.style.borderRadius = '50%'
+        } else if (op.type === 'radius') image.style.borderRadius = op.value + 'px'
+        else if (op.type === 'fit') {
+          image.style.width = '100%'
+          image.style.maxWidth = '100%'
+          image.style.height = 'auto'
+        } else if (op.type === 'size') {
+          image.style.width = op.width ? op.width + 'px' : 'auto'
+          image.style.height = op.height ? op.height + 'px' : 'auto'
+          image.style.maxWidth = '100%'
+          if (op.width && op.height) image.style.objectFit = 'contain'
+        } else if (op.type === 'percent') {
+          image.style.width = Math.round((image.naturalWidth * op.value) / 100) + 'px'
+          image.style.maxWidth = '100%'
+          image.style.height = plan.ops.some((x) => x.type === 'circle') ? image.style.width : 'auto'
+        } else if (op.type === 'gray') image.style.filter = 'grayscale(100%)'
+        else if (op.type === 'rotate') {
+          let state = imageOriginals.get(image)
+          state.angle = (state.angle + op.value) % 360
+          image.style.transform = state.angle ? 'rotate(' + state.angle + 'deg)' : ''
+          image.style.transformOrigin = 'center'
+        } else if (op.type === 'reset') {
+          $('#imageReset').onclick()
+        } else if (op.type === 'align') {
+          let link = image.parentElement?.tagName === 'A' ? image.parentElement : null
+          if (link) link.style.display = 'block'
+          image.style.display = 'block'
+          image.style.marginLeft = op.value === 'left' ? '0' : 'auto'
+          image.style.marginRight = op.value === 'right' ? '0' : 'auto'
+        }
+      }
+      imageToolbar.hidden = false
+      requestAnimationFrame(positionImageToolbar)
+      if (plan.ops.some((op) => op.type !== 'compress')) toast('图片调整已应用')
+      return true
+    }
+    if (smartTableContext) {
+      let context = smartTableContext,
+        table = context.table
+      if (!$('#bodyInput').contains(table)) {
+        toast('原表格已不存在')
+        return false
+      }
+      let inserts = plan.ops.filter((op) => op.type === 'insert')
+      if (plan.ops.some((op) => op.scope && !tablePlanCells(context, op.scope, op.index).length)) {
+        toast('指定的行列或单元格不存在，请重新描述')
+        return false
+      }
+      if (inserts.length && tableHasSpans(table)) {
+        toast('请先拆分合并单元格，再插入行列')
+        return false
+      }
+      let addRows = inserts.filter((op) => op.kind === 'row').reduce((n, x) => n + x.count, 0),
+        addCols = inserts.filter((op) => op.kind === 'column').reduce((n, x) => n + x.count, 0),
+        grid = tableGrid(table).grid,
+        cols = Math.max(0, ...grid.map((r) => r.length))
+      if (table.rows.length + addRows > 30 || cols + addCols > 20) {
+        toast('将超过 Demo 的表格行列上限')
+        return false
+      }
+      for (const op of plan.ops) {
+        if (op.type === 'style') applyTableStyle(table, op.value)
+        else if (op.type === 'fit') {
+          table.style.width = '100%'
+          table.style.maxWidth = '100%'
+          table.style.tableLayout = 'auto'
+        } else if (op.type === 'insert') {
+          let g = tableGrid(table),
+            width = Math.max(0, ...g.grid.map((r) => r.length))
+          if (op.kind === 'row') {
+            let index = Math.min(g.rows.length, context.row + (op.before ? 0 : 1))
+            for (let n = 0; n < op.count; n++) {
+              let row = table.insertRow(index + n)
+              for (let col = 0; col < width; col++) {
+                let cell = row.insertCell()
+                cell.innerHTML = '<br>'
+              }
+            }
+          } else {
+            let index = Math.min(width, context.col + (op.before ? 0 : 1))
+            for (const row of g.rows)
+              for (let n = 0; n < op.count; n++) {
+                let cell = row.insertCell(Math.min(index + n, row.cells.length))
+                cell.innerHTML = '<br>'
+              }
+          }
+        } else {
+          let cells = tablePlanCells(context, op.scope || 'table', op.index)
+          if (!cells.length) {
+            toast('原选区已变化，请重新选择')
+            return false
+          }
+          cells.forEach((cell) => {
+            if (op.type === 'fill') cell.style.backgroundColor = op.value
+            else if (op.type === 'textColor') cell.style.color = op.value
+            else if (op.type === 'border') {
+              cell.style.borderStyle = 'solid'
+              cell.style.borderWidth = '1px'
+              cell.style.borderColor = op.value
+            } else if (op.type === 'bold') cell.style.fontWeight = op.value || '700'
+            else if (op.type === 'align') {
+              if (['top', 'middle', 'bottom'].includes(op.value)) cell.style.verticalAlign = op.value
+              else cell.style.textAlign = op.value
+            } else if (op.type === 'center') cell.style.textAlign = 'center'
+            else if (op.type === 'font') cell.style.fontSize = op.value + 'px'
+          })
+        }
+      }
+      toast('表格调整已应用')
+      return true
+    }
+    return false
+  }
+  function handleSmartSend() {
+    if (smartPhase === 'generating') pauseSmartDraft()
+    else generateSmartDraft()
+  }
+  function adjustSmartDemoText(text, kind) {
+    let clean = text.trim()
+    if (!clean) return clean
+    if (kind === '缩写') {
+      let lines = clean
+        .split('\n')
+        .map((x) => x.trim())
+        .filter(Boolean)
+      return lines.length > 3
+        ? lines.slice(0, 3).join('\n\n')
+        : clean.length > 100
+          ? clean.slice(0, 100) + '…'
+          : clean
+    }
+    if (kind === '扩写') return clean + '\n\n补充说明：\n【请补充背景、具体安排或所需支持】'
+    if (kind === '更正式')
+      return clean
+        .replace(/大家好/g, '各位同事，您好')
+        .replace(/你好/g, '您好')
+        .replace(/谢谢！/g, '感谢您的支持与配合。')
+    if (kind === '更专业')
+      return (
+        '各位同事，大家好：\n\n现就相关事项说明如下：\n\n' + clean.replace(/^各位同事，大家好：\s*/, '')
+      )
+    if (kind === '简单易懂')
+      return clean
+        .replace(/现就/g, '关于')
+        .replace(/相关安排如下/g, '安排如下')
+        .replace(/及时反馈/g, '告诉我')
+    if (kind === '口语化')
+      return clean
+        .replace(/各位同事，大家好/g, '大家好')
+        .replace(/现就/g, '关于')
+        .replace(/烦请/g, '麻烦')
+        .replace(/感谢支持/g, '谢谢支持')
+    if (kind === '友好') return clean + '\n\n感谢大家的支持与配合，期待与你们一起推进！'
+    return clean
+  }
+  const selectionToolbar = $('#selectionToolbar')
+  let floatingSelection = null,
+    selectionToolbarFrame = 0
+  function fullBodyRange(editor, range) {
+    // Native Select All may leave empty leading/trailing blocks outside the range.
+    const edge = document.createRange()
+    const empty = () =>
+      !edge.toString().replace(/[\s\u200b\ufeff]/g, '') &&
+      !edge.cloneContents().querySelector('img,hr,video,[data-attachment],.demo-file')
+    edge.selectNodeContents(editor)
+    edge.setEnd(range.startContainer, range.startOffset)
+    if (!empty()) return false
+    edge.selectNodeContents(editor)
+    edge.setStart(range.endContainer, range.endOffset)
+    return empty()
+  }
+  function updateSelectionToolbar() {
+    if (beautyState.phase !== 'idle') {
+      selectionToolbar.hidden = true
+      return
+    }
+    let selection = window.getSelection(),
+      editor = $('#bodyInput')
+    if (!$('#modal').classList.contains('open') || !$('#smartWritePanel').hidden) {
+      selectionToolbar.hidden = true
+      return
+    }
+    if (
+      !selection.rangeCount ||
+      selection.isCollapsed ||
+      !editor.contains(selection.anchorNode) ||
+      !editor.contains(selection.focusNode) ||
+      !selection.toString().trim()
+    ) {
+      if (!selectionToolbar.contains(document.activeElement)) selectionToolbar.hidden = true
+      return
+    }
+    if (typeof tableToolbar !== 'undefined') tableToolbar.hidden = true
+    floatingSelection = selection.getRangeAt(0).cloneRange()
+    const current = selection.anchorNode
+    const element = current.nodeType === 1 ? current : current.parentElement
+    $('#selectionBlock').value = element.closest('h1,h2,h3,h4,h5,h6')?.localName || 'p'
+    const px = Math.round(parseFloat(getComputedStyle(element).fontSize))
+    if (px >= 10 && px <= 48) $('#selectionSize').value = String(px)
+    const area = document.querySelector('.editor-area').getBoundingClientRect()
+    const topEdge = Math.max(8, area.top),
+      bottomEdge = Math.min(innerHeight - 8, area.bottom)
+    const rects = Array.from(floatingSelection.getClientRects()).filter(
+      (r) => r.width && r.height && r.bottom > topEdge && r.top < bottomEdge,
+    )
+    if (!rects.length) {
+      selectionToolbar.hidden = true
+      return
+    }
+    const first = rects[0],
+      last = rects.at(-1)
+    selectionToolbar.hidden = false
+    const box = selectionToolbar.getBoundingClientRect(),
+      left = Math.max(8, Math.min(first.left, innerWidth - box.width - 8))
+    let top = last.bottom + 8
+    if (top + box.height > bottomEdge)
+      top =
+        first.top - box.height - 8 >= topEdge ? first.top - box.height - 8 : bottomEdge - box.height - 6
+    selectionToolbar.style.left = left + 'px'
+    selectionToolbar.style.top = Math.max(8, top) + 'px'
+  }
+  document.addEventListener('selectionchange', () => {
+    if (selectionToolbarFrame) cancelAnimationFrame(selectionToolbarFrame)
+    selectionToolbarFrame = requestAnimationFrame(() => {
+      selectionToolbarFrame = 0
+      updateSelectionToolbar()
+    })
+  })
+  selectionToolbar.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button')) e.preventDefault()
+  })
+  document.addEventListener('mousedown', (e) => {
+    if (
+      !selectionToolbar.hidden &&
+      !selectionToolbar.contains(e.target) &&
+      !choices.contains(e.target) &&
+      !beautyMenu.contains(e.target) &&
+      !$('#bodyInput').contains(e.target)
+    )
+      selectionToolbar.hidden = true
+  })
+  function runFloatingCommand(command, value = null) {
+    if (!floatingSelection) return
+    savedRange = floatingSelection.cloneRange()
+    runCommand(command, value)
+    let sel = window.getSelection()
+    if (sel.rangeCount && !sel.isCollapsed) floatingSelection = sel.getRangeAt(0).cloneRange()
+  }
+  $('#selectionBlock').onchange = (e) => runFloatingCommand('formatBlock', e.target.value)
+  $('#selectionSize').onchange = (e) => {
+    if (floatingSelection) savedRange = floatingSelection.cloneRange()
+    applyTextSize(e.target.value)
+    if (savedRange) floatingSelection = savedRange.cloneRange()
+  }
+  $('#selectionSmartEdit').onclick = () => {
+    if (!floatingSelection || !floatingSelection.toString().trim()) return
+    let range = floatingSelection.cloneRange(),
+      source = range.toString()
+    resetSmartWrite()
+    smartEditRange = range
+    smartEditSource = source
+    quickInsertRange = range.cloneRange()
+    selectionToolbar.hidden = true
+    openSmartWrite(true, true)
+    $('#smartPresetMenu').scrollTop = 0
+    syncSmartControls()
+  }
+  document.querySelector('.editor-area').addEventListener('scroll', () => {
+    if (!selectionToolbar.hidden) updateSelectionToolbar()
+  })
+  window.addEventListener('resize', () => {
+    if (!selectionToolbar.hidden) updateSelectionToolbar()
+  })
+  $('#aiWrite').onmousedown = (e) => e.preventDefault()
+  $('#aiWrite').onclick = (e) => {
+    e.stopPropagation()
+    openSmartWrite(false)
+  }
+  $('#smartWriteInput').addEventListener('focus', () => {
+    if (smartPanelResetting) return
+    if (
+      !smartImageContext &&
+      !smartTableContext &&
+      !$('#smartWriteInput').value.trim() &&
+      !smartHasResult
+    ) {
+      smartPresetIndex = -1
+      renderSmartPresets()
+      $('#smartPresetMenu').hidden = false
+      positionSmartWrite()
+    }
+  })
+  $('#smartWriteInput').addEventListener('input', () => {
+    if (smartPanelResetting) return
+    if (
+      smartPresetName &&
+      !activeSmartPresets().some(
+        (p) => p.name === smartPresetName && $('#smartWriteInput').value.startsWith(p.prompt),
+      )
+    )
+      smartPresetName = ''
+    updateSmartSend()
+    $('#smartRegenerate').disabled = smartPhase === 'generating' || !$('#smartWriteInput').value.trim()
+    smartPresetIndex = -1
+    $('#smartPresetMenu').hidden =
+      !!smartImageContext ||
+      !!smartTableContext ||
+      !!$('#smartWriteInput').value.trim() ||
+      smartHasResult
+    if (!$('#smartPresetMenu').hidden) renderSmartPresets()
+    positionSmartWrite()
+  })
+  $('#smartWriteInput').addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      if (!$('#smartPresetMenu').hidden) {
+        $('#smartPresetMenu').hidden = true
+        positionSmartWrite()
+      } else requestCloseSmartWrite()
+      return
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault()
+      e.stopPropagation()
+      handleSmartSend()
+      return
+    }
+    if (!$('#smartPresetMenu').hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault()
+      smartPresetIndex =
+        smartPresetIndex < 0
+          ? e.key === 'ArrowDown'
+            ? 0
+            : activeSmartPresets().length - 1
+          : (smartPresetIndex + (e.key === 'ArrowDown' ? 1 : -1) + activeSmartPresets().length) %
+            activeSmartPresets().length
+      renderSmartPresets()
+      $('#smartPresetMenu').querySelector('.smart-preset.active')?.scrollIntoView({ block: 'nearest' })
+      return
+    }
+    if (!$('#smartPresetMenu').hidden && e.key === 'Enter' && !e.shiftKey && smartPresetIndex >= 0) {
+      e.preventDefault()
+      selectSmartPreset(smartPresetIndex)
+    }
+  })
+  $('#smartPresetMenu').addEventListener('mousedown', (e) => e.preventDefault())
+  $('#smartPresetMenu').addEventListener('click', (e) => {
+    let btn = e.target.closest('[data-smart-preset]')
+    if (btn) selectSmartPreset(Number(btn.dataset.smartPreset))
+  })
+  $('#smartWriteSend').onclick = handleSmartSend
+  $('#smartRegenerate').onclick = generateSmartDraft
+  $('#smartResultClose').onclick = requestCloseSmartWrite
+
+  const SMART_TEXT_DISCARD_SEEN = 'coremail_smart_text_discard_seen_v1'
+  let smartTextDiscardSeen = false
+  try {
+    smartTextDiscardSeen = localStorage.getItem(SMART_TEXT_DISCARD_SEEN) === '1'
+  } catch (e) {}
+  function discardSmartResult() {
+    $('#smartDiscardConfirm').hidden = true
+    closeSmartWrite(false)
+    resetSmartWrite()
+    updateSmartSend()
+    if ($('#modal').classList.contains('open')) quickRestore()
+  }
+  function requestCloseSmartWrite() {
+    if (smartImageContext && smartAutoApplied) {
+      closeSmartWrite(false)
+      resetSmartWrite()
+      return
+    }
+    if (smartHasResult || smartPhase === 'generating') {
+      let isText = !smartImageContext && !smartTableContext
+      if (isText && smartTextDiscardSeen) {
+        discardSmartResult()
+        return
+      }
+      if (isText) {
+        smartTextDiscardSeen = true
+        try {
+          localStorage.setItem(SMART_TEXT_DISCARD_SEEN, '1')
+        } catch (e) {}
+      }
+      $('#smartDiscardConfirm').hidden = false
+      $('#smartDiscardCancel').focus()
+    } else closeSmartWrite(true)
+  }
+  $('#smartDiscardCancel').onclick = () => {
+    $('#smartDiscardConfirm').hidden = true
+    $('#smartWriteSend').focus()
+  }
+  $('#smartDiscardAccept').onclick = discardSmartResult
+  $('#smartDiscardConfirm').addEventListener('click', (e) => {
+    if (e.target === $('#smartDiscardConfirm')) {
+      $('#smartDiscardConfirm').hidden = true
+      $('#smartWriteSend').focus()
+    }
+  })
+  $('#smartDiscardConfirm').addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      $('#smartDiscardConfirm').hidden = true
+      $('#smartWriteSend').focus()
+    }
+  })
+  function renderSmartReplyDirections() {
+    let menu = $('#smartDirectionSubmenu')
+    menu.innerHTML = getSmartReplyPresets()
+      .slice(1)
+      .map(
+        (p, i) =>
+          `<button type="button" role="menuitem" data-smart-reply-direction="${i + 1}">${escapeHTML(p.name)}</button>`,
+      )
+      .join('')
+  }
+  function positionSmartDirectionMenu() {
+    let wrap = $('#smartDirectionWrap')
+    wrap.classList.toggle('open-left', wrap.getBoundingClientRect().right + 168 > innerWidth - 8)
+  }
+  $('#smartAdjust').onclick = () => {
+    let menu = $('#smartAdjustMenu')
+    menu.hidden = !menu.hidden
+    $('#smartAdjust').setAttribute('aria-expanded', String(!menu.hidden))
+    if (
+      !menu.hidden &&
+      smartReplyContext &&
+      !smartEditRange &&
+      !smartImageContext &&
+      !smartTableContext
+    ) {
+      renderSmartReplyDirections()
+      positionSmartDirectionMenu()
+    } else {
+      $('#smartDirectionWrap').classList.remove('open')
+      $('#smartChangeReplyDirection').setAttribute('aria-expanded', 'false')
+    }
+  }
+  $('#smartDirectionWrap').addEventListener('mouseenter', () => {
+    positionSmartDirectionMenu()
+    $('#smartChangeReplyDirection').setAttribute('aria-expanded', 'true')
+  })
+  $('#smartDirectionWrap').addEventListener('mouseleave', () => {
+    if (!$('#smartDirectionWrap').classList.contains('open'))
+      $('#smartChangeReplyDirection').setAttribute('aria-expanded', 'false')
+  })
+  $('#smartChangeReplyDirection').onclick = () => {
+    positionSmartDirectionMenu()
+    let wrap = $('#smartDirectionWrap'),
+      open = wrap.classList.toggle('open')
+    $('#smartChangeReplyDirection').setAttribute('aria-expanded', String(open))
+  }
+  $('#smartDirectionWrap').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' && e.target.id === 'smartChangeReplyDirection') {
+      e.preventDefault()
+      $('#smartDirectionWrap').classList.add('open')
+      $('#smartChangeReplyDirection').setAttribute('aria-expanded', 'true')
+      $('#smartDirectionSubmenu').querySelector('button')?.focus()
+    } else if (e.key === 'Escape' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      e.stopPropagation()
+      $('#smartDirectionWrap').classList.remove('open')
+      $('#smartChangeReplyDirection').setAttribute('aria-expanded', 'false')
+      $('#smartChangeReplyDirection').focus()
+    }
+  })
+  $('#smartAdjustMenu').addEventListener('click', (e) => {
+    let direction = e.target.closest('[data-smart-reply-direction]')
+    if (direction) {
+      $('#smartDirectionWrap').classList.remove('open')
+      $('#smartChangeReplyDirection').setAttribute('aria-expanded', 'false')
+      selectSmartPreset(Number(direction.dataset.smartReplyDirection))
+      return
+    }
+    let option = e.target.closest('[data-smart-adjust]')
+    if (!option) return
+    let text = $('#smartWriteResult').textContent
+    startSmartStream(
+      adjustSmartDemoText(text, option.dataset.smartAdjust),
+      `正在按「${option.dataset.smartAdjust}」调整内容…`,
+    )
+  })
+  document.addEventListener('mousedown', (e) => {
+    if (!e.target.closest('.smart-adjust-wrap')) {
+      $('#smartAdjustMenu').hidden = true
+      $('#smartAdjust').setAttribute('aria-expanded', 'false')
+      $('#smartDirectionWrap').classList.remove('open')
+      $('#smartChangeReplyDirection').setAttribute('aria-expanded', 'false')
+    }
+  })
+  for (const [id, rating] of [
+    ['smartLike', 'like'],
+    ['smartDislike', 'dislike'],
+  ])
+    $('#' + id).onclick = () => {
+      smartFeedback = smartFeedback === rating ? null : rating
+      if (smartFeedback)
+        smartFeedbackHistory.push({
+          rating: smartFeedback,
+          prompt: $('#smartWriteInput').value,
+          result: $('#smartWriteResult').textContent,
+        })
+      syncSmartControls()
+      if (smartFeedback) toast('已记录反馈（演示）')
+    }
+  function applySmartResult(below = false, tableAbove = false) {
+    if (!smartHasResult) return
+    let text = $('#smartWriteResult').textContent
+    if (!text.trim() || smartPhase === 'generating' || smartUnsupported) return
+    if (smartActionPlan) {
+      if (!applySmartActionPlan()) return
+      closeSmartWrite(false)
+      resetSmartWrite()
+      return
+    }
+    let html = escapeHTML(text).replace(/\n/g, '<br>')
+    if (smartTableContext && !smartActionPlan) {
+      let table = smartTableContext.table
+      if (!$('#bodyInput').contains(table)) {
+        toast('原表格已不存在')
+        return
+      }
+      let range = document.createRange()
+      if (tableAbove) range.setStartBefore(table)
+      else range.setStartAfter(table)
+      range.collapse(true)
+      quickInsertRange = range
+      html = '<p>' + html + '</p>'
+    }
+    if (smartEditRange) {
+      let editor = $('#bodyInput'),
+        range = smartEditRange.cloneRange()
+      if (!editor.contains(range.startContainer) || !editor.contains(range.endContainer)) {
+        toast('原文已发生变化，请重新选择')
+        return
+      }
+      if (below) {
+        let node = range.endContainer,
+          element = node.nodeType === 1 ? node : node.parentElement,
+          block = element.closest('p,div,li,h1,h2,h3,h4,h5,h6,blockquote')
+        if (block && block !== editor && editor.contains(block)) {
+          range.setStartAfter(block)
+          range.collapse(true)
+          html = block.tagName === 'LI' ? '<li>' + html + '</li>' : '<p>' + html + '</p>'
+        } else {
+          if (node.nodeType === 3) {
+            let end = node.data.indexOf('\n', range.endOffset)
+            if (end >= 0) range.setStart(node, end)
+            else range.setStart(node, node.data.length)
+          } else range.collapse(false)
+          range.collapse(true)
+          html = '<br>' + html
+        }
+      }
+      quickInsertRange = range
+    }
+    closeSmartWrite(false)
+    quickInsert(html)
+    resetSmartWrite()
+  }
+  $('#smartInsert').onclick = () => applySmartResult(false)
+  $('#smartInsertBelow').onclick = () => applySmartResult(true)
+  $('#smartTableAbove').onclick = () => applySmartResult(false, true)
+  document.addEventListener('mousedown', (e) => {
+    let panel = $('#smartWritePanel')
+    if (
+      !panel.hidden &&
+      !panel.contains(e.target) &&
+      !e.target.closest('#aiWrite') &&
+      !$('#smartWriteInput').value.trim() &&
+      !smartHasResult &&
+      smartPhase !== 'generating'
+    )
+      closeSmartWrite(false)
+  })
+  window.addEventListener('resize', () => {
+    if (!$('#smartWritePanel').hidden) positionSmartWrite()
+  })
+
+  // 正文图片的悬浮工具栏与快捷编辑。
+  const imageToolbar = $('#imageToolbar'),
+    imageAIMenu = $('#imageAIMenu'),
+    imageSizeMenu = $('#imageSizeMenu'),
+    imageCropPanel = $('#imageCropPanel'),
+    imageOriginals = new WeakMap()
+  let selectedImage = null
+  let imageResizeActive = false,
+    imageResizeDrag = null
+  const imageResizeLayer = document.createElement('div')
+  imageResizeLayer.className = 'image-resize-layer'
+  imageResizeLayer.hidden = true
+  imageResizeLayer.setAttribute('role', 'group')
+  imageResizeLayer.setAttribute('aria-label', '调整图片大小')
+  imageResizeLayer.innerHTML = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w']
+    .map(
+      (d) =>
+        `<button type="button" class="image-resize-handle" data-dir="${d}" aria-label="调整图片大小，可用方向键" title="拖动调整大小"></button>`,
+    )
+    .join('')
+  document.body.appendChild(imageResizeLayer)
+  function positionImageHandles() {
+    if (!isCurrentImage() || imageToolbar.hidden || !$('#modal').classList.contains('open')) {
+      imageResizeLayer.hidden = true
+      return
+    }
+    let r = selectedImage.getBoundingClientRect(),
+      area = document.querySelector('.editor-area').getBoundingClientRect()
+    if (
+      !r.width ||
+      !r.height ||
+      r.bottom <= area.top ||
+      r.top >= area.bottom ||
+      r.right <= area.left ||
+      r.left >= area.right
+    ) {
+      imageResizeLayer.hidden = true
+      return
+    }
+    imageResizeLayer.hidden = false
+    Object.assign(imageResizeLayer.style, {
+      left: r.left + 'px',
+      top: r.top + 'px',
+      width: r.width + 'px',
+      height: r.height + 'px',
+    })
+    let positions = {
+      nw: [0, 0],
+      n: [0.5, 0],
+      ne: [1, 0],
+      e: [1, 0.5],
+      se: [1, 1],
+      s: [0.5, 1],
+      sw: [0, 1],
+      w: [0, 0.5],
+    }
+    imageResizeLayer.querySelectorAll('.image-resize-handle').forEach((b) => {
+      let xy = positions[b.dataset.dir],
+        x = r.left + xy[0] * r.width,
+        y = r.top + xy[1] * r.height
+      b.style.left = xy[0] * 100 + '%'
+      b.style.top = xy[1] * 100 + '%'
+      b.hidden = x < area.left || x > area.right || y < area.top || y > area.bottom
+    })
+  }
+  function imageResizeFactor(dir, dx, dy, w, h, minScale, maxScale) {
+    let horizontal = dir.includes('e') ? dx / w : dir.includes('w') ? -dx / w : null,
+      vertical = dir.includes('s') ? dy / h : dir.includes('n') ? -dy / h : null,
+      change =
+        horizontal === null
+          ? vertical
+          : vertical === null
+            ? horizontal
+            : Math.abs(horizontal) >= Math.abs(vertical)
+              ? horizontal
+              : vertical
+    return Math.max(minScale, Math.min(maxScale, 1 + (change || 0)))
+  }
+  function updateImageResize(event) {
+    let d = imageResizeDrag
+    if (!d || event.pointerId !== d.pointerId || !isCurrentImage() || selectedImage !== d.image) return
+    let scale = imageResizeFactor(
+      d.dir,
+      event.clientX - d.x,
+      event.clientY - d.y,
+      d.visualW,
+      d.visualH,
+      d.minScale,
+      d.maxScale,
+    )
+    d.image.style.width = Math.round(d.width * scale) + 'px'
+    d.image.style.height = d.fixedHeight ? Math.round(d.height * scale) + 'px' : 'auto'
+    d.image.style.maxWidth = '100%'
+    positionImageToolbar()
+  }
+  function endImageResize(cancel = false) {
+    let d = imageResizeDrag
+    if (!d) return
+    if (cancel && d.image.isConnected) {
+      if (d.style === null) d.image.removeAttribute('style')
+      else d.image.setAttribute('style', d.style)
+    }
+    imageResizeDrag = null
+    imageResizeActive = false
+    document.body.classList.remove('image-resizing')
+    if (d.handle.hasPointerCapture?.(d.pointerId)) d.handle.releasePointerCapture(d.pointerId)
+    if (!cancel) commitComposeHistory()
+    if (isCurrentImage()) positionImageToolbar()
+  }
+  imageResizeLayer.addEventListener('pointerdown', (e) => {
+    let h = e.target.closest('.image-resize-handle')
+    if (!h || e.button !== 0 || !isCurrentImage()) return
+    e.preventDefault()
+    e.stopPropagation()
+    let image = selectedImage,
+      rect = image.getBoundingClientRect(),
+      width = image.offsetWidth || rect.width,
+      height = image.offsetHeight || rect.height
+    if (!width || !height || !rect.width || !rect.height) return
+    commitComposeHistory()
+    let host = image.closest('td,th') || $('#bodyInput'),
+      hostStyle = getComputedStyle(host),
+      available = Math.max(
+        24,
+        host.clientWidth -
+          (parseFloat(hostStyle.paddingLeft) || 0) -
+          (parseFloat(hostStyle.paddingRight) || 0),
+      )
+    imageResizeDrag = {
+      image,
+      handle: h,
+      pointerId: e.pointerId,
+      dir: h.dataset.dir,
+      x: e.clientX,
+      y: e.clientY,
+      visualW: rect.width,
+      visualH: rect.height,
+      width,
+      height,
+      style: image.getAttribute('style'),
+      fixedHeight: !!(
+        (image.style.height && image.style.height !== 'auto') ||
+        image.hasAttribute('height')
+      ),
+      minScale: Math.min(Math.max(24 / width, available / width), Math.max(24 / width, 24 / height)),
+      maxScale: Math.max(24 / width, available / width),
+    }
+    imageResizeActive = true
+    document.body.classList.add('image-resizing')
+    h.setPointerCapture(e.pointerId)
+  })
+  imageResizeLayer.addEventListener('keydown', (e) => {
+    if (
+      !e.target.closest('.image-resize-handle') ||
+      !isCurrentImage() ||
+      !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)
+    )
+      return
+    e.preventDefault()
+    e.stopPropagation()
+    let image = selectedImage,
+      width = image.offsetWidth,
+      height = image.offsetHeight
+    if (!width || !height) return
+    let host = image.closest('td,th') || $('#bodyInput'),
+      style = getComputedStyle(host),
+      maximum = Math.max(
+        24,
+        host.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0),
+      ),
+      step = e.shiftKey ? 10 : 2,
+      change = ['ArrowRight', 'ArrowUp'].includes(e.key) ? step : -step,
+      next = Math.max(
+        Math.min(maximum, Math.max(24, (24 * width) / height)),
+        Math.min(maximum, width + change),
+      ),
+      fixed = !!((image.style.height && image.style.height !== 'auto') || image.hasAttribute('height'))
+    commitComposeHistory()
+    image.style.width = Math.round(next) + 'px'
+    image.style.height = fixed ? Math.round((height * next) / width) + 'px' : 'auto'
+    image.style.maxWidth = '100%'
+    commitComposeHistory()
+    positionImageToolbar()
+  })
+  new ResizeObserver(() => {
+    if (isCurrentImage() && !imageToolbar.hidden) positionImageToolbar()
+  }).observe(document.querySelector('.editor-area'))
+  imageResizeLayer.addEventListener('pointermove', updateImageResize)
+  imageResizeLayer.addEventListener('pointerup', (e) => {
+    if (imageResizeDrag && e.pointerId === imageResizeDrag.pointerId) endImageResize(false)
+  })
+  imageResizeLayer.addEventListener('pointercancel', (e) => {
+    if (imageResizeDrag && e.pointerId === imageResizeDrag.pointerId) endImageResize(true)
+  })
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (imageResizeActive && e.key === 'Escape') {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        endImageResize(true)
+      }
+    },
+    true,
+  )
+
+  function rememberImage(img) {
+    if (!imageOriginals.has(img))
+      imageOriginals.set(img, {
+        src: img.getAttribute('src'),
+        style: img.getAttribute('style'),
+        width: img.getAttribute('width'),
+        height: img.getAttribute('height'),
+        angle: 0,
+      })
+  }
+  function clearImageSelection() {
+    if (imageResizeActive) endImageResize(true)
+    imageResizeLayer.hidden = true
+    if (selectedImage) selectedImage.classList.remove('image-selected')
+    selectedImage = null
+    imageToolbar.hidden = true
+    imageAIMenu.hidden = true
+    imageSizeMenu.hidden = true
+    $('#imageSize').setAttribute('aria-expanded', 'false')
+    imageCropPanel.hidden = true
+  }
+  function isCurrentImage() {
+    return !!selectedImage && $('#bodyInput').contains(selectedImage)
+  }
+  function positionImageToolbar() {
+    if (!isCurrentImage()) {
+      clearImageSelection()
+      return
+    }
+    positionImageHandles()
+    let imageRect = selectedImage.getBoundingClientRect(),
+      box = imageToolbar.getBoundingClientRect(),
+      x = Math.max(8, Math.min(imageRect.left, innerWidth - box.width - 8)),
+      y = imageRect.bottom + 8
+    if (y + box.height > innerHeight - 8) y = Math.max(8, imageRect.top - box.height - 8)
+    imageToolbar.style.left = x + 'px'
+    imageToolbar.style.top = y + 'px'
+    for (const [menu, id] of [
+      [imageAIMenu, 'imageAI'],
+      [imageSizeMenu, 'imageSize'],
+    ]) {
+      if (menu.hidden) continue
+      let anchor = $('#' + id).getBoundingClientRect(),
+        box = menu.getBoundingClientRect()
+      menu.style.left = Math.max(8, Math.min(anchor.left, innerWidth - box.width - 8)) + 'px'
+      menu.style.top =
+        (anchor.bottom + 6 + box.height > innerHeight - 8
+          ? Math.max(8, anchor.top - box.height - 6)
+          : anchor.bottom + 6) + 'px'
+    }
+  }
+  $('#bodyInput').addEventListener('click', (e) => {
+    let img = e.target.closest('img')
+    if (!img || !$('#bodyInput').contains(img)) return
+    e.preventDefault()
+    if (selectedImage && selectedImage !== img) selectedImage.classList.remove('image-selected')
+    selectedImage = img
+    rememberImage(img)
+    img.classList.add('image-selected')
+    $('#selectionToolbar').hidden = true
+    imageAIMenu.hidden = true
+    imageSizeMenu.hidden = true
+    $('#imageSize').setAttribute('aria-expanded', 'false')
+    imageToolbar.hidden = false
+    positionImageToolbar()
+  })
+  imageToolbar.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button')) e.preventDefault()
+    if (!e.target.closest('#imageSize')) {
+      imageSizeMenu.hidden = true
+      $('#imageSize').setAttribute('aria-expanded', 'false')
+    }
+  })
+  imageToolbar.addEventListener('click', (e) => {
+    if (!e.target.closest('#imageSize')) {
+      imageSizeMenu.hidden = true
+      $('#imageSize').setAttribute('aria-expanded', 'false')
+    }
+  })
+  imageToolbar.addEventListener('change', () => {
+    imageSizeMenu.hidden = true
+    $('#imageSize').setAttribute('aria-expanded', 'false')
+  })
+  document.addEventListener('mousedown', (e) => {
+    if (!selectedImage) return
+    if (
+      imageResizeLayer.contains(e.target) ||
+      imageToolbar.contains(e.target) ||
+      imageAIMenu.contains(e.target) ||
+      imageSizeMenu.contains(e.target) ||
+      imageCropPanel.contains(e.target) ||
+      e.target.closest('#smartWritePanel') ||
+      e.target.closest('#smartDiscardConfirm') ||
+      e.target === selectedImage ||
+      e.target.closest('#imageInput')
+    )
+      return
+    clearImageSelection()
+  })
+  document.querySelector('.editor-area').addEventListener('scroll', () => {
+    if (!imageToolbar.hidden) positionImageToolbar()
+  })
+  window.addEventListener('resize', () => {
+    if (!imageToolbar.hidden) positionImageToolbar()
+  })
+  $('#imageAI').onclick = () => {
+    if (!isCurrentImage()) return
+    let image = selectedImage,
+      range = document.createRange()
+    range.selectNode(image)
+    imageAIMenu.hidden = true
+    imageSizeMenu.hidden = true
+    imageToolbar.hidden = true
+    imageResizeLayer.hidden = true
+    $('#imageSize').setAttribute('aria-expanded', 'false')
+    resetSmartWrite()
+    smartImageContext = { image }
+    quickInsertRange = range
+    openSmartWrite(true, true)
+    syncSmartControls()
+  }
+  $('#imageSize').onclick = () => {
+    if (!isCurrentImage()) return
+    imageAIMenu.hidden = true
+    imageSizeMenu.hidden = !imageSizeMenu.hidden
+    $('#imageSize').setAttribute('aria-expanded', String(!imageSizeMenu.hidden))
+    positionImageToolbar()
+  }
+  $('#imageRotate').onclick = () => {
+    if (!isCurrentImage()) return
+    let state = imageOriginals.get(selectedImage)
+    state.angle = (state.angle + 90) % 360
+    let original = state.style || ''
+    selectedImage.style.transform = state.angle ? 'rotate(' + state.angle + 'deg)' : ''
+    selectedImage.style.transformOrigin = 'center'
+    imageAIMenu.hidden = true
+    positionImageToolbar()
+  }
+  $('#imageReset').onclick = () => {
+    if (!isCurrentImage()) return
+    let image = selectedImage,
+      state = imageOriginals.get(image)
+    image.setAttribute('src', state.src)
+    for (const key of ['style', 'width', 'height']) {
+      if (state[key] === null) image.removeAttribute(key)
+      else image.setAttribute(key, state[key])
+    }
+    state.angle = 0
+    imageAIMenu.hidden = true
+    image.onload = () => {
+      if (image === selectedImage) positionImageToolbar()
+    }
+    positionImageToolbar()
+    toast('已恢复图片原始状态')
+  }
+  $('#imageDownload').onclick = () => {
+    if (!isCurrentImage()) return
+    let a = document.createElement('a')
+    a.href = selectedImage.currentSrc || selectedImage.src
+    let source = selectedImage.getAttribute('src') || '',
+      ext =
+        /^data:image\/(png|jpeg|webp|gif|svg\+xml)/i
+          .exec(source)?.[1]
+          ?.replace('jpeg', 'jpg')
+          .replace('svg+xml', 'svg') || 'png'
+    a.download = '邮件图片.' + ext
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    imageAIMenu.hidden = true
+  }
+  $('#imageAlign').onchange = (e) => {
+    if (!isCurrentImage()) return
+    let value = e.target.value
+    if (!value) return
+    let image = selectedImage,
+      link = image.parentElement?.tagName === 'A' ? image.parentElement : null
+    if (link) link.style.display = 'block'
+    image.style.display = 'block'
+    image.style.marginLeft = value === 'left' ? '0' : 'auto'
+    image.style.marginRight = value === 'right' ? '0' : 'auto'
+    e.target.value = ''
+    imageAIMenu.hidden = true
+    requestAnimationFrame(positionImageToolbar)
+  }
+  $('#imageLink').onclick = () => {
+    if (!isCurrentImage()) return
+    let image = selectedImage,
+      link = image.parentElement?.tagName === 'A' ? image.parentElement : null,
+      value = prompt('请输入图片链接地址', link?.getAttribute('href') || 'https://')
+    if (value === null) return
+    value = value.trim()
+    if (!value) {
+      if (link) {
+        link.replaceWith(image)
+      }
+      toast('已移除图片链接')
+      return
+    }
+    if (!/^https?:\/\//i.test(value)) {
+      toast('请输入以 http:// 或 https:// 开头的链接')
+      return
+    }
+    if (!link) {
+      link = document.createElement('a')
+      image.parentNode.insertBefore(link, image)
+      link.appendChild(image)
+    }
+    link.href = value
+    toast('已设置图片链接')
+    positionImageToolbar()
+  }
+  $('#imageDelete').onclick = () => {
+    if (!isCurrentImage()) return
+    let image = selectedImage,
+      parent = image.parentElement
+    if (parent?.tagName === 'A' && parent.childNodes.length === 1) parent.remove()
+    else image.remove()
+    clearImageSelection()
+    updateEditorPrompt()
+  }
+  function imageCanvas(img, ratio) {
+    if (!img.complete || !img.naturalWidth || !img.naturalHeight) throw Error('图片尚未加载完成')
+    let width = img.naturalWidth,
+      height = img.naturalHeight,
+      x = 0,
+      y = 0
+    if (ratio) {
+      if (width / height > ratio) {
+        let w = Math.max(1, Math.round(height * ratio))
+        x = Math.floor((width - w) / 2)
+        width = w
+      } else {
+        let h = Math.max(1, Math.round(width / ratio))
+        y = Math.floor((height - h) / 2)
+        height = h
+      }
+    }
+    let canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    canvas.getContext('2d').drawImage(img, x, y, width, height, 0, 0, width, height)
+    return canvas
+  }
+  function updateImageCropPreview() {
+    let ratio = Number($('#imageCropRatio').value),
+      frame = document.querySelector('.image-crop-preview'),
+      w = Math.min(380, 260 * ratio),
+      h = w / ratio
+    frame.style.width = w + 'px'
+    frame.style.height = h + 'px'
+  }
+  $('#imageCropRatio').onchange = updateImageCropPreview
+  $('#imageCrop').onclick = () => {
+    if (!isCurrentImage()) return
+    imageAIMenu.hidden = true
+    $('#imageCropPreview').src = selectedImage.src
+    updateImageCropPreview()
+    imageCropPanel.hidden = false
+    $('#imageCropRatio').focus()
+  }
+  $('#imageCropCancel').onclick = () => {
+    imageCropPanel.hidden = true
+  }
+  imageCropPanel.addEventListener('click', (e) => {
+    if (e.target === imageCropPanel) imageCropPanel.hidden = true
+  })
+  $('#imageCropApply').onclick = () => {
+    if (!isCurrentImage()) return
+    try {
+      let image = selectedImage,
+        canvas = imageCanvas(image, Number($('#imageCropRatio').value))
+      image.src = canvas.toDataURL('image/png')
+      image.onload = () => {
+        if (selectedImage === image) positionImageToolbar()
+      }
+      imageCropPanel.hidden = true
+      toast('裁切完成，可通过重置恢复原图')
+    } catch (e) {
+      toast('无法裁切该图片，请使用本地图片')
+    }
+  }
+  imageSizeMenu.addEventListener('click', (e) => {
+    let b = e.target.closest('[data-image-size]')
+    if (!b || !isCurrentImage()) return
+    let choice = b.dataset.imageSize,
+      width = selectedImage.naturalWidth
+    if (!width && choice !== 'auto' && choice !== 'fill') {
+      toast('图片尚未加载完成')
+      return
+    }
+    selectedImage.style.width =
+      choice === 'auto' ? 'auto' : choice === 'fill' ? '100%' : Math.round(width * Number(choice)) + 'px'
+    selectedImage.style.maxWidth = '100%'
+    selectedImage.style.height = 'auto'
+    imageSizeMenu.hidden = true
+    $('#imageSize').setAttribute('aria-expanded', 'false')
+    requestAnimationFrame(positionImageToolbar)
+    toast('图片尺寸已调整')
+  })
+  function imageDataBytes(url) {
+    if (!url || !url.startsWith('data:')) return null
+    let comma = url.indexOf(',')
+    if (comma < 0) return null
+    let data = url.slice(comma + 1)
+    if (url.slice(0, comma).includes(';base64')) {
+      let padding = data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0
+      return Math.max(0, Math.floor((data.length * 3) / 4) - padding)
+    }
+    try {
+      return new Blob([decodeURIComponent(data)]).size
+    } catch (e) {
+      return null
+    }
+  }
+  function formatImageBytes(n) {
+    if (n === null || n === undefined) return '原图大小未知'
+    if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB'
+    if (n >= 1024) return (n / 1024).toFixed(1) + ' KB'
+    return n + ' B'
+  }
+  function compressSelectedImage() {
+    if (!isCurrentImage()) return { ok: false, message: '原图片已不存在' }
+    try {
+      let image = selectedImage,
+        old = image.getAttribute('src') || '',
+        before = imageDataBytes(old),
+        canvas = imageCanvas(image),
+        url = canvas.toDataURL('image/webp', 0.78)
+      if (!url.startsWith('data:image/webp')) return { ok: false, message: '当前浏览器不支持图片压缩' }
+      let after = imageDataBytes(url)
+      if (before !== null && after >= before) return { ok: true, changed: false, before, after: before }
+      image.onload = () => {
+        if (selectedImage === image) positionImageToolbar()
+      }
+      image.src = url
+      imageAIMenu.hidden = true
+      return { ok: true, changed: true, before, after }
+    } catch (e) {
+      return { ok: false, message: '无法处理该图片，请使用本地图片' }
+    }
+  }
+  $('#imageCompress').onclick = () => {
+    let r = compressSelectedImage()
+    if (!r.ok) {
+      toast(r.message)
+      return false
+    }
+    toast(
+      r.changed
+        ? '图片已压缩：' + formatImageBytes(r.before) + ' → ' + formatImageBytes(r.after)
+        : '图片已足够精简，无需压缩',
+    )
+    return true
+  }
+
+  // 表格选区和悬浮工具栏。
+  const tableToolbar = $('#tableToolbar')
+  let activeTable = null,
+    activeTableCell = null,
+    tableAnchor = null,
+    selectedTableCells = [],
+    tableSelectionMode = 'cell',
+    hoveredTable = null,
+    hoveredCell = null,
+    tableInputActive = false
+  function tableGrid(table) {
+    let rows = Array.from(table.rows),
+      grid = [],
+      origin = new Map()
+    rows.forEach((row, r) => {
+      grid[r] ??= []
+      let col = 0
+      for (const cell of Array.from(row.cells)) {
+        while (grid[r][col]) col++
+        let rs = Math.max(1, cell.rowSpan || 1),
+          cs = Math.max(1, cell.colSpan || 1)
+        origin.set(cell, { row: r, col, rs, cs })
+        for (let dr = 0; dr < rs && r + dr < rows.length; dr++) {
+          grid[r + dr] ??= []
+          for (let dc = 0; dc < cs; dc++) grid[r + dr][col + dc] = cell
+        }
+        col += cs
+      }
+    })
+    return { rows, grid, origin }
+  }
+  function clearTableSelection() {
+    selectedTableCells.forEach((cell) => cell.classList.remove('table-selected-cell'))
+    selectedTableCells = []
+    activeTable = null
+    activeTableCell = null
+    tableAnchor = null
+    tableToolbar.hidden = true
+    tableSelectionMode = 'cell'
+    hideTableHandles()
+    $('#tableStyleMenu').hidden = true
+    $('#tableStyleButton').setAttribute('aria-expanded', 'false')
+  }
+  function updateTableMarks(cells) {
+    selectedTableCells.forEach((cell) => cell.classList.remove('table-selected-cell'))
+    selectedTableCells = [...new Set(cells.filter(Boolean))]
+    selectedTableCells.forEach((cell) => cell.classList.add('table-selected-cell'))
+  }
+  function selectTableArea(mode) {
+    if (!activeTable || !activeTableCell) return
+    tableSelectionMode = mode
+    let { grid, origin } = tableGrid(activeTable),
+      p = origin.get(activeTableCell)
+    if (!p) return
+    let cells =
+      mode === 'table'
+        ? grid.flat()
+        : mode === 'row'
+          ? grid.slice(p.row, p.row + p.rs).flat()
+          : mode === 'column'
+            ? grid.flatMap((row) => row.slice(p.col, p.col + p.cs))
+            : [activeTableCell]
+    updateTableMarks(cells)
+    positionTableToolbar()
+  }
+  function selectTableRectangle(a, b) {
+    let { grid, origin } = tableGrid(activeTable),
+      p = origin.get(a),
+      q = origin.get(b)
+    if (!p || !q) return
+    let top = Math.min(p.row, q.row),
+      bottom = Math.max(p.row + p.rs - 1, q.row + q.rs - 1),
+      left = Math.min(p.col, q.col),
+      right = Math.max(p.col + p.cs - 1, q.col + q.cs - 1)
+    updateTableMarks(grid.slice(top, bottom + 1).flatMap((row) => row.slice(left, right + 1)))
+    tableSelectionMode = 'range'
+  }
+  function positionTableToolbar() {
+    if (!activeTable || !$('#bodyInput').contains(activeTable)) {
+      clearTableSelection()
+      return
+    }
+    let rect = activeTableCell.getBoundingClientRect(),
+      box = tableToolbar.getBoundingClientRect(),
+      x = Math.max(8, Math.min(rect.left, innerWidth - box.width - 8)),
+      y = rect.bottom + 8
+    if (y + box.height > innerHeight - 8) y = Math.max(8, rect.top - box.height - 8)
+    tableToolbar.style.left = x + 'px'
+    tableToolbar.style.top = y + 'px'
+  }
+  $('#bodyInput').addEventListener('click', (e) => {
+    if (e.target.closest('img')) return
+    let cell = e.target.closest('td,th')
+    if (!cell || !$('#bodyInput').contains(cell)) return
+    let selectedText = window.getSelection()
+    if (!e.shiftKey && selectedText && !selectedText.isCollapsed && selectedText.toString().trim()) {
+      tableToolbar.hidden = true
+      return
+    }
+    if (e.shiftKey) selectedText?.removeAllRanges()
+    let table = cell.closest('table')
+    if (!table) return
+    if (activeTable !== table) {
+      clearTableSelection()
+      activeTable = table
+    }
+    if (e.shiftKey && tableAnchor) {
+      activeTableCell = cell
+      selectTableRectangle(tableAnchor, cell)
+    } else {
+      activeTableCell = cell
+      tableAnchor = cell
+      tableSelectionMode = 'cell'
+      selectTableArea('cell')
+    }
+    $('#selectionToolbar').hidden = true
+    tableToolbar.hidden = false
+    positionTableToolbar()
+  })
+  function hideTableArrows() {
+    $('#tableRowHandle').hidden = true
+    $('#tableColHandle').hidden = true
+  }
+  let tableHandlesHideTimer = null
+  function cancelTableHandlesHide() {
+    if (tableHandlesHideTimer !== null) clearTimeout(tableHandlesHideTimer)
+    tableHandlesHideTimer = null
+  }
+  function scheduleTableHandlesHide() {
+    if (tableHandlesHideTimer !== null) return
+    tableHandlesHideTimer = setTimeout(() => {
+      tableHandlesHideTimer = null
+      hideTableHandles()
+    }, 500)
+  }
+  function hideTableHandles() {
+    cancelTableHandlesHide()
+    for (const id of ['tableCorner', 'tableRowHandle', 'tableColHandle']) $('#' + id).hidden = true
+    hoveredTable = null
+    hoveredCell = null
+    tableInputActive = false
+  }
+  function isTableQuickActive(table) {
+    let selection = window.getSelection()
+    return !!(
+      quickState &&
+      quickState.node &&
+      table?.contains(quickState.node) &&
+      selection?.isCollapsed &&
+      selection.anchorNode === quickState.node &&
+      selection.anchorOffset > quickState.start &&
+      selection.anchorOffset <= quickState.end
+    )
+  }
+  function noteTableInput() {
+    let selection = window.getSelection(),
+      node = selection?.anchorNode,
+      element = node?.nodeType === 1 ? node : node?.parentElement,
+      cell = element?.closest?.('td,th')
+    if (cell && $('#bodyInput').contains(cell)) {
+      tableInputActive = true
+      hideTableArrows()
+    }
+  }
+  function showTableHandles(table, cell) {
+    if (!table || !cell || !$('#bodyInput').contains(table)) {
+      hideTableHandles()
+      return
+    }
+    cancelTableHandlesHide()
+    hoveredTable = table
+    hoveredCell = cell
+    let t = table.getBoundingClientRect(),
+      r = cell.getBoundingClientRect(),
+      corner = $('#tableCorner'),
+      row = $('#tableRowHandle'),
+      col = $('#tableColHandle')
+    corner.hidden = false
+    let suppress = tableInputActive || isTableQuickActive(table)
+    row.hidden = col.hidden = suppress
+    corner.style.left = Math.max(2, t.left - 20) + 'px'
+    corner.style.top = Math.max(2, t.top - 20) + 'px'
+    row.style.left = Math.max(2, t.left - 20) + 'px'
+    row.style.top = Math.max(2, r.top + (r.height - 20) / 2) + 'px'
+    col.style.left = Math.max(2, r.left + (r.width - 20) / 2) + 'px'
+    col.style.top = Math.max(2, t.top - 20) + 'px'
+  }
+  $('#bodyInput').addEventListener('mouseover', (e) => {
+    let cell = e.target.closest('td,th'),
+      table = cell?.closest('table')
+    if (table && $('#bodyInput').contains(table)) showTableHandles(table, cell)
+  })
+  $('#bodyInput').addEventListener('input', noteTableInput)
+  $('#bodyInput').addEventListener('compositionstart', noteTableInput)
+  $('#bodyInput').addEventListener('keydown', (e) => {
+    if (
+      e.isComposing ||
+      (!e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        (e.key.length === 1 || ['Backspace', 'Delete', 'Enter'].includes(e.key)))
+    )
+      noteTableInput()
+  })
+  $('#bodyInput').addEventListener('pointermove', (e) => {
+    if (!tableInputActive || (!e.movementX && !e.movementY)) return
+    let cell = e.target.closest('td,th'),
+      table = cell?.closest('table')
+    if (table && !isTableQuickActive(table)) {
+      tableInputActive = false
+      showTableHandles(table, cell)
+    }
+  })
+  for (const [id, mode] of [
+    ['tableCorner', 'table'],
+    ['tableRowHandle', 'row'],
+    ['tableColHandle', 'column'],
+  ]) {
+    let button = $('#' + id)
+    button.addEventListener('mousedown', (e) => e.preventDefault())
+    button.onclick = () => {
+      if (!hoveredTable || !hoveredCell || !$('#bodyInput').contains(hoveredTable)) return
+      let table = hoveredTable,
+        cell = hoveredCell
+      if (activeTable !== table) clearTableSelection()
+      activeTable = table
+      activeTableCell = cell
+      tableAnchor = cell
+      $('#selectionToolbar').hidden = true
+      tableToolbar.hidden = false
+      selectTableArea(mode)
+      showTableHandles(table, cell)
+    }
+  }
+  document.addEventListener('mousedown', (e) => {
+    if (
+      e.target.closest('.table-handle') ||
+      e.target.closest('#tableStyleMenu') ||
+      e.target.closest('#tableToolbar') ||
+      e.target.closest('#bodyInput table')
+    )
+      return
+    hideTableHandles()
+  })
+  // 鼠标离开表格后延迟隐藏；再次进入表格或控件即可取消计时。
+  document.addEventListener('pointermove', (e) => {
+    if (!hoveredTable) return
+    let target = e.target,
+      table = target?.closest?.('td,th')?.closest('table')
+    if (table === hoveredTable || target?.closest?.('.table-handle')) {
+      cancelTableHandlesHide()
+      return
+    }
+    scheduleTableHandlesHide()
+  })
+  $('#bodyInput').addEventListener('mouseout', (e) => {
+    if (!hoveredTable) return
+    let dest = e.relatedTarget,
+      table = dest?.closest?.('td,th')?.closest('table')
+    if (table === hoveredTable || dest?.closest?.('.table-handle')) {
+      cancelTableHandlesHide()
+      return
+    }
+    scheduleTableHandlesHide()
+  })
+  for (const handle of document.querySelectorAll('.table-handle')) {
+    handle.addEventListener('pointerenter', cancelTableHandlesHide)
+    handle.addEventListener('mouseout', (e) => {
+      if (!hoveredTable) return
+      let dest = e.relatedTarget,
+        table = dest?.closest?.('td,th')?.closest('table')
+      if (table === hoveredTable || dest?.closest?.('.table-handle')) {
+        cancelTableHandlesHide()
+        return
+      }
+      scheduleTableHandlesHide()
+    })
+  }
+  new MutationObserver(() => {
+    if (hoveredTable && !$('#bodyInput').contains(hoveredTable)) hideTableHandles()
+  }).observe($('#bodyInput'), { childList: true, subtree: true })
+  tableToolbar.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button')) e.preventDefault()
+  })
+  document.addEventListener('mousedown', (e) => {
+    if (!activeTable) return
+    if (
+      tableToolbar.contains(e.target) ||
+      e.target.closest('.table-handle') ||
+      e.target.closest('#tableStyleMenu') ||
+      e.target.closest('#smartWritePanel') ||
+      e.target.closest('#smartDiscardConfirm') ||
+      activeTable.contains(e.target)
+    )
+      return
+    clearTableSelection()
+  })
+  document.querySelector('.editor-area').addEventListener('scroll', () => {
+    if (!tableToolbar.hidden) positionTableToolbar()
+    if (hoveredTable && hoveredCell) showTableHandles(hoveredTable, hoveredCell)
+  })
+  window.addEventListener('resize', () => {
+    if (!tableToolbar.hidden) positionTableToolbar()
+    if (hoveredTable && hoveredCell) showTableHandles(hoveredTable, hoveredCell)
+  })
+  function applyCellStyle(property, value) {
+    if (!activeTable || !selectedTableCells.length) return
+    selectedTableCells.forEach((cell) => (cell.style[property] = value))
+  }
+  $('#tableFontSize').onchange = (e) => {
+    if (e.target.value) applyCellStyle('fontSize', e.target.value + 'px')
+  }
+  for (const button of tableToolbar.querySelectorAll('.apply-color')) {
+    const input = button.parentElement.querySelector('input')
+    button.onclick = () => input.dispatchEvent(new Event('change'))
+  }
+  for (const [id, property] of [
+    ['tableTextColor', 'color'],
+    ['tableFill', 'backgroundColor'],
+    ['tableBorder', 'borderColor'],
+  ])
+    $('#' + id).onchange = (e) => {
+      e.target.parentElement.style.setProperty('--color', e.target.value)
+      applyCellStyle(property, e.target.value)
+    }
+  $('#tableTextHighlight').onchange = (e) => {
+    e.target.parentElement.style.setProperty('--color', e.target.value)
+    for (const cell of selectedTableCells) {
+      let contents = Array.from(cell.childNodes)
+      if (!contents.length) continue
+      let span =
+        contents.length === 1 && contents[0].nodeName === 'SPAN' && contents[0].style.backgroundColor
+          ? contents[0]
+          : null
+      if (!span) {
+        span = document.createElement('span')
+        contents.forEach((node) => span.appendChild(node))
+        cell.appendChild(span)
+      }
+      span.style.backgroundColor = e.target.value
+    }
+  }
+  $('#tableContentAlign').onchange = (e) => {
+    let value = e.target.value
+    if (value)
+      applyCellStyle(['top', 'middle', 'bottom'].includes(value) ? 'verticalAlign' : 'textAlign', value)
+    e.target.value = ''
+  }
+  function applyTableStyle(table, style) {
+    let palette = {
+      simple: { border: '#d3dbe7' },
+      blue: { border: '#b8cef9', header: '#e8f0ff' },
+      stripe: { border: '#d3dbe7', stripe: '#f5f7fa' },
+      green: { border: '#bcdcc9', header: '#e5f5eb' },
+      gray: { border: '#cbd2dc', header: '#e9edf2' },
+      indigo: { border: '#d5dcf5', header: '#e7ebff', stripe: '#f7f8ff' },
+      teal: { border: '#c7e5df', header: '#def4ef', stripe: '#f6fcfa' },
+      amber: { border: '#eadcc0', header: '#fff0d6', stripe: '#fffaf2' },
+      slate: { border: '#cbd8e7', header: '#e2ebf5', stripe: '#f5f8fc' },
+      minimal: { border: 'transparent' },
+    }[style] || { border: '#d3dbe7' }
+    Array.from(table.rows).forEach((row, r) =>
+      Array.from(row.cells).forEach((cell) => {
+        cell.style.border = '1px solid ' + palette.border
+        if (style === 'minimal') cell.style.borderBottom = '1px solid #e4e9f0'
+        cell.style.backgroundColor = (r === 0 && palette.header) || (r % 2 === 1 && palette.stripe) || ''
+        cell.style.fontWeight = r === 0 && palette.header ? '600' : ''
+      }),
+    )
+  }
+  $('#tableStyleButton').onclick = () => {
+    let menu = $('#tableStyleMenu')
+    menu.hidden = !menu.hidden
+    $('#tableStyleButton').setAttribute('aria-expanded', String(!menu.hidden))
+    if (!menu.hidden) {
+      let a = $('#tableStyleButton').getBoundingClientRect(),
+        b = menu.getBoundingClientRect()
+      menu.style.left = Math.max(8, Math.min(a.left, innerWidth - b.width - 8)) + 'px'
+      menu.style.top =
+        (a.bottom + 6 + b.height > innerHeight - 8 ? Math.max(8, a.top - b.height - 6) : a.bottom + 6) +
+        'px'
+    }
+  }
+  $('#tableStyleMenu').addEventListener('mousedown', (e) => e.preventDefault())
+  $('#tableStyleMenu').addEventListener('click', (e) => {
+    let b = e.target.closest('[data-table-style]')
+    if (!b || !activeTable) return
+    applyTableStyle(activeTable, b.dataset.tableStyle)
+    $('#tableStyleMenu').hidden = true
+    $('#tableStyleButton').setAttribute('aria-expanded', 'false')
+    toast('表格样式已更新')
+  })
+  $('#tableFit').onchange = (e) => {
+    if (!activeTable || !e.target.value) return
+    let mode = e.target.value
+    activeTable.style.width = mode === 'content' ? 'auto' : '100%'
+    activeTable.style.maxWidth = '100%'
+    activeTable.style.tableLayout = mode === 'equal' ? 'fixed' : 'auto'
+    if (mode === 'equal')
+      Array.from(activeTable.rows).forEach((row) =>
+        Array.from(row.cells).forEach((cell) => (cell.style.width = '')),
+      )
+    e.target.value = ''
+    toast('表格宽度已调整')
+    requestAnimationFrame(positionTableToolbar)
+  }
+  function selectedBounds(g) {
+    let p = selectedTableCells.map((c) => g.origin.get(c)).filter(Boolean)
+    if (!p.length) return null
+    return {
+      top: Math.min(...p.map((x) => x.row)),
+      left: Math.min(...p.map((x) => x.col)),
+      bottom: Math.max(...p.map((x) => x.row + x.rs - 1)),
+      right: Math.max(...p.map((x) => x.col + x.cs - 1)),
+    }
+  }
+  function mergeSelectedCells() {
+    if (!activeTable || selectedTableCells.length < 2) {
+      toast('请先选择多个相邻单元格，可按住 Shift 选择范围')
+      return
+    }
+    let g = tableGrid(activeTable),
+      b = selectedBounds(g),
+      set = new Set(selectedTableCells)
+    for (let r = b.top; r <= b.bottom; r++)
+      for (let col = b.left; col <= b.right; col++)
+        if (!g.grid[r]?.[col] || !set.has(g.grid[r][col])) {
+          toast('请选择完整的矩形区域')
+          return
+        }
+    let first = g.grid[b.top][b.left],
+      section = first.parentElement.parentElement
+    if (selectedTableCells.some((cell) => cell.parentElement.parentElement !== section)) {
+      toast('暂不支持跨表头和表体合并')
+      return
+    }
+    for (const cell of selectedTableCells) {
+      let o = g.origin.get(cell)
+      if (o.row < b.top || o.col < b.left || o.row + o.rs - 1 > b.bottom || o.col + o.cs - 1 > b.right) {
+        toast('请完整选择已有的合并单元格')
+        return
+      }
+    }
+    for (const cell of selectedTableCells) {
+      if (cell === first) continue
+      if ((cell.textContent || '').trim() || cell.querySelector('img,table')) {
+        if ((first.textContent || '').trim() || first.querySelector('img,table'))
+          first.appendChild(document.createElement('br'))
+        while (cell.firstChild) first.appendChild(cell.firstChild)
+      }
+      cell.remove()
+    }
+    first.rowSpan = b.bottom - b.top + 1
+    first.colSpan = b.right - b.left + 1
+    activeTableCell = first
+    tableAnchor = first
+    tableSelectionMode = 'cell'
+    selectTableArea('cell')
+    toast('已合并单元格')
+  }
+  function splitSelectedCell() {
+    if (!activeTable || selectedTableCells.length !== 1) {
+      toast('请选择一个已合并的单元格')
+      return
+    }
+    let g = tableGrid(activeTable),
+      cell = selectedTableCells[0],
+      p = g.origin.get(cell)
+    if (!p || (p.rs === 1 && p.cs === 1)) {
+      toast('当前单元格无需拆分')
+      return
+    }
+    cell.rowSpan = 1
+    cell.colSpan = 1
+    for (let r = p.row; r < p.row + p.rs; r++) {
+      let row = g.rows[r]
+      for (let col = p.col; col < p.col + p.cs; col++) {
+        if (r === p.row && col === p.col) continue
+        let fresh = document.createElement(cell.tagName.toLowerCase())
+        fresh.innerHTML = '<br>'
+        let next = Array.from(row.cells).find((x) => {
+          let o = g.origin.get(x)
+          return o && o.row === r && o.col > col
+        })
+        row.insertBefore(fresh, next || null)
+      }
+    }
+    activeTableCell = cell
+    tableAnchor = cell
+    selectTableArea('cell')
+    toast('已拆分单元格')
+  }
+  $('#tableMerge').onchange = (e) => {
+    if (e.target.value === 'merge') mergeSelectedCells()
+    if (e.target.value === 'split') splitSelectedCell()
+    e.target.value = ''
+  }
+  function tableHasSpans(table) {
+    return Array.from(table.rows).some((row) =>
+      Array.from(row.cells).some((cell) => cell.rowSpan > 1 || cell.colSpan > 1),
+    )
+  }
+  function insertTableItem(direction) {
+    if (!activeTable || !activeTableCell) return
+    if (tableHasSpans(activeTable)) {
+      toast('请先拆分合并单元格，再插入行列')
+      return
+    }
+    let g = tableGrid(activeTable),
+      p = g.origin.get(activeTableCell),
+      rows = g.rows,
+      cols = Math.max(...g.grid.map((r) => r.length))
+    if (rows.length >= 30 || cols >= 20) {
+      toast('表格已达到 Demo 的行列上限')
+      return
+    }
+    if (direction === 'above' || direction === 'below') {
+      let index = p.row + (direction === 'below' ? 1 : 0),
+        row = activeTable.insertRow(index)
+      for (let col = 0; col < cols; col++) {
+        let cell = row.insertCell()
+        cell.innerHTML = '<br>'
+      }
+      activeTableCell = row.cells[Math.min(p.col, cols - 1)]
+    } else {
+      let index = p.col + (direction === 'right' ? 1 : 0)
+      for (const row of rows) {
+        let cell = row.insertCell(Math.min(index, row.cells.length))
+        cell.innerHTML = '<br>'
+      }
+      activeTableCell = rows[p.row].cells[index]
+    }
+    tableAnchor = activeTableCell
+    tableSelectionMode = 'cell'
+    selectTableArea('cell')
+    toast('已插入' + (['above', 'below'].includes(direction) ? '行' : '列'))
+  }
+  $('#tableInsert').onchange = (e) => {
+    if (e.target.value) insertTableItem(e.target.value)
+    e.target.value = ''
+  }
+  function deleteTableItem(kind) {
+    if (!activeTable || !activeTableCell) return
+    if (kind === 'table') {
+      let table = activeTable
+      clearTableSelection()
+      table.remove()
+      updateEditorPrompt()
+      return
+    }
+    if (tableHasSpans(activeTable)) {
+      toast('请先拆分合并单元格，再删除行列')
+      return
+    }
+    let g = tableGrid(activeTable),
+      b = selectedBounds(g),
+      rowMode = tableSelectionMode === 'row',
+      columnMode = tableSelectionMode === 'column',
+      p = g.origin.get(activeTableCell)
+    if (kind === 'row') {
+      let start = rowMode ? b.top : p.row,
+        end = rowMode ? b.bottom : p.row
+      if (g.rows.length - (end - start + 1) < 1) {
+        toast('至少保留一行，或选择删除表格')
+        return
+      }
+      for (let i = end; i >= start; i--) activeTable.deleteRow(i)
+      activeTableCell = activeTable.rows[Math.min(start, activeTable.rows.length - 1)].cells[0]
+    } else {
+      let start = columnMode ? b.left : p.col,
+        end = columnMode ? b.right : p.col,
+        cols = g.grid[0].length
+      if (cols - (end - start + 1) < 1) {
+        toast('至少保留一列，或选择删除表格')
+        return
+      }
+      for (const row of g.rows) for (let i = end; i >= start; i--) if (row.cells[i]) row.deleteCell(i)
+      activeTableCell =
+        activeTable.rows[Math.min(p.row, activeTable.rows.length - 1)].cells[
+          Math.min(start, cols - (end - start + 1) - 1)
+        ]
+    }
+    tableAnchor = activeTableCell
+    tableSelectionMode = 'cell'
+    selectTableArea('cell')
+    toast(kind === 'row' ? '已删除行' : '已删除列')
+  }
+  $('#tableDelete').onchange = (e) => {
+    if (e.target.value) deleteTableItem(e.target.value)
+    e.target.value = ''
+  }
+  $('#tableAI').onclick = () => {
+    if (!activeTable || !$('#bodyInput').contains(activeTable)) return
+    let table = activeTable,
+      info = tableGrid(table).origin.get(activeTableCell),
+      context = {
+        table,
+        anchorCell: activeTableCell,
+        row: info?.row ?? 0,
+        col: info?.col ?? 0,
+        mode: tableSelectionMode,
+        cells: selectedTableCells.slice(),
+      },
+      range = document.createRange()
+    range.setStartAfter(table)
+    range.collapse(true)
+    clearTableSelection()
+    resetSmartWrite()
+    smartTableContext = context
+    quickInsertRange = range
+    openSmartWrite(true, true)
+    syncSmartControls()
+  }
+
+  // 统一记录写信内容和编辑操作，涵盖文本、图片、表格、AI 及收件字段。
+  let composeHistory = [],
+    composeHistoryIndex = -1,
+    composeHistoryReady = false,
+    composeHistoryRestoring = false,
+    composeHistoryTimer = null,
+    composeHistoryObserver = null,
+    lastComposeBookmark = null
+  function composeNodePath(node, root) {
+    let path = []
+    while (node && node !== root) {
+      let parent = node.parentNode
+      if (!parent) return null
+      path.unshift(Array.prototype.indexOf.call(parent.childNodes, node))
+      node = parent
+    }
+    return node === root ? path : null
+  }
+  function captureComposeBookmark() {
+    let editor = $('#bodyInput'),
+      selection = window.getSelection()
+    if (
+      !selection.rangeCount ||
+      !editor.contains(selection.anchorNode) ||
+      !editor.contains(selection.focusNode)
+    )
+      return
+    let range = selection.getRangeAt(0),
+      start = composeNodePath(range.startContainer, editor),
+      end = composeNodePath(range.endContainer, editor)
+    if (start && end)
+      lastComposeBookmark = { start, end, startOffset: range.startOffset, endOffset: range.endOffset }
+  }
+  function normalizeHistoryBody() {
+    let clone = $('#bodyInput').cloneNode(true)
+    clone.querySelectorAll('.table-selected-cell,.image-selected').forEach((node) => {
+      node.classList.remove('table-selected-cell', 'image-selected')
+      if (!node.className) node.removeAttribute('class')
+    })
+    return clone.innerHTML
+  }
+  function composeHistorySnapshot() {
+    let files = Array.from($('#attachmentInput').files || []),
+      fields = {}
+    for (const id of ['to', 'cc', 'bcc'])
+      fields[id] = {
+        raw: $('#' + id).value,
+        contacts: recipientState[id].map((person) => ({ ...person })),
+      }
+    let state = {
+      html: normalizeHistoryBody(),
+      fields,
+      subject: $('#subjectInput').value,
+      subjectGenerated,
+      account: composeAccount,
+      signature: activeSignature,
+      level: $('#encrypt').dataset.level,
+      encrypted: $('#encrypt').classList.contains('is-on'),
+      chosenFormat: editorHasChosenFormat,
+      beautyStyle: beautyAppliedStyle,
+      fileKey: files.map((f) => [f.name, f.size, f.lastModified, f.type]),
+    }
+    return {
+      key: JSON.stringify(state),
+      state,
+      files,
+      bookmark: lastComposeBookmark ? JSON.parse(JSON.stringify(lastComposeBookmark)) : null,
+    }
+  }
+  function commitComposeHistory() {
+    if (!composeHistoryReady || composeHistoryRestoring) return
+    clearTimeout(composeHistoryTimer)
+    composeHistoryTimer = null
+    let snap = composeHistorySnapshot(),
+      current = composeHistory[composeHistoryIndex]
+    if (current && current.key === snap.key) {
+      if (snap.bookmark) current.bookmark = snap.bookmark
+      return
+    }
+    composeHistory.splice(composeHistoryIndex + 1)
+    composeHistory.push(snap)
+    if (composeHistory.length > 60) composeHistory.shift()
+    composeHistoryIndex = composeHistory.length - 1
+  }
+  function scheduleComposeHistory() {
+    if (!composeHistoryReady || composeHistoryRestoring || imageResizeActive) return
+    clearTimeout(composeHistoryTimer)
+    composeHistoryTimer = setTimeout(commitComposeHistory, 400)
+  }
+  function initComposeHistory() {
+    clearTimeout(composeHistoryTimer)
+    composeHistoryReady = false
+    composeHistoryObserver?.takeRecords()
+    lastComposeBookmark = null
+    captureComposeBookmark()
+    composeHistory = []
+    composeHistoryIndex = -1
+    composeHistoryReady = true
+    commitComposeHistory()
+  }
+  function stopComposeHistory() {
+    clearTimeout(composeHistoryTimer)
+    composeHistoryTimer = null
+    composeHistoryReady = false
+    composeHistoryObserver?.takeRecords()
+  }
+  function restoreComposeBookmark(bookmark) {
+    let editor = $('#bodyInput')
+    function nodeAt(path) {
+      let node = editor
+      for (const i of path) {
+        if (!node.childNodes[i]) return null
+        node = node.childNodes[i]
+      }
+      return node
+    }
+    let range = document.createRange()
+    try {
+      let a = bookmark && nodeAt(bookmark.start),
+        b = bookmark && nodeAt(bookmark.end)
+      if (a && b) {
+        let len = (n) => (n.nodeType === 3 ? n.data.length : n.childNodes.length)
+        range.setStart(a, Math.min(bookmark.startOffset, len(a)))
+        range.setEnd(b, Math.min(bookmark.endOffset, len(b)))
+      } else {
+        range.selectNodeContents(editor)
+        range.collapse(false)
+      }
+      editor.focus()
+      let selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      savedRange = range.cloneRange()
+      quickInsertRange = range.cloneRange()
+      lastComposeBookmark = bookmark
+    } catch (error) {
+      editor.focus()
+      lastComposeBookmark = null
+    }
+  }
+  function restoreComposeHistory(snapshot) {
+    if (!snapshot) return
+    cancelSubjectGeneration()
+    composeHistoryRestoring = true
+    clearTimeout(composeHistoryTimer)
+    composeHistoryTimer = null
+    try {
+      if (!$('#smartWritePanel').hidden) {
+        closeSmartWrite(false)
+        resetSmartWrite()
+      }
+      clearTableSelection()
+      clearImageSelection()
+      $('#selectionToolbar').hidden = true
+      quickClose()
+      quickOverlay.hidden = true
+      hideRecipientMenu()
+      let st = snapshot.state
+      $('#bodyInput').innerHTML = st.html
+      for (const id of ['to', 'cc', 'bcc']) {
+        recipientState[id] = st.fields[id].contacts.map((person) => ({ ...person }))
+        $('#' + id).value = st.fields[id].raw
+        renderRecipientChips(id)
+      }
+      $('#subjectInput').value = st.subject
+      syncTitleBar()
+      subjectGenerated = st.subjectGenerated
+      $('#generateSubjectLabel').textContent = subjectGenerated ? '重新生成' : '生成主题'
+      $('#generateSubject').setAttribute(
+        'aria-label',
+        subjectGenerated ? '根据当前正文内容重新生成主题' : '根据当前正文内容生成主题',
+      )
+      composeAccount = st.account
+      $('#composeSender').textContent = accountConfig[composeAccount].email
+      updateSenderMenu()
+      activeSignature = st.signature
+      refreshSignatureMenu()
+      $('#encrypt').dataset.level = st.level || '0'
+      $('#encrypt').title = $('#encrypt').dataset.labels.split('|')[Number(st.level || 0)]
+      $('#encrypt').classList.toggle('is-on', st.encrypted)
+      editorHasChosenFormat = st.chosenFormat
+      beautyAppliedStyle = st.beautyStyle || null
+      activeQuickBlock = null
+      let attachment = $('#attachmentInput'),
+        currentFiles = Array.from(attachment.files || []),
+        sameFiles =
+          currentFiles.length === snapshot.files.length &&
+          currentFiles.every((file, i) => file === snapshot.files[i])
+      if (!sameFiles) {
+        if (!snapshot.files.length) attachment.value = ''
+        else {
+          let transfer = new DataTransfer()
+          snapshot.files.forEach((file) => transfer.items.add(file))
+          attachment.files = transfer.files
+        }
+      }
+      $('#fileList').textContent = snapshot.files.map((file) => file.name).join('，')
+      updateSendMailState()
+      if ($('#composeFields').hidden) setFieldsCollapsed(true)
+      restoreComposeBookmark(snapshot.bookmark)
+      updateEditorPrompt()
+      composeHistoryObserver?.takeRecords()
+    } catch (error) {
+      toast('部分编辑状态无法恢复，请检查附件或正文')
+    } finally {
+      composeHistoryRestoring = false
+    }
+  }
+  function stepComposeHistory(direction) {
+    if (!composeHistoryReady) return
+    commitComposeHistory()
+    let next = composeHistoryIndex + direction
+    if (next < 0 || next >= composeHistory.length) return
+    composeHistoryIndex = next
+    restoreComposeHistory(composeHistory[next])
+  }
+  composeHistoryObserver = new MutationObserver(() => scheduleComposeHistory())
+  composeHistoryObserver.observe($('#modal'), {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ['style', 'class', 'src', 'width', 'height'],
+  })
+  document.addEventListener('selectionchange', () => {
+    if (composeHistoryReady && !composeHistoryRestoring) captureComposeBookmark()
+  })
+  $('#modal').addEventListener('input', scheduleComposeHistory)
+  $('#modal').addEventListener('change', scheduleComposeHistory)
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (composeHistoryReady && !composeHistoryRestoring) commitComposeHistory()
+    },
+    true,
+  )
+  document.addEventListener('click', () => scheduleComposeHistory())
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (
+        composeHistoryReady &&
+        !composeHistoryRestoring &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        ['Enter', ' ', 'ArrowUp', 'ArrowDown'].includes(e.key) &&
+        e.target?.matches?.('button,select')
+      )
+        commitComposeHistory()
+    },
+    true,
+  )
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (
+        !composeHistoryReady ||
+        e.isComposing ||
+        e.keyCode === 229 ||
+        !(e.ctrlKey || e.metaKey) ||
+        e.altKey
+      )
+        return
+      let key = e.key.toLowerCase(),
+        undo = key === 'z' && !e.shiftKey,
+        redo = (key === 'z' && e.shiftKey) || key === 'y'
+      if (!undo && !redo) return
+      if (typeof beautyState !== 'undefined' && beautyState.phase !== 'idle') {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        toast('请先应用或弃用排版结果后再编辑')
+        return
+      }
+      let target = e.target
+      if (target === $('#smartWriteInput') && !smartAutoApplied) return
+      if (
+        !$('#modal').classList.contains('open') ||
+        (!$('#modal').contains(target) &&
+          target !== document.body &&
+          target !== document.documentElement &&
+          !target.closest?.(
+            '#smartWritePanel,.selection-toolbar,.image-toolbar,.image-resize-layer,.table-toolbar,.quick-overlay',
+          ))
+      )
+        return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      stepComposeHistory(undo ? -1 : 1)
+    },
+    true,
+  )
+
+  // 截止提醒仅用于离线 Demo：页面开启期间生成收件箱提醒邮件。
+  function deadlineISO(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+  }
+  function deadlineFriendly(date) {
+    let parts = String(date || '').split('-')
+    return parts.length === 3 ? `${parts[0]}年${Number(parts[1])}月${Number(parts[2])}日` : date
+  }
+  function deadlineReminderAt(date) {
+    let [y, m, d] = date.split('-').map(Number),
+      at = new Date(y, m - 1, d, 9, 0)
+    at.setDate(at.getDate() - 1)
+    return at
+  }
+  function chosenReminderAt(date) {
+    return deadlineReminderAt(date)
+  }
+  function addressHasEmail(value, email) {
+    return (
+      String(value || '')
+        .toLowerCase()
+        .match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/g)
+        ?.includes(String(email || '').toLowerCase()) || false
+    )
+  }
+  function deadlineIsFuture(date, time = '') {
+    let [y, m, d] = date.split('-').map(Number),
+      parts = (time || '23:59').split(':').map(Number)
+    return new Date(y, m - 1, d, parts[0], parts[1], 59).getTime() > Date.now()
+  }
+  function detectDeadlineInfo(text) {
+    const sentences = String(text || '').split(/[。！？；;\n]+/),
+      now = new Date()
+    const datePattern =
+      /(?:(20\d{2})\s*(?:年|[-/.])\s*)?(\d{1,2})\s*(?:月|[-/.])\s*(\d{1,2})\s*(?:日|号)?(?:\s*(上午|下午|晚上|中午)?\s*(\d{1,2})\s*(?::|：|点)\s*(\d{1,2})?\s*(?:分)?)?/g
+    for (const sentence of sentences) {
+      let match
+      while ((match = datePattern.exec(sentence))) {
+        let before = sentence.slice(Math.max(0, match.index - 32), match.index),
+          after = sentence.slice(match.index + match[0].length, match.index + match[0].length + 24),
+          explicit =
+            /(截止|截至|到期|最迟|最晚|不晚于|最晚于|完成时间|完成日期|什么时候完成|何时完成|预计完成|计划完成|完成期限|交付时间|反馈时间|提交时间)/.test(
+              before + after,
+            ),
+          action = /(完成|提交|提供|反馈|回复|处理|交付|确认|办结|解决)/.test(before + after),
+          link =
+            /(请于|请在|务必|需要|于|在|到|至)/.test(before) ||
+            /(前|之前|以前|完成|提交|反馈|回复|交付|处理)/.test(after)
+        if (!explicit && !(action && link)) continue
+        let y = Number(match[1] || now.getFullYear()),
+          m = Number(match[2]),
+          d = Number(match[3]),
+          value = new Date(y, m - 1, d)
+        if (value.getFullYear() !== y || value.getMonth() !== m - 1 || value.getDate() !== d) continue
+        let time = ''
+        if (match[5] !== undefined) {
+          let hour = Number(match[5]),
+            minute = Number(match[6] || 0)
+          if ((match[4] === '下午' || match[4] === '晚上') && hour < 12) hour += 12
+          if (match[4] === '中午' && hour < 11) hour += 12
+          if (hour > 23 || minute > 59) continue
+          time = String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0')
+        }
+        return { date: deadlineISO(value), time }
+      }
+      let relative = sentence.match(
+        /(今天|明天|后天|本周[一二三四五六日天]|下周[一二三四五六日天])(?:\s*(上午|下午|晚上)?\s*(\d{1,2})\s*(?::|：|点)\s*(\d{1,2})?分?)?/,
+      )
+      if (
+        relative &&
+        /(截止|截至|到期|最迟|最晚|不晚于|完成|提交|反馈|回复|处理|交付)/.test(sentence) &&
+        /(截止|截至|到期|最迟|最晚|不晚于|完成时间|完成日期|什么时候完成|何时完成|预计完成|计划完成|完成期限|交付时间|反馈时间|提交时间|之前|以前|前|到|于|在)/.test(
+          sentence,
+        )
+      ) {
+        let v = new Date(now.getFullYear(), now.getMonth(), now.getDate()),
+          key = relative[1]
+        if (key === '明天') v.setDate(v.getDate() + 1)
+        else if (key === '后天') v.setDate(v.getDate() + 2)
+        else if (key.includes('周')) {
+          let target = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7 }[key.slice(-1)]
+          v.setDate(v.getDate() + target - (v.getDay() || 7) + (key.startsWith('下') ? 7 : 0))
+        }
+        let time = ''
+        if (relative[3] !== undefined) {
+          let hour = Number(relative[3]),
+            minute = Number(relative[4] || 0)
+          if ((relative[2] === '下午' || relative[2] === '晚上') && hour < 12) hour += 12
+          if (hour > 23 || minute > 59) continue
+          time = String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0')
+        }
+        return { date: deadlineISO(v), time }
+      }
+    }
+    return null
+  }
+  function detectDeadlineFromMail(subject, body) {
+    let content = String(body || '').replace(
+        /((?:截止|截至|到期)(?:日期|时间)?|完成时间|完成日期|什么时候完成|何时完成|预计完成|计划完成|交付时间|提交时间|反馈时间)\s*[:：]?\s*\n\s*/g,
+        '$1：',
+      ),
+      separate = detectDeadlineInfo(content) || detectDeadlineInfo(subject)
+    if (separate) return separate
+    if (
+      /(截止|截至|到期|最迟|最晚|不晚于|完成时间|完成日期|什么时候完成|何时完成|预计完成|计划完成|交付时间|提交时间|反馈时间)/.test(
+        subject,
+      )
+    )
+      return detectDeadlineInfo(subject + '：' + content.trim().split(/[。！？；;\n]/)[0])
+    return null
+  }
+  function detectDeadlineInText(text) {
+    return detectDeadlineInfo(text)?.date || ''
+  }
+  function collectDeadlineAssignments(editor, subject, fallback) {
+    let chips = Array.from(editor.querySelectorAll('[data-ref-kind="contact"][data-ref-index]')),
+      seen = new Set(),
+      out = []
+    for (const chip of chips) {
+      let person = quickContacts[Number(chip.dataset.refIndex)]
+      if (!person?.email || seen.has(person.email.toLowerCase())) continue
+      let block = chip.closest('tr,p,li') || chip.parentElement?.closest('div') || editor,
+        text = (block?.innerText || block?.textContent || '').replace(/\u00a0/g, ' '),
+        chunks = text
+          .split(/[。！？；;\n]+/)
+          .map((x) => x.trim())
+          .filter(Boolean),
+        chunk = chunks.find((x) => x.includes('@' + person.name)) || text,
+        info = detectDeadlineInfo(chunk) || fallback
+      if (!info) continue
+      let task =
+        chunk
+          .replace(/@[\w\u4e00-\u9fff·-]+/g, '')
+          .replace(/^[，,：:\s]+/, '')
+          .trim() || subject
+      seen.add(person.email.toLowerCase())
+      out.push({
+        email: person.email.toLowerCase(),
+        name: person.name,
+        task: task.slice(0, 100),
+        deadline: info.date,
+        deadlineTime: info.time || '',
+      })
+    }
+    return out
+  }
+  function resolveRecipientDeadline(email, common, assignments = [], mentions = []) {
+    let key = String(email || '').toLowerCase(),
+      items = Array.isArray(assignments) ? assignments : [],
+      targets = Array.isArray(mentions) ? mentions.map((x) => String(x).toLowerCase()) : []
+    if (items.length) {
+      let match = items.find((a) => String(a.email || '').toLowerCase() === key)
+      return match?.deadline ? { date: match.deadline, time: match.deadlineTime || '' } : null
+    }
+    if (targets.length && !targets.includes(key)) return null
+    return common?.date ? { date: common.date, time: common.time || '' } : null
+  }
+  function knownMentionEmails(body) {
+    let text = String(body || ''),
+      found = []
+    for (const c of quickContacts) {
+      let needle = '@' + c.name,
+        offset = 0,
+        pos
+      while ((pos = text.indexOf(needle, offset)) !== -1) {
+        let next = text[pos + needle.length]
+        if (!next || !/[一-鿿a-zA-Z0-9_]/.test(next)) {
+          found.push(c.email.toLowerCase())
+          break
+        }
+        offset = pos + needle.length
+      }
+    }
+    return found
+  }
+  function mentionedContacts() {
+    return Array.from($('#bodyInput').querySelectorAll('[data-ref-kind="contact"][data-ref-index]'))
+      .map((el) => quickContacts[Number(el.dataset.refIndex)])
+      .filter(Boolean)
+  }
+  function addMentionRecipient(c) {
+    if (!c?.email) return
+    let email = c.email.toLowerCase(),
+      exists =
+        recipientState.to.some((x) => (x.email || '').toLowerCase() === email) ||
+        addressHasEmail($('#to').value, email)
+    if (!exists) {
+      recipientState.to.push(c)
+      renderRecipientChips('to')
+      if (!$('#composeFields').hidden) {
+      } else setFieldsCollapsed(false)
+    }
+  }
+  function syncMentionRecipients() {
+    mentionedContacts().forEach(addMentionRecipient)
+  }
+
+  /* 非破坏式邮件排版预览。正式编辑器只在用户应用时写入。 */
+  const beautyEditor = $('#bodyInput'),
+    beautyArea = document.querySelector('.editor-area'),
+    beautyToolbar = document.querySelector('.editor-toolbar')
+  const beautyStage = document.createElement('section')
+  beautyStage.className = 'beautify-stage'
+  beautyStage.hidden = true
+  beautyStage.setAttribute('aria-label', '智能排版预览')
+  beautyStage.innerHTML =
+    '<div class="beautify-panes"><div class="beautify-pane beautify-original" inert><div class="editor beautify-content" id="beautyOriginal"></div></div><div class="beautify-pane beautify-result"><div class="editor beautify-content" id="beautyResult"></div></div></div>'
+  document.body.appendChild(beautyStage)
+  const beautyFloat = document.createElement('div')
+  beautyFloat.className = 'beautify-float'
+  beautyFloat.hidden = true
+  beautyFloat.setAttribute('role', 'status')
+  beautyFloat.setAttribute('aria-live', 'polite')
+  document.body.appendChild(beautyFloat)
+  beautyFloat.id = 'globalFloat'
+  const gStyles = {
+    general: ['通用排版', '规整文字，自动分段、分点并统一间距', 16, 14, 1.6, 10, 16, 8, 6, 24, 12, 8],
+    business: ['简洁商务', '简约清晰，强化内容层级与专业感', 18, 16, 1.7, 12, 20, 10, 8, 24, 16, 12],
+    formal: ['正式稳重', '规范段落与编号，适合正式沟通', 16, 14, 1.8, 12, 16, 8, 6, 28, 16, 12],
+    compact: ['紧凑高效', '减少冗余间距，提高信息密度', 14, 14, 1.45, 6, 10, 4, 2, 20, 8, 6],
+    fresh: ['清爽浅色', '用浅蓝色信息卡片突出时间、地点和结论', 18, 16, 1.7, 12, 20, 10, 6, 24, 16, 12],
+  }
+  const gFence =
+    '[data-compose-signature],blockquote,[data-attachment],[data-encrypted],[data-compose-encrypted],.demo-file,[contenteditable=false],code,pre,kbd,samp,del,s,strike,a,[data-ref-kind],script,style'
+  const gQuote = '———— 原始邮件 ————'
+  function gValid() {
+    const w = document.createTreeWalker(beautyEditor, NodeFilter.SHOW_TEXT)
+    let t
+    while ((t = w.nextNode())) {
+      const [part, ...q] = t.data.split(gQuote)
+      if (
+        !t.parentElement.closest(
+          'table,blockquote,[data-compose-signature],[data-attachment],.demo-file,pre,code,script,style',
+        ) &&
+        part.replace(/[\s\u200b]/g, '')
+      )
+        return true
+      if (q.length) break
+    }
+    return false
+  }
+  function gStructure(src) {
+    const esc = escapeHTML
+    const emph = (x) => '<strong data-g-key>' + esc(x) + '</strong>'
+    const mark = (x) => {
+      const pattern =
+        /(?:\d{4}年)?\d{1,2}月\d{1,2}日(?:上午|下午|晚上)?(?:\s*\d{1,2}:\d{2}(?:[至–-]\d{1,2}:\d{2})?)?(?:之前|前|截止)?|(?:今天|明天|周[一二三四五六日])(?:上午|下午|晚上)?\d{1,2}:\d{2}前?|方案[一二三四甲乙AB]|延期风险|\d+(?:\.\d+)?(?:%|％|万元|亿元|元)/g
+      let i = 0,
+        out = '',
+        count = 0
+      for (const m of x.matchAll(pattern)) {
+        if (count++ >= 3) break
+        out += esc(x.slice(i, m.index)) + emph(m[0])
+        i = m.index + m[0].length
+      }
+      return out + esc(x.slice(i))
+    }
+    const part = (k, v) => '<div data-g="' + k + '">' + v + '</div>'
+    const field = (k, v) => part('field', '<strong data-g-label>' + esc(k) + '</strong>' + mark(v))
+    let result = '',
+      group = [],
+      ordered = false,
+      fields = []
+    function flush() {
+      if (group.length) {
+        const tag = ordered ? 'ol' : 'ul'
+        result +=
+          '<' +
+          tag +
+          ' data-g-list="' +
+          tag +
+          '">' +
+          group.map((x) => '<li>' + x + '</li>').join('') +
+          '</' +
+          tag +
+          '>'
+        group = []
+      }
+      if (fields.length) {
+        result += part('fields', fields.join(''))
+        fields = []
+      }
+    }
+    const lines = src
+      .replace(/\r/g, '')
+      .replace(/[ \t\u00a0]+/g, ' ')
+      .replace(/([\u4e00-\u9fa5])\n(?=(?:的|以及|并且|与|了|和|相关工作))/g, '$1')
+      .trim()
+      .replace(/^((?:各位[^，,。\n]{0,12}好|大家好|您好|你好|尊敬的[^，,。\n]{1,16}))[,，：:]/, '$1：\n')
+      .replace(
+        /([，,。]?)((?:谢谢大家|感谢大家|谢谢|感谢支持|感谢配合)[！!。]?)$/,
+        (all, sep, v) => (sep ? '。' : '') + '\n' + v.replace(/。$/, '！'),
+      )
+      .replace(
+        /([。！；])(?=(?:项目进展|关键数据|下一步|工作安排|风险提醒|核心结论|注意事项|后续安排)[：:])/g,
+        '$1\n',
+      )
+      .replace(
+        /[，,；;]\s*(?=(?:会议时间|时间|会议地点|地点|培训时间|培训地点|参会人员|参会人|报名方式|截止时间|联系人|电话|邮箱|负责人)[：:])/g,
+        '\n',
+      )
+      .replace(/([。；，])\s*(?=\d{1,2}[、.](?!\d))/g, '$1\n')
+      .split(/\n+/)
+    for (let s of lines) {
+      s = s.trim()
+      if (!s) continue
+      let m = s.match(
+        /^(会议时间|会议地点|会议主题|时间|地点|培训时间|培训地点|参会人员|参会人|报名方式|截止日期|截止时间|联系人|电话|邮箱|负责人|提交时间|报名时间|反馈时间)[：:]\s*(.+)$/,
+      )
+      if (m) {
+        fields.push(field(m[1], m[2]))
+        continue
+      }
+      const item = s.match(/^(\d{1,2}[.、)）](?!\d)|[•●▪*-]\s+)\s*(.+)$/)
+      if (item) {
+        const seq = /^\d/.test(item[1])
+        if (fields.length || (group.length && ordered !== seq)) flush()
+        ordered = seq
+        group.push(mark(item[2]))
+        continue
+      }
+      flush()
+      if (/^(?:[一二三四五六七八九十]+、|（[一二三四五六七八九十]+）)/.test(s)) {
+        result += part(s.startsWith('（') ? 'h2' : 'h1', esc(s))
+        continue
+      }
+      const section = s.match(
+        /^(项目进展|本周进展|本次需求|关键数据|存在问题|下周计划|下一步|工作安排|风险提醒|核心结论|注意事项|后续安排|今日进展|明日计划|需要协助|培训内容|验收步骤|准备事项|现场记录|操作步骤|执行流程)[：:]\s*(.*)$/,
+      )
+      if (section) {
+        result += part('h1', esc(section[1]))
+        s = section[2]
+        if (!s) continue
+      }
+      const meeting = s.match(
+        /^(.{0,36}?(?:会议|评审会|例会|启动会))定于(.+?)在(.+?)(?:举行|召开|进行)[，,]请(.+?)(准时|按时)?(参加|出席)([。！!]?)$/,
+      )
+      if (meeting) {
+        const [, name, time, room, who, when, verb, punct] = meeting
+        result +=
+          part('p', esc(name) + '：') +
+          part('fields', field('会议时间', time) + field('会议地点', room) + field('参会人员', who)) +
+          part('p', esc('请' + (when || '') + verb + punct))
+        continue
+      }
+      const roles = [
+        ...s.matchAll(
+          /(?:^|[，,；;。])\s*((?:产品|设计|开发|研发|测试|市场|运营|销售|法务|财务|商务|技术|前端|后端)(?:侧|组|部|团队)?|[\u4e00-\u9fa5]{2,4}(?=负责(?!人)))(?=需要|负责|需|[：:])/g,
+        ),
+      ]
+      if (roles.length > 1) {
+        if (roles[0].index) result += part('p', esc(s.slice(0, roles[0].index)) + '：')
+        let end = ''
+        ordered = false
+        roles.forEach((hit, i) => {
+          let v = s.slice(hit.index + hit[0].length, roles[i + 1]?.index ?? s.length)
+          if (i === roles.length - 1) {
+            const cut = v.search(/[，。；](?=所有|请各|请于|以上|如有|其他|有问题|请及时|如需)/)
+            if (cut >= 0) {
+              end = v.slice(cut + 1)
+              v = v.slice(0, cut)
+            }
+          }
+          group.push(
+            emph(hit[1]) +
+              '：' +
+              mark(v.replace(/^(?:需要|需|[:：])\s*/, '').replace(/[，。；]$/, '')) +
+              '。',
+          )
+        })
+        flush()
+        if (end) result += part('p', mark(end))
+        continue
+      }
+      let tasks = s.split(/[；;]/).filter(Boolean)
+      const steps = s.split(/(?<=[，。；])(?=首先|然后|接着|其次|最后|第[一二三四五六七八九十]+步)/)
+      if (steps.length > 1) tasks = steps
+      if (tasks.length > 2 || (section && tasks.length > 1) || steps.length > 1) {
+        const prefix = tasks[0].match(/^([^：]{1,24}：)(.+)/)
+        if (prefix) {
+          result += part('p', esc(prefix[1]))
+          tasks[0] = prefix[2]
+        }
+        ordered = steps.length > 1 || /步骤|流程/.test(section?.[1] || s)
+        group = tasks.map((x) => mark(x.trim()))
+        flush()
+        continue
+      }
+      let p = ''
+      for (const sentence of s.split(/(?<=[。！？])/)) {
+        if (p && (p.length > 52 || /^(?:此外|下一步|同时|请各|另外|关于|最终决定)/.test(sentence))) {
+          result += part('p', mark(p))
+          p = ''
+        }
+        p += sentence
+      }
+      const decision = section?.[1] === '核心结论' || /最终决定|评审结论/.test(p)
+      result += part(decision ? 'decision' : 'p', mark(p))
+    }
+    flush()
+    return result
+  }
+  function gBuild(original, kind, structures = new Map()) {
+    const root = document.createElement('div')
+    root.innerHTML = original
+    const [, , h1, h2, line, gap, top, lower, item, indent, media, adjacent] = gStyles[kind]
+    const blue = kind === 'fresh',
+      formal = kind === 'formal',
+      compact = kind === 'compact'
+    const color = formal ? '#191919' : '#252525',
+      accent = blue ? '#0A59F7' : '#191919',
+      heading = blue ? '#17448C' : '#191919'
+    const base =
+      'font:400 14px/' +
+      line +
+      ' "Microsoft YaHei","微软雅黑",sans-serif;color:' +
+      color +
+      ';text-align:left;text-indent:0;'
+    const px = (n) => n + 'px'
+    const card = 'background:#F2F7FF;border-radius:6px;padding:12px 16px;margin:16px 0;'
+    let stopped = false,
+      n = 0,
+      sub = 0,
+      previousImage = null
+    const num = (i) => (i <= 10 ? '一二三四五六七八九十'[i - 1] : String(i))
+    if (
+      kind === 'general' &&
+      root.childNodes.length === 1 &&
+      root.firstChild.nodeType === 3 &&
+      root.textContent.length < 45 &&
+      root.textContent === root.textContent.trim() &&
+      gStructure(root.textContent) === '<div data-g="p">' + escapeHTML(root.textContent) + '</div>'
+    )
+      return original
+    const semantic = (e) =>
+      e.matches('mark,[data-status],[data-color-role]') ||
+      /(?:red|#(?:f00|e84026)|rgb\(2\d\d, [0-9]{1,2},)/i.test(
+        e.style.color || e.getAttribute('color') || '',
+      ) ||
+      (/风险|异常|通过|逾期|失败/.test(e.textContent) && !!e.style.color)
+    function restyle(e) {
+      const k = e.dataset.g
+      if (!k) return
+      let css = base + 'margin:0 0 ' + gap + 'px;'
+      const deadline =
+        k === 'p' &&
+        e.textContent.length <= 160 &&
+        /(?:截止|报名前|报名方式|报名链接|反馈时间|提交期限|(?:日|点|:\d\d)前.{0,12}(?:提交|完成|反馈|确认|报名|发送))/.test(
+          e.textContent,
+        )
+      if (k === 'fields' || k === 'decision' || deadline) {
+        if (
+          blue &&
+          !e.querySelector('[data-info-card],[data-local-layout="focus"]') &&
+          !e.parentElement?.closest('[data-info-card],[data-local-layout="focus"]')
+        )
+          css += k === 'decision' ? card.replace('#F2F7FF', '#EAF2FF') : card
+      } else if (k === 'field') css = base + 'margin:0 0 ' + (compact ? 2 : 6) + 'px;'
+      else if (k === 'h1' || k === 'h2') {
+        const big = k === 'h1'
+        css =
+          base +
+          'color:' +
+          heading +
+          ';font-size:' +
+          px(big ? h1 : h2) +
+          ';font-weight:600;margin:' +
+          px(top) +
+          ' 0 ' +
+          px(lower) +
+          ';'
+        e.querySelector('[data-auto-number]')?.remove()
+        if (big) {
+          n++
+          sub = 0
+        } else sub++
+        if (formal && !/^(?:[一二三四五六七八九十0-9]+[、.]|（.+?）)/.test(e.textContent)) {
+          const x = document.createElement('span')
+          x.dataset.autoNumber = ''
+          x.textContent = big ? num(n) + '、' : '（' + num(sub) + '）'
+          e.prepend(x)
+        }
+      } else if (formal && e.textContent.length >= 55 && /^[\u4e00-\u9fa5]/.test(e.textContent))
+        css += 'text-indent:2em;'
+      e.style.cssText = css
+    }
+    function decorate(e) {
+      if (e.closest('[data-info-card],[data-local-layout="focus"]')) return
+      if (e.matches('[data-g]')) restyle(e)
+      if (e.matches('[data-g-label]'))
+        e.style.cssText =
+          'display:inline-block;min-width:5em;margin-right:12px;font-weight:600;color:' + heading
+      if (e.matches('[data-g-key]')) e.style.cssText = 'font-weight:600;color:' + accent
+      if (e.matches('ul,ol')) {
+        e.style.paddingInlineStart = px(indent)
+        e.style.margin = '0 0 ' + px(gap)
+        e.style.lineHeight = line
+        e.style.listStyleType = formal || e.matches('ol') ? 'decimal' : 'disc'
+        e.style.fontSize = '14px'
+        e.style.fontFamily = 'Microsoft YaHei, sans-serif'
+        for (const li of e.children) {
+          if (li.tagName !== 'LI') continue
+          li.style.marginBlock = px(item)
+          li.style.textIndent = '0'
+          li.style.color = blue ? accent : color
+          if (e.hasAttribute('data-g-list') && !li.querySelector('[data-g-value]')) {
+            const v = document.createElement('span')
+            v.dataset.gValue = ''
+            v.append(...li.childNodes)
+            li.append(v)
+          }
+          if (li.firstElementChild?.hasAttribute('data-g-value'))
+            li.firstElementChild.style.color = color
+        }
+      }
+    }
+    function formatPlain(t) {
+      if (!structures.has(t)) structures.set(t, gStructure(t))
+      const tpl = document.createElement('template')
+      tpl.innerHTML = structures.get(t)
+      const frag = tpl.content
+      frag.querySelectorAll('*').forEach(decorate)
+      return frag
+    }
+    function visit(e) {
+      if (stopped) return
+      if (e.nodeType === 3) {
+        const q = e.data.indexOf(gQuote)
+        const part = q < 0 ? e.data : e.data.slice(0, q)
+        if (q >= 0) stopped = true
+        if (!part.trim()) return
+        if (e.parentNode === root) {
+          const f = formatPlain(part)
+          if (q >= 0) f.append(e.data.slice(q))
+          e.replaceWith(f)
+        } else if (q < 0) e.data = e.data.replace(/[ \t\u00a0]{2,}/g, ' ')
+        return
+      }
+      if (e.nodeType !== 1) return
+      if (e.matches(gFence)) {
+        if (e.textContent.includes(gQuote)) stopped = true
+        return
+      }
+      if (e.textContent.includes(gQuote)) {
+        ;[...e.childNodes].forEach(visit)
+        return
+      }
+      if (e.matches('img,table')) {
+        if (e.matches('img')) {
+          const neighbor = (x) =>
+            !x ||
+            (x.nodeType === 1 && x.matches('img,div,p,br,table')) ||
+            (x.nodeType === 3 && !x.data.trim())
+          const solo = neighbor(e.previousSibling) && neighbor(e.nextSibling)
+          e.style.maxWidth = '100%'
+          if ((parseFloat(e.style.width || e.width) || e.naturalWidth) > beautyEditor.clientWidth - 48)
+            e.style.height = 'auto'
+          if (solo) {
+            e.style.display = 'block'
+            e.style.marginBlock = px(media)
+            if (e.previousElementSibling === previousImage && previousImage) {
+              previousImage.style.marginBottom = px(adjacent)
+              e.style.marginTop = px(adjacent)
+            }
+            previousImage = e
+          }
+        } else {
+          e.style.maxWidth = '100%'
+          e.style.marginBlock = px(media)
+          for (const cell of e.querySelectorAll('td,th'))
+            if (!cell.style.padding && !e.hasAttribute('cellpadding')) cell.style.padding = '6px 10px'
+        }
+        return
+      }
+      if (e.matches('[data-info-card],[data-local-layout="focus"]')) return
+      if (e.matches('[data-local-layout]')) {
+        e.style.fontSize = '14px'
+        e.style.fontFamily = 'Microsoft YaHei, sans-serif'
+        e.style.lineHeight = line
+        for (const el of [e, ...e.querySelectorAll('span,strong')]) {
+          if (el.closest('[data-info-card],[data-local-layout="focus"]')) continue
+          if (el.style.backgroundColor)
+            el.style.cssText +=
+              ';background:' +
+              (blue ? '#F2F7FF' : 'transparent') +
+              ';padding:' +
+              (blue ? '12px 16px' : '0') +
+              ';margin:12px 0;'
+          if (el.tagName === 'STRONG') el.style.color = accent
+          if (el.getAttribute('role') === 'listitem') el.style.marginBlock = px(item)
+        }
+        return
+      }
+      if (e.matches('[data-g],[data-g-list]')) {
+        decorate(e)
+        e.querySelectorAll('[data-g],[data-g-label],[data-g-key],[data-g-list]').forEach(decorate)
+        return
+      }
+      if (e.matches('h1,h2,h3,h4,h5,h6')) {
+        e.dataset.g = e.matches('h1,h2') ? 'h1' : 'h2'
+        restyle(e)
+        return
+      }
+      if (e.matches('ul,ol')) decorate(e)
+      if (e.matches('li') && !e.querySelector('[data-g-value]') && e.style.color && blue) {
+        const val = document.createElement('span')
+        val.dataset.gValue = ''
+        val.style.color = color
+        while (e.firstChild && !(e.firstChild.nodeType === 1 && e.firstChild.matches('ul,ol')))
+          val.append(e.firstChild)
+        e.prepend(val)
+      }
+      if (
+        e.parentNode === root &&
+        e.matches('span,font,b,strong') &&
+        !semantic(e) &&
+        !e.children.length &&
+        e.textContent.trim() &&
+        (e.style.fontSize || e.style.backgroundColor || e.textContent.length > 40) &&
+        root.children.length === 1 &&
+        root.childNodes.length === 1
+      ) {
+        e.replaceWith(formatPlain(e.textContent))
+        return
+      }
+      if (
+        e.matches('p,div') &&
+        e.parentNode === root &&
+        !semantic(e) &&
+        !e.querySelector(
+          gFence +
+            ',img,table,ul,ol,[data-local-layout],[data-g],h1,h2,h3,div,p,mark,[data-status],b,strong,em,i,u,br,span[style*="color"]',
+        )
+      ) {
+        if (e.textContent.trim()) {
+          e.replaceWith(formatPlain(e.textContent))
+          return
+        }
+      }
+      if (e.matches('p,div') && !e.textContent.trim() && !e.querySelector('img,table')) {
+        if (e.previousElementSibling?.matches('[data-g],ul,ol,[data-g-empty]')) e.remove()
+        else e.dataset.gEmpty = ''
+        return
+      }
+      if (e.matches('span,p,div,font,b,strong') && !semantic(e) && !e.hasAttribute('data-g-value')) {
+        for (const a of ['face', 'size', 'color']) e.removeAttribute(a)
+        if (e.matches('div,p')) e.style.cssText = base + 'margin:0 0 ' + px(gap)
+        else {
+          for (const k of [
+            'font-family',
+            'font-size',
+            'background',
+            'background-color',
+            'color',
+            'text-indent',
+            'line-height',
+          ])
+            e.style.removeProperty(k)
+          if (e.textContent.length > 36) e.style.fontWeight = '400'
+        }
+      }
+      ;[...e.childNodes].forEach(visit)
+    }
+    const nodes = [...root.childNodes]
+    for (let i = 0; i < nodes.length; i++) {
+      const e = nodes[i]
+      const plain = (x) =>
+        x?.nodeType === 1 &&
+        x.matches('p,div') &&
+        !x.attributes.length &&
+        !x.children.length &&
+        !x.textContent.includes(gQuote)
+      const numbered = (x) => plain(x) && /^\s*(?:\d{1,2}[.、)）](?!\d)|[•●▪*-]\s)/.test(x.textContent)
+      const field = (x) =>
+        plain(x) &&
+        /^(会议时间|时间|会议地点|地点|培训时间|培训地点|参会人员|参会人|报名方式|截止时间|联系人|电话|邮箱|负责人)[：:]/.test(
+          x.textContent,
+        )
+      const match = numbered(e) ? numbered : field(e) ? field : null
+      if (!stopped && match && match(nodes[i + 1])) {
+        const lines = [e.textContent]
+        while (match(nodes[i + 1])) {
+          lines.push(nodes[++i].textContent)
+          nodes[i].remove()
+        }
+        e.replaceWith(formatPlain(lines.join('\n')))
+      } else visit(e)
+    }
+    return root.innerHTML
+  }
+  const beautyMenu = document.createElement('div')
+  beautyMenu.className = 'beautify-menu'
+  beautyMenu.hidden = true
+  beautyMenu.setAttribute('role', 'menu')
+  document.body.append(beautyMenu)
+  const gIcon = $('#selectionSmartEdit svg').outerHTML.replaceAll(
+    'selectionAiGradient',
+    'globalAiGradient',
+  )
+
+  const beautyState = {
+    phase: 'idle',
+    timer: null,
+    compare: false,
+    cache: new Map(),
+    style: '',
+    anchor: null,
+  }
+  const gs = beautyState
+  function beautyCloseMenu() {
+    beautyMenu.hidden = true
+    gs.anchor?.setAttribute('aria-expanded', 'false')
+    gs.anchor = null
+  }
+  function gOpen(btn) {
+    if (gs.anchor === btn) {
+      beautyCloseMenu()
+      return
+    }
+    beautyCloseMenu()
+    gs.anchor = btn
+    btn.setAttribute('aria-expanded', 'true')
+    const inPreview = gs.phase === 'preview'
+    beautyMenu.innerHTML = Object.entries(gStyles)
+      .map(([k, v]) => {
+        const role = inPreview
+          ? 'role="menuitemradio" aria-checked="' + (gs.style === k) + '"'
+          : 'role="menuitem"'
+        return (
+          '<button type="button" ' +
+          role +
+          ' data-style="' +
+          k +
+          '"><b>' +
+          v[0] +
+          '</b><small>' +
+          v[1] +
+          '</small></button>'
+        )
+      })
+      .join('')
+    beautyMenu.hidden = false
+    beautyPosition()
+  }
+  function beautyPosition() {
+    const r = beautyArea.getBoundingClientRect()
+    if (!beautyStage.hidden) {
+      Object.assign(beautyStage.style, {
+        left: r.left + 'px',
+        top: r.top + 'px',
+        width: r.width + 'px',
+        height: r.height + 'px',
+      })
+    }
+    if (!beautyFloat.hidden) {
+      const height = gs.phase === 'generating' ? 48 : 96
+      Object.assign(beautyFloat.style, {
+        width: Math.min(gs.phase === 'generating' ? 480 : 560, r.width - 24) + 'px',
+        left: r.left + r.width / 2 + 'px',
+        top: Math.max(r.top + 4, r.bottom - 80 - height) + 'px',
+      })
+    }
+    if (gs.anchor) {
+      const b = gs.anchor.getBoundingClientRect()
+      beautyMenu.style.maxHeight = Math.max(96, Math.max(b.top, innerHeight - b.bottom) - 20) + 'px'
+      const h = beautyMenu.offsetHeight
+      beautyMenu.style.left =
+        Math.max(
+          8,
+          Math.min(innerWidth - beautyMenu.offsetWidth - 8, b.right - beautyMenu.offsetWidth),
+        ) + 'px'
+      beautyMenu.style.top =
+        Math.max(8, b.bottom + h + 12 < innerHeight ? b.bottom + 6 : b.top - h - 6) + 'px'
+    }
+  }
+  beautyMenu.addEventListener('mousedown', (e) => e.preventDefault())
+  beautyMenu.onclick = (e) => {
+    const k = e.target.closest('[data-style]')?.dataset.style
+    if (k) {
+      beautyStart(k)
+    }
+  }
+  const gOld = $('#beautyOriginal').parentElement,
+    gNew = $('#beautyResult').parentElement
+  let gLastView = null
+  function gLink(from, to) {
+    if (!to.clientHeight) return
+    const src = from.lastElementChild,
+      dst = to.lastElementChild
+    const total = from.scrollHeight - from.clientHeight,
+      other = to.scrollHeight - to.clientHeight
+    let value = (from.scrollTop / Math.max(1, total)) * other
+    if (
+      src.children.length === dst.children.length &&
+      src.children.length > 1 &&
+      from.scrollTop > 0 &&
+      from.scrollTop < total - 4
+    ) {
+      const i = [...src.children].findLastIndex(
+        (e) => e.getBoundingClientRect().top <= from.getBoundingClientRect().top + 40,
+      )
+      if (i >= 0) {
+        const a = src.children[i],
+          b = dst.children[i]
+        value =
+          to.scrollTop +
+          b.getBoundingClientRect().top -
+          to.getBoundingClientRect().top -
+          40 +
+          ((from.getBoundingClientRect().top + 40 - a.getBoundingClientRect().top) * b.offsetHeight) /
+            Math.max(1, a.offsetHeight)
+      }
+    }
+    to.scrollTop = value
+  }
+  function formatViewMessage(original) {
+    return original ? '正在查看原文' : gs.scope ? '正在预览选中内容的排版' : '正在预览全文排版'
+  }
+  function gCompare(flag) {
+    const from = gs.compare ? gOld : gNew,
+      to = flag ? gOld : gNew
+    if (from !== to) {
+      if (
+        !gLastView ||
+        gLastView.pane !== from ||
+        gLastView.y !== from.scrollTop ||
+        gLastView.width !== from.clientWidth ||
+        gLastView.height !== from.scrollHeight
+      )
+        gLink(from, to)
+      gLastView = { pane: to, y: to.scrollTop, width: to.clientWidth, height: to.scrollHeight }
+    }
+    gs.compare = flag
+    beautyStage.classList.toggle('show-original', flag)
+    gOld.inert = !flag
+    gNew.inert = flag
+    const msg = beautyFloat.querySelector('.beautify-message')
+    if (msg) msg.textContent = formatViewMessage(flag)
+  }
+  function gRender() {
+    const loading = gs.phase === 'generating'
+    beautyFloat.hidden = false
+    beautyFloat.classList.toggle('generating', loading)
+    beautyFloat.innerHTML =
+      '<div class="beautify-float-inner ' +
+      (loading ? 'beautify-generating' : '') +
+      '"><div class="beautify-top">' +
+      gIcon.replaceAll('globalAiGradient', 'bubbleAiGradient') +
+      '<span class="beautify-message">' +
+      (loading ? '正在调整排版…' : formatViewMessage(gs.compare)) +
+      '</span>' +
+      (loading
+        ? '' + formatPauseButton('data-do') + '</div>'
+        : '</div><div class="beautify-actions"><label><input type="checkbox" ' +
+          (gs.compare ? 'checked' : '') +
+          '>查看原文</label><button class="smart-adjust-button" data-do="styles" aria-haspopup="menu" aria-expanded="false">' +
+          gStyles[gs.style][0] +
+          '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><span style="flex:1"></span><button data-do="discard">弃用</button><button class="beautify-apply" data-do="apply">应用</button></div>') +
+      '</div>'
+    beautyPosition()
+  }
+  function formatPauseButton(attr) {
+    return (
+      '<button type="button" class="smart-write-send" ' +
+      attr +
+      '="pause" title="暂停生成" aria-label="暂停生成">' +
+      smartPauseIcon +
+      '</button>'
+    )
+  }
+  function scheduleFormat(job, run, delay) {
+    job.resumeWork = run
+    job.remaining = delay
+    job.startedAt = performance.now()
+    job.timer = setTimeout(() => {
+      job.resumeWork = null
+      run()
+    }, delay)
+  }
+  function toggleFormatPause(job, button) {
+    if (!job?.resumeWork) return
+    const label = button.parentElement.querySelector('.beautify-message')
+    const paused = label.classList.toggle('is-paused')
+    if (paused) {
+      clearTimeout(job.timer)
+      job.remaining = Math.max(0, job.remaining - (performance.now() - job.startedAt))
+      label.dataset.progress = label.textContent
+      label.textContent = '已暂停'
+    } else {
+      label.textContent = label.dataset.progress
+      scheduleFormat(job, job.resumeWork, job.remaining)
+    }
+    button.innerHTML = paused ? smartSendIcon : smartPauseIcon
+    button.title = paused ? '继续生成' : '暂停生成'
+    button.setAttribute('aria-label', button.title)
+  }
+  function beautyReset() {
+    gs.resumeWork = null
+    const active = gs.phase !== 'idle'
+    clearTimeout(gs.timer)
+    beautyCloseMenu()
+    gs.phase = 'idle'
+    gs.cache.clear()
+    gs.plans = null
+    gs.scope = null
+    gs.structures = null
+    gs.style = ''
+    gs.compare = false
+    gs.original = ''
+    gs.result = ''
+    beautyStage.hidden = beautyFloat.hidden = true
+    $('#beautyOriginal').replaceChildren()
+    $('#beautyResult').replaceChildren()
+    if (active) {
+      $('#modal').inert = false
+      beautyEditor.style.visibility = ''
+      beautyArea.scrollTop = gs.scroll
+      updateEditorPrompt()
+    }
+  }
+  function gStop(msg) {
+    gs.resumeWork = null
+    clearTimeout(gs.timer)
+    if (gs.style) {
+      gs.phase = 'preview'
+      gRender()
+    } else beautyReset()
+    if (msg) toast(msg)
+  }
+  function runLayout(range, kind = 'general') {
+    if (!range || range.collapsed || !beautyEditor.contains(range.commonAncestorContainer)) {
+      toast('请先选择正文内容')
+      return
+    }
+    const full = fullBodyRange(beautyEditor, range) && gValid()
+    if (!full && !localEligible(range)) {
+      toast('请选择可编辑的正文文字')
+      return
+    }
+    beautyStart(kind, full ? null : range.cloneRange())
+  }
+  function makeLayout(kind) {
+    if (!gs.scope) return gBuild(gs.original, kind, gs.structures)
+    const r = gs.scope || authoredRange()
+    if (!r || !beautyEditor.contains(r.commonAncestorContainer)) throw Error()
+    const card =
+      kind === 'fresh' &&
+      /时间|地点|会议室|参会|截止|结论|决定|安排|提醒|负责人|风险|日期|议程|\d{1,2}[:：]\d{2}/.test(
+        r.toString(),
+      )
+    const plan = localPrepare(r, card ? 'focus' : 'tidy', kind)
+    gs.plans.set(kind, plan)
+    return plan.clone.innerHTML
+  }
+  function beautyStart(kind, scope = null) {
+    beautyCloseMenu()
+    if (
+      gs.phase === 'generating' ||
+      (!scope && !gs.scope && !gValid()) ||
+      (gs.phase === 'preview' && kind === gs.style)
+    )
+      return
+    closeToolMenus()
+    if (gs.phase === 'idle') {
+      clearTableSelection()
+      clearImageSelection()
+      selectionToolbar.hidden = true
+      if (!$('#smartWritePanel').hidden) {
+        closeSmartWrite(false)
+        resetSmartWrite()
+      }
+      quickClose()
+      hideRecipientMenu()
+      closeAddressPopup()
+      commitComposeHistory()
+      gs.plans = new Map()
+      gs.scope = scope
+      gs.structures = new Map()
+      gs.original = beautyEditor.innerHTML
+      gs.scroll = beautyArea.scrollTop
+      $('#modal').inert = true
+      $('#beautyOriginal').innerHTML = gs.original
+    }
+    const cached = gs.cache.has(kind)
+    gs.phase = 'generating'
+    gRender()
+    scheduleFormat(
+      gs,
+      () => {
+        try {
+          if (gs.original !== beautyEditor.innerHTML) throw Error()
+          const html = cached ? gs.cache.get(kind) : makeLayout(kind)
+          if (!html) throw Error()
+          if (html === gs.original) toast('当前内容已较规范，可切换排版方案')
+          if (gs.compare) gCompare(false)
+          const scroll = gs.style ? gNew.scrollTop : gs.scroll
+          gs.cache.set(kind, html)
+          gs.result = html
+          gs.style = kind
+          gs.phase = 'preview'
+          $('#beautyResult').innerHTML = html
+          beautyEditor.style.visibility = 'hidden'
+          beautyStage.hidden = false
+          gLastView = null
+          gCompare(false)
+          gNew.scrollTop = scroll
+          gRender()
+        } catch {
+          gStop(gs.style ? '风格切换失败，请重试' : '排版优化失败，请重试')
+        }
+      },
+      cached ? 0 : 2300,
+    )
+  }
+  beautyFloat.onchange = (e) => {
+    if (e.target.type === 'checkbox') gCompare(e.target.checked)
+  }
+  beautyFloat.onclick = (e) => {
+    const b = e.target.closest('[data-do]')
+    if (!b) return
+    const action = b.dataset.do
+    if (action === 'styles') gOpen(b)
+    if (action === 'pause') toggleFormatPause(gs, b)
+    if (action === 'discard') beautyReset()
+    if (action === 'apply' && gs.phase === 'preview') {
+      if (gs.original !== beautyEditor.innerHTML) {
+        beautyReset()
+        toast('排版优化失败，请重试')
+        return
+      }
+      if (gs.compare) gCompare(false)
+      const y = gNew.scrollTop
+      commitComposeHistory()
+      const plan = gs.plans.get(gs.style)
+      let caret = gs.scope?.cloneRange()
+      try {
+        if (plan) {
+          plan.ops.forEach((op) => op())
+          const last = plan.applied.at(-1)
+          if (last?.isConnected) {
+            caret = document.createRange()
+            caret.setStartAfter(last)
+            caret.collapse(true)
+          }
+        } else {
+          beautyEditor.innerHTML = gs.result
+          beautyAppliedStyle = gs.style
+        }
+      } catch {
+        beautyEditor.innerHTML = gs.original
+        beautyReset()
+        toast('排版优化失败，请重试')
+        return
+      }
+      beautyReset()
+      editorHasChosenFormat = true
+      if (!caret) caret = authoredRange()
+      caret.collapse(false)
+      localSelect(caret)
+      beautyArea.scrollTop = y
+      updateEditorPrompt()
+      commitComposeHistory()
+      toast('已应用智能排版')
+    }
+  }
+  beautyStage.onclick = (e) => e.preventDefault()
+  window.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (!beautyMenu.contains(e.target) && !gs.anchor?.contains(e.target)) beautyCloseMenu()
+    },
+    true,
+  )
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Escape' && (!beautyMenu.hidden || gs.phase !== 'idle')) {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        if (!beautyMenu.hidden) beautyCloseMenu()
+        else beautyReset()
+        return
+      }
+      if (gs.phase !== 'idle' && (e.ctrlKey || e.metaKey) && !['c', 'a'].includes(e.key.toLowerCase())) {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+      }
+    },
+    true,
+  )
+  window.addEventListener('resize', beautyPosition)
+  new ResizeObserver(beautyPosition).observe(beautyArea)
+  // Use the current selection, falling back to authored text before signatures and quoted mail.
+  function authoredRange() {
+    const r = document.createRange()
+    r.selectNodeContents(beautyEditor)
+    const w = document.createTreeWalker(beautyEditor, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT)
+    let n
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 1 && n.matches('[data-compose-signature],blockquote')) {
+        r.setEndBefore(n)
+        break
+      }
+      if (n.nodeType === 3 && n.data.includes(gQuote)) {
+        r.setEnd(n, n.data.indexOf(gQuote))
+        break
+      }
+    }
+    return r
+  }
+  const fixedButton = document.createElement('button'),
+    fixedMenu = document.createElement('div')
+  fixedButton.id = 'fixedAI'
+  fixedButton.type = 'button'
+  fixedButton.title = 'AI 助手'
+  fixedButton.setAttribute('aria-label', 'AI 助手')
+  fixedButton.setAttribute('aria-expanded', 'false')
+  fixedButton.setAttribute('aria-haspopup', 'menu')
+  fixedButton.innerHTML =
+    gIcon.replaceAll('globalAiGradient', 'fixedAIGradient') +
+    '<svg viewBox="0 0 16 16"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  fixedMenu.id = 'fixedMenu'
+  fixedMenu.hidden = true
+  fixedMenu.setAttribute('role', 'menu')
+  document.body.append(fixedMenu)
+  let fixedRange = null
+  bindTones(fixedMenu)
+  function hideFixed() {
+    hideTone()
+    fixedMenu.hidden = true
+    fixedButton.setAttribute('aria-expanded', 'false')
+  }
+  const fixedAIDivider = document.createElement('span')
+  fixedAIDivider.id = 'fixedAIDivider'
+  fixedAIDivider.className = 'format-sep'
+  fixedAIDivider.setAttribute('aria-hidden', 'true')
+  function pinFixed(on) {
+    hideFixed()
+    if (on) toolbarItems.before(fixedButton, fixedAIDivider)
+    else {
+      fixedButton.remove()
+      fixedAIDivider.remove()
+    }
+    layoutToolbar()
+  }
+  let pinValue = false
+  try {
+    pinValue = bridge.pinned()
+  } catch {}
+  pinFixed(pinValue)
+  fixedButton.onmousedown = fixedMenu.onmousedown = (e) => e.preventDefault()
+  fixedButton.onclick = (e) => {
+    e.stopPropagation()
+    if (!fixedMenu.hidden) {
+      hideFixed()
+      return
+    }
+    if (!$('#smartWritePanel').hidden) {
+      toast('请先完成当前 AI 操作')
+      return
+    }
+    const sel = getSelection()
+    fixedRange =
+      sel.rangeCount && beautyEditor.contains(sel.getRangeAt(0).commonAncestorContainer)
+        ? sel.getRangeAt(0).cloneRange()
+        : null
+    const has = !!fixedRange && !fixedRange.collapsed
+    const range = has ? fixedRange : authoredRange()
+    const ok = !!range.toString().trim()
+    const action = (key, label, enabled = ok) =>
+      '<button type="button" role="menuitem" data-ai="' +
+      key +
+      '" ' +
+      (enabled ? '' : 'disabled') +
+      '>' +
+      label +
+      '</button>'
+    smartPresetIndex = -1
+    fixedMenu.innerHTML =
+      action('write', smartReplyContext ? '智能回复' : '智能写信', true) +
+      '<hr>' +
+      editRows(editChoices(true), ok, has ? '智能编辑 · 选中内容' : '智能编辑 · 全文')
+    fixedMenu.scrollTop = 0
+    selectionToolbar.hidden = true
+    closeToolMenus()
+    fixedButton.setAttribute('aria-expanded', 'true')
+    fixedMenu.hidden = false
+    const r = fixedButton.getBoundingClientRect(),
+      space = innerHeight - r.bottom - 16
+    fixedMenu.style.left = Math.max(8, Math.min(r.left, innerWidth - fixedMenu.offsetWidth - 8)) + 'px'
+    fixedMenu.style.maxHeight = Math.max(60, space, r.top - 16) + 'px'
+    fixedMenu.style.top =
+      (fixedMenu.offsetHeight > space ? r.top - fixedMenu.offsetHeight - 6 : r.bottom + 6) + 'px'
+  }
+  function fixedCommand(item) {
+    const selected = fixedRange && !fixedRange.collapsed
+    const r = selected ? fixedRange : authoredRange()
+    hideFixed()
+    if (item.local) {
+      if (selected) runLayout(r, item.local)
+      else if (gValid()) beautyStart(item.local)
+      else toast('请选择可排版的正文文字')
+      return
+    }
+    floatingSelection = r.cloneRange()
+    $('#selectionSmartEdit').click()
+    if (smartEditRange) useEditChoice(item)
+  }
+  fixedMenu.onclick = (e) => {
+    const b = e.target.closest('button')
+    if (!b || b.disabled) return
+    e.stopPropagation()
+    if (b.dataset.ai === 'write') {
+      hideFixed()
+      quickInsertRange = fixedRange?.cloneRange() || authoredRange()
+      quickInsertRange.collapse(false)
+      openSmartWrite(true)
+      return
+    }
+    const item = editChoices(true)[Number(b.dataset.smartPreset)]
+    if (item?.tone) {
+      openTone(b, true)
+      return
+    }
+    if (item) fixedCommand(item)
+  }
+  window.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (
+        !toneFly.contains(e.target) &&
+        !fixedMenu.contains(e.target) &&
+        !fixedButton.contains(e.target) &&
+        !fixedMenu.hidden
+      )
+        hideFixed()
+    },
+    true,
+  )
+  window.addEventListener('resize', hideFixed)
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (!fixedMenu.hidden && e.key === 'Escape') {
+        hideFixed()
+        e.preventDefault()
+        e.stopImmediatePropagation()
+      }
+    },
+    true,
+  )
+
+  const disposeOptions = installOptions({
+    getPriority: () => composeImportance,
+    setPriority: (value) => {
+      composeImportance = value
+      updateComposeOptions()
+    },
+    returnTo: (input) => {
+      recipientDetailsReturn = input
+    },
+    hideRecipientMenu,
+    quickContacts,
+    recipientState,
+    renderRecipientChips,
+    quickDialog,
+    quickDialogClose,
+    quickOverlay,
+    toast,
+    escapeHTML,
+    closeSignatureMenu,
+  })
+  openCompose(seed.mode)
+}
+
+Object.defineProperty(__exports,"mountWriter",{enumerable:true,get:()=>mountWriter});
+},
+116:(__exports,__require)=>{
+
+function installOptions({
+  getPriority,
+  setPriority,
+  returnTo,
+  hideRecipientMenu,
+  quickContacts,
+  recipientState,
+  renderRecipientChips,
+  quickDialog,
+  quickDialogClose,
+  quickOverlay,
+  toast,
+  escapeHTML,
+  closeSignatureMenu,
+}) {
+  const listeners = new AbortController()
+  ;(() => {
+    const id = (k) => document.getElementById(k),
+      menu = document.createElement('div')
+    menu.id = 'composeOptions'
+    menu.className = 'tui-advanced-menu__panel'
+    menu.hidden = true
+    menu.setAttribute('role', 'menu')
+    document.body.append(menu)
+    let anchor = null,
+      idx = -1,
+      items = []
+    function close() {
+      if (anchor) anchor.setAttribute('aria-expanded', 'false')
+      anchor = null
+      menu.hidden = true
+      idx = -1
+    }
+    function move(i) {
+      let rows = [...menu.children]
+      if (!rows.length) return
+      idx = (i + rows.length) % rows.length
+      rows.forEach((r, j) => r.classList.toggle('highlight', j === idx))
+      rows[idx].scrollIntoView({ block: 'nearest' })
+    }
+    function choose(i) {
+      let item = items[i]
+      if (!item || item.disabled) return
+      close()
+      item.run()
+    }
+    function open(a, opts, keyboard = false) {
+      let same = anchor === a
+      close()
+      if (same) return
+      for (let k of ['signature', 'composeMore', 'composeSenderButton']) {
+        let b = id(k)
+        if (b?.getAttribute('aria-expanded') === 'true') b.click()
+      }
+      anchor = a
+      items = opts
+      menu.replaceChildren()
+      menu.setAttribute('aria-label', a.getAttribute('aria-label') || a.title || a.textContent)
+      opts.forEach(({ label, checked, disabled, glyph }, i) => {
+        let b = document.createElement('button')
+        b.type = 'button'
+        b.className = 'tui-advanced-menu__item'
+        b.textContent = label
+        if (glyph) b.insertAdjacentHTML('afterbegin', glyph)
+        if (checked)
+          b.insertAdjacentHTML(
+            'beforeend',
+            '<svg data-icon="checkmark" class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+          )
+        b.disabled = !!disabled
+        b.setAttribute('role', checked == null ? 'menuitem' : 'menuitemradio')
+        if (checked != null) b.setAttribute('aria-checked', checked)
+        b.onmouseenter = () => {
+          if (idx >= 0) menu.children[idx]?.classList.remove('highlight')
+          idx = i
+        }
+        b.onclick = (e) => {
+          e.stopPropagation()
+          choose(i)
+        }
+        menu.append(b)
+      })
+      a.setAttribute('aria-expanded', 'true')
+      menu.hidden = false
+      let r = a.getBoundingClientRect(),
+        below = innerHeight - r.bottom - 16,
+        above = r.top - 16
+      menu.style.maxHeight = Math.min(380, Math.max(below, above)) + 'px'
+      menu.style.left = Math.max(8, Math.min(r.left, innerWidth - menu.offsetWidth - 8)) + 'px'
+      menu.style.top =
+        (menu.offsetHeight > below && above > below ? r.top - 8 - menu.offsetHeight : r.bottom + 8) +
+        'px'
+      menu.scrollTop = 0
+      if (keyboard)
+        move(
+          Math.max(
+            0,
+            opts.findIndex((o) => o.checked),
+          ),
+        )
+    }
+    menu.onmousedown = (e) => {
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    const priority = id('mailPriority')
+    priority.addEventListener('pointerdown', () => id('subjectInput').blur())
+    priority.onclick = (e) => {
+      id('subjectInput').blur()
+      open(
+        priority,
+        ['normal', 'high'].map((v, i) => ({
+          label: i ? '高' : '普通',
+          glyph: i
+            ? '<svg class="mail-glyph" data-icon="ArrowUp" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>'
+            : '<svg class="mail-glyph" data-icon="Minus" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"/></svg>',
+          checked: getPriority() === v,
+          run: () => {
+            setPriority(v)
+          },
+        })),
+        !e.detail,
+      )
+      if (anchor === priority)
+        menu.style.left = Math.max(8, priority.getBoundingClientRect().right - menu.offsetWidth) + 'px'
+    }
+    document.querySelectorAll('#composeFields .open-book').forEach((button) => {
+      button.onmousedown = (e) => e.preventDefault()
+      button.onclick = () => {
+        const key = button.dataset.book,
+          input = id(key)
+        hideRecipientMenu()
+        returnTo(input)
+        quickDialog(
+          '通讯录 · ' + input.getAttribute('aria-label'),
+          '<input id="mailBookQuery" placeholder="搜索姓名、部门或邮箱" aria-label="搜索联系人"><div id="mailBookResults"></div><div class="quick-dialog-actions"><button data-quick-cancel>取消</button></div>',
+          () => {
+            const query = id('mailBookQuery'),
+              results = id('mailBookResults')
+            query.oninput = () => {
+              const q = query.value.trim().toLowerCase()
+              results.replaceChildren()
+              for (const c of quickContacts) {
+                if (![c.name, c.email, c.dept].join(' ').toLowerCase().includes(q)) continue
+                const row = document.createElement('button'),
+                  email = document.createElement('small')
+                row.type = 'button'
+                row.textContent = c.name + ' · ' + c.dept
+                email.textContent = c.email
+                row.append(email)
+                row.onclick = () => {
+                  if (!recipientState[key].some((p) => p.email === c.email)) recipientState[key].push(c)
+                  renderRecipientChips(key)
+                  quickDialogClose()
+                  hideRecipientMenu()
+                }
+                results.append(row)
+              }
+              if (!results.children.length) results.textContent = '未找到联系人'
+            }
+            query.oninput()
+          },
+        )
+      }
+    })
+    let files = id('attachmentInput'),
+      enc = id('encrypt')
+
+    const glyphs = {
+      Paperclip:
+        '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg>',
+      Cloud:
+        '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+      Files:
+        '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></svg>',
+      CloudUpload:
+        '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg>',
+      LockOpen:
+        '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
+      Forward:
+        '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 17 5-5-5-5"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/><path d="M3 3 21 21"/></svg>',
+      Send: '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>',
+      Eye: '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>',
+      SquarePen:
+        '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>',
+      Printer:
+        '<svg class="mail-glyph " width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>',
+    }
+    const cloud = [
+      new File(['Coremail 项目进度与交付计划'], '项目交付计划.txt'),
+      new File(['姓名,部门,职责\n陈思远,产品部,方案评审'], '项目联系人.csv'),
+    ]
+    function picker(multiple, done) {
+      let input = document.createElement('input')
+      input.type = 'file'
+      input.multiple = multiple
+      input.onchange = () => done(Array.from(input.files))
+      input.click()
+    }
+    function applyFiles(items) {
+      let dt = new DataTransfer()
+      items.forEach((f) => dt.items.add(f))
+      files.files = dt.files
+      files.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+    function listFiles(local) {
+      const items = local ? Array.from(files.files) : cloud
+      quickDialog(
+        local ? '大附件管理' : '添加云空间文件',
+        '<p>' +
+          (local ? '本封邮件的附件' : '演示云空间 · 仅当前页面可用') +
+          '</p>' +
+          (items.length
+            ? items
+                .map(
+                  (f, i) =>
+                    '<button class="quick-choice" data-pick="' +
+                    i +
+                    '">' +
+                    escapeHTML(f.name) +
+                    ' · ' +
+                    Math.ceil(f.size / 1024) +
+                    ' KB　' +
+                    (local ? '移除' : '添加') +
+                    '</button>',
+                )
+                .join('')
+            : '<p>暂无附件</p>') +
+          '<div class="quick-dialog-actions"><button data-quick-cancel>关闭</button></div>',
+        () => {
+          quickOverlay.querySelectorAll('[data-pick]').forEach(
+            (b) =>
+              (b.onclick = () => {
+                let i = Number(b.dataset.pick)
+                quickDialogClose()
+                applyFiles(local ? items.filter((_, j) => i !== j) : [...files.files, items[i]])
+              }),
+          )
+        },
+      )
+    }
+    id('addAttachment').onclick = (e) =>
+      open(
+        e.currentTarget,
+        [
+          {
+            label: '添加本地附件',
+            glyph: glyphs.Paperclip,
+            run: () => picker(true, (a) => applyFiles([...files.files, ...a])),
+          },
+          { label: '添加云空间文件', glyph: glyphs.Cloud, run: () => listFiles(false) },
+          { label: '大附件管理', glyph: glyphs.Files, run: () => listFiles(true) },
+          {
+            label: '上传到云空间',
+            glyph: glyphs.CloudUpload,
+            run: () =>
+              picker(true, (a) => {
+                cloud.push(...a)
+                toast('已加入演示云空间，仅当前页面可用')
+              }),
+          },
+        ],
+        !e.detail,
+      )
+    const levels = ['无限制访问', '全员不可转发', '全员可转发', '全员只读', '全员可编辑', '全员可打印']
+    enc.dataset.labels = levels.join('|')
+    enc.onclick = (e) =>
+      open(
+        enc,
+        levels.map((label, i) => ({
+          label,
+          glyph: glyphs[['LockOpen', 'Forward', 'Send', 'Eye', 'SquarePen', 'Printer'][i]],
+          checked: Number(enc.dataset.level || 0) === i,
+          run: () => {
+            enc.dataset.level = String(i)
+            enc.title = label
+            enc.classList.toggle('is-on', i !== 0)
+            toast(label + '（演示）')
+          },
+        })),
+        !e.detail,
+      )
+    for (let a of document.querySelectorAll('select:not(#readingZoom):not(#imageCropRatio)')) {
+      const show = (kb) =>
+        open(
+          a,
+          Array.from(a.options, (o, i) => ({
+            label: o.text,
+            checked: a.selectedIndex === i,
+            disabled: o.disabled,
+            run: () => {
+              a.selectedIndex = i
+              a.dispatchEvent(new Event('change', { bubbles: true }))
+            },
+          })),
+          kb,
+        )
+      a.setAttribute('aria-haspopup', 'menu')
+      a.setAttribute('aria-expanded', 'false')
+      a.addEventListener(
+        'mousedown',
+        (e) => {
+          if (e.button === 0) {
+            e.preventDefault()
+            show(false)
+          }
+        },
+        true,
+      )
+      a.addEventListener('keydown', (e) => {
+        if (['Enter', ' ', 'ArrowDown', 'ArrowUp', 'F4'].includes(e.key)) {
+          e.preventDefault()
+          show(true)
+        }
+      })
+    }
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (!anchor) return
+        if (e.key === 'Tab') {
+          close()
+          return
+        }
+        if (!['Escape', 'ArrowDown', 'ArrowUp', 'Enter', ' ', 'Home', 'End'].includes(e.key)) return
+        e.stopImmediatePropagation()
+        e.preventDefault()
+        if (e.key === 'Escape') close()
+        else if (e.key === 'Enter' || e.key === ' ') choose(idx < 0 ? 0 : idx)
+        else
+          move(
+            e.key === 'Home'
+              ? 0
+              : e.key === 'End'
+                ? items.length - 1
+                : e.key === 'ArrowDown'
+                  ? idx + 1
+                  : idx < 0
+                    ? items.length - 1
+                    : idx - 1,
+          )
+      },
+      {capture: true, signal: listeners.signal},
+    )
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (anchor && !anchor.contains(e.target) && !menu.contains(e.target)) close()
+      },
+      {capture: true, signal: listeners.signal},
+    )
+    window.addEventListener('resize', close, {signal: listeners.signal})
+    window.addEventListener(
+      'scroll',
+      (e) => {
+        if (anchor && !menu.contains(e.target instanceof Node ? e.target : null)) close()
+      },
+      {capture: true, signal: listeners.signal},
+    )
+  })()
+
+  document.getElementById('manageSignature').onclick = () => {
+    closeSignatureMenu()
+    const page = `<!doctype html><html lang="zh"><meta charset="utf-8"><title>设置 · Coremail</title>
+ <style>*{box-sizing:border-box}body{margin:0;font:var(--type-body-l-size)/1.5 var(--font-sans);color:var(--color-text);display:flex;min-height:100vh}aside{background:var(--color-surface);padding:var(--space-6) var(--space-5);width:26%}h2{margin:0 0 var(--space-6);font-size:var(--type-title-s-size)}aside h2{padding-left:var(--space-4)}aside div{color:var(--color-text-brand);background:var(--color-brand-10);border-radius:var(--radius-3);padding:calc(var(--space-1) * 4.5) var(--space-4);font-weight:var(--font-weight-500)}main{flex:1;padding:var(--space-6) var(--space-7)}section{border:var(--writer-line) solid var(--color-neutral-dark-15);border-radius:var(--radius-4);padding:calc(var(--space-5) + var(--space-2))}p{white-space:pre-wrap;border-top:var(--writer-line) solid var(--color-neutral-dark-05);padding-top:var(--space-5)}small{color:var(--color-text-muted)}button{float:right;background:var(--color-surface-muted);border:0;border-radius:var(--radius-3);font:inherit;cursor:pointer;width:var(--size-10);height:var(--size-10)}button:hover{background:var(--color-neutral-dark-15)}</style>
+ <aside><h2>设置</h2><div>签名</div></aside><main><button aria-label="关闭" onclick="if(window===parent)window.close();else frameElement.closest('dialog').close()">×</button><h2>签名设置</h2><section><b>鸿蒙电脑办公</b><p>鸿蒙电脑办公</p></section><br><small>新邮件默认签名</small><div>不使用签名</div></main></html>`
+    function renderSettings(doc) {
+      doc.open()
+      doc.write(page)
+      doc.close()
+      const shared = document.querySelector('link[rel="stylesheet"], style')
+      if (shared) doc.head.prepend(shared.cloneNode(true))
+    }
+    try {
+      let w = window.open('', 'CoremailSignatureSettings', 'popup,width=820,height=560,resizable=yes')
+      if (w) {
+        renderSettings(w.document)
+        w.focus()
+        return
+      }
+    } catch {}
+    const d = document.getElementById('signatureFallback')
+    renderSettings(d.querySelector('iframe').contentDocument)
+    d.showModal()
+  }
+  return () => listeners.abort()
+}
+
+Object.defineProperty(__exports,"installOptions",{enumerable:true,get:()=>installOptions});
 }};const __cache={};function __require(id){if(__cache[id])return __cache[id];const exports=__cache[id]={};__modules[id](exports,__require);return exports;}__require(0);})();

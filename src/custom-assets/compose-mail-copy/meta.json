@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "compose-mail-copy",
+  "name": "正文邮件附件",
+  "category": "business-only",
+  "reason": "在可编辑正文和表格中插入独立的 EML 副本，支持预览和下载。",
+  "query": "邮件附件 正文嵌入",
+  "reviewedCandidates": [
+    "attachment"
+  ],
+  "basedOn": [],
+  "page": "coremail-inbox",
+  "reusable": false,
+  "status": "page-only",
+  "createdAt": "2026-12-30"
+}

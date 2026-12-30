@@ -1,3 +1,4 @@
+import { mailFile, previewMailCopy } from './writer/mail-attachment.js'
 import { sentAt, filesFor, names } from '../../api/messages.js'
 import { readDirectory } from '../../api/contacts.js'
 import {icon} from '../../../components/_runtime/packages/components-html/src/shared/core-icon.js'
@@ -108,6 +109,11 @@ export async function fileAction(m,index,action,notice,rows){
  if(action==='copy'){
   try {await navigator.clipboard.writeText(file.name);notice.textContent='已复制文件名 '+file.name}
   catch {notice.textContent='请手动复制文件名 '+file.name}
+  return
+ }
+ if(file.mailCopy){
+  if(action==='save-as') download(file.name,mailFile(file.mailCopy).file)
+  else previewMailCopy(document,file.mailCopy)
   return
  }
  const source=rows.find(x=>x.id===file.source)
